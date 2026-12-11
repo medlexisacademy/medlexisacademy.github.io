@@ -89,9 +89,6 @@
               ? '<a class="btn btn-zoom btn-sm" href="' + l.zoom + '" target="_blank" rel="noopener">دخول زووم — ' + l.title + '</a>'
               : '<div class="placeholder">يُضاف قريباً — رابط زووم ' + l.title + '</div>') +
           '</div>' +
-          (data.zoomNumber
-            ? '<p class="form-note">رقم زووم الدكتورة: <strong>' + data.zoomNumber + '</strong></p>'
-            : '<div class="placeholder"><span class="ph-label">رقم زووم الدكتورة</span>يُضاف قريباً</div>') +
           '<div class="field-row"><span class="ph-label">ملف المحاضرة (PDF)</span>' +
             (l.pdf
               ? '<a class="btn btn-outline btn-sm" href="' + l.pdf + '" target="_blank" rel="noopener">افتح ملف ' + l.title + ' (PDF)</a>'
