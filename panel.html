@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<title>لوحة ميدليكسيس</title>
+<meta name="theme-color" content="#0d2f4f">
+<link rel="manifest" href="admin.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+  :root { --navy:#0d2f4f; --blue:#1d6fd8; --line:#dbe6f2; --bg:#f4f7fb; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif; background:var(--bg); color:#12263a; }
+  header { background:var(--navy); color:#fff; padding:14px 16px; display:flex; align-items:center; justify-content:space-between; position:sticky; top:0; z-index:5; }
+  header strong { font-size:16px; }
+  header .who { font-size:11px; color:#b9d2ec; }
+  main { padding:14px 12px 90px; max-width:560px; margin:0 auto; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:14px; padding:14px; margin-bottom:12px; }
+  .stats { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:12px; }
+  .stat { background:#fff; border:1px solid var(--line); border-radius:12px; padding:10px 8px; text-align:center; }
+  .stat b { display:block; font-size:19px; color:var(--navy); }
+  .stat span { font-size:11px; color:#5b7591; }
+  .row { border:1px solid var(--line); border-radius:12px; padding:10px; margin-bottom:8px; background:#fff; }
+  .row .top { display:flex; justify-content:space-between; gap:8px; align-items:baseline; }
+  .row .name { font-weight:700; font-size:14px; }
+  .row .ser { font-size:12px; color:#1d6fd8; font-weight:700; }
+  .row .meta { font-size:12px; color:#5b7591; margin-top:4px; line-height:1.7; word-break:break-word; }
+  .badge { font-size:11px; padding:2px 8px; border-radius:99px; font-weight:700; }
+  .b-pending { background:#fff4d6; color:#8a5b00; }
+  .b-approved { background:#dcf5e3; color:#116b2c; }
+  .b-rejected { background:#fde2e1; color:#992018; }
+  .acts { display:flex; gap:6px; margin-top:8px; flex-wrap:wrap; }
+  button, .btn { font-family:inherit; font-size:13px; font-weight:700; border-radius:10px; border:1px solid var(--line); background:#fff; padding:9px 12px; cursor:pointer; color:#12263a; text-decoration:none; display:inline-block; }
+  .ok { background:var(--blue); color:#fff; border-color:var(--blue); }
+  .no { background:#fff; color:#992018; border-color:#f0b7b3; }
+  .wide { width:100%; padding:14px; font-size:15px; }
+  input { width:100%; font-family:inherit; font-size:14px; padding:10px; border:1px solid var(--line); border-radius:10px; background:#fff; }
+  label { display:block; font-size:12px; color:#5b7591; margin:8px 0 4px; }
+  h2 { font-size:15px; margin:0 0 8px; }
+  .muted { font-size:12px; color:#5b7591; line-height:1.7; }
+  .err { color:#992018; font-size:13px; }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <strong>لوحة ميدليكسيس</strong>
+    <div class="who" id="who">—</div>
+    <div class="who" id="ver" style="background:#1d6fd8;color:#fff;display:inline-block;padding:2px 8px;border-radius:99px;font-weight:700;margin-top:4px;">نسخة v6</div>
+  </div>
+  <button id="out" hidden style="background:transparent;color:#fff;border-color:#2f5678;">خروج</button>
+</header>
+<main>
+  <div id="gate" hidden>
+    <div class="card">
+      <h2>دخول اللوحة</h2>
+      <form id="login-form">
+        <label for="l-email">الإيميل</label>
+        <input id="l-email" name="email" type="email" dir="ltr" autocomplete="username" required>
+        <label for="l-pass">كلمة المرور</label>
+        <input id="l-pass" name="password" type="password" dir="ltr" autocomplete="current-password" required>
+        <div class="acts" style="margin-top:12px;"><button class="btn ok wide" type="submit">دخول</button></div>
+        <label style="display:flex;gap:8px;align-items:center;margin-top:12px;font-size:13px;color:#12263a;">
+          <input type="checkbox" id="l-remember" style="width:auto;" checked> تذكر هذا الجهاز (30 يوم)
+        </label>
+        <p class="muted" style="margin-top:10px;">هنبعت كود من 6 أرقام على إيميل الأكاديمية.</p>
+      </form>
+
+    </div>
+  </div>
+
+  <div id="panel" hidden>
+    <div class="stats">
+      <div class="stat"><b id="s-total">0</b><span>إجمالي</span></div>
+      <div class="stat"><b id="s-pending">0</b><span>تحت المراجعة</span></div>
+      <div class="stat"><b id="s-approved">0</b><span>مفعّل</span></div>
+      <div class="stat"><b id="s-l1">0</b><span>مستوى أول</span></div>
+      <div class="stat"><b id="s-l2">0</b><span>مستوى ثاني</span></div>
+      <div class="stat"><b id="s-pay">0</b><span>إنستاباي</span></div>
+    </div>
+    <div class="card" style="display:flex;gap:8px;align-items:center;justify-content:space-between;">
+      <span class="muted">كل البيانات من نفس الشيت</span>
+      <a class="btn" id="sheet" href="#" target="_blank" rel="noopener">افتح الشيت</a>
+    </div>
+    <div id="list"></div>
+    <div class="card" id="owner-box" hidden>
+      <h2>إعدادات المالك</h2>
+      <label for="v1">فيديو المستوى الأول (ID)</label>
+      <input id="v1" dir="ltr" placeholder="xxxxxxxxxxx">
+      <label for="v2">فيديو المستوى الثاني (ID)</label>
+      <input id="v2" dir="ltr" placeholder="xxxxxxxxxxx">
+      <div class="acts"><button class="btn ok" id="save-videos">حفظ الفيديوهات</button></div>
+    </div>
+
+    <div class="card" id="owner-users" hidden>
+      <h2>الحسابات المسموح لها</h2>
+      <div id="user-list" class="muted"></div>
+      <label for="new-email" style="margin-top:14px;">إيميل جديد</label>
+      <input id="new-email" dir="ltr" placeholder="name@gmail.com">
+      <label for="new-pass">كلمة المرور الأولى</label>
+      <input id="new-pass" type="password" dir="ltr" placeholder="8 حروف على الأقل">
+      <div class="acts">
+        <button class="btn ok" id="add-admin">أضف مشرف</button>
+        <button class="btn" id="add-owner">أضف مالك</button>
+      </div>
+      <label for="reset-email" style="margin-top:14px;">تصفير كلمة مرور حساب موجود</label>
+      <input id="reset-email" dir="ltr" placeholder="name@gmail.com">
+      <label for="reset-pass">كلمة المرور الجديدة</label>
+      <input id="reset-pass" type="password" dir="ltr" placeholder="8 حروف على الأقل">
+      <div class="acts"><button class="btn" id="do-reset">غيّر كلمة المرور</button></div>
+    </div>
+
+    <div class="card">
+      <h2>كلمة المرور بتاعتك</h2>
+      <label for="my-old">كلمة المرور الحالية</label>
+      <input id="my-old" type="password" dir="ltr">
+      <label for="my-new">كلمة المرور الجديدة</label>
+      <input id="my-new" type="password" dir="ltr" placeholder="8 حروف على الأقل">
+      <div class="acts"><button class="btn ok" id="change-my">غيّر كلمة المرور</button></div>
+      <p class="muted" id="pw-note" style="margin-top:8px;"></p>
+    </div>
+  <p class="err" id="err"></p>
+</main>
+<script src="config.js?v=3"></script>
+<script>
+(function () {
+  var API = window.MEDLEXIS_API || "";
+  var KEY = "mdx-admin-token";
+  var token = localStorage.getItem(KEY) || "";
+  var gate = document.getElementById("gate"), panel = document.getElementById("panel");
+  var err = document.getElementById("err"), who = document.getElementById("who");
+  var state = { role: "", email: "", rows: [] };
+
+  function post(body) {
+    var ctl = null, timer = null;
+    var opts = {
+      method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" },
+      cache: "no-store",
+      body: JSON.stringify(body)
+    };
+    try {
+      ctl = new AbortController();
+      opts.signal = ctl.signal;
+      timer = setTimeout(function () { try { ctl.abort(); } catch (e) {} }, 25000);
+    } catch (e) {}
+    return fetch(API, opts).then(function (r) {
+      if (timer) clearTimeout(timer);
+      if (!r.ok) throw new Error("http " + r.status);
+      return r.text();
+    }).then(function (t) {
+      try { return JSON.parse(t); } catch (e) { throw new Error("bad json"); }
+    });
+  }
+  function call(action, data) { return post({ action: "admin", token: token, do: action, data: data || {} }); }
+  function esc(s) { return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+  function badge(st) {
+    if (st === "approved") return '<span class="badge b-approved">مفعّل</span>';
+    if (st === "rejected") return '<span class="badge b-rejected">مرفوض</span>';
+    return '<span class="badge b-pending">تحت المراجعة</span>';
+  }
+  function payLabel(p) { return p === "instapay" ? "إنستاباي" : p === "vodafone" ? "فودافون كاش" : "—"; }
+  function modeLabel(m2) { return m2 === "recorded" ? "دروس مسجلة" : m2 === "online" ? "أونلاين" : "—"; }
+
+  function renderList() {
+    var box = document.getElementById("list");
+    if (!state.rows.length) { box.innerHTML = '<div class="card muted">مفيش طلاب لسه.</div>'; return; }
+    box.innerHTML = state.rows.map(function (r) {
+      var st = String(r.status || "pending");
+      var wa = "https://wa.me/2" + esc(String(r.phone).replace(/^0/, ""));
+      return '<div class="row">' +
+        '<div class="top"><span class="name">' + esc(r.name) + '</span><span class="ser" dir="ltr">' + esc(r.serial) + '</span></div>' +
+        '<div class="meta">' + badge(st) + ' · المستوى ' + (String(r.level) === "2" ? "الثاني" : "الأول") + ' · ' + modeLabel(String(r.mode)) +
+        '<br>' + esc(r.phone) + (r.email ? ' · ' + esc(r.email) : '') + '<br>الدفع: ' + payLabel(String(r.payment)) +
+        ' · الكود: <span dir="ltr">' + esc(r.code) + '</span></div>' +
+        '<div class="acts">' +
+        (st !== "approved" ? '<button class="btn ok" data-set="approved" data-s="' + esc(r.serial) + '">موافقة</button>' : '') +
+        (state.role === "owner" && st !== "rejected" ? '<button class="btn no" data-set="rejected" data-s="' + esc(r.serial) + '">رفض</button>' : '') +
+        (st !== "pending" ? '<button class="btn" data-set="pending" data-s="' + esc(r.serial) + '">رجّع للمراجعة</button>' : '') +
+        '<a class="btn" href="' + wa + '" target="_blank" rel="noopener">واتساب</a>' +
+        '</div></div>';
+    }).join("");
+    box.querySelectorAll("[data-set]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        b.disabled = true;
+        call("set", { serial: b.getAttribute("data-s"), status: b.getAttribute("data-set") })
+          .then(function () { load(); }).catch(function () { b.disabled = false; });
+      });
+    });
+  }
+
+  function signedOut() {
+    localStorage.removeItem(KEY); token = "";
+    gate.hidden = false; panel.hidden = true;
+    document.getElementById("out").hidden = true;
+    who.textContent = "—";
+  }
+
+  function load() {
+    err.textContent = "";
+    call("list").then(function (res) {
+      if (!res.ok) {
+        if (res.error === "auth") { signedOut(); return; }
+        err.textContent = "حصلت مشكلة: " + (res.error || "");
+        return;
+      }
+      state.role = res.role; state.email = res.email; state.rows = res.rows || [];
+      gate.hidden = true; panel.hidden = false;
+      document.getElementById("out").hidden = false;
+      who.textContent = res.email + " · " + (res.role === "owner" ? "مالك" : "مشرف");
+      var s = res.stats || {};
+      document.getElementById("s-total").textContent = s.total || 0;
+      document.getElementById("s-pending").textContent = s.pending || 0;
+      document.getElementById("s-approved").textContent = s.approved || 0;
+      document.getElementById("s-l1").textContent = s.level1 || 0;
+      document.getElementById("s-l2").textContent = s.level2 || 0;
+      document.getElementById("s-pay").textContent = s.instapay || 0;
+      document.getElementById("sheet").href = res.sheet || "#";
+      renderList();
+      if (res.role === "owner") {
+        document.getElementById("owner-box").hidden = false;
+        document.getElementById("owner-users").hidden = false;
+        call("settings").then(function (st) {
+          document.getElementById("v1").value = st.video1 || "";
+          document.getElementById("v2").value = st.video2 || "";
+        });
+        call("users").then(function (al) {
+          if (!al.ok) return;
+          document.getElementById("user-list").innerHTML = (al.users || []).map(function (u) {
+            return '<div dir="ltr" style="display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-bottom:1px solid #eef3f9;"><span>' + esc(u.email) + '</span><span>' + esc(u.role) + '</span></div>';
+          }).join("");
+        });
+      }
+    }).catch(function () { err.textContent = "النت مش واصل. جرّب تحديث الصفحة."; });
+  }
+
+  var pending = null;
+
+  function showCodeStep(email) {
+    var card = document.querySelector("#gate .card");
+    var host = document.getElementById("code-host");
+    if (!host) {
+      host = document.createElement("div");
+      host.id = "code-host";
+      card.appendChild(host);
+    }
+    host.innerHTML =
+      '<div style="margin-top:14px;border-top:1px solid #eef3f9;padding-top:12px;">' +
+      '<h3 style="font-size:14px;margin:0 0 6px;">اكتب الكود اللي وصلك على الإيميل</h3>' +
+      '<p class="muted" style="margin:0 0 8px;">بعتنالك كود من 6 أرقام على <b dir="ltr">' + esc(email) + '</b> — صالح 10 دقايق ولمرة واحدة.</p>' +
+      '<label for="l-code">الكود</label>' +
+      '<input id="l-code" inputmode="numeric" dir="ltr" autocomplete="one-time-code" maxlength="6" placeholder="000000">' +
+      '<div class="acts" style="margin-top:12px;"><button class="btn ok wide" type="button" id="l-verify">تأكيد الدخول</button></div>' +
+      '<p class="muted" id="code-note" style="margin-top:8px;"></p>' +
+      '</div>';
+    document.getElementById("l-verify").addEventListener("click", doVerify);
+    var inp = document.getElementById("l-code");
+    inp.addEventListener("keydown", function (ev) { if (ev.key === "Enter") { ev.preventDefault(); doVerify(); } });
+    setTimeout(function () { try { inp.focus(); } catch (e) {} }, 60);
+  }
+
+  function doVerify() {
+    if (!pending) return;
+    var inp = document.getElementById("l-code");
+    var note = document.getElementById("code-note");
+    var btn = document.getElementById("l-verify");
+    var code = (inp.value || "").replace(/[^0-9]/g, "");
+    if (code.length !== 6) { note.textContent = "اكتب الكود كامل — 6 أرقام."; return; }
+    btn.disabled = true; btn.textContent = "بنتأكد...";
+    post({ action: "verify", data: { email: pending.email, code: code, remember: pending.remember } })
+      .then(function (res) {
+        btn.disabled = false; btn.textContent = "تأكيد الدخول";
+        if (!res || res.ok !== true) {
+          var e2 = (res && res.error) || "";
+          note.textContent = e2 === "expired" ? "الكود خلص. ارجع اكتب كلمة المرور تاني." :
+            e2 === "many" ? "محاولات كتير غلط. ارجع اكتب كلمة المرور تاني." :
+            e2 === "code" ? "الكود مش مظبوط. راجع الإيميل واكتبه تاني." :
+            "حصلت مشكلة (" + (e2 || "خطأ") + "). جرّب تاني.";
+          return;
+        }
+        token = res.token; localStorage.setItem(KEY, token);
+        document.getElementById("l-pass").value = "";
+        load();
+      })
+      .catch(function () {
+        btn.disabled = false; btn.textContent = "تأكيد الدخول";
+        note.textContent = "النت مش واصل. جرّب تاني.";
+      });
+  }
+
+  document.getElementById("login-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    err.textContent = "";
+    var em = document.getElementById("l-email").value.trim();
+    var pw = document.getElementById("l-pass").value;
+    var rem = document.getElementById("l-remember");
+    var btn = e.target.querySelector("button");
+    if (!em || !pw) { err.textContent = "اكتب الإيميل وكلمة المرور."; return; }
+    btn.disabled = true; btn.textContent = "بندخل...";
+    post({ action: "login", data: { email: em, password: pw } })
+      .then(function (res) {
+        btn.disabled = false; btn.textContent = "دخول";
+        if (!res || res.ok !== true) {
+          var e2 = (res && res.error) || "";
+          err.textContent = e2 === "locked" ? "محاولات كتير غلط. الحساب مقفول 15 دقيقة." :
+            e2 === "mail" ? "مقدرناش نبعت الكود على الإيميل. جرّب تاني بعد لحظة." :
+            e2 === "bad" ? "الإيميل أو كلمة المرور مش مظبوطين. راجع إن الإيميل مكتوب صح حرف بحرف (مثلاً gmail.com مش gmaul.com)." :
+            "مش عارفين ندخل دلوقتي (" + (e2 || "خطأ") + "). جرّب تاني.";
+          return;
+        }
+        if (res.token) { token = res.token; localStorage.setItem(KEY, token); load(); return; }
+        pending = { email: em, remember: rem ? rem.checked : true };
+        showCodeStep(em);
+        if (res.step !== "code") {
+          var n = document.getElementById("code-note");
+          if (n) n.textContent = "الخادم مارجّعش تأكيد إن الكود اتبعت. جرّب تكتب الكود اللي وصلك، أو ارجع اكتب كلمة المرور تاني.";
+        }
+      })
+      .catch(function () {
+        btn.disabled = false; btn.textContent = "دخول";
+        err.textContent = "النت مش واصل للخادم. اتأكد من الإنترنت وجرّب تاني.";
+      });
+  });
+
+  document.getElementById("out").addEventListener("click", function () { signedOut(); location.reload(); });
+
+  var sv = document.getElementById("save-videos");
+  if (sv) sv.addEventListener("click", function () {
+    call("settings", { video1: document.getElementById("v1").value.trim(), video2: document.getElementById("v2").value.trim() })
+      .then(function () { sv.textContent = "تم الحفظ"; setTimeout(function () { sv.textContent = "حفظ الفيديوهات"; }, 1500); });
+  });
+
+  function addUser(role) {
+    var em = document.getElementById("new-email").value.trim();
+    var pw = document.getElementById("new-pass").value;
+    if (!em || pw.length < 8) { err.textContent = "اكتب إيميل صحيح وكلمة مرور 8 حروف على الأقل."; return; }
+    call("users", { add: em, password: pw, role: role }).then(function (res) {
+      if (!res.ok) { err.textContent = "مش اتعمل: " + (res.error || ""); return; }
+      document.getElementById("new-email").value = ""; document.getElementById("new-pass").value = "";
+      err.textContent = "تمت الإضافة."; load();
+    });
+  }
+  var aa = document.getElementById("add-admin"), ao = document.getElementById("add-owner");
+  if (aa) aa.addEventListener("click", function () { addUser("admin"); });
+  if (ao) ao.addEventListener("click", function () { addUser("owner"); });
+
+  var dr = document.getElementById("do-reset");
+  if (dr) dr.addEventListener("click", function () {
+    var em = document.getElementById("reset-email").value.trim();
+    var pw = document.getElementById("reset-pass").value;
+    if (!em || pw.length < 8) { err.textContent = "اكتب الإيميل وكلمة مرور 8 حروف على الأقل."; return; }
+    call("users", { setpass: em, password: pw }).then(function (res) {
+      if (!res.ok) { err.textContent = "مش اتعمل: " + (res.error || ""); return; }
+      document.getElementById("reset-email").value = ""; document.getElementById("reset-pass").value = "";
+      err.textContent = "تم تغيير كلمة المرور.";
+    });
+  });
+
+  var cm = document.getElementById("change-my");
+  if (cm) cm.addEventListener("click", function () {
+    var oldp = document.getElementById("my-old").value;
+    var newp = document.getElementById("my-new").value;
+    if (newp.length < 8) { document.getElementById("pw-note").textContent = "كلمة المرور الجديدة 8 حروف على الأقل."; return; }
+    post({ action: "passwd", data: { token: token, old: oldp, password: newp } }).then(function (res) {
+      var note = document.getElementById("pw-note");
+      if (!res.ok) { note.textContent = res.error === "old" ? "كلمة المرور الحالية غلط." : "مش اتعمل: " + (res.error || ""); return; }
+      document.getElementById("my-old").value = ""; document.getElementById("my-new").value = "";
+      note.textContent = "تم التغيير. هتفضل مسجل دخول على الجهاز ده.";
+    });
+  });
+
+  if (token) { load(); } else { gate.hidden = false; }
+  if ("serviceWorker" in navigator && location.search.indexOf("nosw=1") === -1) { navigator.serviceWorker.register("sw.js").catch(function () {}); }
+})();
+</script>
+</body>
+</html>
