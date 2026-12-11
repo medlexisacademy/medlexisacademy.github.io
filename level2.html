@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800&family=Amiri:wght@400;700&family=Reem+Kufi:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 
@@ -144,33 +144,31 @@
       </div>
     </section>
 
-    <section>
+        <section>
       <h2>سعر المستوى الثاني</h2>
-      <div class="card">
-        <table class="price-table">
-          <thead>
-            <tr>
-              <th scope="col">نوع الحضور</th>
-              <th scope="col">السعر</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <th scope="row">أونلاين (زوم مباشر) <span class="off">خصم 25%</span></th>
-              <td><span class="now">3000 جنيه</span><span class="was">بدل 4000</span></td>
-            </tr>
-            <tr>
-              <th scope="row">مسجل (دروس محمّلة على يوتيوب) <span class="off">خصم 50%</span></th>
-              <td><span class="now">2000 جنيه</span><span class="was">بدل 4000</span></td>
-            </tr>
-          </tbody>
-        </table>
-        <p class="form-note" style="margin-top:12px;">شهادة إتمام معتمدة: 500 جنيه — اختيارية.</p>
-        <div style="display:flex;flex-direction:column;gap:10px;margin-top:10px;">
-          <a class="btn btn-book btn-sm" href="buy.html#book">احجز مكانك في المستوى الثاني</a>
-          <a class="btn btn-outline btn-sm" href="payment.html">طرق الدفع</a>
+      <div class="pricing">
+        <div class="plan">
+          <div class="plan-head"><span class="plan-name">أونلاين (زوم مباشر)</span><span class="badge">خصم 25%</span></div>
+          <div class="price"><span class="now">3000<span>جنيه</span></span><span class="was">بدل 4000</span></div>
+          <div class="cert-box" data-price="3000">
+            <span class="cert-label">شهادة إتمام معتمدة — 500 جنيه</span>
+            <button type="button" class="btn btn-outline btn-sm cert-toggle" aria-pressed="false">أضف</button>
+          </div>
+          <p class="cert-total">الإجمالي: <strong>3000</strong> جنيه</p>
+          <a class="btn btn-book btn-sm" href="buy.html#book">احجز مكانك — أونلاين</a>
+        </div>
+        <div class="plan">
+          <div class="plan-head"><span class="plan-name">مسجل (دروس محمّلة على يوتيوب)</span><span class="badge">خصم 50%</span></div>
+          <div class="price"><span class="now">2000<span>جنيه</span></span><span class="was">بدل 4000</span></div>
+          <div class="cert-box" data-price="2000">
+            <span class="cert-label">شهادة إتمام معتمدة — 500 جنيه</span>
+            <button type="button" class="btn btn-outline btn-sm cert-toggle" aria-pressed="false">أضف</button>
+          </div>
+          <p class="cert-total">الإجمالي: <strong>2000</strong> جنيه</p>
+          <a class="btn btn-book btn-sm" href="buy.html#book">احجز مكانك — مسجل</a>
         </div>
       </div>
+      <p class="form-note" style="margin-top:12px;">الشهادة اختيارية: اضغط «أضف» وبيتحدث الإجمالي، واضغط «إزالة» ترجع للسعر الأساسي.</p>
     </section>
 
     <section>
@@ -212,8 +210,8 @@
   </div>
 </footer>
 
-<script src="lectures-level2.js"></script>
-<script src="lectures.js"></script>
-<script src="app.js"></script>
+<script src="lectures-level2.js?v=3"></script>
+<script src="lectures.js?v=3"></script>
+<script src="app.js?v=3"></script>
 </body>
 </html>
