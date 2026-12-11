@@ -30,6 +30,14 @@
   .badge { font-size:11px; padding:2px 8px; border-radius:99px; font-weight:700; }
   .b-pending { background:#fff4d6; color:#8a5b00; }
   .b-approved { background:#dcf5e3; color:#116b2c; }
+  .proof { margin-top:10px; display:flex; gap:10px; align-items:flex-start; flex-wrap:wrap; }
+  .proof img { width:132px; height:auto; border-radius:10px; border:1px solid var(--line); display:block; cursor:zoom-in; }
+  .proof .nop { font-size:12px; font-weight:700; color:#a3231b; background:#fdeceb; border:1px solid #f3c9c5; border-radius:10px; padding:8px 10px; }
+  .pays { margin-top:8px; font-size:12px; color:#41586e; background:#f4f8fd; border:1px solid #dde8f5; border-radius:10px; padding:8px 10px; line-height:1.7; }
+  .pays b { font-family:ui-monospace,monospace; }
+  .notebox { display:none; margin-top:8px; gap:8px; }
+  .notebox.on { display:flex; flex-wrap:wrap; }
+  .notebox input { flex:1 1 190px; min-width:0; font-family:inherit; font-size:13px; padding:9px 10px; border:1px solid var(--line); border-radius:10px; }
   .b-rejected { background:#fde2e1; color:#992018; }
   .acts { display:flex; gap:6px; margin-top:8px; flex-wrap:wrap; }
   button, .btn { font-family:inherit; font-size:13px; font-weight:700; border-radius:10px; border:1px solid var(--line); background:#fff; padding:9px 12px; cursor:pointer; color:#12263a; text-decoration:none; display:inline-block; }
@@ -48,7 +56,7 @@
   <div>
     <strong>لوحة ميدليكسيس</strong>
     <div class="who" id="who">—</div>
-    <div class="who" id="ver" style="background:#1d6fd8;color:#fff;display:inline-block;padding:2px 8px;border-radius:99px;font-weight:700;margin-top:4px;">نسخة v6</div>
+    <div class="who" id="ver" style="background:#1d6fd8;color:#fff;display:inline-block;padding:2px 8px;border-radius:99px;font-weight:700;margin-top:4px;">نسخة v8</div>
   </div>
   <button id="out" hidden style="background:transparent;color:#fff;border-color:#2f5678;">خروج</button>
 </header>
@@ -56,7 +64,7 @@
   <div id="gate" hidden>
     <div class="card">
       <h2>دخول اللوحة</h2>
-      <form id="login-form" method="post" action="https://script.google.com/macros/s/AKfycbzXx30ADDsVey6lQMCIsHY4swpVoUvubyp_1UzP0nt_kFpVzEKppN7pyzNL61TiIjc2/exec" target="_top">
+      <form id="login-form" method="post" action="https://script.google.com/macros/s/AKfycbwvtXWbvAeQqC2R7ZYV0rNM69WX770r2rVL3NtAVZaNIFNmsOQTq8IO4X8A3zvM60yv/exec" target="_top">
         <input type="hidden" name="form" value="login">
         <label for="l-email">الإيميل</label>
         <input id="l-email" name="email" type="email" dir="ltr" autocomplete="username" required>
@@ -67,7 +75,7 @@
           <input type="checkbox" id="l-remember" name="remember" value="1" style="width:auto;" checked> تذكر هذا الجهاز (30 يوم)
         </label>
         <p class="muted" style="margin-top:10px;">هنبعت كود من 6 أرقام على إيميل الأكاديمية.</p>
-        <p class="muted" id="stamp" style="margin-top:6px;font-size:11px;color:#7f96ad;">نسخة v7</p>
+        <p class="muted" id="stamp" style="margin-top:6px;font-size:11px;color:#7f96ad;">نسخة v8</p>
       </form>
 
     </div>
@@ -133,7 +141,7 @@
     var e = document.getElementById("err");
     if (e) { e.textContent = "خطأ في الصفحة: " + msg; }
     var st = document.getElementById("stamp");
-    if (st) { st.textContent = "نسخة v7 · خطأ"; }
+    if (st) { st.textContent = "نسخة v8 · خطأ"; }
   }
   window.onerror = function (m, src, line, col) { showFatal(String(m) + " @" + (line || 0)); };
   window.addEventListener("unhandledrejection", function (ev) {
@@ -188,23 +196,56 @@
     box.innerHTML = state.rows.map(function (r) {
       var st = String(r.status || "pending");
       var wa = "https://wa.me/2" + esc(String(r.phone).replace(/^0/, ""));
+      var proof = String(r.proof || "");
+      var proofId = (proof.match(/id=([A-Za-z0-9_-]+)/) || [])[1] || "";
+      var full = proofId ? "https://drive.google.com/file/d/" + proofId + "/view" : "";
+      var proofHtml = proof
+        ? '<div class="proof"><a href="' + esc(full) + '" target="_blank" rel="noopener"><img src="' + esc(proof) + '" alt="صورة التحويل"></a>' +
+          '<div style="font-size:12px;color:#41586e;line-height:1.7;">صورة التحويل<br>' + (r.paid_at ? 'اتسجّل استلام المبلغ ✔' : 'مستنية المراجعة') + '</div></div>'
+        : '<div class="proof"><div class="nop">مفيش صورة تحويل على الطلب — اطلبها منه على واتساب قبل ما تفعّل</div></div>';
       return '<div class="row">' +
         '<div class="top"><span class="name">' + esc(r.name) + '</span><span class="ser" dir="ltr">' + esc(r.serial) + '</span></div>' +
         '<div class="meta">' + badge(st) + ' · المستوى ' + (String(r.level) === "2" ? "الثاني" : "الأول") + ' · ' + modeLabel(String(r.mode)) +
         '<br>' + esc(r.phone) + (r.email ? ' · ' + esc(r.email) : '') + '<br>الدفع: ' + payLabel(String(r.payment)) +
         ' · الكود: <span dir="ltr">' + esc(r.code) + '</span></div>' +
+        proofHtml +
+        '<div class="pays">اتحوّل على: فودافون كاش <b dir="ltr">01289499878</b> · إنستاباي <b dir="ltr">01211616982</b>' +
+        (r.notes ? '<br>ملاحظات: ' + esc(r.notes) : '') + '</div>' +
         '<div class="acts">' +
-        (st !== "approved" ? '<button class="btn ok" data-set="approved" data-s="' + esc(r.serial) + '">موافقة</button>' : '') +
-        (state.role === "owner" && st !== "rejected" ? '<button class="btn no" data-set="rejected" data-s="' + esc(r.serial) + '">رفض</button>' : '') +
+        (st !== "approved" ? '<button class="btn ok" data-set="approved" data-s="' + esc(r.serial) + '">تم استلام المبلغ</button>' : '') +
+        '<button class="btn no" data-note="' + esc(r.serial) + '">رفض / التحويل مش واضح</button>' +
         (st !== "pending" ? '<button class="btn" data-set="pending" data-s="' + esc(r.serial) + '">رجّع للمراجعة</button>' : '') +
         '<a class="btn" href="' + wa + '" target="_blank" rel="noopener">واتساب</a>' +
-        '</div></div>';
+        '</div>' +
+        '<div class="notebox" id="nb-' + esc(r.serial) + '">' +
+        '<input type="text" placeholder="اكتب سبب الرفض أو اللي ناقص في التحويل" data-note-input="' + esc(r.serial) + '">' +
+        '<button class="btn no" data-note-send="' + esc(r.serial) + '">تأكيد الرفض</button>' +
+        '</div>' +
+        '</div>';
     }).join("");
     box.querySelectorAll("[data-set]").forEach(function (b) {
       b.addEventListener("click", function () {
         b.disabled = true;
         call("set", { serial: b.getAttribute("data-s"), status: b.getAttribute("data-set") })
           .then(function () { load(); }).catch(function () { b.disabled = false; });
+      });
+    });
+    box.querySelectorAll("[data-note]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var nb = document.getElementById("nb-" + b.getAttribute("data-note"));
+        if (nb) nb.classList.toggle("on");
+      });
+    });
+    box.querySelectorAll("[data-note-send]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var serial = b.getAttribute("data-note-send");
+        var inp = box.querySelector('[data-note-input="' + serial + '"]');
+        var note = inp ? String(inp.value || "").trim() : "";
+        if (!note) { if (inp) inp.focus(); return; }
+        b.disabled = true; b.textContent = "بنحفظ...";
+        call("note", { serial: serial, note: note, status: "pending" })
+          .then(function () { load(); })
+          .catch(function () { b.disabled = false; b.textContent = "تأكيد الرفض"; });
       });
     });
   }
