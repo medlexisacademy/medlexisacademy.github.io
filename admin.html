@@ -48,7 +48,7 @@
   <div>
     <strong>لوحة ميدليكسيس</strong>
     <div class="who" id="who">—</div>
-    <div class="who" id="ver">v5</div>
+    <div class="who" id="ver" style="background:#1d6fd8;color:#fff;display:inline-block;padding:2px 8px;border-radius:99px;font-weight:700;margin-top:4px;">نسخة v6</div>
   </div>
   <button id="out" hidden style="background:transparent;color:#fff;border-color:#2f5678;">خروج</button>
 </header>
@@ -134,11 +134,19 @@
   var state = { role: "", email: "", rows: [] };
 
   function post(body) {
-    return fetch(API, {
+    var ctl = null, timer = null;
+    var opts = {
       method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" },
       cache: "no-store",
       body: JSON.stringify(body)
-    }).then(function (r) {
+    };
+    try {
+      ctl = new AbortController();
+      opts.signal = ctl.signal;
+      timer = setTimeout(function () { try { ctl.abort(); } catch (e) {} }, 25000);
+    } catch (e) {}
+    return fetch(API, opts).then(function (r) {
+      if (timer) clearTimeout(timer);
       if (!r.ok) throw new Error("http " + r.status);
       return r.text();
     }).then(function (t) {
@@ -297,7 +305,7 @@
           var e2 = (res && res.error) || "";
           err.textContent = e2 === "locked" ? "محاولات كتير غلط. الحساب مقفول 15 دقيقة." :
             e2 === "mail" ? "مقدرناش نبعت الكود على الإيميل. جرّب تاني بعد لحظة." :
-            e2 === "bad" ? "الإيميل أو كلمة المرور مش مظبوطين." :
+            e2 === "bad" ? "الإيميل أو كلمة المرور مش مظبوطين. راجع إن الإيميل مكتوب صح حرف بحرف (مثلاً gmail.com مش gmaul.com)." :
             "مش عارفين ندخل دلوقتي (" + (e2 || "خطأ") + "). جرّب تاني.";
           return;
         }
@@ -363,7 +371,7 @@
   });
 
   if (token) { load(); } else { gate.hidden = false; }
-  if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(function () {});
+  if ("serviceWorker" in navigator && location.search.indexOf("nosw=1") === -1) { navigator.serviceWorker.register("sw.js").catch(function () {}); }
 })();
 </script>
 </body>
