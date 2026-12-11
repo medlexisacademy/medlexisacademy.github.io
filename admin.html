@@ -67,6 +67,7 @@
           <input type="checkbox" id="l-remember" name="remember" value="1" style="width:auto;" checked> تذكر هذا الجهاز (30 يوم)
         </label>
         <p class="muted" style="margin-top:10px;">هنبعت كود من 6 أرقام على إيميل الأكاديمية.</p>
+        <p class="muted" id="stamp" style="margin-top:6px;font-size:11px;color:#7f96ad;">نسخة v7</p>
       </form>
 
     </div>
@@ -128,6 +129,17 @@
 <script>
 (function () {
   var API = window.MEDLEXIS_API || "";
+  function showFatal(msg) {
+    var e = document.getElementById("err");
+    if (e) { e.textContent = "خطأ في الصفحة: " + msg; }
+    var st = document.getElementById("stamp");
+    if (st) { st.textContent = "نسخة v7 · خطأ"; }
+  }
+  window.onerror = function (m, src, line, col) { showFatal(String(m) + " @" + (line || 0)); };
+  window.addEventListener("unhandledrejection", function (ev) {
+    var r = ev && ev.reason ? (ev.reason.message || ev.reason) : "unknown";
+    showFatal(String(r));
+  });
   var KEY = "mdx-admin-token";
   var token = localStorage.getItem(KEY) || "";
   var hm = (location.hash || "").match(/t=([^&]+)/);
