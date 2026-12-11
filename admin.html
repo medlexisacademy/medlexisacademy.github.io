@@ -59,7 +59,17 @@
         <label for="l-pass">كلمة المرور</label>
         <input id="l-pass" name="password" type="password" dir="ltr" autocomplete="current-password" required>
         <div class="acts" style="margin-top:12px;"><button class="btn ok wide" type="submit">دخول</button></div>
-        <p class="muted" style="margin-top:10px;">تفضل مسجل دخول على الموبايل، مش هتحتاج تكتبها تاني.</p>
+        <label style="display:flex;gap:8px;align-items:center;margin-top:12px;font-size:13px;color:#12263a;">
+          <input type="checkbox" id="l-remember" style="width:auto;" checked> تذكر هذا الجهاز (30 يوم)
+        </label>
+        <p class="muted" style="margin-top:10px;">هنبعت كود من 6 أرقام على إيميل الأكاديمية.</p>
+      </form>
+      <form id="code-form" hidden style="margin-top:14px;border-top:1px solid #eef3f9;padding-top:12px;">
+        <h3 style="font-size:14px;margin:0 0 8px;">اكتب الكود اللي وصلك على الإيميل</h3>
+        <label for="l-code">الكود (6 أرقام)</label>
+        <input id="l-code" inputmode="numeric" dir="ltr" autocomplete="one-time-code" maxlength="6">
+        <div class="acts" style="margin-top:12px;"><button class="btn ok wide" type="submit">تأكيد الدخول</button></div>
+        <p class="muted" id="code-note" style="margin-top:8px;"></p>
       </form>
     </div>
   </div>
@@ -227,10 +237,38 @@
         err.textContent = res.error === "locked" ? "محاولات كتير غلط. استنى 10 دقايق." : "الإيميل أو كلمة المرور مش مظبوطين.";
         return;
       }
+      if (res.step === "code") {
+        pending = { email: em, remember: document.getElementById("l-remember").checked };
+        document.getElementById("code-form").hidden = false;
+        document.getElementById("code-note").textContent = "بعتنالك كود على " + em + " — صالح 10 دقايق.";
+        document.getElementById("l-code").focus();
+        return;
+      }
       token = res.token; localStorage.setItem(KEY, token);
       document.getElementById("l-pass").value = "";
       load();
     }).catch(function () { btn.disabled = false; btn.textContent = "دخول"; err.textContent = "النت مش واصل."; });
+  });
+
+  var pending = null;
+  document.getElementById("code-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (!pending) return;
+    var code = document.getElementById("l-code").value.trim();
+    var note = document.getElementById("code-note");
+    note.textContent = "بنتأكد...";
+    post({ action: "verify", data: { email: pending.email, code: code, remember: pending.remember } }).then(function (res) {
+      if (!res.ok) {
+        note.textContent = res.error === "expired" ? "الكود خلص. ارجع اكتب كلمة المرور تاني." :
+          res.error === "many" ? "محاولات كتير غلط. ارجع اكتب كلمة المرور تاني." : "الكود مش مظبوط.";
+        return;
+      }
+      token = res.token; localStorage.setItem(KEY, token);
+      document.getElementById("l-code").value = "";
+      document.getElementById("code-form").hidden = true;
+      document.getElementById("l-pass").value = "";
+      load();
+    }).catch(function () { note.textContent = "النت مش واصل."; });
   });
 
   document.getElementById("out").addEventListener("click", function () { signedOut(); location.reload(); });
