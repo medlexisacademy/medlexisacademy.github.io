@@ -30,6 +30,7 @@
   .badge { font-size:11px; padding:2px 8px; border-radius:99px; font-weight:700; }
   .b-pending { background:#fff4d6; color:#8a5b00; }
   .b-approved { background:#dcf5e3; color:#116b2c; }
+  .b-wait { background:#fff3d6; color:#8a5b00; }
   .proof { margin-top:10px; display:flex; gap:10px; align-items:flex-start; flex-wrap:wrap; }
   .proof img { width:132px; height:auto; border-radius:10px; border:1px solid var(--line); display:block; cursor:zoom-in; }
   .proof .nop { font-size:12px; font-weight:700; color:#a3231b; background:#fdeceb; border:1px solid #f3c9c5; border-radius:10px; padding:8px 10px; }
@@ -56,7 +57,7 @@
   <div>
     <strong>لوحة ميدليكسيس</strong>
     <div class="who" id="who">—</div>
-    <div class="who" id="ver" style="background:#1d6fd8;color:#fff;display:inline-block;padding:2px 8px;border-radius:99px;font-weight:700;margin-top:4px;">نسخة v8</div>
+    <div class="who" id="ver" style="background:#1d6fd8;color:#fff;display:inline-block;padding:2px 8px;border-radius:99px;font-weight:700;margin-top:4px;">نسخة v9</div>
   </div>
   <button id="out" hidden style="background:transparent;color:#fff;border-color:#2f5678;">خروج</button>
 </header>
@@ -64,7 +65,7 @@
   <div id="gate" hidden>
     <div class="card">
       <h2>دخول اللوحة</h2>
-      <form id="login-form" method="post" action="https://script.google.com/macros/s/AKfycbwvtXWbvAeQqC2R7ZYV0rNM69WX770r2rVL3NtAVZaNIFNmsOQTq8IO4X8A3zvM60yv/exec" target="_top">
+      <form id="login-form" method="post" action="https://script.google.com/macros/s/AKfycbw_6lVWa-hrhRE3UIVJrs2XlDcoePgkbOeK_6Jw5_OCwbja28p7nuXXVvdCcoCyaLGo/exec" target="_top">
         <input type="hidden" name="form" value="login">
         <label for="l-email">الإيميل</label>
         <input id="l-email" name="email" type="email" dir="ltr" autocomplete="username" required>
@@ -75,7 +76,7 @@
           <input type="checkbox" id="l-remember" name="remember" value="1" style="width:auto;" checked> تذكر هذا الجهاز (30 يوم)
         </label>
         <p class="muted" style="margin-top:10px;">هنبعت كود من 6 أرقام على إيميل الأكاديمية.</p>
-        <p class="muted" id="stamp" style="margin-top:6px;font-size:11px;color:#7f96ad;">نسخة v8</p>
+        <p class="muted" id="stamp" style="margin-top:6px;font-size:11px;color:#7f96ad;">نسخة v9</p>
       </form>
 
     </div>
@@ -133,7 +134,7 @@
     </div>
   <p class="err" id="err"></p>
 </main>
-<script src="config.js?v=4"></script>
+<script src="config.js?v=5"></script>
 <script>
 (function () {
   var API = window.MEDLEXIS_API || "";
@@ -141,7 +142,7 @@
     var e = document.getElementById("err");
     if (e) { e.textContent = "خطأ في الصفحة: " + msg; }
     var st = document.getElementById("stamp");
-    if (st) { st.textContent = "نسخة v8 · خطأ"; }
+    if (st) { st.textContent = "نسخة v9 · خطأ"; }
   }
   window.onerror = function (m, src, line, col) { showFatal(String(m) + " @" + (line || 0)); };
   window.addEventListener("unhandledrejection", function (ev) {
@@ -185,6 +186,7 @@
   function badge(st) {
     if (st === "approved") return '<span class="badge b-approved">مفعّل</span>';
     if (st === "rejected") return '<span class="badge b-rejected">مرفوض</span>';
+    if (st === "awaiting_proof") return '<span class="badge b-wait">بانتظار صورة التحويل</span>';
     return '<span class="badge b-pending">تحت المراجعة</span>';
   }
   function payLabel(p) { return p === "instapay" ? "إنستاباي" : p === "vodafone" ? "فودافون كاش" : "—"; }
@@ -212,7 +214,7 @@
         '<div class="pays">اتحوّل على: فودافون كاش <b dir="ltr">01289499878</b> · إنستاباي <b dir="ltr">01211616982</b>' +
         (r.notes ? '<br>ملاحظات: ' + esc(r.notes) : '') + '</div>' +
         '<div class="acts">' +
-        (st !== "approved" ? '<button class="btn ok" data-set="approved" data-s="' + esc(r.serial) + '">تم استلام المبلغ</button>' : '') +
+        (st !== "approved" ? '<button class="btn ok" data-set="approved" data-s="' + esc(r.serial) + '"' + (proof ? '' : ' data-need="1"') + '>تم استلام المبلغ</button>' : '') +
         '<button class="btn no" data-note="' + esc(r.serial) + '">رفض / التحويل مش واضح</button>' +
         (st !== "pending" ? '<button class="btn" data-set="pending" data-s="' + esc(r.serial) + '">رجّع للمراجعة</button>' : '') +
         '<a class="btn" href="' + wa + '" target="_blank" rel="noopener">واتساب</a>' +
@@ -225,6 +227,7 @@
     }).join("");
     box.querySelectorAll("[data-set]").forEach(function (b) {
       b.addEventListener("click", function () {
+        if (b.getAttribute("data-need") === "1" && !window.confirm("الطلب ده من غير صورة تحويل. تحوّله لمفعّل برضه؟")) { return; }
         b.disabled = true;
         call("set", { serial: b.getAttribute("data-s"), status: b.getAttribute("data-set") })
           .then(function () { load(); }).catch(function () { b.disabled = false; });
