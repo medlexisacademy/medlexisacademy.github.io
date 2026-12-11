@@ -283,3 +283,10 @@ section > h2::after{content:"";position:absolute;inset-inline-start:0;bottom:0;w
 .lec-badge-main{font-weight:800;color:var(--navy,var(--emerald));font-size:.95rem;}
 .lec-badge-alt{font-size:.8rem;color:var(--muted);}
 .lec-progress{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);}
+
+/* lecture rows: keep titles on one line on phones */
+.lec-locked{flex-wrap:wrap;}
+.lec-locked .lec-title{font-size:.96rem;white-space:nowrap;}
+.lec-soon{font-size:.72rem;padding:2px 8px;}
+.lec-item summary{flex-wrap:wrap;}
+.lec-item .lec-title{font-size:.98rem;}
