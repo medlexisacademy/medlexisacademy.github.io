@@ -263,3 +263,23 @@ footer .foot-note{font-size:.8rem;color:rgba(255,255,255,.5);}
 /* section heading accent */
 section > h2{position:relative;padding-bottom:10px;}
 section > h2::after{content:"";position:absolute;inset-inline-start:0;bottom:0;width:52px;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--gold),rgba(200,162,74,0));}
+
+/* ===== lecture list ===== */
+.lec-list{list-style:none;padding:0;margin:0;}
+.lec{border-bottom:1px solid var(--line);}
+.lec:last-child{border-bottom:none;}
+.lec-locked{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 2px;}
+.lec-locked .lec-title{font-weight:700;color:#9aa7b2;}
+.lec-soon{font-size:.78rem;color:var(--muted);background:rgba(11,43,69,.05);border:1px solid var(--line);border-radius:999px;padding:3px 10px;white-space:nowrap;}
+.lec-item summary{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:15px 2px;cursor:pointer;list-style:none;}
+.lec-item summary::-webkit-details-marker{display:none;}
+.lec-item summary::after{content:"";width:16px;height:16px;flex:0 0 16px;border-radius:50%;border:1px solid var(--line);background:rgba(0,0,0,.02) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236b7c8c' stroke-width='3' stroke-linecap='round'><path d='M6 9l6 6 6-6'/></svg>") center/9px no-repeat;transition:transform .2s;}
+.lec-item[open] summary::after{transform:rotate(180deg);}
+.lec-title{font-weight:800;color:var(--navy,var(--emerald));font-family:"Cairo","Tajawal",sans-serif;}
+.lec-tick{font-size:.72rem;font-weight:800;color:#0b6b52;background:#e7f5ee;border:1px solid #c8e8d8;border-radius:999px;padding:2px 9px;}
+.lec.is-done .lec-title{color:#0b6b52;}
+.lec-body{padding:0 2px 18px;display:flex;flex-direction:column;gap:12px;}
+.lec-badge{display:flex;flex-direction:column;gap:2px;border-inline-start:3px solid var(--gold,var(--copper));background:rgba(0,0,0,.02);border-radius:10px;padding:10px 12px;}
+.lec-badge-main{font-weight:800;color:var(--navy,var(--emerald));font-size:.95rem;}
+.lec-badge-alt{font-size:.8rem;color:var(--muted);}
+.lec-progress{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);}
