@@ -9,7 +9,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800&family=Amiri:wght@400;700&family=Reem+Kufi:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9GB6H92V43"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-9GB6H92V43");</script>
 </head>
 <body>
 
@@ -79,6 +81,18 @@
               </select>
             </div>
             <div class="field">
+              <label for="payment">هتحوّل إزاي؟</label>
+              <select id="payment" name="payment" data-label="طريقة الدفع">
+                <option value="">لسه مش متأكد</option>
+                <option value="instapay">إنستاباي</option>
+                <option value="vodafone">فودافون كاش</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="email">الإيميل (اختياري)</label>
+              <input id="email" name="email" type="email" data-label="الإيميل" autocomplete="email">
+            </div>
+            <div class="field">
               <label for="certificate-wrap">
                 <input id="certificate" name="certificate" type="checkbox" data-label="شهادة إتمام معتمدة (500 جنيه)" style="width:auto;margin-inline-end:8px;">
                 عايز شهادة إتمام معتمدة (500 جنيه — اختيارية)
@@ -108,7 +122,20 @@
 
           <div id="order-received" class="order-received" hidden>
             <h3>تم استلام طلبك</h3>
+            <p id="recv-serial" hidden></p>
             <p>طلبك وصل وهو تحت المراجعة. عشان تحفظ حقك وتتأكد إن حجزك مسجّل باسمك، حوّل المبلغ على إنستاباي أو فودافون كاش، وبعدها ابعت صورة التحويل على واتساب.</p>
+            <div class="pay-numbers">
+              <div class="pay-number">
+                <span class="ph-label">إنستاباي</span>
+                <strong dir="ltr">01211616982</strong>
+                <button type="button" class="copy-btn" data-copy="01211616982" data-label="انسخ">انسخ</button>
+              </div>
+              <div class="pay-number">
+                <span class="ph-label">فودافون كاش</span>
+                <strong dir="ltr">01289499878</strong>
+                <button type="button" class="copy-btn" data-copy="01289499878" data-label="انسخ">انسخ</button>
+              </div>
+            </div>
             <a id="wa-proof" class="btn btn-wa" href="https://wa.me/201289499878" target="_blank" rel="noopener">ابعت صورة التحويل على واتساب</a>
             <p class="form-note" style="margin-top:10px;">رقم الأكاديمية: 01289499878 — وأرقام إنستاباي وفودافون كاش في <a href="payment.html">صفحة الدفع</a>.</p>
           </div>
@@ -180,6 +207,8 @@
   </div>
 </footer>
 
-<script src="app.js?v=4"></script>
+<script src="config.js?v=1"></script>
+<script src="track.js?v=1"></script>
+<script src="app.js?v=5"></script>
 </body>
 </html>
