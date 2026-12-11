@@ -56,14 +56,15 @@
   <div id="gate" hidden>
     <div class="card">
       <h2>دخول اللوحة</h2>
-      <form id="login-form">
+      <form id="login-form" method="post" action="https://script.google.com/macros/s/AKfycbwSvxm31KaRxM5lxyfY6D5lsPiIdE6FwMN6nAJa0I_bDdfbPSrVLoCjI7NwABqcChzR/exec" target="_top">
+        <input type="hidden" name="form" value="login">
         <label for="l-email">الإيميل</label>
         <input id="l-email" name="email" type="email" dir="ltr" autocomplete="username" required>
         <label for="l-pass">كلمة المرور</label>
         <input id="l-pass" name="password" type="password" dir="ltr" autocomplete="current-password" required>
         <div class="acts" style="margin-top:12px;"><button class="btn ok wide" type="submit">دخول</button></div>
         <label style="display:flex;gap:8px;align-items:center;margin-top:12px;font-size:13px;color:#12263a;">
-          <input type="checkbox" id="l-remember" style="width:auto;" checked> تذكر هذا الجهاز (30 يوم)
+          <input type="checkbox" id="l-remember" name="remember" value="1" style="width:auto;" checked> تذكر هذا الجهاز (30 يوم)
         </label>
         <p class="muted" style="margin-top:10px;">هنبعت كود من 6 أرقام على إيميل الأكاديمية.</p>
       </form>
@@ -129,6 +130,12 @@
   var API = window.MEDLEXIS_API || "";
   var KEY = "mdx-admin-token";
   var token = localStorage.getItem(KEY) || "";
+  var hm = (location.hash || "").match(/t=([^&]+)/);
+  if (hm) {
+    token = decodeURIComponent(hm[1]);
+    try { localStorage.setItem(KEY, token); } catch (e) {}
+    try { history.replaceState(null, "", location.pathname + location.search); } catch (e) { location.hash = ""; }
+  }
   var gate = document.getElementById("gate"), panel = document.getElementById("panel");
   var err = document.getElementById("err"), who = document.getElementById("who");
   var state = { role: "", email: "", rows: [] };
