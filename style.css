@@ -90,7 +90,7 @@ section{margin-bottom:var(--s4);}
     linear-gradient(160deg,#0a2338 0%,#0b2b45 55%,#0d3a58 100%);
 }
 .hero::before{
-  content:"";position:absolute;inset:0;pointer-events:none;opacity:.16;
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:.22;
   background-image:
     repeating-linear-gradient(45deg,rgba(226,195,123,.5) 0 1px,transparent 1px 18px),
     repeating-linear-gradient(-45deg,rgba(226,195,123,.35) 0 1px,transparent 1px 18px);
@@ -259,3 +259,7 @@ footer .foot-note{font-size:.8rem;color:rgba(255,255,255,.5);}
 
 /* keep footer clear of the sticky bar on phones */
 @media (max-width:759px){body{padding-bottom:82px;}}
+
+/* section heading accent */
+section > h2{position:relative;padding-bottom:10px;}
+section > h2::after{content:"";position:absolute;inset-inline-start:0;bottom:0;width:52px;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--gold),rgba(200,162,74,0));}
