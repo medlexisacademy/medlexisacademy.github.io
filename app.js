@@ -86,20 +86,35 @@
     toggle();
   }
 
-  /* reveal on scroll */
+  /* reveal on scroll (with a safety net: content is never left hidden) */
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var sections = document.querySelectorAll("main section");
-  if (!reduce && "IntersectionObserver" in window) {
+  var revealAll = function () {
+    document.querySelectorAll(".reveal").forEach(function (el) { el.classList.add("in"); });
+  };
+  if (!reduce && "IntersectionObserver" in window && sections.length) {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
         if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
       });
-    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.06 });
-    sections.forEach(function (s, i) {
+    }, { rootMargin: "0px 0px -6% 0px", threshold: 0.04 });
+    sections.forEach(function (s) {
       if (s.classList.contains("hero")) return;
       s.classList.add("reveal");
       io.observe(s);
     });
+    /* anything already on screen at load shows immediately */
+    setTimeout(function () {
+      document.querySelectorAll(".reveal").forEach(function (el) {
+        var r = el.getBoundingClientRect();
+        if (r.top < window.innerHeight) el.classList.add("in");
+      });
+    }, 120);
+    /* hard fallback: never leave the page blank if the observer misbehaves */
+    window.addEventListener("load", function () { setTimeout(revealAll, 2500); });
+    setTimeout(revealAll, 4000);
+  } else {
+    revealAll();
   }
 
   /* year */
