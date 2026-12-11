@@ -100,7 +100,7 @@ section{margin-bottom:var(--s4);}
 .hero h1{color:#fff;font-size:2.15rem;margin-bottom:10px;letter-spacing:-.4px;}
 .hero p{color:rgba(255,255,255,.82);max-width:34rem;}
 .hero .tag{
-  display:inline-block;background:rgba(226,195,123,.14);border:1px solid rgba(226,195,123,.4);
+  display:inline-block;max-width:100%;text-align:center;background:rgba(226,195,123,.14);border:1px solid rgba(226,195,123,.4);
   color:var(--gold-2);border-radius:999px;padding:5px 14px;font-size:.82rem;font-weight:700;margin-bottom:var(--s2);
 }
 .hero .rule{width:64px;height:3px;background:linear-gradient(90deg,var(--gold),transparent);border-radius:3px;margin:6px 0 var(--s2);}
@@ -149,13 +149,13 @@ section{margin-bottom:var(--s4);}
 
 /* legacy price table (kept for payment/level pages) */
 .price-table{width:100%;border-collapse:separate;border-spacing:0;margin:4px 0;font-size:.95rem;border-radius:var(--radius-sm);overflow:hidden;box-shadow:inset 0 0 0 1px var(--line);}
-.price-table th,.price-table td{padding:12px 8px;text-align:center;border-bottom:1px solid var(--line);}
-.price-table thead th{background:var(--navy);color:#fff;font-size:.88rem;font-weight:700;}
+.price-table th,.price-table td{padding:12px 6px;text-align:center;border-bottom:1px solid var(--line);vertical-align:top;}
+.price-table thead th{background:var(--navy);color:#fff;font-size:.8rem;font-weight:700;line-height:1.45;}
 .price-table tbody th{background:#f6f3ec;color:var(--navy);font-weight:800;}
 .price-table tbody tr:last-child th,.price-table tbody tr:last-child td{border-bottom:none;}
 .price-table .was{display:block;color:#9aa7b2;text-decoration:line-through;font-size:.82rem;font-weight:600;}
 .price-table .now{display:block;color:var(--navy);font-family:"Cairo",sans-serif;font-weight:800;font-size:1.08rem;}
-.price-table .off{display:inline-block;background:rgba(200,162,74,.18);color:#7c5c10;border-radius:8px;padding:1px 8px;font-size:.75rem;font-weight:800;margin-top:4px;}
+.price-table .off{display:inline-block;background:rgba(226,195,123,.92);color:#3a2a06;border-radius:8px;padding:1px 8px;font-size:.72rem;font-weight:800;margin-top:6px;white-space:nowrap;}
 
 /* schedule */
 .schedule{width:100%;border-collapse:collapse;font-size:.92rem;}
