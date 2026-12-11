@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800&family=Amiri:wght@400;700&family=Reem+Kufi:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 
@@ -75,7 +75,7 @@
               <label for="mode">نوع الحضور</label>
               <select id="mode" name="mode" data-label="نوع الحضور">
                 <option value="online">أونلاين (زوم مباشر)</option>
-                <option value="recorded">مسجل (دروس محمّلة على يوتيوب)</option>
+                <option value="recorded">دروس مسجلة</option>
               </select>
             </div>
             <div class="field">
@@ -92,11 +92,26 @@
               <label for="notes">ملاحظات</label>
               <textarea id="notes" name="notes" data-label="ملاحظات" placeholder="أي حاجة تحب تقولها قبل الحجز"></textarea>
             </div>
+            <div class="hp-field" aria-hidden="true">
+              <label for="hp-website">Website</label>
+              <input id="hp-website" name="website" type="text" tabindex="-1" autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="human">تأكيد إنك مش روبوت: كام ٣ + ٤؟</label>
+              <input id="human" name="human" type="text" inputmode="numeric" data-check="7" required>
+            </div>
             <button class="btn btn-book" type="submit">ابعت الحجز</button>
             <p class="form-note" style="margin-top:10px;">الحجز بيتبعت على إيميل الأكاديمية medlexisacademy@gmail.com. لو مافتحش عندك برنامج الإيميل، ابعت نفس البيانات على واتساب.</p>
             <div class="form-status">تم تجهيز الحجز في برنامج الإيميل. لو الرسالة مافتحتش، ابعت البيانات على واتساب على 01289499878.</div>
             <a class="btn btn-wa btn-sm" href="https://wa.me/201289499878" target="_blank" rel="noopener" style="margin-top:10px;">أو ابعت على واتساب</a>
           </form>
+
+          <div id="order-received" class="order-received" hidden>
+            <h3>تم استلام طلبك</h3>
+            <p>طلبك وصل وهو تحت المراجعة. عشان تحفظ حقك وتتأكد إن حجزك مسجّل باسمك، حوّل المبلغ على إنستاباي أو فودافون كاش، وبعدها ابعت صورة التحويل على واتساب.</p>
+            <a id="wa-proof" class="btn btn-wa" href="https://wa.me/201289499878" target="_blank" rel="noopener">ابعت صورة التحويل على واتساب</a>
+            <p class="form-note" style="margin-top:10px;">رقم الأكاديمية: 01289499878 — وأرقام إنستاباي وفودافون كاش في <a href="payment.html">صفحة الدفع</a>.</p>
+          </div>
         </div>
 
         <div class="card">
@@ -165,6 +180,6 @@
   </div>
 </footer>
 
-<script src="app.js?v=3"></script>
+<script src="app.js?v=4"></script>
 </body>
 </html>
