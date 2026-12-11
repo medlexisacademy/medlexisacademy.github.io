@@ -295,3 +295,9 @@ section > h2::after{content:"";position:absolute;inset-inline-start:0;bottom:0;w
 .hero-level h1{color:#a8cdf7;}
 .hero-level .hero-hours{color:#a8cdf7;font-weight:800;font-size:1.06rem;margin-top:-4px;}
 .hero .level-line b{color:#a8cdf7;}
+
+/* certificate add-on */
+.cert-box{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#eef4fd;border:1px dashed #9cc0ee;border-radius:12px;padding:10px 12px;font-size:.9rem;font-weight:700;color:#12406e;flex-wrap:wrap;}
+.cert-box .btn{width:auto;padding:8px 18px;flex:0 0 auto;}
+.cert-total{margin:4px 0 0;font-size:.98rem;color:#5d6f7f;}
+.cert-total strong{font-family:"Cairo",sans-serif;font-size:1.35rem;color:#1d5fd0;}
