@@ -4,7 +4,7 @@
   "description": "لوحة إدارة طلاب أكاديمية ميدليكسيس",
   "lang": "ar",
   "dir": "rtl",
-  "start_url": "admin.html?v=5",
+  "start_url": "panel.html?v=1",
   "scope": "./",
   "display": "standalone",
   "background_color": "#0d2f4f",
