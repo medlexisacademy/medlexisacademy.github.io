@@ -1,6 +1,8 @@
 /* أكاديمية ميدليكسيس — site script
-   - builds mailto submissions for the booking and activation forms
+   - mailto submissions for booking / activation forms
    - live order summary on the booking page
+   - sticky bottom action bar on mobile
+   - subtle reveal-on-scroll (respects reduced motion)
    No external services, no tracking. */
 
 (function () {
@@ -15,20 +17,16 @@
   var CERT = 500;
 
   function mailto(subject, lines) {
-    var body = lines.join("\n");
-    return "mailto:" + EMAIL + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+    return "mailto:" + EMAIL + "?subject=" + encodeURIComponent(subject) +
+      "&body=" + encodeURIComponent(lines.join("\n"));
   }
 
   function collect(form) {
     var lines = [];
     form.querySelectorAll("[data-label]").forEach(function (el) {
       var v = (el.value || "").trim();
-      if (el.tagName === "SELECT" && el.selectedIndex >= 0) {
-        v = el.options[el.selectedIndex].text;
-      }
-      if (el.type === "checkbox") {
-        v = el.checked ? "نعم" : "لا";
-      }
+      if (el.tagName === "SELECT" && el.selectedIndex >= 0) v = el.options[el.selectedIndex].text;
+      if (el.type === "checkbox") v = el.checked ? "نعم" : "لا";
       if (!v) return;
       lines.push(el.getAttribute("data-label") + ": " + v);
     });
@@ -38,43 +36,73 @@
   document.querySelectorAll("form[data-mailto]").forEach(function (form) {
     form.addEventListener("submit", function (e) {
       e.preventDefault();
-      var lines = collect(form);
       var subject = form.getAttribute("data-subject") || "رسالة من موقع أكاديمية ميدليكسيس";
-      window.location.href = mailto(subject, lines);
+      window.location.href = mailto(subject, collect(form));
       var status = form.querySelector(".form-status");
       if (status) status.classList.add("show");
     });
   });
 
-  /* ---- booking page summary ---- */
+  /* booking summary */
   var bookForm = document.getElementById("booking-form");
   if (bookForm) {
     var levelEl = bookForm.querySelector('[name="level"]');
     var modeEl = bookForm.querySelector('[name="mode"]');
     var certEl = bookForm.querySelector('[name="certificate"]');
-    var outLevel = document.getElementById("sum-level");
-    var outMode = document.getElementById("sum-mode");
-    var outPrice = document.getElementById("sum-price");
-    var outCert = document.getElementById("sum-cert");
-    var outTotal = document.getElementById("sum-total");
-
-    var update = function () {
-      var key = (levelEl.value || "1") + "|" + (modeEl.value || "online");
-      var p = PRICES[key] || PRICES["1|online"];
-      var total = p.now + (certEl.checked ? CERT : 0);
-      outLevel.textContent = p.level;
-      outMode.textContent = p.mode;
-      outPrice.textContent = p.now + " جنيه";
-      outCert.textContent = certEl.checked ? CERT + " جنيه" : "بدون";
-      outTotal.textContent = total + " جنيه";
+    var out = {
+      level: document.getElementById("sum-level"),
+      mode: document.getElementById("sum-mode"),
+      price: document.getElementById("sum-price"),
+      cert: document.getElementById("sum-cert"),
+      total: document.getElementById("sum-total")
     };
-    [levelEl, modeEl, certEl].forEach(function (el) {
-      if (el) el.addEventListener("change", update);
-    });
+    var update = function () {
+      var p = PRICES[(levelEl.value || "1") + "|" + (modeEl.value || "online")] || PRICES["1|online"];
+      var total = p.now + (certEl.checked ? CERT : 0);
+      if (out.level) out.level.textContent = p.level;
+      if (out.mode) out.mode.textContent = p.mode;
+      if (out.price) out.price.textContent = p.now + " جنيه";
+      if (out.cert) out.cert.textContent = certEl.checked ? CERT + " جنيه" : "بدون";
+      if (out.total) out.total.textContent = total + " جنيه";
+    };
+    [levelEl, modeEl, certEl].forEach(function (el) { if (el) el.addEventListener("change", update); });
     update();
   }
 
-  /* ---- current year in footer ---- */
+  /* sticky bottom bar (mobile only, appears after the top buttons scroll away) */
+  if (!document.querySelector(".bottom-bar")) {
+    var bar = document.createElement("div");
+    bar.className = "bottom-bar";
+    bar.setAttribute("aria-hidden", "true");
+    bar.innerHTML =
+      '<a class="btn btn-book" href="buy.html#book">احجز مكانك</a>' +
+      '<a class="btn btn-wa" href="https://wa.me/201289499878" target="_blank" rel="noopener">واتساب</a>';
+    document.body.appendChild(bar);
+    var toggle = function () {
+      if (window.scrollY > 420) { bar.classList.add("show"); bar.setAttribute("aria-hidden", "false"); }
+      else { bar.classList.remove("show"); bar.setAttribute("aria-hidden", "true"); }
+    };
+    window.addEventListener("scroll", toggle, { passive: true });
+    toggle();
+  }
+
+  /* reveal on scroll */
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var sections = document.querySelectorAll("main section");
+  if (!reduce && "IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
+      });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.06 });
+    sections.forEach(function (s, i) {
+      if (s.classList.contains("hero")) return;
+      s.classList.add("reveal");
+      io.observe(s);
+    });
+  }
+
+  /* year */
   document.querySelectorAll("[data-year]").forEach(function (el) {
     el.textContent = new Date().getFullYear();
   });
