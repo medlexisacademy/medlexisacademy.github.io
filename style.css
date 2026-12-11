@@ -63,7 +63,7 @@ small,.form-note{font-size:.86rem;color:var(--muted);}
 .btn-sm{padding:11px 16px;font-size:.94rem;}
 
 /* ===== header ===== */
-.site-head{background:rgba(250,247,241,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:40;}
+.site-head{background:rgba(244,247,251,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:40;}
 .brand{display:flex;align-items:center;gap:12px;padding:14px 0 8px;}
 .brand-mark{
   width:46px;height:46px;flex:0 0 46px;border-radius:14px;
