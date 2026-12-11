@@ -117,6 +117,22 @@
     revealAll();
   }
 
+  /* certificate add-on: live total */
+  document.querySelectorAll(".cert-box").forEach(function (box) {
+    var price = parseInt(box.getAttribute("data-price"), 10) || 0;
+    var btn = box.querySelector(".cert-toggle");
+    var totalEl = box.parentElement.querySelector(".cert-total strong");
+    if (!btn) return;
+    btn.addEventListener("click", function () {
+      var on = btn.getAttribute("aria-pressed") !== "true";
+      btn.setAttribute("aria-pressed", on ? "true" : "false");
+      btn.textContent = on ? "إزالة" : "أضف";
+      btn.classList.toggle("btn-book", on);
+      btn.classList.toggle("btn-outline", !on);
+      if (totalEl) totalEl.textContent = price + (on ? 500 : 0);
+    });
+  });
+
   /* year */
   document.querySelectorAll("[data-year]").forEach(function (el) {
     el.textContent = new Date().getFullYear();
