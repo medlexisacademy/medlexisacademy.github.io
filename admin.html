@@ -46,6 +46,7 @@
   <div>
     <strong>لوحة ميدليكسيس</strong>
     <div class="who" id="who">—</div>
+    <div class="who" id="ver">v4</div>
   </div>
   <button id="out" hidden style="background:transparent;color:#fff;border-color:#2f5678;">خروج</button>
 </header>
@@ -64,13 +65,7 @@
         </label>
         <p class="muted" style="margin-top:10px;">هنبعت كود من 6 أرقام على إيميل الأكاديمية.</p>
       </form>
-      <form id="code-form" hidden style="margin-top:14px;border-top:1px solid #eef3f9;padding-top:12px;">
-        <h3 style="font-size:14px;margin:0 0 8px;">اكتب الكود اللي وصلك على الإيميل</h3>
-        <label for="l-code">الكود (6 أرقام)</label>
-        <input id="l-code" inputmode="numeric" dir="ltr" autocomplete="one-time-code" maxlength="6">
-        <div class="acts" style="margin-top:12px;"><button class="btn ok wide" type="submit">تأكيد الدخول</button></div>
-        <p class="muted" id="code-note" style="margin-top:8px;"></p>
-      </form>
+
     </div>
   </div>
 
@@ -126,7 +121,7 @@
     </div>
   <p class="err" id="err"></p>
 </main>
-<script src="config.js?v=2"></script>
+<script src="config.js?v=3"></script>
 <script>
 (function () {
   var API = window.MEDLEXIS_API || "";
@@ -139,8 +134,14 @@
   function post(body) {
     return fetch(API, {
       method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" },
+      cache: "no-store",
       body: JSON.stringify(body)
-    }).then(function (r) { return r.json(); });
+    }).then(function (r) {
+      if (!r.ok) throw new Error("http " + r.status);
+      return r.text();
+    }).then(function (t) {
+      try { return JSON.parse(t); } catch (e) { throw new Error("bad json"); }
+    });
   }
   function call(action, data) { return post({ action: "admin", token: token, do: action, data: data || {} }); }
   function esc(s) { return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
@@ -224,51 +225,92 @@
     }).catch(function () { err.textContent = "النت مش واصل. جرّب تحديث الصفحة."; });
   }
 
+  var pending = null;
+
+  function showCodeStep(email) {
+    var card = document.querySelector("#gate .card");
+    var host = document.getElementById("code-host");
+    if (!host) {
+      host = document.createElement("div");
+      host.id = "code-host";
+      card.appendChild(host);
+    }
+    host.innerHTML =
+      '<div style="margin-top:14px;border-top:1px solid #eef3f9;padding-top:12px;">' +
+      '<h3 style="font-size:14px;margin:0 0 6px;">اكتب الكود اللي وصلك على الإيميل</h3>' +
+      '<p class="muted" style="margin:0 0 8px;">بعتنالك كود من 6 أرقام على <b dir="ltr">' + esc(email) + '</b> — صالح 10 دقايق ولمرة واحدة.</p>' +
+      '<label for="l-code">الكود</label>' +
+      '<input id="l-code" inputmode="numeric" dir="ltr" autocomplete="one-time-code" maxlength="6" placeholder="000000">' +
+      '<div class="acts" style="margin-top:12px;"><button class="btn ok wide" type="button" id="l-verify">تأكيد الدخول</button></div>' +
+      '<p class="muted" id="code-note" style="margin-top:8px;"></p>' +
+      '</div>';
+    document.getElementById("l-verify").addEventListener("click", doVerify);
+    var inp = document.getElementById("l-code");
+    inp.addEventListener("keydown", function (ev) { if (ev.key === "Enter") { ev.preventDefault(); doVerify(); } });
+    setTimeout(function () { try { inp.focus(); } catch (e) {} }, 60);
+  }
+
+  function doVerify() {
+    if (!pending) return;
+    var inp = document.getElementById("l-code");
+    var note = document.getElementById("code-note");
+    var btn = document.getElementById("l-verify");
+    var code = (inp.value || "").replace(/[^0-9]/g, "");
+    if (code.length !== 6) { note.textContent = "اكتب الكود كامل — 6 أرقام."; return; }
+    btn.disabled = true; btn.textContent = "بنتأكد...";
+    post({ action: "verify", data: { email: pending.email, code: code, remember: pending.remember } })
+      .then(function (res) {
+        btn.disabled = false; btn.textContent = "تأكيد الدخول";
+        if (!res || res.ok !== true) {
+          var e2 = (res && res.error) || "";
+          note.textContent = e2 === "expired" ? "الكود خلص. ارجع اكتب كلمة المرور تاني." :
+            e2 === "many" ? "محاولات كتير غلط. ارجع اكتب كلمة المرور تاني." :
+            e2 === "code" ? "الكود مش مظبوط. راجع الإيميل واكتبه تاني." :
+            "حصلت مشكلة (" + (e2 || "خطأ") + "). جرّب تاني.";
+          return;
+        }
+        token = res.token; localStorage.setItem(KEY, token);
+        document.getElementById("l-pass").value = "";
+        load();
+      })
+      .catch(function () {
+        btn.disabled = false; btn.textContent = "تأكيد الدخول";
+        note.textContent = "النت مش واصل. جرّب تاني.";
+      });
+  }
+
   document.getElementById("login-form").addEventListener("submit", function (e) {
     e.preventDefault();
     err.textContent = "";
     var em = document.getElementById("l-email").value.trim();
     var pw = document.getElementById("l-pass").value;
+    var rem = document.getElementById("l-remember");
     var btn = e.target.querySelector("button");
+    if (!em || !pw) { err.textContent = "اكتب الإيميل وكلمة المرور."; return; }
     btn.disabled = true; btn.textContent = "بندخل...";
-    post({ action: "login", data: { email: em, password: pw } }).then(function (res) {
-      btn.disabled = false; btn.textContent = "دخول";
-      if (!res.ok) {
-        err.textContent = res.error === "locked" ? "محاولات كتير غلط. استنى 10 دقايق." : "الإيميل أو كلمة المرور مش مظبوطين.";
-        return;
-      }
-      if (res.step === "code") {
-        pending = { email: em, remember: document.getElementById("l-remember").checked };
-        document.getElementById("code-form").hidden = false;
-        document.getElementById("code-note").textContent = "بعتنالك كود على " + em + " — صالح 10 دقايق.";
-        document.getElementById("l-code").focus();
-        return;
-      }
-      token = res.token; localStorage.setItem(KEY, token);
-      document.getElementById("l-pass").value = "";
-      load();
-    }).catch(function () { btn.disabled = false; btn.textContent = "دخول"; err.textContent = "النت مش واصل."; });
-  });
-
-  var pending = null;
-  document.getElementById("code-form").addEventListener("submit", function (e) {
-    e.preventDefault();
-    if (!pending) return;
-    var code = document.getElementById("l-code").value.trim();
-    var note = document.getElementById("code-note");
-    note.textContent = "بنتأكد...";
-    post({ action: "verify", data: { email: pending.email, code: code, remember: pending.remember } }).then(function (res) {
-      if (!res.ok) {
-        note.textContent = res.error === "expired" ? "الكود خلص. ارجع اكتب كلمة المرور تاني." :
-          res.error === "many" ? "محاولات كتير غلط. ارجع اكتب كلمة المرور تاني." : "الكود مش مظبوط.";
-        return;
-      }
-      token = res.token; localStorage.setItem(KEY, token);
-      document.getElementById("l-code").value = "";
-      document.getElementById("code-form").hidden = true;
-      document.getElementById("l-pass").value = "";
-      load();
-    }).catch(function () { note.textContent = "النت مش واصل."; });
+    post({ action: "login", data: { email: em, password: pw } })
+      .then(function (res) {
+        btn.disabled = false; btn.textContent = "دخول";
+        if (!res || res.ok !== true) {
+          var e2 = (res && res.error) || "";
+          err.textContent = e2 === "locked" ? "محاولات كتير غلط. الحساب مقفول 15 دقيقة." :
+            e2 === "mail" ? "مقدرناش نبعت الكود على الإيميل. جرّب تاني بعد لحظة." :
+            e2 === "bad" ? "الإيميل أو كلمة المرور مش مظبوطين." :
+            "مش عارفين ندخل دلوقتي (" + (e2 || "خطأ") + "). جرّب تاني.";
+          return;
+        }
+        if (res.token) { token = res.token; localStorage.setItem(KEY, token); load(); return; }
+        pending = { email: em, remember: rem ? rem.checked : true };
+        showCodeStep(em);
+        if (res.step !== "code") {
+          var n = document.getElementById("code-note");
+          if (n) n.textContent = "الخادم مارجّعش تأكيد إن الكود اتبعت. جرّب تكتب الكود اللي وصلك، أو ارجع اكتب كلمة المرور تاني.";
+        }
+      })
+      .catch(function () {
+        btn.disabled = false; btn.textContent = "دخول";
+        err.textContent = "النت مش واصل للخادم. اتأكد من الإنترنت وجرّب تاني.";
+      });
   });
 
   document.getElementById("out").addEventListener("click", function () { signedOut(); location.reload(); });
