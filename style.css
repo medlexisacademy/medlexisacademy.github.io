@@ -301,3 +301,9 @@ section > h2::after{content:"";position:absolute;inset-inline-start:0;bottom:0;w
 .cert-box .btn{width:auto;padding:8px 18px;flex:0 0 auto;}
 .cert-total{margin:4px 0 0;font-size:.98rem;color:#5d6f7f;}
 .cert-total strong{font-family:"Cairo",sans-serif;font-size:1.35rem;color:#1d5fd0;}
+
+.hp-field{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;}
+.form-status.error{background:#fdeaea;border-color:#f3c2c2;color:#8a2020;}
+.order-received{background:#eef4fd;border:1px solid #c7dcf7;border-radius:14px;padding:18px;margin-top:16px;}
+.order-received h3{margin-top:0;}
+.order-received .btn{margin-top:6px;}
