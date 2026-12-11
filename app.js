@@ -190,7 +190,8 @@
           var data = c.toDataURL("image/jpeg", 0.72).replace(/^data:[^,]*,/, "");
           form.querySelector('input[name="data"]').value = data;
           form.querySelector('input[name="mime"]').value = "image/jpeg";
-          form.action = API + "?action=proof&serial=" + encodeURIComponent(serial);
+          form.querySelector('input[name="serial"]').value = serial;
+          form.action = API;
           say("بترفع الصورة...");
           form.submit();
         } catch (e) {
