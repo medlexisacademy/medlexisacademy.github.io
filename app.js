@@ -71,6 +71,7 @@
     var mode = selText(form, "mode");
     var pay = selText(form, "payment");
     var serial = res && res.serial ? res.serial : "";
+    window.__mdxSerial = serial;
     var code = res && res.code ? res.code : "";
 
     var sEl = document.getElementById("recv-serial");
@@ -158,4 +159,51 @@
     bf.addEventListener("change", updateSummary);
     updateSummary();
   }
+
+  /* رفع صورة التحويل للوحة */
+  (function () {
+    var btn = document.getElementById("proof-send");
+    if (!btn) return;
+    var fileEl = document.getElementById("proof-file");
+    var st = document.getElementById("proof-status");
+    var form = document.getElementById("proof-form");
+    function say(t, err) {
+      if (!st) return;
+      st.textContent = t; st.classList.add("show");
+      if (err) st.classList.add("error"); else st.classList.remove("error");
+    }
+    btn.addEventListener("click", function () {
+      var f = fileEl && fileEl.files && fileEl.files[0];
+      var serial = window.__mdxSerial || "";
+      if (!f) { say("اختار صورة التحويل الأول.", true); return; }
+      if (!serial) { say("مفيش رقم طلب. ابعت صورة التحويل على واتساب 01289499878.", true); return; }
+      if (f.type && !/^image\//.test(f.type)) { say("الملف ده مش صورة. اختار صورة من المعرض.", true); return; }
+      btn.disabled = true; btn.textContent = "بنجهّز الصورة...";
+      var url = URL.createObjectURL(f);
+      var img = new Image();
+      img.onload = function () {
+        try {
+          var max = 1000, w = img.naturalWidth, h = img.naturalHeight;
+          if (w > max || h > max) { var k = Math.min(max / w, max / h); w = Math.round(w * k); h = Math.round(h * k); }
+          var c = document.createElement("canvas"); c.width = w; c.height = h;
+          c.getContext("2d").drawImage(img, 0, 0, w, h);
+          var data = c.toDataURL("image/jpeg", 0.72).replace(/^data:[^,]*,/, "");
+          form.querySelector('input[name="data"]').value = data;
+          form.querySelector('input[name="mime"]').value = "image/jpeg";
+          form.action = API + "?action=proof&serial=" + encodeURIComponent(serial);
+          say("بترفع الصورة...");
+          form.submit();
+        } catch (e) {
+          btn.disabled = false; btn.textContent = "ارفع الصورة";
+          say("الصورة مش اتقريت. جرّب صورة تانية أو ابعت واتساب.", true);
+        }
+        URL.revokeObjectURL(url);
+      };
+      img.onerror = function () {
+        btn.disabled = false; btn.textContent = "ارفع الصورة";
+        say("الصورة مش اتقريت. جرّب صورة تانية أو ابعت واتساب.", true);
+      };
+      img.src = url;
+    });
+  })();
 })();
