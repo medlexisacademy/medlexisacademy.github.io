@@ -53,8 +53,14 @@
   <div id="gate" hidden>
     <div class="card">
       <h2>دخول اللوحة</h2>
-      <p class="muted">الدخول بحساب جوجل المسموح بيه بس. صاحب الأكاديمية والمشرف.</p>
-      <button class="btn ok wide" id="signin">تسجيل الدخول بجوجل</button>
+      <form id="login-form">
+        <label for="l-email">الإيميل</label>
+        <input id="l-email" name="email" type="email" dir="ltr" autocomplete="username" required>
+        <label for="l-pass">كلمة المرور</label>
+        <input id="l-pass" name="password" type="password" dir="ltr" autocomplete="current-password" required>
+        <div class="acts" style="margin-top:12px;"><button class="btn ok wide" type="submit">دخول</button></div>
+        <p class="muted" style="margin-top:10px;">تفضل مسجل دخول على الموبايل، مش هتحتاج تكتبها تاني.</p>
+      </form>
     </div>
   </div>
 
@@ -79,15 +85,35 @@
       <label for="v2">فيديو المستوى الثاني (ID)</label>
       <input id="v2" dir="ltr" placeholder="xxxxxxxxxxx">
       <div class="acts"><button class="btn ok" id="save-videos">حفظ الفيديوهات</button></div>
-      <label for="new-email" style="margin-top:14px;">إضافة إيميل للسماح</label>
+    </div>
+
+    <div class="card" id="owner-users" hidden>
+      <h2>الحسابات المسموح لها</h2>
+      <div id="user-list" class="muted"></div>
+      <label for="new-email" style="margin-top:14px;">إيميل جديد</label>
       <input id="new-email" dir="ltr" placeholder="name@gmail.com">
+      <label for="new-pass">كلمة المرور الأولى</label>
+      <input id="new-pass" type="password" dir="ltr" placeholder="8 حروف على الأقل">
       <div class="acts">
         <button class="btn ok" id="add-admin">أضف مشرف</button>
         <button class="btn" id="add-owner">أضف مالك</button>
       </div>
-      <div id="allow-list" class="muted" style="margin-top:10px;"></div>
+      <label for="reset-email" style="margin-top:14px;">تصفير كلمة مرور حساب موجود</label>
+      <input id="reset-email" dir="ltr" placeholder="name@gmail.com">
+      <label for="reset-pass">كلمة المرور الجديدة</label>
+      <input id="reset-pass" type="password" dir="ltr" placeholder="8 حروف على الأقل">
+      <div class="acts"><button class="btn" id="do-reset">غيّر كلمة المرور</button></div>
     </div>
-  </div>
+
+    <div class="card">
+      <h2>كلمة المرور بتاعتك</h2>
+      <label for="my-old">كلمة المرور الحالية</label>
+      <input id="my-old" type="password" dir="ltr">
+      <label for="my-new">كلمة المرور الجديدة</label>
+      <input id="my-new" type="password" dir="ltr" placeholder="8 حروف على الأقل">
+      <div class="acts"><button class="btn ok" id="change-my">غيّر كلمة المرور</button></div>
+      <p class="muted" id="pw-note" style="margin-top:8px;"></p>
+    </div>
   <p class="err" id="err"></p>
 </main>
 <script src="config.js?v=1"></script>
@@ -95,20 +121,18 @@
 (function () {
   var API = window.MEDLEXIS_API || "";
   var KEY = "mdx-admin-token";
-  var m = location.hash.match(/t=([^&]+)/);
-  var token = m ? decodeURIComponent(m[1]) : (localStorage.getItem(KEY) || "");
-  if (m) { localStorage.setItem(KEY, token); history.replaceState(null, "", location.pathname); }
-
+  var token = localStorage.getItem(KEY) || "";
   var gate = document.getElementById("gate"), panel = document.getElementById("panel");
   var err = document.getElementById("err"), who = document.getElementById("who");
   var state = { role: "", email: "", rows: [] };
 
-  function call(action, data) {
+  function post(body) {
     return fetch(API, {
       method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" },
-      body: JSON.stringify({ action: "admin", token: token, do: action, data: data || {} })
+      body: JSON.stringify(body)
     }).then(function (r) { return r.json(); });
   }
+  function call(action, data) { return post({ action: "admin", token: token, do: action, data: data || {} }); }
   function esc(s) { return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
   function badge(st) {
     if (st === "approved") return '<span class="badge b-approved">مفعّل</span>';
@@ -145,11 +169,18 @@
     });
   }
 
+  function signedOut() {
+    localStorage.removeItem(KEY); token = "";
+    gate.hidden = false; panel.hidden = true;
+    document.getElementById("out").hidden = true;
+    who.textContent = "—";
+  }
+
   function load() {
     err.textContent = "";
     call("list").then(function (res) {
       if (!res.ok) {
-        if (res.error === "auth") { localStorage.removeItem(KEY); token = ""; gate.hidden = false; panel.hidden = true; document.getElementById("out").hidden = true; return; }
+        if (res.error === "auth") { signedOut(); return; }
         err.textContent = "حصلت مشكلة: " + (res.error || "");
         return;
       }
@@ -168,39 +199,86 @@
       renderList();
       if (res.role === "owner") {
         document.getElementById("owner-box").hidden = false;
+        document.getElementById("owner-users").hidden = false;
         call("settings").then(function (st) {
           document.getElementById("v1").value = st.video1 || "";
           document.getElementById("v2").value = st.video2 || "";
         });
-        call("allow").then(function (al) {
+        call("users").then(function (al) {
           if (!al.ok) return;
-          document.getElementById("allow-list").innerHTML = Object.keys(al.allow || {}).map(function (e) {
-            return '<div dir="ltr" style="display:flex;justify-content:space-between;gap:8px;"><span>' + esc(e) + '</span><span>' + esc(al.allow[e]) + '</span></div>';
+          document.getElementById("user-list").innerHTML = (al.users || []).map(function (u) {
+            return '<div dir="ltr" style="display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-bottom:1px solid #eef3f9;"><span>' + esc(u.email) + '</span><span>' + esc(u.role) + '</span></div>';
           }).join("");
         });
       }
     }).catch(function () { err.textContent = "النت مش واصل. جرّب تحديث الصفحة."; });
   }
 
-  document.getElementById("signin").addEventListener("click", function () {
-    location.href = window.MEDLEXIS_AUTH || "";
+  document.getElementById("login-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    err.textContent = "";
+    var em = document.getElementById("l-email").value.trim();
+    var pw = document.getElementById("l-pass").value;
+    var btn = e.target.querySelector("button");
+    btn.disabled = true; btn.textContent = "بندخل...";
+    post({ action: "login", data: { email: em, password: pw } }).then(function (res) {
+      btn.disabled = false; btn.textContent = "دخول";
+      if (!res.ok) {
+        err.textContent = res.error === "locked" ? "محاولات كتير غلط. استنى 10 دقايق." : "الإيميل أو كلمة المرور مش مظبوطين.";
+        return;
+      }
+      token = res.token; localStorage.setItem(KEY, token);
+      document.getElementById("l-pass").value = "";
+      load();
+    }).catch(function () { btn.disabled = false; btn.textContent = "دخول"; err.textContent = "النت مش واصل."; });
   });
-  document.getElementById("out").addEventListener("click", function () {
-    localStorage.removeItem(KEY); token = ""; location.reload();
-  });
+
+  document.getElementById("out").addEventListener("click", function () { signedOut(); location.reload(); });
+
   var sv = document.getElementById("save-videos");
   if (sv) sv.addEventListener("click", function () {
     call("settings", { video1: document.getElementById("v1").value.trim(), video2: document.getElementById("v2").value.trim() })
       .then(function () { sv.textContent = "تم الحفظ"; setTimeout(function () { sv.textContent = "حفظ الفيديوهات"; }, 1500); });
   });
-  function addEmail(role) {
-    var v = document.getElementById("new-email").value.trim();
-    if (!v) return;
-    call("allow", { add: v, role: role }).then(function () { document.getElementById("new-email").value = ""; load(); });
+
+  function addUser(role) {
+    var em = document.getElementById("new-email").value.trim();
+    var pw = document.getElementById("new-pass").value;
+    if (!em || pw.length < 8) { err.textContent = "اكتب إيميل صحيح وكلمة مرور 8 حروف على الأقل."; return; }
+    call("users", { add: em, password: pw, role: role }).then(function (res) {
+      if (!res.ok) { err.textContent = "مش اتعمل: " + (res.error || ""); return; }
+      document.getElementById("new-email").value = ""; document.getElementById("new-pass").value = "";
+      err.textContent = "تمت الإضافة."; load();
+    });
   }
   var aa = document.getElementById("add-admin"), ao = document.getElementById("add-owner");
-  if (aa) aa.addEventListener("click", function () { addEmail("admin"); });
-  if (ao) ao.addEventListener("click", function () { addEmail("owner"); });
+  if (aa) aa.addEventListener("click", function () { addUser("admin"); });
+  if (ao) ao.addEventListener("click", function () { addUser("owner"); });
+
+  var dr = document.getElementById("do-reset");
+  if (dr) dr.addEventListener("click", function () {
+    var em = document.getElementById("reset-email").value.trim();
+    var pw = document.getElementById("reset-pass").value;
+    if (!em || pw.length < 8) { err.textContent = "اكتب الإيميل وكلمة مرور 8 حروف على الأقل."; return; }
+    call("users", { setpass: em, password: pw }).then(function (res) {
+      if (!res.ok) { err.textContent = "مش اتعمل: " + (res.error || ""); return; }
+      document.getElementById("reset-email").value = ""; document.getElementById("reset-pass").value = "";
+      err.textContent = "تم تغيير كلمة المرور.";
+    });
+  });
+
+  var cm = document.getElementById("change-my");
+  if (cm) cm.addEventListener("click", function () {
+    var oldp = document.getElementById("my-old").value;
+    var newp = document.getElementById("my-new").value;
+    if (newp.length < 8) { document.getElementById("pw-note").textContent = "كلمة المرور الجديدة 8 حروف على الأقل."; return; }
+    post({ action: "passwd", data: { token: token, old: oldp, password: newp } }).then(function (res) {
+      var note = document.getElementById("pw-note");
+      if (!res.ok) { note.textContent = res.error === "old" ? "كلمة المرور الحالية غلط." : "مش اتعمل: " + (res.error || ""); return; }
+      document.getElementById("my-old").value = ""; document.getElementById("my-new").value = "";
+      note.textContent = "تم التغيير. هتفضل مسجل دخول على الجهاز ده.";
+    });
+  });
 
   if (token) { load(); } else { gate.hidden = false; }
   if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(function () {});
