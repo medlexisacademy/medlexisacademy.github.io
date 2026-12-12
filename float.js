@@ -1,7 +1,7 @@
 /* أزرار عائمة ثابتة في كل صفحة: الدفع + اتصل الآن */
 (function () {
   if (document.getElementById("mdx-float")) return;
-  var base = (location.pathname.indexOf("/s/") > -1) ? "../" : "";
+  var base = "/";
   var wrap = document.createElement("div");
   wrap.id = "mdx-float";
   wrap.className = "float-actions";
