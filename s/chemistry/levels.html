@@ -69,7 +69,7 @@
     <h1>كيمياء</h1>
     <p class="muted" style="margin:0;">تأسيس · المستويات والأسعار</p>
   </div>
-  <div class="tracks"><a href="levels.html?track=foundation" class="on">تأسيس</a><a href="levels.html?track=curriculum">دراسة مناهج</a></div>
+  <div class="tracks"><a href="levels.html?track=foundation">تأسيس</a><a href="levels.html?track=curriculum">دراسة مناهج</a></div>
   <div class="tabs"><a href="teacher.html">المدرس</a><a href="levels.html" class="on">المستويات والأسعار</a><a href="schedule.html">الجدول</a><a href="booking.html">الحجز والدفع</a><a href="my.html">دروسي</a></div>
 
   <div class="card">
@@ -81,7 +81,7 @@
 
 </main>
 <footer class="site-foot"><div class="wrap"><p class="foot-note">© <span data-year>2026</span> أكاديمية ميدليكسيس.</p></div></footer>
-<script src="../../config.js?v=8"></script>
+<script src="../../config.js?v=9"></script>
 <script src="../../track.js?v=1"></script>
 <script src="../../subjects.js?v=1"></script>
 <script>
@@ -94,6 +94,10 @@
 (function(){
 
   var API = window.MEDLEXIS_API || "";
+  var TRACK = (new URLSearchParams(location.search)).get("track") || "foundation";
+  document.querySelectorAll(".tracks a").forEach(function (a) {
+    if ((a.getAttribute("href") || "").indexOf("track=" + TRACK) > -1) a.classList.add("on");
+  });
   function api(action, data) {
     return fetch(API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" },
       body: JSON.stringify({ action: action, data: data || {} }) }).then(function (r) { return r.json(); });
@@ -104,7 +108,7 @@
     return days[d.getDay()] + " " + d.getDate() + "/" + (d.getMonth() + 1) + " — " + hh + ":" + (m < 10 ? "0" + m : m) + " " + ap; }
   function dur(m) { var h = m / 60; return h === 1 ? "ساعة" : h === 1.5 ? "ساعة ونص" : h === 2 ? "ساعتين" : (Math.round(h * 10) / 10) + " ساعة"; }
 
-  api("levels", { subject: "chemistry" }).then(function (res) {
+  api("levels", { subject: "chemistry", track: TRACK }).then(function (res) {
     var ls = (res && res.levels) || [];
     var box = document.getElementById("lvl");
     if (!ls.length) {
