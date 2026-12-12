@@ -32,22 +32,63 @@
   </div>
   <div class="tracks"><a href="booking.html?track=foundation">تأسيس</a><a href="booking.html?track=curriculum">دراسة مناهج</a></div>
   <div class="tabs"><a href="teacher.html">المدرس</a><a href="levels.html">المستويات والأسعار</a><a href="schedule.html">الجدول</a><a href="booking.html" class="on">الحجز والدفع</a><a href="my.html">دروسي</a></div>
+  
 
   <div class="card">
-    <h2>الحجز والدفع</h2>
-    <p class="muted" style="margin:0 0 10px;">الخطوات: تختار المستوى، تحوّل على أحد الرقمين، ترفع صورة التحويل، وبعدها بتستلم الرقم التسلسلي والكود ويفتح لك الفيديوهات والحضور.</p>
-    <div id="lvlmini" class="muted" style="margin:0 0 10px;"></div>
-    <a class="btn ok wide" href="../../buy.html?subject=social">افتح صفحة الحجز وارفع صورة التحويل</a>
+    <h2>الحجز والدفع — دراسات</h2>
+    <ol style="margin:0 0 6px;">
+      <li>اكتب بياناتك واختار المستوى ونوع الحضور.</li>
+      <li>حوّل المبلغ على فودافون كاش أو إنستاباي.</li>
+      <li>ارفع صورة التحويل (من غيرها الطلب مش بيتحسب).</li>
+      <li>بعد المراجعة بيوصلك التفعيل والكود، وتلاقيه في «دروسي».</li>
+    </ol>
   </div>
+
   <div class="card">
-    <h2>أرقام التحويل</h2>
-    <div class="num"><div><b>01289499878</b><span class="muted">فودافون كاش</span></div>
-      <button class="btn" type="button" data-copy="01289499878">نسخ</button></div>
-    <div class="num"><div><b>01211616982</b><span class="muted">إنستاباي (رقم الموبايل)</span></div>
-      <button class="btn" type="button" data-copy="01211616982">نسخ</button></div>
-    <a class="btn wide" style="margin-top:6px;" href="https://wa.me/201289499878?text=أنا عايز أحجز في دراسات — أكاديمية ميدليكسيس">كلّمنا على واتساب</a>
+    <h2>1) بيانات الطلب</h2>
+    <label for="b-name">الاسم</label>
+    <input type="text" id="b-name" placeholder="الاسم بالكامل">
+    <label for="b-phone">رقم الموبايل (واتساب)</label>
+    <input type="tel" id="b-phone" inputmode="tel" dir="ltr" placeholder="01xxxxxxxxx">
+    <label for="b-level">المستوى</label>
+    <select id="b-level"><option value="1">المستوى الأول</option><option value="2">المستوى الثاني</option></select>
+    <label for="b-mode">نوع الحضور</label>
+    <select id="b-mode"><option value="online">أونلاين (زوم مباشر)</option><option value="recorded">دروس مسجلة</option></select>
+    <label for="b-pay">هتحوّل على</label>
+    <select id="b-pay"><option value="vodafone">فودافون كاش</option><option value="instapay">إنستاباي</option></select>
+    <p class="muted" style="margin:10px 0 0;">المادة: <b>دراسات</b> — السعر بيتحدد من الأكاديمية حسب المستوى، والأرقام تحت للتحويل.</p>
+    <div style="margin-top:12px;"><button class="btn ok wide" id="b-send" type="button">سجّل الطلب</button></div>
+    <div class="status" id="b-msg"></div>
   </div>
-  <div class="note">بعد التحويل لازم صورة التحويل، من غيرها الطلب مش بيتحسب. لو حصلت مشكلة في التحويل كلّمنا على نفس رقم الواتساب.</div>
+
+  <div id="b-pay-step" style="display:none;">
+    <div class="card">
+      <h2>2) حوّل المبلغ</h2>
+      <div class="num"><div><b>01289499878</b><span class="muted">فودافون كاش</span></div>
+        <button class="btn" type="button" data-copy="01289499878">نسخ</button></div>
+      <div class="num"><div><b>01211616982</b><span class="muted">إنستاباي (رقم الموبايل)</span></div>
+        <button class="btn" type="button" data-copy="01211616982">نسخ</button></div>
+      <p class="muted" style="margin:8px 0 0;">رقم طلبك: <b id="b-serial" dir="ltr">—</b> · كودك: <b id="b-code" dir="ltr">—</b> — احتفظ بيهم، هتحتاجهم في «دروسي».</p>
+    </div>
+
+    <div class="card">
+      <h2>3) ارفع صورة التحويل</h2>
+      <p class="muted" style="margin:0 0 8px;">الصورة بتوصل للوحة الأكاديمية مربوطة برقم طلبك. لحد ما توصل، الطلب بيفضل «بانتظار صورة التحويل».</p>
+      <input id="b-file" type="file" accept="image/*">
+      <div style="margin-top:10px;"><button class="btn ok wide" id="b-proof" type="button">ارفع صورة التحويل</button></div>
+      <p class="muted" id="b-pmsg" style="margin:8px 0 0;"></p>
+      <a class="btn wide" style="margin-top:8px;" href="https://wa.me/201289499878?text=أنا عايز أحجز في دراسات — أكاديمية ميدليكسيس" target="_blank" rel="noopener">ابعت الصورة على واتساب كمان</a>
+    </div>
+
+    <form id="b-form" method="post" hidden>
+      <input type="hidden" name="action" value="proof">
+      <input type="hidden" name="serial">
+      <input type="hidden" name="data"><input type="hidden" name="mime">
+    </form>
+  </div>
+
+  <div class="note">الطلب ما بيتحولش للمراجعة غير بعد صورة التحويل. لو حصلت مشكلة في التحويل كلّمنا على واتساب 01289499878.</div>
+  <p class="muted" style="margin:0;">حالة طلبك وحالة الدفع بتظهر في <a href="my.html">دروسي</a> بالرقم التسلسلي والكود.</p>
 
 </main>
 <footer class="site-foot"><div class="wrap"><p class="foot-note">© <span data-year>2026</span> أكاديمية ميدليكسيس.</p></div></footer>
@@ -78,12 +119,53 @@
     return days[d.getDay()] + " " + d.getDate() + "/" + (d.getMonth() + 1) + " — " + hh + ":" + (m < 10 ? "0" + m : m) + " " + ap; }
   function dur(m) { var h = m / 60; return h === 1 ? "ساعة" : h === 1.5 ? "ساعة ونص" : h === 2 ? "ساعتين" : (Math.round(h * 10) / 10) + " ساعة"; }
 
-  api("levels", { subject: "social", track: TRACK }).then(function (res) {
-    var ls = (res && res.levels) || [];
-    var box = document.getElementById("lvlmini");
-    if (!ls.length) { box.textContent = "المستويات والأسعار لسه بتتحدد — كلّمنا على واتساب ونقولك أول ما تنزل."; return; }
-    box.innerHTML = ls.map(function (x) { return esc(x.title || ("المستوى " + x.level)) + (x.price ? " — " + esc(x.price) : ""); }).join("<br>");
-  }).catch(function(){});
+  var SUBJ = "social", SUBJNAME = "دراسات", serial = "";
+  var msg = document.getElementById("b-msg");
+  function say(m, bad) { msg.className = "status show" + (bad ? " error" : ""); msg.textContent = m; }
+  document.getElementById("b-send").addEventListener("click", function () {
+    var nm = document.getElementById("b-name").value.trim();
+    var ph = document.getElementById("b-phone").value.trim();
+    if (nm.length < 3) { say("اكتب الاسم.", true); return; }
+    if (ph.replace(/\D/g, "").length < 10) { say("اكتب رقم موبايل صح.", true); return; }
+    say("بنسجل الطلب...");
+    api("register", { name: nm, phone: ph, level: document.getElementById("b-level").value,
+      mode: document.getElementById("b-mode").value, payment: document.getElementById("b-pay").value,
+      subject: SUBJ, notes: "المادة: " + SUBJNAME }).then(function (r) {
+      if (!r || !r.ok) { say("مش اتسجل: " + ((r && r.error) || ""), true); return; }
+      serial = r.serial;
+      document.getElementById("b-serial").textContent = r.serial;
+      document.getElementById("b-code").textContent = r.code;
+      document.getElementById("b-pay-step").style.display = "block";
+      say("اتسجل. رقم طلبك " + r.serial + " — كمّل التحويل وارفع الصورة.");
+    }).catch(function () { say("النت مش واصل. جرّب تاني.", true); });
+  });
+  document.getElementById("b-proof").addEventListener("click", function () {
+    var btn = this, f = (document.getElementById("b-file").files || [])[0];
+    var st = document.getElementById("b-pmsg");
+    if (!f) { st.textContent = "اختار صورة التحويل الأول."; return; }
+    if (!serial) { st.textContent = "سجّل الطلب الأول فوق."; return; }
+    if (f.type && !/^image\//.test(f.type)) { st.textContent = "الملف ده مش صورة."; return; }
+    btn.disabled = true; st.textContent = "بنجهّز الصورة...";
+    var img = new Image(), url = URL.createObjectURL(f);
+    img.onload = function () {
+      try {
+        var max = 1000, w = img.naturalWidth, h = img.naturalHeight;
+        if (w > max || h > max) { var k = Math.min(max / w, max / h); w = Math.round(w * k); h = Math.round(h * k); }
+        var c = document.createElement("canvas"); c.width = w; c.height = h;
+        c.getContext("2d").drawImage(img, 0, 0, w, h);
+        var data = c.toDataURL("image/jpeg", 0.72).replace(/^data:[^,]*,/, "");
+        var fm = document.getElementById("b-form");
+        fm.querySelector('input[name="data"]').value = data;
+        fm.querySelector('input[name="mime"]').value = "image/jpeg";
+        fm.querySelector('input[name="serial"]').value = serial;
+        fm.action = API;
+        st.textContent = "بترفع الصورة...";
+        fm.submit();
+      } catch (e) { btn.disabled = false; st.textContent = "الصورة مش اتقريت. جرّب صورة تانية."; }
+    };
+    img.onerror = function () { btn.disabled = false; st.textContent = "الصورة مش اتقريت."; };
+    img.src = url;
+  });
 })();
 </script>
 </body>
