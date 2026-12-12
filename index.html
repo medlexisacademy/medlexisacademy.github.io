@@ -9,26 +9,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800&family=Amiri:wght@400;700&family=Reem+Kufi:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=10">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-9GB6H92V43"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-9GB6H92V43");</script>
-<style>
-  .sl{position:relative;overflow:hidden;border-radius:18px;background:#fff;border:1px solid #dde8f5}
-  .sl-track{display:flex;transition:transform .55s ease;will-change:transform}
-  .sl-slide{flex:0 0 100%;box-sizing:border-box;padding:16px;text-align:center}
-  .sl-ph{width:100%;max-width:220px;height:220px;margin:0 auto 10px;border:2px dashed #b9cde4;border-radius:16px;background:#f4f8fd;display:flex;align-items:center;justify-content:center;text-align:center;color:#7b8fa6;font-size:13px;font-weight:700;padding:10px;box-sizing:border-box}
-  .sl-ph img{width:100%;height:100%;object-fit:cover;border-radius:14px}
-  .sl-cap{font-size:15px;font-weight:800;margin:0}
-  .sl-sub{font-size:13px;color:#5c7186;margin:4px 0 0}
-  .sl-dots{display:flex;gap:6px;justify-content:center;padding:0 0 12px}
-  .sl-dots button{width:9px;height:9px;border-radius:99px;border:0;background:#c9d8ea;padding:0;cursor:pointer}
-  .sl-dots button.on{background:#1d6fd8;width:22px}
-  .subj-card{display:block;text-decoration:none;color:inherit;transition:transform .15s ease,box-shadow .15s ease}
-  .subj-card:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(18,38,58,.10)}
-  .open-lbl{display:inline-block;margin-top:8px;font-size:13px;font-weight:800;color:#1d6fd8}
-  .sl-slide{display:block;text-decoration:none;color:inherit}
-  .sl-open{display:inline-block;margin-top:6px;font-size:13px;font-weight:800;color:#1d6fd8}
-</style>
 </head>
 <body>
 
@@ -56,7 +39,7 @@
       <a href="level2.html">المستوى الثاني — التفصيلي الكامل</a>
       <a href="my.html">دروسي</a><a href="payment.html">الدفع</a>
       <a href="subjects.html">المواد</a>
-      <a href="buy.html">شراء الكورسات</a><a href="schedule.html">الجدول</a><a href="cert.html">التحقق من شهادة</a>
+      <a href="buy.html">شراء الكورسات</a><a href="schedule.html">جداول المواد</a><a href="cert.html">التحقق من شهادة</a>
       <a href="contact.html">التواصل</a>
       <a href="activate.html">تفعيل الكود</a>
     </nav>
@@ -86,11 +69,9 @@
     </section>
 
     <section>
-      <h2>المواد</h2>
-      <p class="muted" style="font-size:13px;color:#5c7186;margin:0 0 10px;">كل مادة ليها صفحتها: المدرس، المستويات والأسعار، الجدول، الحجز والدفع، ودروسي. دوس على أي كارت.</p>
-      <div class="grid two">
-        <a class="card subj-card" href="s/medical-translation/levels.html"><h3>الترجمة الطبية</h3><p class="lead">الترجمة الطبية والمصطلحات في المجال الصحي.</p><span class="open-lbl">افتح المادة ›</span></a><a class="card subj-card" href="s/general-english/levels.html"><h3>الترجمة العامة والإنجليزي</h3><p class="lead">ترجمة عامة وتقوية إنجليزي.</p><span class="open-lbl">افتح المادة ›</span></a><a class="card subj-card" href="s/arabic/levels.html"><h3>لغة عربية</h3><p class="lead">لغة عربية: قراءة وقواعد وتعبير.</p><span class="open-lbl">افتح المادة ›</span></a><a class="card subj-card" href="s/math/levels.html"><h3>رياضيات</h3><p class="lead">رياضيات للمراحل الدراسية المختلفة.</p><span class="open-lbl">افتح المادة ›</span></a><a class="card subj-card" href="s/physics/levels.html"><h3>فيزياء</h3><p class="lead">فيزياء شرح ومسائل.</p><span class="open-lbl">افتح المادة ›</span></a><a class="card subj-card" href="s/chemistry/levels.html"><h3>كيمياء</h3><p class="lead">كيمياء شرح ومسائل.</p><span class="open-lbl">افتح المادة ›</span></a><a class="card subj-card" href="s/biology/levels.html"><h3>أحياء وعلوم</h3><p class="lead">أحياء وعلوم.</p><span class="open-lbl">افتح المادة ›</span></a><a class="card subj-card" href="s/social/levels.html"><h3>دراسات</h3><p class="lead">دراسات اجتماعية وتاريخ وجغرافيا.</p><span class="open-lbl">افتح المادة ›</span></a><a class="card subj-card" href="s/computer/levels.html"><h3>حاسب وبرمجة</h3><p class="lead">حاسب وبرمجة من الأساسيات.</p><span class="open-lbl">افتح المادة ›</span></a>
-      </div>
+      <h2 class="section-title">بانرات المواد</h2>
+      <p class="muted" style="margin:0 0 var(--s2);">كل بانر بيفتح صفحة المادة: المستويات والأسعار والجدول والحجز. مكان صورة البانر ونص العرض فاضيين عن قصد لحد ما محمد يبعتهم.</p>
+<a class="banner" href="s/medical-translation/levels.html"><div class="banner-img" data-bimg="medical-translation">بانر المادة<br>في انتظار الصورة</div><div class="banner-body"><h3>كورس الترجمة الطبية</h3><span class="offer">نص العرض هنا — يكتبه محمد</span><p class="muted" style="margin:0 0 12px;">الترجمة الطبية والمصطلحات في المجال الصحي.</p><span class="btn ok">اضغط هنا</span></div></a><a class="banner" href="s/general-english/levels.html"><div class="banner-img" data-bimg="general-english">بانر المادة<br>في انتظار الصورة</div><div class="banner-body"><h3>كورس الترجمة العامة والإنجليزي</h3><span class="offer">نص العرض هنا — يكتبه محمد</span><p class="muted" style="margin:0 0 12px;">ترجمة عامة وتقوية إنجليزي.</p><span class="btn ok">اضغط هنا</span></div></a><a class="banner" href="s/arabic/levels.html"><div class="banner-img" data-bimg="arabic">بانر المادة<br>في انتظار الصورة</div><div class="banner-body"><h3>كورس لغة عربية</h3><span class="offer">نص العرض هنا — يكتبه محمد</span><p class="muted" style="margin:0 0 12px;">لغة عربية: قراءة وقواعد وتعبير.</p><span class="btn ok">اضغط هنا</span></div></a><a class="banner" href="s/math/levels.html"><div class="banner-img" data-bimg="math">بانر المادة<br>في انتظار الصورة</div><div class="banner-body"><h3>كورس رياضيات</h3><span class="offer">نص العرض هنا — يكتبه محمد</span><p class="muted" style="margin:0 0 12px;">رياضيات للمراحل الدراسية المختلفة.</p><span class="btn ok">اضغط هنا</span></div></a><a class="banner" href="s/physics/levels.html"><div class="banner-img" data-bimg="physics">بانر المادة<br>في انتظار الصورة</div><div class="banner-body"><h3>كورس فيزياء</h3><span class="offer">نص العرض هنا — يكتبه محمد</span><p class="muted" style="margin:0 0 12px;">فيزياء شرح ومسائل.</p><span class="btn ok">اضغط هنا</span></div></a><a class="banner" href="s/chemistry/levels.html"><div class="banner-img" data-bimg="chemistry">بانر المادة<br>في انتظار الصورة</div><div class="banner-body"><h3>كورس كيمياء</h3><span class="offer">نص العرض هنا — يكتبه محمد</span><p class="muted" style="margin:0 0 12px;">كيمياء شرح ومسائل.</p><span class="btn ok">اضغط هنا</span></div></a><a class="banner" href="s/biology/levels.html"><div class="banner-img" data-bimg="biology">بانر المادة<br>في انتظار الصورة</div><div class="banner-body"><h3>كورس أحياء وعلوم</h3><span class="offer">نص العرض هنا — يكتبه محمد</span><p class="muted" style="margin:0 0 12px;">أحياء وعلوم.</p><span class="btn ok">اضغط هنا</span></div></a><a class="banner" href="s/social/levels.html"><div class="banner-img" data-bimg="social">بانر المادة<br>في انتظار الصورة</div><div class="banner-body"><h3>كورس دراسات</h3><span class="offer">نص العرض هنا — يكتبه محمد</span><p class="muted" style="margin:0 0 12px;">دراسات اجتماعية وتاريخ وجغرافيا.</p><span class="btn ok">اضغط هنا</span></div></a><a class="banner" href="s/computer/levels.html"><div class="banner-img" data-bimg="computer">بانر المادة<br>في انتظار الصورة</div><div class="banner-body"><h3>كورس حاسب وبرمجة</h3><span class="offer">نص العرض هنا — يكتبه محمد</span><p class="muted" style="margin:0 0 12px;">حاسب وبرمجة من الأساسيات.</p><span class="btn ok">اضغط هنا</span></div></a>
     </section>
 
     <section id="prices">
@@ -277,6 +258,8 @@
       if (!t.photo) return;
       var ph = document.querySelector('[data-ph="' + t.subject + '"]');
       if (ph) ph.innerHTML = '<img src="' + esc(t.photo) + '" alt="' + esc(t.name || "") + '">';
+      var bn = document.querySelector('[data-bimg="' + t.subject + '"]');
+      if (bn) bn.innerHTML = '<img src="' + esc(t.photo) + '" alt="' + esc(t.name || "") + '">';
     });
   }).catch(function(){});
   api("tracks", {}).then(function (res) {
