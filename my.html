@@ -156,7 +156,7 @@
   </div>
 </footer>
 
-<script src="config.js?v=19"></script>
+<script src="config.js?v=20"></script>
 <script src="track.js?v=1"></script>
 <script src="subjects.js?v=1"></script>
 <script>
@@ -268,7 +268,7 @@
     return post(body);
   }
   function vStart() {
-    vPost("start").then(function (r) {
+    vPost("auto").then(function (r) {
       if (r && r.ok && r.vid) { vSave({ vid: r.vid }); vSchedule(); }
     }).catch(function () {});
   }
@@ -285,20 +285,10 @@
   }
   function vBoot() {
     if (!state.stu) return;
-    var cur = vLoad();
-    if (cur && cur.vid) {
-      vPost("ping").then(function (r) {
-        if (r && r.ok && !r.ended) { vSchedule(); return; }
-        vClear(); vStart();
-      }).catch(function () { vStart(); });
-    } else {
-      vStart();
-    }
+    vStart();
     document.addEventListener("visibilitychange", function () {
       if (document.visibilityState === "visible") {
-        var c2 = vLoad();
-        if (c2 && c2.vid) { vPost("ping").then(function (r) { if (r && r.ended) { vClear(); vStart(); } else { vSchedule(); } }).catch(function () {}); }
-        else vStart();
+        vStart();
       } else if (vTimer) { clearInterval(vTimer); vTimer = null; }
     });
   }
