@@ -290,16 +290,38 @@
     i = (n + slides.length) % slides.length;
     slides[i].classList.add('on'); if (dots[i]) dots[i].classList.add('on');
   }
-  function play(){ stop(); timer = setInterval(function(){ if (!paused) show(i + 1); }, 4500); }
+  function play(){ stop(); timer = setInterval(function(){ if (!paused) show(i + 1); }, 7000); }
   function stop(){ if (timer) { clearInterval(timer); timer = null; } }
   dots.forEach(function(d, n){ d.addEventListener('click', function(){ show(n); play(); }); });
   var frame = document.querySelector('.lc-frame');
   if (frame) {
     frame.addEventListener('mouseenter', function(){ paused = true; });
     frame.addEventListener('mouseleave', function(){ paused = false; });
-    frame.addEventListener('touchstart', function(){ paused = true; }, {passive:true});
+    frame.addEventListener('touchstart', function(){
+      paused = true;
+      clearTimeout(resumeT);
+      resumeT = setTimeout(function(){ paused = false; }, 9000);
+    }, {passive:true});
+    var resumeT = null;
   }
   document.addEventListener('visibilitychange', function(){ paused = document.hidden; });
+  /* ثبات ارتفاع الكارت بين الشرائح */
+  function fitHeight(){
+    var track = document.querySelector('.lc-track');
+    if (!track) return;
+    track.style.minHeight = '0px';
+    var max = 0;
+    slides.forEach(function(sl){
+      var was = sl.classList.contains('on');
+      sl.style.display = 'block'; sl.style.visibility = 'hidden';
+      max = Math.max(max, sl.getBoundingClientRect().height);
+      sl.style.display = ''; sl.style.visibility = '';
+    });
+    track.style.minHeight = Math.ceil(max) + 'px';
+  }
+  window.addEventListener('load', fitHeight);
+  window.addEventListener('resize', fitHeight);
+  fitHeight();
   play();
 })();
 </script>
