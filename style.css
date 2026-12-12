@@ -524,6 +524,10 @@ section{margin:0 0 var(--s4);}
 .course-tabs a.on span{color:rgba(255,255,255,.85);}
 
 /* الاسم الإنجليزي تحت الاسم العربي في الهيدر */
-.brand-text .brand-en{display:block;font-family:"Reem Kufi","Cairo",sans-serif;font-size:1.02rem;font-weight:700;
-  letter-spacing:.24em;color:var(--navy);line-height:1.1;margin-top:1px;}
-.brand-text strong{font-size:1.02rem;letter-spacing:0;}
+.brand{align-items:center;}
+.brand-text{flex:1;min-width:0;text-align:center;}
+.brand-text strong{display:block;font-family:"Tajawal","Cairo",sans-serif;font-weight:800;
+  font-size:clamp(1.06rem,4.9vw,1.32rem);letter-spacing:.01em;color:var(--navy);line-height:1.15;}
+.brand-text .brand-en{display:block;font-family:"Reem Kufi","Tajawal",sans-serif;font-weight:600;
+  font-size:.72rem;letter-spacing:.42em;color:var(--navy);line-height:1.2;margin-top:2px;
+  text-align:center;text-transform:none;}
