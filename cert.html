@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>التحقق من شهادة — أكاديمية ميدليكسيس</title>
+<meta name="description" content="تحقق من شهادة أكاديمية ميدليكسيس بالرقم التسلسلي.">
+<link rel="manifest" href="admin.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css?v=8">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9GB6H92V43"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-9GB6H92V43");</script>
+<style>
+  .pg { max-width:980px; margin:0 auto; padding:16px; }
+  .card { background:#fff; border:1px solid #dde8f5; border-radius:16px; padding:16px; }
+  .muted { color:#5c7186; font-size:13px; }
+  label { display:block; font-size:13px; font-weight:700; margin:10px 0 4px; color:#33475b; }
+  input { width:100%; box-sizing:border-box; font-family:inherit; font-size:15px; padding:11px 12px; border:1px solid #dde8f5; border-radius:10px; }
+  .btn { font-family:inherit; font-size:14px; font-weight:700; border-radius:10px; border:1px solid #dde8f5; background:#fff; padding:11px 14px; cursor:pointer; color:#12263a; text-decoration:none; display:inline-block; }
+  .btn.ok { background:#1d6fd8; border-color:#1d6fd8; color:#fff; }
+  .btn.wide { width:100%; }
+  .chips { display:flex; gap:8px; flex-wrap:wrap; margin:0 0 14px; }
+  .chips button { font-family:inherit; font-size:13px; font-weight:700; border:1px solid #dde8f5; background:#fff; border-radius:10px; padding:9px 12px; cursor:pointer; color:#12263a; }
+  .chips button.on { background:#12263a; color:#fff; border-color:#12263a; }
+  .sess { border:1px solid #dde8f5; border-radius:14px; padding:14px; background:#f9fbfe; margin-bottom:10px; }
+  .sess h4 { margin:0 0 6px; font-size:15px; }
+  .badge { display:inline-block; font-size:12px; font-weight:700; border-radius:99px; padding:3px 9px; }
+  .b-open { background:#dcf5e3; color:#116b2c; }
+  .b-soon { background:#e8eefc; color:#1d3f8a; }
+  .b-closed { background:#eef1f4; color:#5c7186; }
+  .form-status { display:none; margin-top:10px; font-size:13px; font-weight:700; color:#116b2c; background:#e8f7ec; border:1px solid #bfe6c9; border-radius:10px; padding:10px; }
+  .form-status.show { display:block; }
+  .form-status.error { color:#a3231b; background:#fdeceb; border-color:#f3c9c5; }
+</style>
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="brand" href="index.html"><span class="logo">M</span><span class="brand-txt"><strong>أكاديمية ميدليكسيس</strong><small>التحقق من شهادة</small></span></a>
+    <nav class="nav">
+      <a href="index.html">الرئيسية</a>
+      <a href="level1.html">المستوى الأول</a>
+      <a href="level2.html">المستوى الثاني</a>
+      <a href="my.html">دروسي</a>
+      <a href="payment.html">الدفع</a>
+      <a href="buy.html">شراء الكورسات</a>
+      <a href="schedule.html">الجدول</a>
+      <a href="cert.html">التحقق من شهادة</a>
+    </nav>
+  </div>
+</header>
+<main class="pg">
+  <h1 style="font-size:22px;margin:6px 0 4px;">التحقق من شهادة</h1>
+  <p class="muted" style="margin:0 0 16px;">اكتب الرقم التسلسلي اللي على الشهادة (مثال: MDX-0001) عشان تتأكد إنها صادرة من الأكاديمية.</p>
+  <div class="card">
+    <form id="cert-form">
+      <label for="c-serial">الرقم التسلسلي</label>
+      <input id="c-serial" name="serial" dir="ltr" placeholder="MDX-0001" autocomplete="off" required>
+      <div style="margin-top:12px;"><button class="btn ok wide" type="submit">اتحقق من الشهادة</button></div>
+    </form>
+    <div class="form-status" id="cert-msg"></div>
+    <div id="cert-out"></div>
+  </div>
+
+  <div class="card" style="margin-top:16px;">
+    <h3 style="margin:0 0 4px;">شكل الشهادة</h3>
+    <p class="muted" style="margin:0 0 12px;">ده نموذج توضيحي للشكل بس — مش شهادة فعلية ولا بيخص حد.</p>
+    <svg viewBox="0 0 800 560" role="img" aria-label="نموذج توضيحي لشكل شهادة الأكاديمية" style="width:100%;height:auto;border:1px solid #dde8f5;border-radius:14px;background:#fff;">
+      <rect x="0" y="0" width="800" height="560" fill="#ffffff"/>
+      <rect x="18" y="18" width="764" height="524" fill="none" stroke="#1d6fd8" stroke-width="3" rx="10"/>
+      <rect x="30" y="30" width="740" height="500" fill="none" stroke="#c9dcf3" stroke-width="1" rx="8"/>
+      <text x="400" y="100" text-anchor="middle" font-family="sans-serif" font-size="30" font-weight="bold" fill="#0f3d6e">أكاديمية ميدليكسيس</text>
+      <text x="400" y="136" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#5c7186">Medlexis Academy — شهادة إتمام</text>
+      <text x="400" y="210" text-anchor="middle" font-family="sans-serif" font-size="18" fill="#33475b">تشهد الأكاديمية بأن</text>
+      <text x="400" y="258" text-anchor="middle" font-family="sans-serif" font-size="26" font-weight="bold" fill="#12263a">[ اسم الطالب ]</text>
+      <text x="400" y="306" text-anchor="middle" font-family="sans-serif" font-size="17" fill="#33475b">أتم دراسة [ اسم المستوى ]</text>
+      <text x="400" y="350" text-anchor="middle" font-family="sans-serif" font-size="15" fill="#5c7186">الرقم التسلسلي: [ MDX-0000 ]</text>
+      <line x1="120" y1="440" x2="320" y2="440" stroke="#c9dcf3" stroke-width="1"/>
+      <text x="220" y="464" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#5c7186">التاريخ</text>
+      <line x1="480" y1="440" x2="680" y2="440" stroke="#c9dcf3" stroke-width="1"/>
+      <text x="580" y="464" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#5c7186">التوقيع</text>
+      <text x="400" y="512" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#8aa0b6">نموذج توضيحي — للتحقق من شهادة حقيقية استخدم الرقم التسلسلي فوق</text>
+    </svg>
+  </div>
+</main>
+<footer class="site-foot"><div class="wrap"><p class="foot-note">© <span data-year>2026</span> أكاديمية ميدليكسيس.</p></div></footer>
+<script src="config.js?v=7"></script>
+<script src="track.js?v=1"></script>
+<script>
+(function () {
+  var API = window.MEDLEXIS_API || "";
+  function esc(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+  function ar(dt) { if (!dt) return "—"; var d = new Date(dt); return d.getDate() + "/" + (d.getMonth() + 1) + "/" + d.getFullYear(); }
+  var f = document.getElementById("cert-form");
+  if (!f) return;
+  f.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var serial = (f.querySelector('[name="serial"]').value || "").trim().toUpperCase();
+    var msg = document.getElementById("cert-msg");
+    var out = document.getElementById("cert-out");
+    out.innerHTML = "";
+    if (!serial) { msg.textContent = "اكتب الرقم التسلسلي."; msg.className = "form-status show error"; return; }
+    msg.textContent = "بندوّر..."; msg.className = "form-status show";
+    fetch(API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "cert", data: { serial: serial } }) })
+      .then(function (r) { return r.json(); })
+      .then(function (res) {
+        if (!res || !res.ok) { msg.textContent = "حصلت مشكلة. جرّب تاني."; msg.className = "form-status show error"; return; }
+        if (!res.found) {
+          msg.textContent = res.pending ? "الرقم موجود لكن الحساب لسه مش مفعّل، فمفيش شهادة." : "مفيش شهادة بالرقم ده.";
+          msg.className = "form-status show error";
+          return;
+        }
+        msg.className = "form-status"; msg.textContent = "";
+        out.innerHTML = '<div class="card" style="margin-top:12px;background:#f2fbf5;border-color:#bfe6c9;">' +
+          '<h3 style="margin:0 0 8px;">شهادة سارية ✔</h3>' +
+          '<p style="margin:0 0 4px;">الاسم: <b>' + esc(res.name) + '</b></p>' +
+          '<p style="margin:0 0 4px;">المستوى: <b>' + esc(res.level_text) + '</b></p>' +
+          '<p style="margin:0 0 4px;">الرقم التسلسلي: <b dir="ltr">' + esc(res.serial) + '</b></p>' +
+          '<p class="muted" style="margin:6px 0 0;">تاريخ التفعيل: ' + ar(res.approved_at) + '</p></div>';
+      })
+      .catch(function () { msg.textContent = "النت مش واصل. جرّب تاني."; msg.className = "form-status show error"; });
+  });
+})();
+</script>
+</body>
+</html>
