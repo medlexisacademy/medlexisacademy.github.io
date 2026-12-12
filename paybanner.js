@@ -8,9 +8,10 @@
   box.className = "pay-banner";
   box.setAttribute("role", "note");
   box.innerHTML =
-    '<div class="pb-in">حرصًا على أموالك، لا يتم دفع أي مبلغ للكورس إلا من ' +
+    '<div class="pb-in"><svg class="pb-ico" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3.2 21.3 19.4a1.2 1.2 0 0 1-1 1.8H3.7a1.2 1.2 0 0 1-1-1.8z" fill="#e11d1d"/><path d="M12 9v4.6" stroke="#fff" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="17" r="1.15" fill="#fff"/></svg>' +
+    '<span class="pb-txt">حرصًا على أموالك، لا يتم دفع أي مبلغ للكورس إلا من ' +
     '<a class="pb-here" href="' + base + 'payment.html">هنا</a>' +
-    '، موقع الأكاديمية، أو من الأرقام الموجودة في موقع الأكاديمية فقط.</div>';
+    '، موقع الأكاديمية، أو من الأرقام الموجودة في موقع الأكاديمية فقط.</span></div>';
   var f = document.querySelector("footer");
   if (f && f.parentNode) f.parentNode.insertBefore(box, f);
   else document.body.appendChild(box);

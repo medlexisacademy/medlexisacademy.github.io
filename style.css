@@ -778,3 +778,8 @@ footer .soc-row{margin-top:16px;}
   footer .foot-courses{margin-top:18px;padding-top:12px;gap:6px 11px;}
   footer .foot-links{gap:7px 12px;font-size:.8rem;}
 }
+
+.pay-banner .pb-in{display:flex;align-items:center;justify-content:center;gap:7px;}
+.pay-banner .pb-ico{width:15px;height:15px;flex:0 0 15px;}
+.pay-banner .pb-txt{text-decoration:underline;text-decoration-color:rgba(198,40,40,.55);text-decoration-thickness:1px;text-underline-offset:3px;}
+.pay-banner .pb-here{color:#c62828;font-weight:900;text-decoration:underline;text-decoration-color:#c62828;text-underline-offset:3px;}
