@@ -75,5 +75,11 @@
     nav.style.marginLeft = (-pl) + "px";
     nav.style.maxWidth = "none";
     nav.style.width = "auto";
+    /* clamp so the row never pokes past the viewport (no side scroll on any width) */
+    var vw = document.documentElement.clientWidth || window.innerWidth;
+    var r = nav.getBoundingClientRect();
+    if (r.left < 0) { nav.style.marginLeft = (parseFloat(nav.style.marginLeft) - r.left) + "px"; }
+    var r2 = nav.getBoundingClientRect();
+    if (r2.right > vw) { nav.style.marginRight = (parseFloat(nav.style.marginRight) + (r2.right - vw)) + "px"; }
   }
 })();
