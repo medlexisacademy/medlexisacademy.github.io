@@ -29,9 +29,8 @@
 <main class="pg">
   <div class="subhead">
     <h1>أحياء وعلوم</h1>
-    <p class="muted" style="margin:0;">تأسيس · الحجز والدفع</p>
+    <p class="muted" style="margin:0;">الحجز والدفع</p>
   </div>
-  <div class="tracks"><a href="booking.html?track=foundation">تأسيس</a><a href="booking.html?track=curriculum">دراسة مناهج</a></div>
   <div class="tabs"><a href="teacher.html">المدرس</a><a href="levels.html">المستويات والأسعار</a><a href="schedule.html">الجدول</a><a href="booking.html" class="on">الحجز والدفع</a><a href="my.html">دروسي</a></div>
   
 
@@ -124,9 +123,6 @@
 
   var API = window.MEDLEXIS_API || "";
   var TRACK = (new URLSearchParams(location.search)).get("track") || "foundation";
-  document.querySelectorAll(".tracks a").forEach(function (a) {
-    if ((a.getAttribute("href") || "").indexOf("track=" + TRACK) > -1) a.classList.add("on");
-  });
   function api(action, data) {
     return fetch(API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" },
       body: JSON.stringify({ action: action, data: data || {} }) }).then(function (r) { return r.json(); });

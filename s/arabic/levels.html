@@ -29,9 +29,8 @@
 <main class="pg">
   <div class="subhead">
     <h1>لغة عربية</h1>
-    <p class="muted" style="margin:0;">تأسيس · المستويات والأسعار</p>
+    <p class="muted" style="margin:0;">المستويات والأسعار</p>
   </div>
-  <div class="tracks"><a href="levels.html?track=foundation">تأسيس</a><a href="levels.html?track=curriculum">دراسة مناهج</a></div>
   <div class="tabs"><a href="teacher.html">المدرس</a><a href="levels.html" class="on">المستويات والأسعار</a><a href="schedule.html">الجدول</a><a href="booking.html">الحجز والدفع</a><a href="my.html">دروسي</a></div>
   <div style="display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px;"><a class="btn ok" href="booking.html">احجز وادفع</a><a class="btn" href="levels.html">المستويات والأسعار</a></div>
 
@@ -39,7 +38,6 @@
     <h2>المستويات والأسعار</h2>
     <div id="lvl"><p class="muted">بنجيب المستويات...</p></div>
   </div>
-  <div class="note">جدول المستويات والأسعار فاضي عن قصد لحد ما الأسعار توصلنا. مش بنكتب سعر ولا عدد حصص من عندنا.</div>
   <a class="btn ok wide" href="booking.html">كمل للحجز والدفع</a>
 
 </main>
@@ -59,9 +57,6 @@
 
   var API = window.MEDLEXIS_API || "";
   var TRACK = (new URLSearchParams(location.search)).get("track") || "foundation";
-  document.querySelectorAll(".tracks a").forEach(function (a) {
-    if ((a.getAttribute("href") || "").indexOf("track=" + TRACK) > -1) a.classList.add("on");
-  });
   function api(action, data) {
     return fetch(API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" },
       body: JSON.stringify({ action: action, data: data || {} }) }).then(function (r) { return r.json(); });
@@ -76,10 +71,7 @@
     var ls = (res && res.levels) || [];
     var box = document.getElementById("lvl");
     if (!ls.length) {
-      box.innerHTML = '<p class="muted" style="margin:0 0 10px;">المستويات والأسعار لسه بتتحدد — هتتنشر هنا أول ما توصل.</p>' +
-        '<table class="data"><tr><th>المستوى</th><th>عدد الساعات</th><th>السعر</th><th>ملاحظات</th></tr>' +
-        '<tr><td>—</td><td>—</td><td>—</td><td>—</td></tr>' +
-        '<tr><td>—</td><td>—</td><td>—</td><td>—</td></tr></table>';
+      box.innerHTML = '<p class="muted" style="margin:0;">الأسعار بتتحدد من الأكاديمية حسب المادة والمستوى — اسأل على واتساب.</p>';
       return;
     }
     var rows = ls.map(function (x) {
