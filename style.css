@@ -706,3 +706,10 @@ footer .soc-row{margin-inline-start:0;margin-inline-end:auto;}
 .pay-warn-txt .pw-l1{font-weight:900;color:#7a4708;}
 .pay-warn-txt .pw-l2{font-weight:700;color:#8a5518;font-size:.96em;line-height:1.6;}
 .pay-warn-txt .pw-here{color:#c62828;text-decoration:underline;text-decoration-color:#c62828;text-underline-offset:3px;font-weight:900;}
+
+/* زرار التحميل أحمر واضح */
+.pdf-acts .pdf-ico.dl, .pdf-ico.dl{background:#c62828;border-color:#a81f1f;color:#fff;}
+.pdf-acts .pdf-ico.dl:hover{background:#b02020;color:#fff;}
+.pdf-acts .pdf-ico.view{background:#eef4fd;border-color:var(--line);color:#1d5fd0;}
+a.btn.dl-red, .dl-red{background:#c62828 !important;border-color:#a81f1f !important;color:#fff !important;}
+a.btn.dl-red:hover{background:#b02020 !important;}

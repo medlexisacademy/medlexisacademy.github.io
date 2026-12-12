@@ -401,8 +401,8 @@
       if (!list || !list.length) { box.innerHTML = '<p class="muted" style="margin:10px 0 0;">مفيش ملفات مرفوعة لسه.</p>'; return; }
       box.innerHTML = list.map(function (f, i) {
         return '<div class="sess"><div class="row"><h4 style="margin:0;">' + esc(f.name || "ملف") + '</h4>' +
-          '<span class="pdf-acts"><a class="pdf-ico" href="#" data-view="' + i + '" title="مشاهدة">مشاهدة</a>' +
-          '<a class="pdf-ico" href="' + download(f.url) + '" data-dl="' + i + '" title="تحميل">تحميل</a></span></div>' +
+          '<span class="pdf-acts"><a class="pdf-ico view" href="#" data-view="' + i + '" title="مشاهدة">مشاهدة</a>' +
+          '<a class="pdf-ico dl" href="' + download(f.url) + '" data-dl="' + i + '" title="تحميل">تحميل</a></span></div>' +
           '<p class="muted" style="margin:6px 0 0;">' + (f.uploaded_at ? ar(f.uploaded_at) : "") + '</p></div>';
       }).join("");
       box.querySelectorAll("[data-view]").forEach(function (a) {
@@ -412,7 +412,7 @@
           document.getElementById("pdf-view").innerHTML =
             '<div class="pdf-scroll" style="margin-top:12px;"><iframe src="' + embed(f.url) + '" title="ملف المحاضرة" loading="lazy"></iframe></div>' +
             '<div class="live-acts"><a class="btn btn-outline btn-sm" href="' + f.url + '" target="_blank" rel="noopener">افتح في تاب جديد</a>' +
-            '<a class="btn btn-sm" href="' + download(f.url) + '">تحميل</a></div>';
+            '<a class="btn btn-sm dl-red" href="' + download(f.url) + '">تحميل</a></div>';
         });
       });
     }
