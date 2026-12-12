@@ -710,7 +710,7 @@ a.btn.dl-red:hover{background:#b02020 !important;}
 
 /* ===== أيقونات حسابات الأكاديمية في الفوتر — على الشمال ===== */
 .soc-row{display:flex;gap:8px;align-items:center;margin:12px 0 0;flex-wrap:wrap;
-  justify-content:flex-end;direction:ltr;}
+  justify-content:flex-start;direction:ltr;}
 a.soc{width:34px;height:34px;border-radius:10px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);
   color:#fff;display:grid;place-items:center;opacity:.92;text-decoration:none;transition:background .18s ease;}
 a.soc svg{width:18px;height:18px;}
