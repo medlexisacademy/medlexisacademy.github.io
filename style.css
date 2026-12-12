@@ -803,15 +803,49 @@ footer .soc-row{margin-top:16px;}
 .pay-banner .pb-txt{text-decoration:underline;text-decoration-color:rgba(198,40,40,.55);text-decoration-thickness:1px;text-underline-offset:3px;}
 .pay-banner .pb-here{color:#c62828;font-weight:900;text-decoration:underline;text-decoration-color:#c62828;text-underline-offset:3px;}
 
-/* ===== الهيدر: البراند على أقصى الشمال، والشرائح بعرض كامل ===== */
-.site-head .brand{justify-content:flex-end;text-align:left;}
-.site-head .brand-text{flex:0 1 auto;text-align:left;}
-.site-head .brand-text strong,.site-head .brand-text .brand-en{text-align:left;}
+/* ===== الهيدر: البراند على اليمين + «حسابي» صغير في نفس السطر + سطر واحد للكورسات ===== */
+.site-head .wrap{position:relative;}
+.site-head .nav-my-sm{position:absolute;left:18px;top:22px;z-index:2;font-family:"Cairo",sans-serif;font-weight:800;
+  font-size:.7rem;line-height:1;padding:6px 10px;border-radius:9px;color:#3a2a00;text-decoration:none;
+  background:linear-gradient(135deg,#ffd45e,#f2b32a);box-shadow:0 6px 14px -10px rgba(10,27,43,.5);white-space:nowrap;}
+.site-head .nav-my-sm:hover{text-decoration:none;filter:brightness(1.04);}
+/* سطر واحد للكورسات على الموبايل */
 @media(max-width:1099px){
-  .nav.course-row{flex-wrap:wrap;gap:4px;padding:8px 0 6px;}
-  .nav.course-row .nav-course{flex:1 1 calc(25% - 4px);min-width:0;font-size:9px;padding:6px 2px;white-space:normal;}
-  .nav.course-row .nav-course .bi{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.15;}
-  .nav.course-row .lbl-full{display:inline;}
-  .nav.course-row .lbl-short{display:none;}
-  .nav.course-row .nav-my{font-size:9.5px;}
+  .nav.course-row{flex-wrap:nowrap;gap:3px;padding:6px 0 8px;}
+  .nav.course-row .nav-course{flex:1 1 0;min-width:0;font-size:9px;padding:6px 1px;gap:2px;white-space:nowrap;}
+  .nav.course-row .nav-course .bi{white-space:nowrap;overflow:visible;text-overflow:clip;line-height:1.1;font-size:9px;}
+  .nav.course-row .nav-ico{width:14px;height:14px;flex:0 0 14px;}
+  .nav.course-row .lbl-full{display:none;}
+  .nav.course-row .lbl-short{display:inline;}
+}
+@media(max-width:400px){
+  .nav.course-row{gap:2px;}
+  .nav.course-row .nav-course{font-size:8.4px;padding:5px 0;}
+  .nav.course-row .nav-course .bi{font-size:8.4px;}
+  .nav.course-row .nav-ico{width:13px;height:13px;flex:0 0 13px;}
+  .site-head .nav-my-sm{left:12px;top:20px;font-size:.66rem;padding:5px 9px;}
+}
+/* شريط الأيقونات على الشمال: ممر آمن فاضي فمفيش حاجة مغطّية */
+.float-actions{position:fixed;left:4px;top:132px;z-index:80;display:flex;flex-direction:column;align-items:center;gap:4px;}
+.float-actions .fa{display:flex;align-items:center;justify-content:center;border:0;cursor:pointer;text-decoration:none;
+  width:28px;height:28px;border-radius:8px;padding:0;box-shadow:0 6px 14px -10px rgba(10,27,43,.55);}
+.float-actions .fa svg{width:15px;height:15px;display:block;}
+.float-actions .fa-help{background:#0f5257;color:#fff;}
+.float-actions .fa-wa{background:#1faa53;color:#fff;}
+.float-actions .fa-pay{background:linear-gradient(135deg,#3f86e8,#1d5fd0);color:#fff;}
+.float-actions .fa-stack{display:flex;flex-direction:column;align-items:center;gap:4px;}
+.float-actions .fa-fold{width:28px;height:16px;border:1px solid var(--line);border-radius:6px;background:#e9eff8;color:#1d5fd0;
+  display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer;}
+.float-actions .fa-fold svg{width:12px;height:12px;transition:transform .18s ease;}
+.float-actions.collapsed .fa-stack{display:none;}
+.float-actions.collapsed .fa-fold svg{transform:rotate(180deg);}
+.float-actions.student .fa-pay{display:none;}
+.float-actions .fa-mini .lbl{display:none;}
+@media(max-width:1100px){body{padding-left:36px;}}
+@media(max-width:760px){
+  body{padding-left:34px;}
+  .float-actions{left:3px;gap:4px;}
+  .float-actions .fa{width:27px;height:27px;border-radius:8px;}
+  .float-actions .fa svg{width:14px;height:14px;}
+  .float-actions .fa-fold{width:27px;height:15px;}
 }
