@@ -1118,3 +1118,6 @@ footer .wrap .foot-iconwrap{align-self:flex-end!important;margin-right:0!importa
   .lec-page .cv-side{position:sticky;top:14px;}
   .lec-page .cv-main{gap:14px;}
 }
+
+/* lecturer avatar placeholder (no photo yet) */
+.lec-page .cv-avatar.ph{border:3px dashed #b9c9dc;background:#fff;font-size:.7rem;font-weight:700;color:#5b7396;text-align:center;line-height:1.35;padding:6px}

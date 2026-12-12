@@ -7,7 +7,7 @@
 <meta name="description" content="نبذة عن المحاضرة آية عبد الله النجار: المؤهل الدراسي، الخبرة، مجالات الترجمة، أدوات الترجمة، المهارات والشهادات.">
 <link rel="manifest" href="../admin.webmanifest">
 <link rel="icon" href="../icon-192.png">
-<link rel="stylesheet" href="../style.css?v=122">
+<link rel="stylesheet" href="../style.css?v=123">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-9GB6H92V43"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-9GB6H92V43");</script>
 </head>
@@ -77,7 +77,7 @@ window.LECTURER = {
   }
   var o=[];
   o.push('<aside class="cv-side">');
-  o.push('<div class="cv-avatar">'+(L.photo?'<img src="'+esc(L.photo)+'" alt="'+esc(L.name)+'" onerror="this.parentNode.textContent=\'يُعلن قريبًا\'">':'<span>يُعلن قريبًا</span>')+'</div>');
+  o.push('<div class="cv-avatar">'+(L.photo?'<img src="'+esc(L.photo)+'" alt="'+esc(L.name)+'" onerror="this.parentNode.className+=' ph';this.parentNode.textContent='يُعلن قريبًا'">':'<span>يُعلن قريبًا</span>')+'</div>');
   o.push('<h2 class="cv-name">'+esc(L.name)+'</h2>');
   if(L.nameEn) o.push('<div class="cv-name-en">'+esc(L.nameEn)+'</div>');
   if(L.title) o.push('<p class="cv-role">'+esc(L.title)+'</p>');
