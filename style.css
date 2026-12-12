@@ -491,3 +491,21 @@ section{margin:0 0 var(--s4);}
   .nav a.nav-course{flex:1 1 calc(50% - 8px);min-height:48px;font-size:.92rem;padding:12px 10px;}
   .nav a.nav-quiet{padding:6px 4px;font-size:.9rem;}
 }
+
+/* bilingual labels: Arabic on top, English underneath */
+.bi{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.22;gap:3px;}
+.bi .bi-en{font-size:.72em;font-weight:600;opacity:.78;direction:ltr;unicode-bidi:isolate;letter-spacing:.2px;}
+.nav a.nav-course .bi .bi-en{color:#e8f1ff;font-size:.68em;}
+.nav a.nav-quiet .bi .bi-en{color:#5c7591;font-size:.68em;}
+.h-en{display:block;font-size:.6em;font-weight:600;color:var(--muted);direction:ltr;unicode-bidi:isolate;letter-spacing:.2px;margin-top:4px;}
+.primary-course .h-en{color:#a8c6ea;}
+.lec-h .h-en{color:#6b86a4;}
+
+/* حسابي and الدفع sit apart from the course row */
+.nav{display:flex;flex-wrap:wrap;gap:8px;align-items:center;}
+.nav .nav-courses{display:flex;flex-wrap:wrap;gap:8px;flex:1 1 auto;min-width:0;}
+.nav .nav-side{display:flex;gap:8px;flex:0 0 auto;margin-inline-start:auto;align-items:center;}
+@media(max-width:719px){
+  .nav .nav-side{order:-1;width:100%;justify-content:flex-start;margin:0 0 8px;}
+  .nav .nav-courses{width:100%;}
+}

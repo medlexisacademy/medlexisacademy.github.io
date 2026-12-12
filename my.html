@@ -7,7 +7,7 @@
 <meta name="description" content="حسابي: محاضراتك وحضورك، وجدول المعلمين في أكاديمية ميدليكسيس.">
 <link rel="manifest" href="admin.webmanifest">
 <link rel="icon" href="icon-192.png">
-<link rel="stylesheet" href="style.css?v=17">
+<link rel="stylesheet" href="style.css?v=19">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-9GB6H92V43"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-9GB6H92V43");</script>
 <style>
@@ -59,13 +59,18 @@
   <div class="wrap head-in">
     <a class="brand" href="index.html"><span class="logo">M</span><span class="brand-txt"><strong>أكاديمية ميدليكسيس</strong><small>حسابي — Medlexis Academy</small></span></a>
     <nav class="nav">
-      <a href="index.html" class="nav-quiet">الرئيسية</a><a href="s/medical-translation/course.html" class="nav-course">كورس الترجمة الطبية</a>
-      <a href="s/interpreting/details.html" class="nav-course">كورس الترجمة الفورية</a>
-      <a href="s/kids-english/index.html" class="nav-course">تأسيس الإنجليزي</a>
-      <a href="s/conversation/index.html" class="nav-course">كورس المحادثة</a>
-      <a href="s/arabic-foreigners/index.html" class="nav-course">تأهيل الأعاجم</a>
-      <a href="my.html" class="nav-quiet">حسابي</a>
-      <a href="payment.html" class="nav-quiet">الدفع</a>
+      <span class="nav-side">
+        <a href="my.html" class="nav-quiet"><span class="bi"><span>حسابي</span><span class="bi-en">My Account</span></span></a>
+        <a href="payment.html" class="nav-quiet"><span class="bi"><span>الدفع</span><span class="bi-en">Payment</span></span></a>
+      </span>
+      <span class="nav-courses">
+        <a href="index.html" class="nav-quiet"><span class="bi"><span>الرئيسية</span><span class="bi-en">Home</span></span></a>
+        <a href="s/medical-translation/course.html" class="nav-course"><span class="bi"><span>كورس الترجمة الطبية</span><span class="bi-en">Medical Translation</span></span></a>
+        <a href="s/interpreting/details.html" class="nav-course"><span class="bi"><span>كورس الترجمة الفورية</span><span class="bi-en">Simultaneous Interpreting</span></span></a>
+        <a href="s/kids-english/index.html" class="nav-course"><span class="bi"><span>تأسيس الإنجليزي</span><span class="bi-en">English Foundation for Kids</span></span></a>
+        <a href="s/conversation/index.html" class="nav-course"><span class="bi"><span>كورس المحادثة</span><span class="bi-en">Conversation</span></span></a>
+        <a href="s/arabic-foreigners/index.html" class="nav-course"><span class="bi"><span>تأهيل الأعاجم</span><span class="bi-en">Arabic for Non-Native Speakers</span></span></a>
+      </span>
     </nav>
   </div>
 </header>
@@ -78,7 +83,7 @@
     <h2 class="section-title">دوراتي</h2>
     <p class="muted" style="margin:0 0 10px;">اختار المادة اللي عايز تفتحها.</p>
     <div class="subs">
-      <a class="sub" href="s/kids-english/index.html"><b>تعلم إنجليزي للأطفال</b><span class="muted">إنجليزي للأطفال من الأول</span></a>
+      <a class="sub" href="s/kids-english/index.html"><b>تأسيس الإنجليزي</b><span class="muted">إنجليزي للأطفال من الأول</span></a>
       <a class="sub" href="s/arabic/teacher.html?track=curriculum"><b>لغة عربية</b><span class="muted">قراءة وقواعد وتعبير</span></a>
       <a class="sub" href="s/math/teacher.html?track=curriculum"><b>رياضيات</b><span class="muted">رياضيات للمراحل الدراسية المختلفة</span></a>
       <a class="sub" href="s/physics/teacher.html?track=curriculum"><b>فيزياء</b><span class="muted">شرح ومسائل</span></a>
@@ -100,7 +105,7 @@
           <input id="s-serial" name="serial" dir="ltr" placeholder="MDX-0001" autocomplete="off" required>
           <label for="s-code">الكود</label>
           <input id="s-code" name="code" dir="ltr" placeholder="XXXXXX" autocomplete="off" required>
-          <div class="acts"><button class="btn ok wide" type="submit">ادخل حسابي</button></div>
+          <div class="acts"><button class="btn ok wide" type="submit"><span class="bi"><span>ادخل حسابي</span><span class="bi-en">Sign In</span></span></button></div>
         </form>
         <div class="form-status" id="stu-msg"></div>
       </div>

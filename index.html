@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800&family=Amiri:wght@400;700&family=Reem+Kufi:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=17">
+<link rel="stylesheet" href="style.css?v=19">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-9GB6H92V43"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-9GB6H92V43");</script>
 <style>
@@ -59,6 +59,16 @@
     .lec-photo{order:2;flex:0 0 280px;width:280px;height:350px;margin:0;}
     .lec-card{order:1;}
   }
+  .lec-h{font-size:1.15rem;margin:0 0 var(--s2);color:var(--navy);}
+  .lec-photo{position:relative;overflow:hidden;}
+  .lec-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 8%;
+    opacity:0;transition:opacity .7s ease;}
+  .lec-photo img.on{opacity:1;}
+  .lec-photo:not([data-photos]){display:none;}
+  .lec-bio.empty{color:var(--muted);font-weight:700;}
+  .lec-btn.is-off{background:#e7eef8;color:#7b8fa6;border:1.5px dashed #b9cbe2;box-shadow:none;cursor:default;}
+  .lec-btn.is-off:hover{background:#e7eef8;color:#7b8fa6;}
+  .home-courses .lec-sec{margin:0 0 var(--s3);}
 </style>
 <style>
   .home-courses{display:grid;gap:var(--s3);margin:var(--s2) 0 var(--s4);}
@@ -80,13 +90,18 @@
       </div>
     </div>
     <nav class="nav">
-      <a href="index.html" class="nav-quiet">الرئيسية</a><a href="s/medical-translation/course.html" class="nav-course">كورس الترجمة الطبية</a>
-      <a href="s/interpreting/details.html" class="nav-course">كورس الترجمة الفورية</a>
-      <a href="s/kids-english/index.html" class="nav-course">تأسيس الإنجليزي</a>
-      <a href="s/conversation/index.html" class="nav-course">كورس المحادثة</a>
-      <a href="s/arabic-foreigners/index.html" class="nav-course">تأهيل الأعاجم</a>
-      <a href="my.html" class="nav-quiet">حسابي</a>
-      <a href="payment.html" class="nav-quiet">الدفع</a>
+      <span class="nav-side">
+        <a href="my.html" class="nav-quiet"><span class="bi"><span>حسابي</span><span class="bi-en">My Account</span></span></a>
+        <a href="payment.html" class="nav-quiet"><span class="bi"><span>الدفع</span><span class="bi-en">Payment</span></span></a>
+      </span>
+      <span class="nav-courses">
+        <a href="index.html" class="nav-quiet"><span class="bi"><span>الرئيسية</span><span class="bi-en">Home</span></span></a>
+        <a href="s/medical-translation/course.html" class="nav-course"><span class="bi"><span>كورس الترجمة الطبية</span><span class="bi-en">Medical Translation</span></span></a>
+        <a href="s/interpreting/details.html" class="nav-course"><span class="bi"><span>كورس الترجمة الفورية</span><span class="bi-en">Simultaneous Interpreting</span></span></a>
+        <a href="s/kids-english/index.html" class="nav-course"><span class="bi"><span>تأسيس الإنجليزي</span><span class="bi-en">English Foundation for Kids</span></span></a>
+        <a href="s/conversation/index.html" class="nav-course"><span class="bi"><span>كورس المحادثة</span><span class="bi-en">Conversation</span></span></a>
+        <a href="s/arabic-foreigners/index.html" class="nav-course"><span class="bi"><span>تأهيل الأعاجم</span><span class="bi-en">Arabic for Non-Native Speakers</span></span></a>
+      </span>
     </nav>
   </div>
 </header>
@@ -97,52 +112,57 @@
 
       <section class="primary-course">
         <span class="pc-kicker">المادة الأساسية</span>
-        <h2>كورس الترجمة الطبية</h2>
+        <h2>كورس الترجمة الطبية<span class="h-en">Medical Translation</span></h2>
         <p>الترجمة الطبية — لايف على الزوم أو محاضرات مسجلة. المستوى الأول 20 ساعة، والمستوى الثاني — التفصيلي الكامل: 50 ساعة.</p>
-        <div class="pc-actions">
-          <a class="btn ok" href="s/medical-translation/booking.html">احجز وادفع</a>
-          <a class="btn btn-outline" href="s/medical-translation/levels.html">المستويات والأسعار</a>
-          <a class="btn btn-outline" href="s/medical-translation/teacher.html">صفحة المادة</a>
-        </div>
+        <div class="pc-actions"><a class="btn ok" href="s/medical-translation/booking.html"><span class="bi"><span>احجز وادفع</span><span class="bi-en">Book & Pay</span></span></a><a class="btn btn-outline" href="s/medical-translation/levels.html"><span class="bi"><span>المستويات والأسعار</span><span class="bi-en">Levels & Prices</span></span></a><a class="btn btn-outline" href="s/medical-translation/teacher.html"><span class="bi"><span>صفحة المادة</span><span class="bi-en">Course Page</span></span></a></div>
+      </section>
+
+      <section class="lec-sec">
+        <h3 class="lec-h">نبذة عن المحاضر — كورس الترجمة الطبية<span class="h-en">About the Lecturer — Medical Translation</span></h3>
+        <div class="lec-wrap"><div class="lec-slide"><div class="lec-card"><div class="lec-name">آية عبد الله النجار</div><div class="lec-name-en">Aya Abdallah Elnaggar</div><p class="lec-bio">أكثر من 3 سنوات خبرة في الترجمة الطبية إنجليزي–عربي. ترجمة تقارير المرضى والروشتات ونماذج الموافقات المستنيرة ووثائق التجارب السريرية والأوراق البحثية الطبية، مع مراجعة وتدقيق الترجمة. ترجمة للمستشفيات والعيادات وشركات الأدوية ودور النشر الطبية، وأدلة الأجهزة الطبية والوثائق التنظيمية.</p><div class="lec-actions"><a class="btn ok lec-btn" href="lecturer/aya-elnaggar.html"><span class="bi"><span>نبذة عن المحاضرة</span><span class="bi-en">About the Lecturer</span></span></a></div></div><div class="lec-photo" data-photos='["img/lecturer-aya-v2.jpg"]'><img class="on" src="img/lecturer-aya-v2.jpg" alt="آية عبد الله النجار"></div></div></div>
       </section>
 
       <section class="primary-course">
         <span class="pc-kicker">كورس</span>
-        <h2>كورس الترجمة الفورية</h2>
+        <h2>كورس الترجمة الفورية<span class="h-en">Simultaneous Interpreting</span></h2>
         <p>الترجمة الفورية — لايف على الزوم.</p>
-        <div class="pc-actions">
-          <a class="btn ok" href="s/interpreting/booking.html">احجز وادفع</a>
-          <a class="btn btn-outline" href="s/interpreting/levels.html">المستويات والأسعار</a>
-          <a class="btn btn-outline" href="s/interpreting/details.html">صفحة الكورس</a>
-        </div>
+        <div class="pc-actions"><a class="btn ok" href="s/interpreting/booking.html"><span class="bi"><span>احجز وادفع</span><span class="bi-en">Book & Pay</span></span></a><a class="btn btn-outline" href="s/interpreting/levels.html"><span class="bi"><span>المستويات والأسعار</span><span class="bi-en">Levels & Prices</span></span></a><a class="btn btn-outline" href="s/interpreting/details.html"><span class="bi"><span>صفحة الكورس</span><span class="bi-en">Course Page</span></span></a></div>
+      </section>
+
+      <section class="lec-sec">
+        <h3 class="lec-h">نبذة عن المحاضر — كورس الترجمة الفورية<span class="h-en">About the Lecturer — Simultaneous Interpreting</span></h3>
+        <div class="lec-wrap"><div class="lec-slide"><div class="lec-card"><div class="lec-name">يُعلن قريبًا</div><p class="lec-bio empty">بيانات المحاضر والسيرة هتتنشر هنا أول ما توصل.</p><div class="lec-actions"><span class="btn lec-btn is-off" aria-disabled="true">نبذة عن المحاضرة</span></div></div></div></div>
       </section>
 
       <section class="primary-course">
         <span class="pc-kicker">كورس</span>
-        <h2>تأسيس الإنجليزي</h2>
+        <h2>تأسيس الإنجليزي<span class="h-en">English Foundation for Kids</span></h2>
         <p>إنجليزي للأطفال من الأول — لايف على الزوم أو محاضرات مسجلة.</p>
-        <div class="pc-actions">
-          <a class="btn ok" href="s/kids-english/booking.html">احجز وادفع</a>
-          <a class="btn btn-outline" href="s/kids-english/index.html">صفحة الكورس</a>
-        </div>
+        <div class="pc-actions"><a class="btn ok" href="s/kids-english/booking.html"><span class="bi"><span>احجز وادفع</span><span class="bi-en">Book & Pay</span></span></a><a class="btn btn-outline" href="s/kids-english/index.html"><span class="bi"><span>صفحة الكورس</span><span class="bi-en">Course Page</span></span></a></div>
+      </section>
+
+      <section class="lec-sec">
+        <h3 class="lec-h">نبذة عن المحاضر — تأسيس الإنجليزي<span class="h-en">About the Lecturer — English Foundation for Kids</span></h3>
+        <div class="lec-wrap"><div class="lec-slide"><div class="lec-card"><div class="lec-name">يُعلن قريبًا</div><p class="lec-bio empty">بيانات المحاضر والسيرة هتتنشر هنا أول ما توصل.</p><div class="lec-actions"><span class="btn lec-btn is-off" aria-disabled="true">نبذة عن المحاضرة</span></div></div></div></div>
       </section>
 
       <section class="primary-course">
         <span class="pc-kicker">كورس</span>
-        <h2>كورس المحادثة</h2>
+        <h2>كورس المحادثة<span class="h-en">Conversation</span></h2>
         <p>كورس المحادثة — محاضرات مسجلة.</p>
-        <div class="pc-actions">
-          <a class="btn ok" href="s/conversation/booking.html">احجز وادفع</a>
-          <a class="btn btn-outline" href="s/conversation/index.html">صفحة الكورس</a>
-        </div>
+        <div class="pc-actions"><a class="btn ok" href="s/conversation/booking.html"><span class="bi"><span>احجز وادفع</span><span class="bi-en">Book & Pay</span></span></a><a class="btn btn-outline" href="s/conversation/index.html"><span class="bi"><span>صفحة الكورس</span><span class="bi-en">Course Page</span></span></a></div>
       </section>
 
-    </div>
+      <section class="lec-sec">
+        <h3 class="lec-h">نبذة عن المحاضر — كورس المحادثة<span class="h-en">About the Lecturer — Conversation</span></h3>
+        <div class="lec-wrap"><div class="lec-slide"><div class="lec-card"><div class="lec-name">يُعلن قريبًا</div><p class="lec-bio empty">بيانات المحاضر والسيرة هتتنشر هنا أول ما توصل.</p><div class="lec-actions"><span class="btn lec-btn is-off" aria-disabled="true">نبذة عن المحاضرة</span></div></div></div></div>
+      </section>
 
-    <section class="lec-sec">
-      <h2>نبذة عن المحاضر</h2>
-      <div id="lec"><div class="lec-wrap"><div class="lec-slide"><div class="lec-card"><p class="lec-bio">أكثر من 3 سنوات خبرة في الترجمة الطبية إنجليزي–عربي. ترجمة تقارير المرضى والروشتات ونماذج الموافقات المستنيرة ووثائق التجارب السريرية والأوراق البحثية الطبية، مع مراجعة وتدقيق الترجمة. ترجمة للمستشفيات والعيادات وشركات الأدوية ودور النشر الطبية، وأدلة الأجهزة الطبية والوثائق التنظيمية.</p><div class="lec-name">آية عبد الله النجار</div><div class="lec-name-en">Aya Abdallah Elnaggar</div><div class="lec-role" style="text-align:right;">محاضرة كورس الترجمة الطبية</div><div class="lec-actions"><a class="btn ok" href="lecturer/aya-elnaggar.html">نبذة عن المحاضرة</a></div></div><div class="lec-photo"><img src="img/lecturer-aya-v2.jpg" alt="المحاضرة"></div></div></div></div>
-    </section>
+      <section class="lec-sec">
+        <h3 class="lec-h">نبذة عن المحاضر — تأهيل الأعاجم<span class="h-en">About the Lecturer — Arabic for Non-Native Speakers</span></h3>
+        <div class="lec-wrap"><div class="lec-slide"><div class="lec-card"><div class="lec-name">يُعلن قريبًا</div><p class="lec-bio empty">بيانات المحاضر والسيرة هتتنشر هنا أول ما توصل.</p><div class="lec-actions"><span class="btn lec-btn is-off" aria-disabled="true">نبذة عن المحاضرة</span></div></div></div></div>
+      </section>
+    </div>
   </div>
 </main>
 
@@ -219,5 +239,26 @@
 </script>
 <script src="app.js?v=5"></script>
 <script src="float.js?v=2"></script>
+<script>
+(function(){
+  document.querySelectorAll(".lec-photo[data-photos]").forEach(function(box){
+    var list=[];
+    try { list=JSON.parse(box.getAttribute("data-photos"))||[]; } catch(e){ list=[]; }
+    if (list.length<2) return;
+    box.innerHTML="";
+    list.forEach(function(src,i){
+      var im=document.createElement("img");
+      im.src=src; if(i===0) im.className="on"; im.alt="";
+      box.appendChild(im);
+    });
+    var i=0, imgs=box.querySelectorAll("img");
+    setInterval(function(){
+      imgs[i].classList.remove("on");
+      i=(i+1)%imgs.length;
+      imgs[i].classList.add("on");
+    },5000);
+  });
+})();
+</script>
 </body>
 </html>

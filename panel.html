@@ -217,7 +217,7 @@
         (st !== "approved" ? '<button class="btn ok" data-set="approved" data-s="' + esc(r.serial) + '"' + (proof ? '' : ' data-need="1"') + '>تم استلام المبلغ</button>' : '') +
         '<button class="btn no" data-note="' + esc(r.serial) + '">رفض / التحويل مش واضح</button>' +
         (st !== "pending" ? '<button class="btn" data-set="pending" data-s="' + esc(r.serial) + '">رجّع للمراجعة</button>' : '') +
-        '<a class="btn" href="' + wa + '" target="_blank" rel="noopener">واتساب</a>' +
+        '<a class="btn" href="' + wa + '" target="_blank" rel="noopener"><span class="bi"><span>واتساب</span><span class="bi-en">WhatsApp</span></span></a>' +
         '</div>' +
         '<div class="notebox" id="nb-' + esc(r.serial) + '">' +
         '<input type="text" placeholder="اكتب سبب الرفض أو اللي ناقص في التحويل" data-note-input="' + esc(r.serial) + '">' +
