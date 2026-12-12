@@ -31,6 +31,33 @@
   .feat-acts .btn-outline{color:#fff;border-color:rgba(255,255,255,.55);background:transparent;}
   @media(min-width:760px){.feat-in{flex-direction:row;align-items:center;justify-content:space-between;}}
 </style>
+<style>
+  .lec-sec{margin:var(--s2) 0 var(--s4);}
+  .lec-sec > h2{font-size:1.5rem;margin:0 0 var(--s2);}
+  .lec-slider{overflow:hidden;}
+  .lec-track{display:flex;transition:transform .5s ease;will-change:transform;}
+  .lec-slide-wrap{flex:0 0 100%;min-width:0;}
+  .lec-slide{display:flex;flex-direction:column;gap:14px;}
+  .lec-photo{order:-1;width:100%;max-width:260px;height:260px;margin:0 auto;border:2px dashed rgba(29,95,208,.3);
+    border-radius:var(--radius);background:#f4f8fd;display:flex;align-items:center;justify-content:center;
+    text-align:center;color:#7b8fa6;font-size:.9rem;font-weight:800;padding:12px;line-height:1.6;}
+  .lec-photo img{width:100%;height:100%;object-fit:cover;border-radius:calc(var(--radius) - 4px);}
+  .lec-card{flex:1;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);
+    padding:var(--s3) var(--s2);box-shadow:var(--shadow-soft);}
+  .lec-bio{font-size:1.15rem;line-height:1.95;font-weight:600;color:var(--ink);margin:0 0 var(--s2);
+    display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;}
+  .lec-bio.empty{color:var(--muted);font-weight:700;font-size:1rem;-webkit-line-clamp:4;}
+  .lec-name{margin:0 0 var(--s2);font-weight:800;color:var(--navy);}
+  .lec-btn{width:auto;display:inline-block;padding:13px 22px;}
+  .lec-dots{display:flex;gap:7px;justify-content:center;padding:var(--s2) 0 0;}
+  .lec-dots button{width:9px;height:9px;border-radius:999px;border:0;background:#c9d8ea;padding:0;cursor:pointer;}
+  .lec-dots button.on{background:var(--accent);width:24px;}
+  @media(min-width:760px){
+    .lec-slide{flex-direction:row;align-items:center;gap:var(--s3);}
+    .lec-photo{order:2;flex:0 0 300px;width:300px;height:300px;margin:0;}
+    .lec-card{order:1;}
+  }
+</style>
 </head>
 <body>
 
@@ -60,25 +87,14 @@
 <main>
   <div class="wrap">
 
-    <section class="top-hero">
-      <div class="th-slider">
-        <section id="teachers-slider">
-          <h2>نبذة عن المحاضر</h2>
-          <div class="sl">
-            <div class="sl-track" id="sl-track"></div>
-            <div class="sl-dots" id="sl-dots"></div>
-          </div>
-          <p class="muted" style="font-size:13px;color:#5c7186;margin:8px 0 0;">مكان صورة كل مدرس بيتحط هنا أول ما توصل. الصور والكلام بيتقروا من سجل المدرسين والمسارات.</p>
-        </section>
-      </div>
-      <div class="th-side">
-        <h1>أكاديمية ميدليكسيس</h1>
-        <div class="th-links">
-          <a class="btn btn-book" href="subjects.html">المواد</a>
-          <a class="btn btn-outline" href="my.html">دروسي</a>
-          <a class="btn btn-outline" href="https://wa.me/201289499878" target="_blank" rel="noopener">اتصل الآن</a>
-          <a class="btn btn-outline" href="social.html">سوشيال ميديا</a>
-        </div>
+    <section class="lec-sec">
+      <h2>نبذة عن المحاضر</h2>
+      <div id="lec"></div>
+      <div class="th-links" style="margin-top:16px;">
+        <a class="btn btn-book" href="subjects.html">المواد</a>
+        <a class="btn btn-outline" href="my.html">دروسي</a>
+        <a class="btn btn-outline" href="https://wa.me/201289499878" target="_blank" rel="noopener">اتصل الآن</a>
+        <a class="btn btn-outline" href="social.html">سوشيال ميديا</a>
       </div>
     </section>
 
@@ -242,63 +258,57 @@
   </div>
 </footer>
 
-<script src="config.js?v=9"></script>
+<script src="config.js?v=10"></script>
 <script src="track.js?v=1"></script>
 <script src="subjects.js?v=1"></script>
 <script>
-(function(){
+(function () {
   var API = window.MEDLEXIS_API || "";
-  var SUBJ = window.MDX_SUBJECTS || [];
-  var track = document.getElementById("sl-track"), dots = document.getElementById("sl-dots");
-  if (!track || !SUBJ.length) return;
+  var box = document.getElementById("lec");
+  if (!box) return;
   function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
   function api(a, d) {
     return fetch(API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" },
       body: JSON.stringify({ action: a, data: d || {} }) }).then(function (r) { return r.json(); });
   }
-  track.innerHTML = SUBJ.map(function (s) {
-    return '<a class="sl-slide" href="s/' + esc(s.slug) + '/levels.html" data-slug="' + esc(s.slug) + '">' +
-      '<div class="sl-ph" data-ph="' + esc(s.slug) + '">مكان صورة المدرس<br>في انتظار وصول الصورة</div>' +
-      '<p class="sl-cap">' + esc(s.name) + '</p>' +
-      '<p class="sl-sub" data-sub="' + esc(s.slug) + '"></p>' +
-      '<span class="sl-open">افتح المادة ›</span></a>';
-  }).join("");
-  dots.innerHTML = SUBJ.map(function (s, i) {
-    return '<button type="button" aria-label="' + esc(s.name) + '" data-i="' + i + '"' + (i === 0 ? ' class="on"' : '') + '></button>';
-  }).join("");
-
-  var i = 0, timer = null;
-  function go(n) {
-    i = (n + SUBJ.length) % SUBJ.length;
-    track.style.transform = "translateX(" + (i * 100) + "%)";
-    document.querySelectorAll(".sl-dots button").forEach(function (b, j) { b.classList.toggle("on", j === i); });
+  function slide(t) {
+    var photo = t && t.photo ? '<img src="' + esc(t.photo) + '" alt="' + esc(t.name || "المحاضر") + '">'
+      : 'مكان صورة المحاضر<br>في انتظار وصول الصورة';
+    var bio = t && t.bio ? esc(t.bio) : 'النبذة لسه ما وصلتش — بتتكتب من الإدارة';
+    var target = t && t.subject ? ("s/" + esc(t.subject) + "/teacher.html") : "subjects.html";
+    return '<div class="lec-slide">' +
+      '<div class="lec-card">' +
+        '<p class="lec-bio' + (t && t.bio ? '' : ' empty') + '">' + bio + '</p>' +
+        (t && t.name ? '<p class="lec-name">' + esc(t.name) + '</p>' : '') +
+        '<a class="btn ok lec-btn" href="' + target + '">اضغط هنا للتعرف على المحاضر</a>' +
+      '</div>' +
+      '<div class="lec-photo">' + photo + '</div>' +
+    '</div>';
   }
-  function start() { stop(); timer = setInterval(function () { go(i + 1); }, 4500); }
-  function stop() { if (timer) clearInterval(timer); timer = null; }
-  dots.addEventListener("click", function (e) {
-    var b = e.target.closest("button"); if (!b) return;
-    go(Number(b.getAttribute("data-i"))); start();
-  });
-  var sl = document.getElementById("teachers-slider");
-  sl.addEventListener("mouseenter", stop); sl.addEventListener("mouseleave", start);
-  start();
-
   api("teachers", {}).then(function (res) {
-    (res && res.teachers || []).forEach(function (t) {
-      if (!t.photo) return;
-      var ph = document.querySelector('[data-ph="' + t.subject + '"]');
-      if (ph) ph.innerHTML = '<img src="' + esc(t.photo) + '" alt="' + esc(t.name || "") + '">';
-      var bn = document.querySelector('[data-bimg="' + t.subject + '"]');
-      if (bn) bn.innerHTML = '<img src="' + esc(t.photo) + '" alt="' + esc(t.name || "") + '">';
+    var ts = (res && res.teachers) || [];
+    if (!ts.length) { box.innerHTML = '<div class="lec-wrap">' + slide(null) + '</div>'; return; }
+    if (ts.length === 1) { box.innerHTML = '<div class="lec-wrap">' + slide(ts[0]) + '</div>'; return; }
+    var track = ts.map(function (t) { return '<div class="lec-slide-wrap">' + slide(t) + '</div>'; }).join("");
+    var dots = ts.map(function (t, i) { return '<button type="button" data-i="' + i + '"' + (i === 0 ? ' class="on"' : '') + ' aria-label="' + esc(t.name || i) + '"></button>'; }).join("");
+    box.innerHTML = '<div class="lec-slider"><div class="lec-track" id="lec-track">' + track + '</div><div class="lec-dots" id="lec-dots">' + dots + '</div></div>';
+    var tr = document.getElementById("lec-track"), i = 0, timer = null;
+    function go(n) {
+      i = (n + ts.length) % ts.length;
+      tr.style.transform = "translateX(" + (i * 100) + "%)";
+      document.querySelectorAll("#lec-dots button").forEach(function (b, j) { b.classList.toggle("on", j === i); });
+    }
+    function start() { stop(); timer = setInterval(function () { go(i + 1); }, 5000); }
+    function stop() { if (timer) clearInterval(timer); timer = null; }
+    document.getElementById("lec-dots").addEventListener("click", function (e) {
+      var b = e.target.closest("button"); if (!b) return;
+      go(Number(b.getAttribute("data-i"))); start();
     });
-  }).catch(function(){});
-  api("tracks", {}).then(function (res) {
-    (res && res.tracks || []).forEach(function (t) {
-      var el = document.querySelector('[data-sub="' + t.subject + '"]');
-      if (!el || el.textContent) return;
-      if (t.track === "foundation") el.textContent = t.desc || "";
-    });
-  }).catch(function(){});
+    box.addEventListener("mouseenter", stop); box.addEventListener("mouseleave", start);
+    start();
+  }).catch(function () {
+    box.innerHTML = '<div class="lec-wrap">' + slide(null) + '</div>';
+  });
 })();
 </script>
 <script src="app.js?v=5"></script>
