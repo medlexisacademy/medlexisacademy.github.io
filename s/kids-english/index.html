@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#0d2f4f">
 <link rel="manifest" href="../../admin.webmanifest">
 <link rel="icon" href="../../icon-192.png">
-<link rel="stylesheet" href="../../style.css?v=39">
+<link rel="stylesheet" href="../../style.css?v=41">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-9GB6H92V43"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-9GB6H92V43");</script>
 </head>
@@ -34,11 +34,24 @@
     </div>
   </div>
 </header>
+<nav class="course-tabs" aria-label="أقسام الكورس">
+  <a href="details.html">تفاصيل الكورس<span>نبذة عن الكورس</span></a>
+  <a href="levels.html">المستويات والأسعار<span>Levels &amp; Prices</span></a>
+  <a href="schedule.html">الجدول<span>Schedule</span></a>
+  <a href="attendance.html">الحضور والمتابعة<span>Attendance</span></a>
+</nav>
 <main class="pg">
   <div class="subhead">
     <h1>تأسيس الإنجليزي<span class="h-en">English Foundation for Kids</span></h1>
     <p class="muted" style="margin:0;">كورس إنجليزي للأطفال من الأول — كورس لوحده.</p>
   </div>
+
+  <div class="course-stats" data-live="1">
+  <div class="st"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3.2 2"/></svg></span><b data-stat="hours">—</b><span class="lb">عدد الساعات</span></div>
+  <div class="st"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9 17.5 20 6.5"/></svg></span><b data-stat="present">—</b><span class="lb">الحضور</span></div>
+  <div class="st"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></span><b data-stat="absent">—</b><span class="lb">الغياب</span></div>
+</div>
+  <p class="stats-note">الأرقام دي بتتسجل تلقائيًا من حسابك. سجّل دخولك من تبويب «الحضور والمتابعة» عشان تظهر.</p>
 
   <div style="display:grid;gap:10px;margin:0 0 18px;">
     <a class="btn ok wide" href="booking.html"><span class="bi"><span>احجز وادفع</span><span class="bi-en">Book & Pay</span></span></a>
@@ -71,5 +84,6 @@
 <script src="../../config.js?v=23"></script>
 <script src="../../track.js?v=1"></script>
 <script src="../../float.js?v=6"></script>
+<script src="../../course-stats.js?v=1"></script>
 </body>
 </html>

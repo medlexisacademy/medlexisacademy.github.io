@@ -621,3 +621,32 @@ footer .brand-en{display:block;font-family:"Inter","Segoe UI",system-ui,sans-ser
   .nav.course-row .lbl-full{display:inline;}
   .nav.course-row .lbl-short{display:none;}
 }
+
+
+/* ===== course page: tabs, stats, hours ===== */
+.course-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:var(--s2) 0 8px;}
+.course-stats .st{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:14px 8px;text-align:center;box-shadow:var(--shadow-soft);}
+.course-stats .st .ic{width:36px;height:36px;border-radius:12px;background:#eaf2fd;color:#1d5fd0;display:grid;place-items:center;margin:0 auto 8px;}
+.course-stats .st .ic svg{width:19px;height:19px;}
+.course-stats .st b{display:block;font-family:"Cairo",sans-serif;font-size:1.05rem;color:var(--navy);line-height:1.3;}
+.course-stats .st span.lb{display:block;font-size:.74rem;font-weight:700;color:var(--muted);margin-top:3px;line-height:1.35;}
+.stats-note{font-size:.82rem;color:var(--muted);font-weight:700;margin:0 0 var(--s3);line-height:1.7;}
+.hours-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 var(--s3);}
+.hours-row .h{display:flex;align-items:center;gap:10px;background:#f2f7fd;border:1px solid var(--line);border-radius:16px;padding:12px 14px;}
+.hours-row .h .ic{width:34px;height:34px;flex:0 0 34px;border-radius:11px;background:#e2eefc;color:#1d5fd0;display:grid;place-items:center;}
+.hours-row .h .ic svg{width:18px;height:18px;}
+.hours-row .h b{display:block;font-family:"Cairo",sans-serif;font-size:1rem;color:var(--navy);line-height:1.3;}
+.hours-row .h span{display:block;font-size:.76rem;font-weight:700;color:var(--muted);margin-top:2px;}
+@media(max-width:719px){
+  .course-tabs{gap:5px;padding:9px 10px;}
+  .course-tabs a{font-size:.72rem;padding:7px 9px;}
+  .course-tabs a span{font-size:.58em;}
+  .course-stats{gap:8px;}
+  .course-stats .st{padding:12px 5px;}
+  .course-stats .st b{font-size:.98rem;}
+  .course-stats .st span.lb{font-size:.68rem;}
+  .hours-row{gap:8px;}
+  .hours-row .h{padding:10px 9px;gap:8px;}
+  .hours-row .h b{font-size:.9rem;}
+  .hours-row .h span{font-size:.7rem;}
+}

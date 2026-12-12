@@ -7,7 +7,7 @@
 <meta name="description" content="كورس الترجمة الطبية في أكاديمية ميدليكسيس: اختار اللايف على الزوم أو المحاضرات المسجلة، مع المستويات والأسعار والمحاضرة.">
 <link rel="manifest" href="../../admin.webmanifest">
 <link rel="icon" href="../../icon-192.png">
-<link rel="stylesheet" href="../../style.css?v=39">
+<link rel="stylesheet" href="../../style.css?v=41">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-9GB6H92V43"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-9GB6H92V43");</script>
 </head>
@@ -34,17 +34,23 @@
   </div>
 </header>
 <nav class="course-tabs" aria-label="أقسام الكورس">
-  <a href="teacher.html">المدرس<span>Lecturer</span></a>
+  <a href="details.html">تفاصيل الكورس<span>نبذة عن الكورس</span></a>
   <a href="levels.html">المستويات والأسعار<span>Levels &amp; Prices</span></a>
   <a href="schedule.html">الجدول<span>Schedule</span></a>
-  <a href="booking.html">الحجز والدفع<span>Booking &amp; Payment</span></a>
-  <a href="my.html">حسابي<span>My Account</span></a>
+  <a href="attendance.html">الحضور والمتابعة<span>Attendance</span></a>
 </nav>
 <main class="pg">
   <div class="subhead">
     <h1>كورس الترجمة الطبية<span class="h-en">Medical Translation</span></h1>
     <p class="muted" style="margin:0;">اختار اللايف ولا المسجّل. الاتنين نفس المنهج، والفرق في طريقة الحضور.</p>
   </div>
+
+  <div class="course-stats" data-live="1">
+  <div class="st"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3.2 2"/></svg></span><b data-stat="hours">—</b><span class="lb">عدد الساعات</span></div>
+  <div class="st"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9 17.5 20 6.5"/></svg></span><b data-stat="present">—</b><span class="lb">الحضور</span></div>
+  <div class="st"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></span><b data-stat="absent">—</b><span class="lb">الغياب</span></div>
+</div>
+  <p class="stats-note">الحضور والغياب والساعات بتتسجل تلقائيًا من حسابك، وبتظهر بالتفصيل في تبويب «الحضور والمتابعة».</p>
 
   <div class="lec-choice">
     <a class="choice-card" href="live.html">
@@ -78,5 +84,6 @@
 <script src="../../config.js?v=23"></script>
 <script src="../../track.js?v=1"></script>
 <script src="../../float.js?v=6"></script>
+<script src="../../course-stats.js?v=1"></script>
 </body>
 </html>
