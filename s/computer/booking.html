@@ -71,6 +71,12 @@
       <a class="btn ok wide" id="b-wa" href="#" target="_blank" rel="noopener">ابعت بياناتك على واتساب</a>
       <a class="btn wide" id="b-wa2" href="#" target="_blank" rel="noopener" style="margin-top:8px;">ابعت الكود لوحده (عشان تنسخه بضغطة)</a>
       <p class="muted" style="margin:8px 0 0;font-size:12px;">الزرار التاني بيبعت رسالة تانية صغيرة فيها الرقم التسلسلي والكود بس بين علامتين ` ` — دوسة طويلة على الرسالة بتنسخهم على طول.</p>
+    </div>
+    <div class="card">
+      <h2>كود التفعيل</h2>
+      <p class="muted" style="margin:0 0 10px;">رقمك التسلسلي: <b id="b-serial2" dir="ltr">—</b></p>
+      <a class="btn wide" id="b-wa3" href="#" target="_blank" rel="noopener">استلام الكود من الإدارة</a>
+      <p class="muted" style="margin:8px 0 0;font-size:12px;">بيفتحلك واتساب الأكاديمية برسالة فيها اسمك ورقمك — إنت بس بتدوس إرسال، والإدارة بترد عليك بالكود.</p>
       <p class="form-note" style="margin-top:10px;">مهم: صورة التحويل بتتبعت في نفس المحادثة — الرسالة لوحدها مش بتفعّل الحساب.</p>
     </div>
     <div class="card">
@@ -167,6 +173,10 @@
       if (wa) wa.href = "https://wa.me/201289499878?text=" + encodeURIComponent(wtxt);
       var wa2 = document.getElementById("b-wa2");
       if (wa2) wa2.href = "https://wa.me/201289499878?text=" + encodeURIComponent("```\n" + r.serial + "\n" + r.code + "\n```");
+      var s2 = document.getElementById("b-serial2");
+      if (s2) s2.textContent = r.serial;
+      var wa3 = document.getElementById("b-wa3");
+      if (wa3) wa3.href = "https://wa.me/201289499878?text=" + encodeURIComponent("السلام عليكم، أنا " + nm + " — رقمي التسلسلي " + r.serial + " — كورس " + SUBJNAME + " — عايز كود التفعيل");
     }).catch(function () { say("النت مش واصل. جرّب تاني.", true); });
   });
   document.getElementById("b-proof").addEventListener("click", function () {
