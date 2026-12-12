@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800&family=Amiri:wght@400;700&family=Reem+Kufi:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=11">
+<link rel="stylesheet" href="style.css?v=12">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-9GB6H92V43"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-9GB6H92V43");</script>
 <style>
@@ -38,23 +38,25 @@
   .lec-track{display:flex;transition:transform .5s ease;will-change:transform;}
   .lec-slide-wrap{flex:0 0 100%;min-width:0;}
   .lec-slide{display:flex;flex-direction:column;gap:14px;}
-  .lec-photo{order:-1;width:100%;max-width:260px;height:260px;margin:0 auto;border:2px dashed rgba(29,95,208,.3);
+  .lec-photo{order:-1;width:100%;max-width:260px;height:325px;margin:0 auto;border:2px dashed rgba(29,95,208,.3);
     border-radius:var(--radius);background:#f4f8fd;display:flex;align-items:center;justify-content:center;
     text-align:center;color:#7b8fa6;font-size:.9rem;font-weight:800;padding:12px;line-height:1.6;}
-  .lec-photo img{width:100%;height:100%;object-fit:cover;border-radius:calc(var(--radius) - 4px);}
+  .lec-photo img{width:100%;height:100%;object-fit:cover;object-position:center top;border-radius:calc(var(--radius) - 4px);}
+  .lec-photo:has(img){border:0;background:transparent;padding:0;}
   .lec-card{flex:1;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);
     padding:var(--s3) var(--s2);box-shadow:var(--shadow-soft);}
   .lec-bio{font-size:1.15rem;line-height:1.95;font-weight:600;color:var(--ink);margin:0 0 var(--s2);
     display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;}
   .lec-bio.empty{color:var(--muted);font-weight:700;font-size:1rem;-webkit-line-clamp:4;}
   .lec-name{margin:0 0 var(--s2);font-weight:800;color:var(--navy);}
+  .lec-qual{margin:0 0 var(--s2);font-size:.9rem;font-weight:700;color:var(--navy);background:#f2f7fd;border:1px solid var(--line);border-radius:12px;padding:10px 12px;line-height:1.7;}
   .lec-btn{width:auto;display:inline-block;padding:13px 22px;}
   .lec-dots{display:flex;gap:7px;justify-content:center;padding:var(--s2) 0 0;}
   .lec-dots button{width:9px;height:9px;border-radius:999px;border:0;background:#c9d8ea;padding:0;cursor:pointer;}
   .lec-dots button.on{background:var(--accent);width:24px;}
   @media(min-width:760px){
     .lec-slide{flex-direction:row;align-items:center;gap:var(--s3);}
-    .lec-photo{order:2;flex:0 0 300px;width:300px;height:300px;margin:0;}
+    .lec-photo{order:2;flex:0 0 280px;width:280px;height:350px;margin:0;}
     .lec-card{order:1;}
   }
 </style>
@@ -89,7 +91,7 @@
 
     <section class="lec-sec">
       <h2>نبذة عن المحاضر</h2>
-      <div id="lec"><div class="lec-wrap"><div class="lec-slide"><div class="lec-card"><p class="lec-bio empty">النبذة لسه ما وصلتش — بتتكتب من الإدارة</p><a class="btn ok lec-btn" href="subjects.html">اضغط هنا للتعرف على المحاضر</a></div><div class="lec-photo">مكان صورة المحاضر<br>في انتظار وصول الصورة</div></div></div></div>
+      <div id="lec"><div class="lec-wrap"><div class="lec-slide"><div class="lec-card"><div class="lec-name">آية عبد الله النجار</div><div class="lec-name-en">Aya Abdallah Elnaggar</div><p class="lec-bio">مترجمة طبية ثنائية اللغة (عربي – إنجليزي) بخبرة تزيد عن 3 سنوات في الترجمة الطبية. تتخصص في ترجمة تقارير المرضى والروشتات ونماذج الموافقات المستنيرة ووثائق التجارب السريرية والأوراق البحثية الطبية. تعمل على أدوات الترجمة بمساعدة الحاسوب SDL Trados وmemoQ، مع المراجعة والتدقيق للحفاظ على الدقة اللغوية والملاءمة الثقافية.</p><div class="lec-qual">بكالوريوس اللغات والترجمة الفورية – قسم اللغة الإنجليزية، جامعة الأزهر 2020</div><a class="btn ok lec-btn" href="s/medical-translation/teacher.html">اضغط هنا للتعرف على المحاضر</a></div><div class="lec-photo"><img src="img/lecturer-aya.jpg" alt="المحاضرة"></div></div></div></div>
     </section>
 
 
@@ -139,7 +141,7 @@
   </div>
 </footer>
 
-<script src="config.js?v=10"></script>
+<script src="config.js?v=11"></script>
 <script src="track.js?v=1"></script>
 <script src="subjects.js?v=1"></script>
 <script>
@@ -168,7 +170,7 @@
   }
   api("teachers", {}).then(function (res) {
     var ts = (res && res.teachers) || [];
-    if (!ts.length) { box.innerHTML = '<div class="lec-wrap">' + slide(null) + '</div>'; return; }
+    if (!ts.length) { return; }  /* keep the static lecturer card */
     if (ts.length === 1) { box.innerHTML = '<div class="lec-wrap">' + slide(ts[0]) + '</div>'; return; }
     var track = ts.map(function (t) { return '<div class="lec-slide-wrap">' + slide(t) + '</div>'; }).join("");
     var dots = ts.map(function (t, i) { return '<button type="button" data-i="' + i + '"' + (i === 0 ? ' class="on"' : '') + ' aria-label="' + esc(t.name || i) + '"></button>'; }).join("");
@@ -187,9 +189,7 @@
     });
     box.addEventListener("mouseenter", stop); box.addEventListener("mouseleave", start);
     start();
-  }).catch(function () {
-    box.innerHTML = '<div class="lec-wrap">' + slide(null) + '</div>';
-  });
+  }).catch(function () { /* keep the static lecturer card */ });
 })();
 </script>
 <script src="app.js?v=5"></script>
