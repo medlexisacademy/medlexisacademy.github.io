@@ -53,6 +53,82 @@
       <p>اختار المستوى ونوع الحضور، اكتب بياناتك، وابعت الحجز. هيرد عليك فريق الأكاديمية على واتساب بتأكيد المكان وطريقة الدفع.</p>
     </section>
 
+    <style>
+      .pack { position:relative; }
+      .pack .tagline { display:inline-block; font-size:12px; font-weight:800; color:#1d6fd8; background:#e8f0fc; border-radius:99px; padding:3px 10px; margin-bottom:8px; }
+      .pack h3 { margin:6px 0 6px; font-size:19px; }
+      .pack .hrs { font-size:13px; color:#41586e; margin:0 0 10px; }
+      .pack ul { margin:0 0 12px; padding-inline-start:18px; font-size:13.5px; line-height:1.9; color:#33475b; }
+      .pack .price { display:flex; align-items:baseline; gap:8px; margin:0 0 12px; flex-wrap:wrap; }
+      .pack .price b { font-size:24px; color:#0f3d6e; }
+      .pack .price s { color:#8aa0b6; font-size:14px; }
+      .pack .price span { font-size:12.5px; color:#5c7186; }
+      .pack.next { background:#fbfcfe; }
+      .paybox { margin-top:10px; }
+      .modes { display:flex; gap:8px; flex-wrap:wrap; margin:6px 0 14px; }
+      .modes button { font-family:inherit; font-size:13px; font-weight:700; border:1px solid var(--line,#dde8f5); background:#fff; border-radius:10px; padding:9px 12px; cursor:pointer; color:#12263a; }
+      .modes button.on { background:#12263a; color:#fff; border-color:#12263a; }
+      .route { border:1px solid #dde8f5; border-radius:14px; padding:12px; margin-bottom:10px; background:#fff; }
+      .route.on { border-color:#1d6fd8; box-shadow:0 0 0 2px #e3eefb inset; }
+      .route h4 { margin:0 0 4px; font-size:15px; }
+      .route .num { font-family:ui-monospace,monospace; font-size:17px; font-weight:800; letter-spacing:1px; }
+      .route .amt { font-size:13px; color:#41586e; margin-top:2px; }
+      .route .after { font-size:12.5px; color:#5c7186; margin-top:6px; line-height:1.7; }
+      .route .acts { margin-top:8px; }
+    </style>
+
+    <section id="packs">
+      <h2>اختار الباقة</h2>
+      <p class="form-note" style="margin-top:-6px;">السعر بيشمل المحاضرات المباشرة على الزوم والدروس المسجلة. الشهادة اختيارية بـ500 جنيه.</p>
+      <div class="grid two">
+        <div class="card pack" id="pack-1">
+          <span class="tagline">ابدأ من هنا</span>
+          <h3>الباقة الكاملة — المستوى الأول</h3>
+          <p class="hrs">20 ساعة تدريب — التأسيس في الترجمة الطبية</p>
+          <ul>
+            <li>20 ساعة محاضرات مباشرة على الزوم</li>
+            <li>تسجيلات كل محاضرة تتفرج عليها وقت ما تحب</li>
+            <li>حضورك وغيابك وساعاتك متسجلة في «دروسي»</li>
+            <li>متابعة على واتساب مع فريق الأكاديمية</li>
+          </ul>
+          <div class="price">
+            <b>1500 جنيه</b><s>2000</s><span>أونلاين · أو <b style="font-size:17px;">1000 جنيه</b> مسجل</span>
+          </div>
+          <button class="btn btn-book" type="button" data-buy="1">شراء المستوى الأول</button>
+        </div>
+
+        <div class="card pack next" id="pack-2">
+          <span class="tagline">الخطوة اللي بعد الأول</span>
+          <h3>المستوى الثاني — التفصيلي الكامل</h3>
+          <p class="hrs">50 ساعة تدريب — التفصيل الكامل</p>
+          <ul>
+            <li>50 ساعة محاضرات مباشرة على الزوم</li>
+            <li>تسجيلات كل محاضرة</li>
+            <li>حضورك وساعاتك متسجلة في «دروسي»</li>
+            <li>بيفضّل تبدأ بالمستوى الأول الأول</li>
+          </ul>
+          <div class="price">
+            <b>3000 جنيه</b><s>4000</s><span>أونلاين · أو <b style="font-size:17px;">2000 جنيه</b> مسجل</span>
+          </div>
+          <button class="btn btn-outline" type="button" data-buy="2">شراء المستوى الثاني</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="pay-step" hidden>
+      <h2>الدفع</h2>
+      <div class="card paybox">
+        <div id="pay-head"></div>
+        <div class="modes" id="modes">
+          <button type="button" data-mode="online">أونلاين (زوم مباشر)</button>
+          <button type="button" data-mode="recorded">دروس مسجلة</button>
+        </div>
+        <div id="routes"></div>
+        <p class="form-note" style="margin:10px 0 0;">بعد التحويل لازم ترفع صورة التحويل في آخر خطوة (أو تبعتها على واتساب). من غير صورة التحويل الطلب بيفضل «بانتظار صورة التحويل» ومش بيتراجع.</p>
+        <button class="btn btn-book" type="button" id="pay-continue" style="margin-top:12px;">كمّل بياناتك وارفع صورة التحويل</button>
+      </div>
+    </section>
+
     <section id="book">
       <h2>بيانات الحجز</h2>
       <div class="grid two">
@@ -222,5 +298,95 @@
 <script src="config.js?v=6"></script>
 <script src="track.js?v=1"></script>
 <script src="app.js?v=7"></script>
+
+<script>
+(function () {
+  var WA = "201289499878";
+  var PRICES = { "1": { online: 1500, recorded: 1000, was: 2000, name: "المستوى الأول" },
+                 "2": { online: 3000, recorded: 2000, was: 4000, name: "المستوى الثاني — التفصيلي الكامل" } };
+  var ROUTES = [
+    { key: "whatsapp", title: "واتساب", num: "01289499878", wa: true },
+    { key: "vodafone", title: "فودافون كاش", num: "01289499878" },
+    { key: "instapay", title: "إنستاباي", num: "01211616982" }
+  ];
+  var state = { level: "", mode: "online", route: "" };
+  var payStep = document.getElementById("pay-step");
+  if (!payStep) return;
+
+  function money(n) { return Number(n).toLocaleString("en-US") + " جنيه"; }
+  function esc(x) { return String(x == null ? "" : x).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+  function waText() {
+    var p = PRICES[state.level];
+    var modeTxt = state.mode === "online" ? "أونلاين (زوم مباشر)" : "دروس مسجلة";
+    return "عايز أشتري " + p.name + " — " + modeTxt + " — " + money(p[state.mode]) +
+      ". جاهز أحوّل وأبعت صورة التحويل. اسمي: ";
+  }
+  function render() {
+    var p = PRICES[state.level];
+    if (!p) return;
+    document.getElementById("pay-head").innerHTML =
+      '<h3 style="margin:0 0 4px;">' + esc(p.name) + '</h3>' +
+      '<p class="form-note" style="margin:0 0 10px;">المبلغ المطلوب: <b>' + money(p[state.mode]) + '</b> ' +
+      (p[state.mode] < p.was ? '(بدل ' + money(p.was) + ')' : '') + '</p>';
+    document.querySelectorAll("#modes button").forEach(function (b) {
+      b.classList.toggle("on", b.getAttribute("data-mode") === state.mode);
+    });
+    var html = ROUTES.map(function (r) {
+      var on = state.route === r.key;
+      var inner = '<h4>' + esc(r.title) + '</h4><div class="num" dir="ltr">' + esc(r.num) + '</div>' +
+        '<div class="amt">حوّل <b>' + money(p[state.mode]) + '</b> على الرقم ده</div>' +
+        '<div class="after">بعد التحويل ارفع صورة التحويل تحت (أو ابعتها واتساب) — من غيرها الطلب مش بيتراجع.</div>' +
+        '<div class="acts">';
+      if (r.wa) {
+        inner += '<a class="btn btn-wa btn-sm" href="https://wa.me/' + WA + '?text=' + encodeURIComponent(waText()) + '" target="_blank" rel="noopener">افتح واتساب الأكاديمية</a>';
+      } else {
+        inner += '<button class="btn btn-sm ' + (on ? "" : "btn-outline") + '" type="button" data-route="' + r.key + '">' + (on ? "اخترت الطريقة دي" : "هحوّل بالطريقة دي") + '</button>' +
+          '<button class="btn btn-sm btn-outline" type="button" data-copy="' + r.num + '" data-label="انسخ الرقم">انسخ الرقم</button>';
+      }
+      inner += '</div>';
+      return '<div class="route' + (on ? " on" : "") + '">' + inner + '</div>';
+    }).join("");
+    document.getElementById("routes").innerHTML = html;
+    document.querySelectorAll("[data-route]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        state.route = b.getAttribute("data-route");
+        render();
+      });
+    });
+  }
+  document.querySelectorAll("[data-buy]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      state.level = b.getAttribute("data-buy");
+      state.mode = "online";
+      state.route = "";
+      payStep.hidden = false;
+      render();
+      payStep.scrollIntoView({ behavior: "smooth", block: "start" });
+      if (window.mdxEvent) window.mdxEvent("event", "click_buy", { level: state.level });
+    });
+  });
+  document.querySelectorAll("#modes button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      state.mode = b.getAttribute("data-mode");
+      render();
+    });
+  });
+  var cont = document.getElementById("pay-continue");
+  if (cont) cont.addEventListener("click", function () {
+    var form = document.getElementById("booking-form");
+    if (!form) return;
+    var lv = form.querySelector('[name="level"]');
+    var md = form.querySelector('[name="mode"]');
+    var py = form.querySelector('[name="payment"]');
+    if (lv) lv.value = state.level;
+    if (md) md.value = state.mode;
+    if (py) py.value = state.route === "instapay" ? "instapay" : state.route === "vodafone" ? "vodafone" : "";
+    form.dispatchEvent(new Event("change", { bubbles: true }));
+    document.getElementById("book").scrollIntoView({ behavior: "smooth", block: "start" });
+    var nm = form.querySelector('[name="name"]');
+    if (nm) setTimeout(function () { try { nm.focus(); } catch (e) {} }, 400);
+  });
+})();
+</script>
 </body>
 </html>
