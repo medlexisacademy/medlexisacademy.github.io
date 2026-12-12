@@ -1011,3 +1011,9 @@ footer .soc-row.foot-icons.row-b{margin-top:10px!important;}
   .nav.course-row>a{font-size:.86rem!important;}
 }
 footer .soc-row.foot-icons{justify-content:flex-start!important;}
+
+/* ===== v112: icon block left, bottom row centred under the top row ===== */
+.foot-iconwrap{display:flex!important;flex-direction:column!important;align-items:center!important;width:max-content!important;max-width:100%!important;margin:2px 0 8px!important;}
+.foot-iconwrap .soc-row.foot-icons{width:auto!important;justify-content:flex-start!important;}
+.foot-iconwrap .soc-row.foot-icons.row-b{margin-top:10px!important;align-self:center!important;}
+footer .foot-links.foot-util{display:none!important;}
