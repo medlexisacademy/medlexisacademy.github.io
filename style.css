@@ -994,3 +994,8 @@ footer .soc-row.foot-icons .soc:hover{transform:translateY(-1px);}
 .foot-gmail .gmail-ico svg{width:100%!important;height:100%!important;display:block;}
 .foot-gmail .gmail-addr{color:#eaf2fd!important;font-size:.82rem!important;font-weight:700!important;text-decoration:none!important;direction:ltr!important;letter-spacing:.2px;}
 .foot-gmail .gmail-addr:hover{text-decoration:underline!important;}
+
+/* ===== v110: two centred icon rows ===== */
+footer .soc-row.foot-icons{justify-content:center!important;flex-wrap:nowrap!important;gap:10px!important;width:100%!important;margin:0!important;}
+footer .soc-row.foot-icons.row-b{margin-top:10px!important;}
+@media(max-width:400px){footer .soc-row.foot-icons{gap:6px!important;}footer .soc-row.foot-icons.row-b{margin-top:8px!important;}}
