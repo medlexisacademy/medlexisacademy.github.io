@@ -474,3 +474,7 @@ section{margin:0 0 var(--s4);}
   .primary-course .pc-actions{flex-direction:row;flex-wrap:wrap;}
   .primary-course .btn{width:auto;min-width:190px;}
 }
+
+/* outline buttons inside the dark primary-course block must stay readable */
+.primary-course .btn-outline{color:#e8f0fb;border-color:rgba(200,220,245,.7);background:rgba(255,255,255,.07);}
+.primary-course .btn-outline:hover{background:rgba(255,255,255,.16);color:#fff;}
