@@ -263,7 +263,7 @@
   var i = 0, timer = null;
   function go(n) {
     i = (n + SUBJ.length) % SUBJ.length;
-    track.style.transform = "translateX(" + (i * (100 / SUBJ.length)) + "%)";
+    track.style.transform = "translateX(" + (i * 100) + "%)";
     document.querySelectorAll(".sl-dots button").forEach(function (b, j) { b.classList.toggle("on", j === i); });
   }
   function start() { stop(); timer = setInterval(function () { go(i + 1); }, 4500); }
