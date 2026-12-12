@@ -1017,3 +1017,6 @@ footer .soc-row.foot-icons{justify-content:flex-start!important;}
 .foot-iconwrap .soc-row.foot-icons{width:auto!important;justify-content:flex-start!important;}
 .foot-iconwrap .soc-row.foot-icons.row-b{margin-top:10px!important;align-self:center!important;}
 footer .foot-links.foot-util{display:none!important;}
+
+/* ===== v113: icon block flush to the LEFT edge of the footer (RTL cross-end) ===== */
+footer .wrap .foot-iconwrap{align-self:flex-end!important;margin-right:0!important;margin-left:0!important;}
