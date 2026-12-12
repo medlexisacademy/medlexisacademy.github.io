@@ -1067,3 +1067,54 @@ footer .wrap .foot-iconwrap{align-self:flex-end!important;margin-right:0!importa
 .lec-btn .lec-btn-ico{width:18px;height:18px;flex:0 0 18px;display:block;}
 .lec-btn.is-off{opacity:.55;pointer-events:none;filter:grayscale(.2);}
 @media(max-width:760px){.lec-btn,.btn.lec-btn{display:flex!important;width:100%!important;}}
+
+/* ===== v119: صفحة المحاضر — تصميم عمودين مع تايم لاين ===== */
+.lec-page{--navy:#0b2b45;--accent:#1d5fd0;--ink:#243b55;--soft:#f6f9fe;--line:#e3ebf6;}
+.lec-page .cv-shell{display:grid;grid-template-columns:1fr;gap:14px;align-items:start;}
+.lec-page .cv-side{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 16px;box-shadow:0 10px 26px -20px rgba(11,43,69,.45);text-align:center;}
+.lec-page .cv-avatar{width:104px;height:104px;margin:0 auto 10px;border-radius:50%;overflow:hidden;background:var(--soft);border:3px solid #fff;box-shadow:0 8px 18px -12px rgba(11,43,69,.7);display:flex;align-items:center;justify-content:center;font-size:.72rem;color:#5b7396;}
+.lec-page .cv-avatar img{width:100%;height:100%;object-fit:cover;display:block;}
+.lec-page .cv-name{margin:2px 0 2px;font-size:1.12rem;color:var(--navy);}
+.lec-page .cv-name-en{font-size:.76rem;color:#5b7396;font-weight:700;letter-spacing:.3px;direction:ltr;}
+.lec-page .cv-role{margin:8px 0 0;font-size:.8rem;color:var(--accent);font-weight:800;line-height:1.6;}
+.lec-page .cv-chipbox{margin-top:14px;text-align:right;}
+.lec-page .cv-chipbox h3{margin:0 0 6px;font-size:.78rem;color:var(--navy);}
+.lec-page .chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px;}
+.lec-page .chips li{font-size:.72rem;font-weight:700;color:#22405f;background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:4px 9px;line-height:1.4;}
+.lec-page .cv-back{margin-top:16px;width:100%;font-size:.85rem!important;padding:9px 12px!important;}
+.lec-page .cv-main{display:flex;flex-direction:column;gap:12px;min-width:0;}
+.lec-page .cv-sec{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 15px;box-shadow:0 10px 26px -22px rgba(11,43,69,.4);}
+.lec-page .cv-h{display:flex;align-items:center;gap:8px;margin:0 0 10px;padding-bottom:8px;border-bottom:1px solid var(--line);font-size:.95rem;color:var(--navy);}
+.lec-page .cv-h svg{width:17px;height:17px;color:var(--accent);flex:0 0 17px;}
+.lec-page .cv-h em{margin-inline-start:auto;font-style:normal;font-size:.66rem;font-weight:700;color:#8aa0bb;letter-spacing:.3px;direction:ltr;}
+.lec-page .cv-bio{margin:0;font-size:.88rem;line-height:1.9;color:var(--ink);}
+.lec-page .cv-grid{display:grid;grid-template-columns:1fr;gap:8px;}
+.lec-page .cv-tile{background:var(--soft);border:1px solid var(--line);border-radius:11px;padding:9px 11px;display:flex;flex-direction:column;gap:3px;}
+.lec-page .cv-tile span{font-size:.68rem;color:#5b7396;font-weight:700;}
+.lec-page .cv-tile b{font-size:.86rem;color:var(--navy);}
+.lec-page .cv-timeline{list-style:none;margin:8px 0 0;padding:0;position:relative;}
+.lec-page .cv-timeline:before{content:"";position:absolute;inset-inline-start:6px;top:6px;bottom:6px;width:2px;background:linear-gradient(#cfe0f6,#eaf2fc);}
+.lec-page .cv-timeline>li{position:relative;padding-inline-start:24px;margin-bottom:14px;}
+.lec-page .cv-timeline>li:last-child{margin-bottom:0;}
+.lec-page .tl-dot{position:absolute;inset-inline-start:0;top:4px;width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid var(--accent);box-shadow:0 0 0 3px #eaf2fc;}
+.lec-page .tl-top{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;}
+.lec-page .tl-top b{font-size:.9rem;color:var(--navy);}
+.lec-page .tl-top span{font-size:.7rem;color:#5b7396;font-weight:700;}
+.lec-page .tl-org{font-size:.78rem;color:var(--accent);font-weight:800;margin-top:2px;}
+.lec-page .tl-list{margin:7px 0 0;padding-inline-start:16px;}
+.lec-page .tl-list li{font-size:.84rem;line-height:1.8;color:var(--ink);margin-bottom:4px;}
+.lec-page .cv-certs{display:grid;grid-template-columns:1fr;gap:8px;}
+.lec-page .cv-cert{display:flex;align-items:center;gap:9px;background:var(--soft);border:1px solid var(--line);border-radius:11px;padding:9px 11px;font-size:.84rem;font-weight:700;color:#22405f;}
+.lec-page .cv-cert svg{width:16px;height:16px;color:var(--accent);flex:0 0 16px;}
+.lec-page .cv-chiprow{display:grid;grid-template-columns:1fr;gap:10px;}
+.lec-page .cv-chiprow .cv-chipbox{margin-top:0;}
+@media(min-width:760px){
+  .lec-page .cv-grid{grid-template-columns:repeat(2,1fr);}
+  .lec-page .cv-certs{grid-template-columns:repeat(2,1fr);}
+  .lec-page .cv-chiprow{grid-template-columns:repeat(2,1fr);}
+}
+@media(min-width:960px){
+  .lec-page .cv-shell{grid-template-columns:296px 1fr;gap:16px;}
+  .lec-page .cv-side{position:sticky;top:14px;}
+  .lec-page .cv-main{gap:14px;}
+}
