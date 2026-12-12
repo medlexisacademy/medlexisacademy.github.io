@@ -156,7 +156,7 @@
   </div>
 </footer>
 
-<script src="config.js?v=17"></script>
+<script src="config.js?v=18"></script>
 <script src="track.js?v=1"></script>
 <script src="subjects.js?v=1"></script>
 <script>
@@ -255,7 +255,63 @@
       .catch(function () { say("stu-msg", "النت مش واصل. جرّب تاني.", true); });
   });
 
+  /* ===== عداد الدخول ===== */
+  var VIS_KEY = "mdx-visit";
+  var vTimer = null;
+  function vSave(o) { try { sessionStorage.setItem(VIS_KEY, JSON.stringify(o)); } catch (e) {} }
+  function vLoad() { try { return JSON.parse(sessionStorage.getItem(VIS_KEY) || "null"); } catch (e) { return null; } }
+  function vClear() { try { sessionStorage.removeItem(VIS_KEY); } catch (e) {} }
+  function vPost(step, extra) {
+    var st = state.stu || {};
+    var body = { action: "visit", data: { step: step, serial: st.serial, code: st.code, vid: (vLoad() || {}).vid || "", device: device() } };
+    if (extra) for (var k in extra) body.data[k] = extra[k];
+    return post(body);
+  }
+  function vStart() {
+    vPost("start").then(function (r) {
+      if (r && r.ok && r.vid) { vSave({ vid: r.vid }); vSchedule(); }
+    }).catch(function () {});
+  }
+  function vSchedule() {
+    if (vTimer) clearInterval(vTimer);
+    vTimer = setInterval(function () {
+      if (document.visibilityState !== "visible") return;
+      var cur = vLoad();
+      if (!cur || !cur.vid) return;
+      vPost("ping").then(function (r) {
+        if (r && r.ended) { vClear(); if (vTimer) clearInterval(vTimer); vTimer = null; }
+      }).catch(function () {});
+    }, 60000);
+  }
+  function vBoot() {
+    if (!state.stu) return;
+    var cur = vLoad();
+    if (cur && cur.vid) {
+      vPost("ping").then(function (r) {
+        if (r && r.ok && !r.ended) { vSchedule(); return; }
+        vClear(); vStart();
+      }).catch(function () { vStart(); });
+    } else {
+      vStart();
+    }
+    document.addEventListener("visibilitychange", function () {
+      if (document.visibilityState === "visible") {
+        var c2 = vLoad();
+        if (c2 && c2.vid) { vPost("ping").then(function (r) { if (r && r.ended) { vClear(); vStart(); } else { vSchedule(); } }).catch(function () {}); }
+        else vStart();
+      } else if (vTimer) { clearInterval(vTimer); vTimer = null; }
+    });
+    window.addEventListener("pagehide", function () {
+      var c3 = vLoad();
+      if (c3 && c3.vid && navigator.sendBeacon) {
+        try { navigator.sendBeacon(API, new Blob([JSON.stringify({ action: "visit", data: { step: "end", vid: c3.vid } })], { type: "text/plain;charset=utf-8" })); } catch (e) {}
+      }
+      vClear();
+    });
+  }
+
   function renderStudent(res) {
+    vBoot();
     $("entry").hidden = true;
     $("stu").hidden = false;
     $("stu-name").textContent = "أهلاً " + (res.name || "");

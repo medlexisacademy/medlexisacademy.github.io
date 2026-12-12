@@ -45,6 +45,7 @@
   .notebox input { flex:1 1 190px; min-width:0; font-family:inherit; font-size:13px; padding:9px 10px; border:1px solid var(--line); border-radius:10px; }
   .b-rejected { background:#fde2e1; color:#992018; }
   .acts { display:flex; gap:6px; margin-top:8px; flex-wrap:wrap; }
+  .visits { font-size:12px; color:#1d6fd8; background:#eef4fd; border:1px solid #d7e6fb; border-radius:8px; padding:3px 8px; display:inline-block; margin-top:4px; }
   .pfx-row { display:flex; gap:8px; align-items:center; margin-bottom:6px; }
   .pfx-row label { flex:1 1 auto; font-size:13px; }
   .pfx-row input { flex:0 0 120px; min-width:0; font-family:ui-monospace,monospace; font-size:13px; padding:8px 10px; border:1px solid var(--line); border-radius:10px; }
@@ -146,7 +147,7 @@
     </div>
   <p class="err" id="err"></p>
 </main>
-<script src="config.js?v=17"></script>
+<script src="config.js?v=18"></script>
 <script>
 (function () {
   var API = window.MEDLEXIS_API || "";
@@ -247,7 +248,8 @@
         '<div class="top"><span class="name">' + esc(r.name) + '</span><span class="ser" dir="ltr">' + esc(r.serial) + '</span></div>' +
         '<div class="meta">' + badge(st) + ' · <b>' + esc(courseName(r.subject)) + '</b> · المستوى ' + (String(r.level) === "2" ? "الثاني" : "الأول") + ' · ' + modeLabel(String(r.mode)) +
         '<br>' + esc(r.phone) + (r.email ? ' · ' + esc(r.email) : '') + '<br>الدفع: ' + payLabel(String(r.payment)) +
-        ' · الكود: <span dir="ltr">' + esc(r.code) + '</span></div>' +
+        ' · الكود: <span dir="ltr">' + esc(r.code) + '</span>' +
+        '<br><span class="visits">' + fmtVisit(String(r.serial || '').toUpperCase()) + '</span></div>' +
         proofHtml +
         '<div class="pays">اتحوّل على: فودافون كاش <b dir="ltr">01289499878</b> · إنستاباي <b dir="ltr">01211616982</b>' +
         (r.notes ? '<br>ملاحظات: ' + esc(r.notes) : '') + '</div>' +
@@ -340,6 +342,15 @@
     who.textContent = "—";
   }
 
+  var VISITS = {};
+  function fmtVisit(s) {
+    var v = VISITS[s];
+    if (!v) return 'لسه مفيش دخول';
+    var hh = Math.floor(v.minutes / 60), mm = v.minutes % 60;
+    var when = v.last ? new Date(v.last).toLocaleString('ar-EG', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) : '—';
+    return 'دخول: <b>' + v.count + '</b> مرة · الوقت: <b>' + hh + ' س ' + mm + ' د</b> · آخر دخول: ' + esc(when);
+  }
+
   function load() {
     err.textContent = "";
     call("list").then(function (res) {
@@ -361,6 +372,7 @@
       document.getElementById("s-pay").textContent = s.instapay || 0;
       document.getElementById("sheet").href = res.sheet || "#";
       renderList();
+      call("visits").then(function (v) { VISITS = (v && v.stats) || {}; renderList(); }).catch(function () {});
       if (res.role === "owner") {
         document.getElementById("owner-box").hidden = false;
         document.getElementById("owner-users").hidden = false;
