@@ -935,3 +935,6 @@ footer .soc-row{display:flex;gap:10px;justify-content:flex-start;margin:2px 0 0!
 .foot-extra{margin-top:8px!important;gap:12px!important;}
 .foot-extra .soc{width:30px;height:30px;}
 footer .soc-row .soc{width:30px;height:30px;border-radius:8px;}
+
+/* ===== v96: حسابي scrolls with the page (inside the header), only icons float ===== */
+.float-account{position:absolute!important;left:8px!important;top:8px!important;right:auto!important;z-index:6!important;}
