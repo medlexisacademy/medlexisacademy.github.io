@@ -752,3 +752,13 @@ a.soc:not(.on){cursor:default;opacity:.75;}
 @media(max-width:719px){ .foot-courses{gap:6px 12px;} .foot-courses a{font-size:.74rem;} }
 
 .sup-tiles.sup-two{grid-template-columns:repeat(2,1fr);max-width:520px;}
+
+/* ===== بانر تنبيه الدفع فوق الفوتر في كل الصفحات ===== */
+.pay-banner{background:#fff8ec;border-top:1px solid #f0c98a;border-bottom:1px solid #f0c98a;padding:10px 14px;}
+.pay-banner .pb-in{max-width:1100px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;
+  justify-content:center;text-align:center;line-height:1.55;}
+.pay-banner .pb-h{color:#7a4708;font-size:.85rem;font-weight:900;}
+.pay-banner .pb-l{color:#7a4708;font-size:.82rem;font-weight:800;}
+.pay-banner .pb-s{color:#8a5518;font-size:.8rem;font-weight:700;}
+.pay-banner .pb-here{color:#c62828;font-weight:900;text-decoration:underline;text-decoration-color:#c62828;text-underline-offset:3px;}
+@media(max-width:719px){ .pay-banner{padding:9px 12px;} .pay-banner .pb-h,.pay-banner .pb-l,.pay-banner .pb-s{font-size:.78rem;} }
