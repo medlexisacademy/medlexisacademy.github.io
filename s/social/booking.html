@@ -37,7 +37,7 @@
   <div class="card">
     <h2>الحجز والدفع — دراسات</h2>
     <ol style="margin:0 0 6px;">
-      <li>اكتب بياناتك واختار المستوى ونوع الحضور.</li>
+      <li>اكتب بياناتك واختار المستوى.</li>
       <li>حوّل المبلغ على فودافون كاش أو إنستاباي.</li>
       <li>ارفع صورة التحويل (من غيرها الطلب مش بيتحسب).</li>
       <li>بعد المراجعة بيوصلك التفعيل والكود، وتلاقيه في «دروسي».</li>
@@ -54,8 +54,8 @@
     <input type="email" id="b-email" dir="ltr" placeholder="name@gmail.com">
     <label for="b-level">المستوى</label>
     <select id="b-level"><option value="1">المستوى الأول</option><option value="2">المستوى الثاني</option></select>
-    <label for="b-mode">نوع الحضور</label>
-    <select id="b-mode"><option value="online">أونلاين (زوم مباشر)</option><option value="recorded">دروس مسجلة</option></select>
+    <select id="b-mode" hidden><option value="recorded" selected>دروس مسجلة</option></select>
+    <p class="muted" style="margin:10px 0 0;">نوع الحضور: <b>دروس مسجلة</b></p>
     <label for="b-pay">هتحوّل على</label>
     <select id="b-pay"><option value="vodafone">فودافون كاش</option><option value="instapay">إنستاباي</option></select>
     <p class="muted" style="margin:10px 0 0;">المادة: <b>دراسات</b> — السعر بيتحدد من الأكاديمية حسب المستوى، والأرقام تحت للتحويل.</p>
