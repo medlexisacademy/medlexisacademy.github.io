@@ -511,3 +511,14 @@ section{margin:0 0 var(--s4);}
   .nav .nav-side{order:-1;width:100%;justify-content:flex-start;margin:0 0 8px;}
   .nav .nav-courses{width:100%;}
 }
+
+/* شريط أقسام الكورس */
+.course-tabs{display:flex;flex-wrap:nowrap;gap:6px;overflow-x:auto;padding:10px 12px;background:rgba(244,247,251,.96);
+  border-bottom:1px solid var(--line);scrollbar-width:none;}
+.course-tabs::-webkit-scrollbar{display:none;}
+.course-tabs a{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:8px 12px;border-radius:999px;background:#eef3f9;color:var(--navy);text-decoration:none;
+  font-weight:800;font-size:.82rem;line-height:1.2;white-space:nowrap;}
+.course-tabs a span{font-size:.68em;font-weight:600;color:var(--muted);}
+.course-tabs a.on{background:var(--navy);color:#fff;}
+.course-tabs a.on span{color:rgba(255,255,255,.85);}
