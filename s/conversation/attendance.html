@@ -103,7 +103,10 @@
       }
       st.className = "status";
       st.textContent = "";
-      try { localStorage.setItem("mdx_stu", JSON.stringify({ serial: serial, code: code, name: res.name || "" })); } catch (e) {}
+      try {
+        if (window.MDX_SESSION) window.MDX_SESSION.set({ serial: serial, code: code, name: res.name || "" });
+        else localStorage.setItem("mdx_stu", JSON.stringify({ serial: serial, code: code, name: res.name || "" }));
+      } catch (e) {}
       var h = res.hours || {}, hi = res.history || {};
       fillStats(h, hi);
       var html = "";
@@ -153,6 +156,6 @@
   } catch (e) {}
 })();
 </script>
-<script src="../../session.js?v=1"></script>
+<script src="../../session.js?v=2"></script>
 </body>
 </html>

@@ -95,6 +95,7 @@
         devSave(res.device);
         state.stu = { serial: serial, code: code };
         localStorage.setItem("mdx-stu", JSON.stringify(state.stu));
+        if (window.MDX_SESSION) window.MDX_SESSION.set({ serial: serial, code: code, name: res.name || "" });
         renderStudent(res);
       })
       .catch(function () { say("stu-msg", "النت مش واصل. جرّب تاني.", true); });
@@ -228,6 +229,7 @@
   var stuOut = $("stu-out");
   if (stuOut) stuOut.addEventListener("click", function () {
     localStorage.removeItem("mdx-stu");
+    if (window.MDX_SESSION) window.MDX_SESSION.clear(); else localStorage.removeItem("mdx_stu");
     location.reload();
   });
 
