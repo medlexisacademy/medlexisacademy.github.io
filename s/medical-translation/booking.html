@@ -64,6 +64,12 @@
 
   <div id="b-pay-step" style="display:none;">
     <div class="card">
+      <h2>ابعت بياناتك على واتساب</h2>
+      <p class="muted" style="margin:0 0 10px;">الرسالة جاهزة وفيها كل بياناتك ورقم طلبك. بعد ما تبعت الرسالة، ابعت صورة التحويل في نفس المحادثة.</p>
+      <a class="btn ok wide" id="b-wa" href="#" target="_blank" rel="noopener">ابعت بياناتك على واتساب</a>
+      <p class="form-note" style="margin-top:10px;">مهم: صورة التحويل بتتبعت في نفس المحادثة — الرسالة لوحدها مش بتفعّل الحساب.</p>
+    </div>
+    <div class="card">
       <h2>2) حوّل المبلغ</h2>
       <div class="num"><div><b>01289499878</b><span class="muted">فودافون كاش</span></div>
         <button class="btn" type="button" data-copy="01289499878">نسخ</button></div>
@@ -139,6 +145,20 @@
       document.getElementById("b-code").textContent = r.code;
       document.getElementById("b-pay-step").style.display = "block";
       say("اتسجل. رقم طلبك " + r.serial + " — كمّل التحويل وارفع الصورة.");
+      var lvlTxt = document.getElementById("b-level").value === "2" ? "الثاني" : "الأول";
+      var modeTxt = document.getElementById("b-mode").value === "recorded" ? "دروس مسجلة" : "أونلاين (زوم مباشر)";
+      var payTxt = document.getElementById("b-pay").value === "instapay" ? "إنستاباي" : "فودافون كاش";
+      var wtxt = "طلب جديد — أكاديمية ميدليكسيس\n" +
+        "المادة: " + SUBJNAME + "\n" +
+        "الاسم: " + nm + "\n" +
+        "المستوى: " + lvlTxt + "\n" +
+        "نوع الحضور: " + modeTxt + "\n" +
+        "طريقة الدفع: " + payTxt + "\n" +
+        "الرقم التسلسلي: " + r.serial + "\n" +
+        "الكود: " + r.code +
+        (r.approve_url ? "\n\nللتفعيل اضغط الرابط:\n" + r.approve_url : "");
+      var wa = document.getElementById("b-wa");
+      if (wa) wa.href = "https://wa.me/201289499878?text=" + encodeURIComponent(wtxt);
     }).catch(function () { say("النت مش واصل. جرّب تاني.", true); });
   });
   document.getElementById("b-proof").addEventListener("click", function () {
