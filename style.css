@@ -529,5 +529,5 @@ section{margin:0 0 var(--s4);}
 .brand-text strong{display:block;font-family:"Tajawal","Cairo",sans-serif;font-weight:800;
   font-size:clamp(1.06rem,4.9vw,1.32rem);letter-spacing:.01em;color:var(--navy);line-height:1.15;}
 .brand-text .brand-en{display:block;font-family:"Inter","Segoe UI",system-ui,-apple-system,sans-serif;font-weight:600;
-  font-size:.95rem;letter-spacing:.3em;color:var(--navy);line-height:1.25;margin-top:3px;
+  font-size:clamp(.84rem,3.9vw,1.06rem);letter-spacing:.2em;color:var(--navy);line-height:1.25;margin-top:3px;
   text-align:start;text-transform:none;}
