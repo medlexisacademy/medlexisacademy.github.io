@@ -45,6 +45,7 @@
   .notebox input { flex:1 1 190px; min-width:0; font-family:inherit; font-size:13px; padding:9px 10px; border:1px solid var(--line); border-radius:10px; }
   .b-rejected { background:#fde2e1; color:#992018; }
   .acts { display:flex; gap:6px; margin-top:8px; flex-wrap:wrap; }
+  .devline { font-size:12px; color:#116b2c; background:#eaf7ee; border:1px solid #cfe9d8; border-radius:8px; padding:3px 8px; display:inline-block; margin-top:4px; }
   .visits { font-size:12px; color:#1d6fd8; background:#eef4fd; border:1px solid #d7e6fb; border-radius:8px; padding:3px 8px; display:inline-block; margin-top:4px; }
   .pfx-row { display:flex; gap:8px; align-items:center; margin-bottom:6px; }
   .pfx-row label { flex:1 1 auto; font-size:13px; }
@@ -147,7 +148,7 @@
     </div>
   <p class="err" id="err"></p>
 </main>
-<script src="config.js?v=20"></script>
+<script src="config.js?v=21"></script>
 <script>
 (function () {
   var API = window.MEDLEXIS_API || "";
@@ -249,7 +250,8 @@
         '<div class="meta">' + badge(st) + ' · <b>' + esc(courseName(r.subject)) + '</b> · المستوى ' + (String(r.level) === "2" ? "الثاني" : "الأول") + ' · ' + modeLabel(String(r.mode)) +
         '<br>' + esc(r.phone) + (r.email ? ' · ' + esc(r.email) : '') + '<br>الدفع: ' + payLabel(String(r.payment)) +
         ' · الكود: <span dir="ltr">' + esc(r.code) + '</span>' +
-        '<br><span class="visits">' + fmtVisit(String(r.serial || '').toUpperCase()) + '</span></div>' +
+        '<br><span class="visits">' + fmtVisit(String(r.serial || '').toUpperCase()) + '</span>' +
+        '<br><span class="devline">' + fmtDevice(String(r.serial || '').toUpperCase()) + '</span></div>' +
         proofHtml +
         '<div class="pays">اتحوّل على: فودافون كاش <b dir="ltr">01289499878</b> · إنستاباي <b dir="ltr">01211616982</b>' +
         (r.notes ? '<br>ملاحظات: ' + esc(r.notes) : '') + '</div>' +
@@ -259,6 +261,7 @@
         (st !== "pending" ? '<button class="btn" data-set="pending" data-s="' + esc(r.serial) + '">رجّع للمراجعة</button>' : '') +
         '<a class="btn" href="' + wa + '" target="_blank" rel="noopener">واتساب</a>' +
         (st !== "approved" ? '<button class="btn" data-link="' + esc(r.serial) + '">لينك تفعيل</button>' : '') +
+        '<button class="btn" data-resetdev="' + esc(r.serial) + '">فك ربط الجهاز</button>' +
         '</div>' +
         '<div class="linkbox" id="lb-' + esc(r.serial) + '">' +
         '<div class="hint">اللينك ده بيفعّل الطالب أول ما تفتحه — صالح 72 ساعة وبشتغل مرة واحدة، ولو الطالب لسه ما رفعش صورة التحويل مش هيفعّل حاجة.</div>' +
@@ -278,6 +281,18 @@
         b.disabled = true;
         call("set", { serial: b.getAttribute("data-s"), status: b.getAttribute("data-set") })
           .then(function () { load(); }).catch(function () { b.disabled = false; });
+      });
+    });
+    box.querySelectorAll("[data-resetdev]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var serial = b.getAttribute("data-resetdev");
+        if (!window.confirm("هيفكّ ربط الجهاز عن الطالب " + serial + "، وأول جهاز يدخل بعد كده هو اللي هيتربط. متأكد؟")) return;
+        b.disabled = true; b.textContent = "بيفك...";
+        call("resetdevice", { serial: serial }).then(function (res) {
+          b.disabled = false; b.textContent = "فك ربط الجهاز";
+          if (!res || !res.ok) { alert("مش اتعمل. جرّب تاني."); return; }
+          load();
+        }).catch(function () { b.disabled = false; b.textContent = "فك ربط الجهاز"; });
       });
     });
     box.querySelectorAll("[data-link]").forEach(function (b) {
@@ -343,6 +358,21 @@
   }
 
   var VISITS = {};
+  var DEVICES = {};
+  var REFUSALS = {};
+  function fmtDevice(serial) {
+    var d = DEVICES[serial];
+    var r = REFUSALS[serial];
+    var bits = [];
+    if (d && d.active) {
+      var when = d.last ? new Date(d.last).toLocaleString('ar-EG', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) : '—';
+      bits.push('جهاز مربوط ✔ · آخر دخول: ' + esc(when));
+    } else {
+      bits.push('مفيش جهاز مربوط لسه');
+    }
+    if (r && r.count) bits.push('محاولات من أجهزة تانية: <b>' + r.count + '</b>');
+    return bits.join(' · ');
+  }
   function fmtVisit(s) {
     var v = VISITS[s];
     if (!v) return 'لسه مفيش دخول';
@@ -373,6 +403,7 @@
       document.getElementById("sheet").href = res.sheet || "#";
       renderList();
       call("visits").then(function (v) { VISITS = (v && v.stats) || {}; renderList(); }).catch(function () {});
+      call("devices").then(function (dv) { DEVICES = (dv && dv.devices) || {}; REFUSALS = (dv && dv.refusals) || {}; renderList(); }).catch(function () {});
       if (res.role === "owner") {
         document.getElementById("owner-box").hidden = false;
         document.getElementById("owner-users").hidden = false;

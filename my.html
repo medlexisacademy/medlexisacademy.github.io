@@ -156,7 +156,7 @@
   </div>
 </footer>
 
-<script src="config.js?v=20"></script>
+<script src="config.js?v=21"></script>
 <script src="track.js?v=1"></script>
 <script src="subjects.js?v=1"></script>
 <script>
@@ -188,6 +188,10 @@
     if (!d) { d = "d" + Math.random().toString(36).slice(2, 10); localStorage.setItem(DEV_KEY, d); }
     return d;
   }
+  var DEVTOK_KEY = "mdx-devtok";
+  function devTok() { return localStorage.getItem(DEVTOK_KEY) || ""; }
+  function devSave(t) { if (t) { try { localStorage.setItem(DEVTOK_KEY, t); } catch (e) {} } }
+  function devUa() { return String(navigator.userAgent || "").slice(0, 120); }
   function ar(dt) {
     if (!dt) return "—";
     var d = new Date(dt);
@@ -240,14 +244,16 @@
     var code = (stuForm.querySelector('[name="code"]').value || "").trim().toUpperCase();
     if (!serial || !code) { say("stu-msg", "اكتب الرقم التسلسلي والكود.", true); return; }
     say("stu-msg", "بنجهّز دروسك...");
-    post({ action: "myday", data: { serial: serial, code: code } })
+    post({ action: "myday", data: { serial: serial, code: code, device: devTok(), ua: devUa() } })
       .then(function (res) {
         if (!res || !res.ok) {
           var er = (res && res.error) || "";
+          if (er === "device") { say("stu-msg", "الكود ده مربوط بجهاز تاني — كل طالب بيدخل من جهاز واحد بس. لو غيّرت الموبايل كلّم الأكاديمية على واتساب 01289499878 عشان يفكّوا الربط، وبعدها ادخل من الجهاز الجديد.", true); return; }
           say("stu-msg", er === "notfound" ? "الرقم التسلسلي مش موجود." : er === "code" ? "الكود مش مظبوط مع الرقم." : "حصلت مشكلة، جرّب تاني.", true);
           return;
         }
         hide("stu-msg");
+        devSave(res.device);
         state.stu = { serial: serial, code: code };
         localStorage.setItem("mdx-stu", JSON.stringify(state.stu));
         renderStudent(res);
@@ -360,7 +366,7 @@
                 er === "notapproved" ? "حسابك لسه مش مفعّل." : "حصلت مشكلة، جرّب تاني.", true);
               return;
             }
-            post({ action: "myday", data: { serial: state.stu.serial, code: state.stu.code } })
+            post({ action: "myday", data: { serial: state.stu.serial, code: state.stu.code, device: devTok(), ua: devUa() } })
               .then(function (res2) { if (res2 && res2.ok) renderStudent(res2); });
           })
           .catch(function () { b.disabled = false; b.textContent = "سجّل حضوري"; say("att-msg", "النت مش واصل.", true); });
@@ -370,7 +376,7 @@
   }
 
   function loadLessons(stu) {
-    post({ action: "check", data: { serial: stu.serial, code: stu.code } }).then(function (res) {
+    post({ action: "check", data: { serial: stu.serial, code: stu.code, device: devTok(), ua: devUa() } }).then(function (res) {
       var vids = (res && res.videos) || [];
       if (!vids.length) { $("stu-lessons").innerHTML = ""; return; }
       $("stu-lessons").innerHTML = '<div class="card" style="margin-top:14px;"><h3>دروسك</h3>' +
@@ -551,8 +557,9 @@
   if (savedStu) {
     try {
       var s0 = JSON.parse(savedStu);
-      post({ action: "myday", data: { serial: s0.serial, code: s0.code } }).then(function (res) {
-        if (res && res.ok) { state.stu = s0; renderStudent(res); }
+      post({ action: "myday", data: { serial: s0.serial, code: s0.code, device: devTok(), ua: devUa() } }).then(function (res) {
+        if (res && res.ok) { devSave(res.device); state.stu = s0; renderStudent(res); }
+        else if (res && res.error === "device") { localStorage.removeItem("mdx-stu"); say("stu-msg", "الكود ده مربوط بجهاز تاني — كل طالب بيدخل من جهاز واحد بس. كلّم الأكاديمية على واتساب 01289499878 عشان يفكّوا الربط.", true); }
       }).catch(function () {});
     } catch (e) {}
   } else if (token) {
