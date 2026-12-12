@@ -260,6 +260,11 @@
     } else {
       $("stu-hours").textContent = "";
     }
+    var stMap = { awaiting_proof: "مستني صورة التحويل", pending: "تحت المراجعة", approved: "مفعّل", rejected: "مرفوض" };
+    var stTxt = stMap[String(res.status || "")] || String(res.status || "");
+    if (stTxt) {
+      $("stu-hours").innerHTML += '<br><span class="badge" style="margin-top:8px;display:inline-block;">حالة الدفع: ' + stTxt + '</span>';
+    }
     var jf = res.justFinished;
     $("stu-just").innerHTML = jf ? '<div class="card" style="margin-top:14px;background:#eefaf1;border-color:#bfe6c9;"><h3 style="margin:0;">تم تسجيل المحاضرة — ' + hrsTxt(jf.minutes) + '</h3><p class="muted" style="margin:6px 0 0;">' + esc(jf.title || "") + ' · ' + ar(jf.at) + '</p></div>' : "";
     var box = $("stu-session");
