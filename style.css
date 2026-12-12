@@ -716,3 +716,10 @@ a.soc{width:34px;height:34px;border-radius:10px;background:rgba(255,255,255,.14)
 a.soc svg{width:18px;height:18px;}
 a.soc:hover{background:rgba(255,255,255,.26);text-decoration:none;}
 a.soc:not(.on){cursor:default;opacity:.75;}
+
+/* شارة المايك الصغيرة في كروت الدعم */
+.mic-badge{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:7px;background:#e8f6ee;
+  border:1px solid #bfe6cd;color:#1faa53;margin-inline-end:6px;vertical-align:middle;}
+.mic-badge svg{width:13px;height:13px;}
+.support-title{display:flex;align-items:center;gap:4px;flex-wrap:wrap;}
+.support-card .btn .mic-badge{margin-inline-end:0;background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.3);color:#fff;}
