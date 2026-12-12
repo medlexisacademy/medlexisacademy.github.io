@@ -3,6 +3,7 @@
   var host = document.getElementById("room");
   if (!host) return;
   var level = host.getAttribute("data-level") || "1";
+  var mode = host.getAttribute("data-mode") || "live";
   var data = level === "2" ? window.MEDLEXIS_LEVEL2 : window.MEDLEXIS_LEVEL1;
   var lec = null;
   if (data && data.lectures) {
@@ -21,7 +22,7 @@
   var zoom = lec && lec.zoom ? lec.zoom : "";
   var pdf = lec && lec.pdf ? lec.pdf : "";
   var html = '<div class="live-split">' +
-    '<div class="live-pane"><h2>الحصة المباشرة</h2><div class="live-body">' +
+    '<div class="live-pane"><h2>' + (mode === 'recorded' ? 'المحاضرة المسجلة' : 'الحصة المباشرة') + '</h2><div class="live-body">' +
       '<div class="live-screen">' + (zoom
         ? '<div class="big">الحصة شغالة — اضغط «افتح الحصة» عشان تدخل</div>'
         : '<div class="big">مفيش حصة مباشرة دلوقتي<br>هيظهر هنا ميعاد الحصة ولينك الدخول أول ما تتحدد</div>') + '</div>' +
