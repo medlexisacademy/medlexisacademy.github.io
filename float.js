@@ -33,7 +33,7 @@
     '</div>';
   document.body.appendChild(wrap);
 
-  var VISIBLE_MS = 5000, HIDDEN_MS = 60000, timer = null;
+  var VISIBLE_MS = 12000, HIDDEN_MS = 60000, timer = null;
   function setHidden(v) {
     wrap.classList.toggle("collapsed", v);
     wrap.querySelector(".fa-toggle svg").style.transform = v ? "rotate(180deg)" : "none";
@@ -45,9 +45,11 @@
       cycle();
     }, wrap.classList.contains("collapsed") ? HIDDEN_MS : VISIBLE_MS);
   }
+  var manual = false;
   wrap.querySelector(".fa-toggle").addEventListener("click", function () {
+    manual = true;
+    clearTimeout(timer);
     setHidden(!wrap.classList.contains("collapsed"));
-    cycle();
   });
   function gate() {
     var signed = false;
@@ -62,6 +64,16 @@
   }
   gate();
   window.addEventListener("storage", gate);
-  setHidden(true);
+  setHidden(false);
   cycle();
+  /* chips row: full phone width, no dead space at the edges */
+  var nav = document.querySelector(".nav.course-row");
+  if (nav && nav.parentElement) {
+    var ps = getComputedStyle(nav.parentElement);
+    var pr = parseFloat(ps.paddingRight) || 0, pl = parseFloat(ps.paddingLeft) || 0;
+    nav.style.marginRight = (-pr) + "px";
+    nav.style.marginLeft = (-pl) + "px";
+    nav.style.maxWidth = "none";
+    nav.style.width = "auto";
+  }
 })();
