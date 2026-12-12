@@ -23,6 +23,11 @@
   .sl-dots{display:flex;gap:6px;justify-content:center;padding:0 0 12px}
   .sl-dots button{width:9px;height:9px;border-radius:99px;border:0;background:#c9d8ea;padding:0;cursor:pointer}
   .sl-dots button.on{background:#1d6fd8;width:22px}
+  .subj-card{display:block;text-decoration:none;color:inherit;transition:transform .15s ease,box-shadow .15s ease}
+  .subj-card:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(18,38,58,.10)}
+  .open-lbl{display:inline-block;margin-top:8px;font-size:13px;font-weight:800;color:#1d6fd8}
+  .sl-slide{display:block;text-decoration:none;color:inherit}
+  .sl-open{display:inline-block;margin-top:6px;font-size:13px;font-weight:800;color:#1d6fd8}
 </style>
 </head>
 <body>
@@ -81,20 +86,10 @@
     </section>
 
     <section>
-      <h2>الكورسات</h2>
+      <h2>المواد</h2>
+      <p class="muted" style="font-size:13px;color:#5c7186;margin:0 0 10px;">كل مادة ليها صفحتها: المدرس، المستويات والأسعار، الجدول، الحجز والدفع، ودروسي. دوس على أي كارت.</p>
       <div class="grid two">
-        <div class="card">
-          <h3>المستوى الأول</h3>
-          <p class="lead">الأساسيات: المصطلحات الطبية، جذور الكلمات، وأجهزة الجسم، وترجمة أول تقرير طبي.</p>
-          <p><strong>المستوى الأول: 20 ساعة</strong></p>
-          <a class="btn btn-outline btn-sm" href="level1.html">تفاصيل المستوى الأول</a>
-        </div>
-        <div class="card">
-          <h3>المستوى الثاني — التفصيلي الكامل</h3>
-          <p class="lead">كل حاجة في المستوى الأول بعمق أكبر، ومعاه الترجمة الفورية وورش الترجمة العملية.</p>
-          <p><strong>المستوى الثاني — التفصيلي الكامل: 50 ساعة</strong></p>
-          <a class="btn btn-outline btn-sm" href="level2.html">تفاصيل المستوى الثاني</a>
-        </div>
+        <a class="card subj-card" href="s/medical-translation/levels.html"><h3>الترجمة الطبية</h3><p class="lead">الترجمة الطبية والمصطلحات في المجال الصحي.</p><span class="open-lbl">افتح المادة ›</span></a><a class="card subj-card" href="s/general-english/levels.html"><h3>الترجمة العامة والإنجليزي</h3><p class="lead">ترجمة عامة وتقوية إنجليزي.</p><span class="open-lbl">افتح المادة ›</span></a><a class="card subj-card" href="s/arabic/levels.html"><h3>لغة عربية</h3><p class="lead">لغة عربية: قراءة وقواعد وتعبير.</p><span class="open-lbl">افتح المادة ›</span></a><a class="card subj-card" href="s/math/levels.html"><h3>رياضيات</h3><p class="lead">رياضيات للمراحل الدراسية المختلفة.</p><span class="open-lbl">افتح المادة ›</span></a><a class="card subj-card" href="s/physics/levels.html"><h3>فيزياء</h3><p class="lead">فيزياء شرح ومسائل.</p><span class="open-lbl">افتح المادة ›</span></a><a class="card subj-card" href="s/chemistry/levels.html"><h3>كيمياء</h3><p class="lead">كيمياء شرح ومسائل.</p><span class="open-lbl">افتح المادة ›</span></a><a class="card subj-card" href="s/biology/levels.html"><h3>أحياء وعلوم</h3><p class="lead">أحياء وعلوم.</p><span class="open-lbl">افتح المادة ›</span></a><a class="card subj-card" href="s/social/levels.html"><h3>دراسات</h3><p class="lead">دراسات اجتماعية وتاريخ وجغرافيا.</p><span class="open-lbl">افتح المادة ›</span></a><a class="card subj-card" href="s/computer/levels.html"><h3>حاسب وبرمجة</h3><p class="lead">حاسب وبرمجة من الأساسيات.</p><span class="open-lbl">افتح المادة ›</span></a>
       </div>
     </section>
 
@@ -251,10 +246,11 @@
       body: JSON.stringify({ action: a, data: d || {} }) }).then(function (r) { return r.json(); });
   }
   track.innerHTML = SUBJ.map(function (s) {
-    return '<div class="sl-slide" data-slug="' + esc(s.slug) + '">' +
+    return '<a class="sl-slide" href="s/' + esc(s.slug) + '/levels.html" data-slug="' + esc(s.slug) + '">' +
       '<div class="sl-ph" data-ph="' + esc(s.slug) + '">مكان صورة المدرس<br>في انتظار وصول الصورة</div>' +
       '<p class="sl-cap">' + esc(s.name) + '</p>' +
-      '<p class="sl-sub" data-sub="' + esc(s.slug) + '"></p></div>';
+      '<p class="sl-sub" data-sub="' + esc(s.slug) + '"></p>' +
+      '<span class="sl-open">افتح المادة ›</span></a>';
   }).join("");
   dots.innerHTML = SUBJ.map(function (s, i) {
     return '<button type="button" aria-label="' + esc(s.name) + '" data-i="' + i + '"' + (i === 0 ? ' class="on"' : '') + '></button>';
