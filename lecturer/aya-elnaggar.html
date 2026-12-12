@@ -7,7 +7,7 @@
 <meta name="description" content="نبذة عن المحاضرة آية عبد الله النجار: المؤهل الدراسي، الخبرة، مجالات الترجمة، أدوات الترجمة، المهارات والشهادات.">
 <link rel="manifest" href="../admin.webmanifest">
 <link rel="icon" href="../icon-192.png">
-<link rel="stylesheet" href="../style.css?v=120">
+<link rel="stylesheet" href="../style.css?v=121">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-9GB6H92V43"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-9GB6H92V43");</script>
 </head>
@@ -92,7 +92,7 @@ window.LECTURER = {
   if(L.title) o.push('<p class="cv-role">'+esc(L.title)+'</p>');
   o.push(chips('المهارات',L.skills));
   o.push(chips('اللغات',(L.languages||[]).map(function(l){return l.name+' — '+l.level;})));
-  if(L.courseUrl) o.push('<a class="lec-btn cv-back" href="'+esc(L.courseUrl)+'">رجوع إلى '+esc(L.courseLabel||'الكورس')+'</a>');
+  if(L.courseUrl) o.push('<a class="lec-btn cv-back" href="'+esc(L.courseUrl)+'"><svg class="lec-btn-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="3.4"/><path d="M4.8 20.4c0-3.9 3.2-5.8 7.2-5.8s7.2 1.9 7.2 5.8"/></svg><span><span>نبذة عن المحاضر</span><small>About the Lecturer</small></span></a>');
   o.push('</aside>');
 
   o.push('<div class="cv-main">');
