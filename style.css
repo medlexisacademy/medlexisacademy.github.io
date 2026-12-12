@@ -1053,3 +1053,17 @@ footer .wrap .foot-iconwrap{align-self:flex-end!important;margin-right:0!importa
   .lec-page .lec-back{align-self:flex-end;}
   .lec-page .edu-grid{grid-template-columns:repeat(2,1fr);}
 }
+
+/* ===== v118: زر «نبذة عن المحاضر» كزر CTA واضح ===== */
+.lec-btn,.lc-cta,.btn.lec-btn{position:relative;display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;
+  padding:11px 20px!important;border:0!important;border-radius:12px!important;text-decoration:none!important;cursor:pointer;
+  font-family:"Cairo",sans-serif!important;font-weight:800!important;font-size:.95rem!important;line-height:1.2!important;color:#fff!important;
+  background:linear-gradient(135deg,#2f7ce0,#12457f 85%)!important;
+  box-shadow:0 10px 22px -12px rgba(10,27,43,.85),inset 0 1px 0 rgba(255,255,255,.22)!important;
+  transition:transform .16s ease,box-shadow .16s ease,filter .16s ease;}
+.lec-btn:hover,.lc-cta:hover,.btn.lec-btn:hover{transform:translateY(-2px);filter:brightness(1.06);box-shadow:0 14px 26px -12px rgba(10,27,43,.9),inset 0 1px 0 rgba(255,255,255,.28)!important;}
+.lec-btn:focus-visible,.lc-cta:focus-visible,.btn.lec-btn:focus-visible{outline:3px solid #ffd45e;outline-offset:3px;}
+.lec-btn .lec-btn-en,.lec-btn small{display:block;font-size:.7rem;font-weight:700;opacity:.85;letter-spacing:.3px;}
+.lec-btn .lec-btn-ico{width:18px;height:18px;flex:0 0 18px;display:block;}
+.lec-btn.is-off{opacity:.55;pointer-events:none;filter:grayscale(.2);}
+@media(max-width:760px){.lec-btn,.btn.lec-btn{display:flex!important;width:100%!important;}}
