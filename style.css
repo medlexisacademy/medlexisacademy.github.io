@@ -572,9 +572,10 @@ footer .brand-en{display:block;font-family:"Inter","Segoe UI",system-ui,sans-ser
   .brand-txt span{font-size:.72rem;}
 
   .lc-frame{position:relative;}
-  .lc-track{position:relative;min-height:430px;}
-  .lc-slide{position:absolute;inset:0;opacity:0;transform:translateX(-16px) scale(.985);transition:opacity .7s cubic-bezier(.22,.61,.36,1),transform .7s cubic-bezier(.22,.61,.36,1);pointer-events:none;}
-  .lc-slide.on{opacity:1;transform:none;pointer-events:auto;}
+  .lc-track{position:relative;min-height:0;}
+  .lc-slide{display:none;}
+  .lc-slide.on{display:block;animation:lcIn .45s ease both;}
+  @keyframes lcIn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
   .lc-role{font-weight:800;color:var(--navy);font-size:1.05rem;margin:0 0 10px;}
   .lc-role-en{display:block;font-size:.72em;font-weight:600;color:var(--muted);direction:ltr;letter-spacing:.2px;}
   .lc-body{display:flex;flex-direction:column;gap:14px;background:var(--paper);border:1px solid var(--line);
@@ -588,7 +589,6 @@ footer .brand-en{display:block;font-family:"Inter","Segoe UI",system-ui,sans-ser
   .lc-dots button{width:9px;height:9px;border-radius:999px;border:0;background:#c9d8ea;padding:0;cursor:pointer;}
   .lc-dots button.on{background:var(--accent);width:24px;}
   @media(min-width:760px){
-    .lc-track{min-height:360px;}
     .lc-body{flex-direction:row;align-items:center;gap:var(--s3);}
     .lc-photo{flex:0 0 260px;width:260px;height:320px;}
     .lc-info{flex:1;min-width:0;}
