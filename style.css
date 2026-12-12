@@ -977,3 +977,11 @@ footer .soc-row.foot-icons .soc{flex:0 0 auto!important;width:30px!important;hei
   filter:drop-shadow(0 2px 2px rgba(3,20,40,.38));}
 footer .soc-row.foot-icons .soc svg{width:100%!important;height:100%!important;display:block;border-radius:7px;}
 @media(max-width:400px){footer .soc-row.foot-icons{gap:4px!important;}footer .soc-row.foot-icons .soc{width:27px!important;height:27px!important;}}
+
+/* ===== v106: bigger icons on white plates so they read on the blue footer ===== */
+footer .soc-row.foot-icons{gap:10px!important;}
+footer .soc-row.foot-icons .soc{width:40px!important;height:40px!important;background:#fff!important;border-radius:11px!important;
+  box-shadow:0 3px 8px rgba(0,0,0,.28),inset 0 0 0 1px rgba(255,255,255,.9)!important;padding:5px!important;box-sizing:border-box!important;}
+footer .soc-row.foot-icons .soc svg{width:100%!important;height:100%!important;border-radius:7px;}
+footer .soc-row.foot-icons .soc:hover{transform:translateY(-1px);}
+@media(max-width:400px){footer .soc-row.foot-icons{gap:6px!important;}footer .soc-row.foot-icons .soc{width:34px!important;height:34px!important;border-radius:9px!important;padding:4px!important;}}
