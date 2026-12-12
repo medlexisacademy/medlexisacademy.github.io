@@ -685,11 +685,12 @@ footer .brand-en{display:block;font-family:"Inter","Segoe UI",system-ui,sans-ser
   border-radius:999px;padding:4px 10px;white-space:nowrap;}
 .pdf-ico:hover{background:#e0ecfb;text-decoration:none;}
 
-/* ===== تحذير الدفع ===== */
-.pay-warn{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;background:#fff5e5;border:2px solid #e8a33d;
-  border-radius:16px;padding:12px 14px;margin:0 0 var(--s3);box-shadow:0 4px 14px rgba(232,163,61,.18);}
-.pay-warn-ico{width:24px;height:24px;flex:0 0 24px;border-radius:999px;background:#e8a33d;color:#fff;display:grid;
-  place-items:center;font-weight:900;font-size:.95rem;}
-.pay-warn b{color:#8a4b00;font-size:.98rem;line-height:1.5;}
-.pay-warn-sub{flex:1 1 100%;color:#8a4b00;font-size:.82rem;font-weight:700;line-height:1.6;opacity:.9;}
-@media(max-width:719px){ .pay-warn{padding:11px 12px;} .pay-warn b{font-size:.92rem;} }
+
+/* ===== تنبيه الدفع ===== */
+a.pay-warn{display:inline-flex;align-items:center;gap:8px;background:#fff8ec;border:1px solid #f0c98a;
+  border-radius:12px;padding:8px 12px;margin:0 0 12px;text-decoration:none;
+  color:#7a4708;font-size:.82rem;font-weight:800;line-height:1.6;box-shadow:0 2px 8px rgba(240,201,138,.25);}
+a.pay-warn:hover{background:#fff3df;text-decoration:none;}
+.pay-warn-arrow{font-size:.95rem;color:#c9852a;line-height:1;transform:translateY(-1px);}
+.pay-warn-txt u{text-decoration-color:#c9852a;text-underline-offset:3px;}
+@media(max-width:719px){ a.pay-warn{font-size:.78rem;padding:7px 10px;} }
