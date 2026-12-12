@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800&family=Amiri:wght@400;700&family=Reem+Kufi:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=21">
+<link rel="stylesheet" href="style.css?v=22">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-9GB6H92V43"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-9GB6H92V43");</script>
 <style>
@@ -79,7 +79,7 @@
   /* home: the header scrolls away with the page, and the top items stay small and tidy */
   .site-head{position:static;top:auto;backdrop-filter:none;}
   .site-head .wrap{padding-top:10px;}
-  .nav{padding:0 0 12px;gap:10px;align-items:center;}
+  .nav{display:flex;flex-wrap:wrap;gap:6px;align-items:stretch;}
   .nav a{font-size:.8rem;padding:5px 9px;}
   .nav a.nav-quiet{font-size:.82rem;}
   .nav .bi{gap:1px;}
@@ -118,12 +118,13 @@
     .lc-info{flex:1;min-width:0;}
   }
   .nav{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px;}
-  .nav .nav-course{font-size:.78rem;padding:6px 9px;border-radius:999px;background:#eef3f9;color:var(--navy);text-decoration:none;font-weight:700;line-height:1.25;}
+  .nav .nav-course{flex:1 1 calc(50% - 3px);min-width:0;justify-content:center;text-align:center;}
   .nav .nav-course.nav-end{margin-inline-start:auto;}
   .nav .nav-course .bi-en{font-size:.85em;font-weight:600;color:var(--muted);}
   .nav .nav-course{display:inline-flex;align-items:center;gap:5px;}
   .nav .nav-my .bi-en,.nav .nav-pay .bi-en{color:rgba(255,255,255,.95) !important;text-shadow:none;}
   .nav-ico{width:14px;height:14px;flex:0 0 14px;}
+  .nav .nav-side .nav-course{flex:0 0 auto;}
   .nav .nav-my{background:#e0a800 !important;color:#fff !important;text-shadow:0 1px 1px rgba(0,0,0,.28);}
   .nav .nav-pay{background:#1faa53 !important;color:#fff !important;}
 </style>
@@ -149,8 +150,10 @@
         <a href="s/kids-english/index.html" class="nav-course"><span class="bi"><span>تأسيس الإنجليزي</span><span class="bi-en">English Foundation for Kids</span></span></a>
         <a href="s/conversation/index.html" class="nav-course"><span class="bi"><span>كورس المحادثة</span><span class="bi-en">Conversation</span></span></a>
         <a href="s/arabic-foreigners/index.html" class="nav-course"><span class="bi"><span>تأهيل الأعاجم</span><span class="bi-en">Arabic for Non-Native Speakers</span></span></a>
-        <a href="payment.html" class="nav-course nav-pay"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="6" width="20" height="12" rx="2.5"/><circle cx="12" cy="12" r="2.6"/></svg><span class="bi"><span>الدفع</span><span class="bi-en">Payment</span></span></a>
+        <span class="nav-side">
         <a href="my.html" class="nav-course nav-my"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20.5c0-4 3.4-6 7.5-6s7.5 2 7.5 6"/></svg><span class="bi"><span>حسابي</span><span class="bi-en">My Account</span></span></a>
+        <a href="payment.html" class="nav-course nav-pay"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="6" width="20" height="12" rx="2.5"/><circle cx="12" cy="12" r="2.6"/></svg><span class="bi"><span>الدفع</span><span class="bi-en">Payment</span></span></a>
+        </span>
     </nav>
   </div>
 </header>
@@ -296,7 +299,7 @@
 })();
 </script>
 <script src="app.js?v=5"></script>
-<script src="float.js?v=2"></script>
+<script src="float.js?v=3"></script>
 <script>
 (function(){
   document.querySelectorAll(".lec-photo[data-photos]").forEach(function(box){
