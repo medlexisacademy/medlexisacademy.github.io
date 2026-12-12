@@ -522,3 +522,8 @@ section{margin:0 0 var(--s4);}
 .course-tabs a span{font-size:.68em;font-weight:600;color:var(--muted);}
 .course-tabs a.on{background:var(--navy);color:#fff;}
 .course-tabs a.on span{color:rgba(255,255,255,.85);}
+
+/* الاسم الإنجليزي تحت الاسم العربي في الهيدر */
+.brand-text .brand-en{display:block;font-family:"Reem Kufi","Cairo",sans-serif;font-size:1.02rem;font-weight:700;
+  letter-spacing:.24em;color:var(--navy);line-height:1.1;margin-top:1px;}
+.brand-text strong{font-size:1.02rem;letter-spacing:0;}
