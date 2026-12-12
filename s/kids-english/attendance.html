@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../style.css?v=44">
+<link rel="stylesheet" href="../../style.css?v=45">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-9GB6H92V43"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-9GB6H92V43");</script>
 </head>
@@ -114,7 +114,8 @@
       html += '<div class="card"><h2>' + esc(res.name || "") + '</h2>' +
         '<p class="muted" style="margin:0 0 6px;">المستوى ' + (String(res.level) === "2" ? "الثاني" : "الأول") +
         (h.total ? ' · حضرت ' + hrs(h.done) + ' وفاضل لك ' + hrs(left) + ' من ' + h.total + ' ساعة' : '') + '</p>' +
-        '<p class="muted" style="margin:0;">حاضر ' + (hi.present || 0) + ' · متأخر ' + (hi.late || 0) + ' · غايب ' + (hi.absent || 0) + '</p></div>';
+        '<p class="muted" style="margin:0;">حاضر ' + (hi.present || 0) + ' · متأخر ' + (hi.late || 0) + ' · غايب ' + (hi.absent || 0) + '</p>' +
+        '<div class="live-acts"><a class="btn ok" href="room.html">افتح الحصة المباشرة</a></div></div>';
       if (!res.approved) html += '<div class="card"><p class="muted" style="margin:0;">حسابك لسه تحت المراجعة.</p></div>';
       var s = res.session;
       if (s) {
@@ -133,7 +134,10 @@
         var pin = (document.getElementById("pin").value || "").trim();
         api("attend", { serial: serial, code: code, session_id: s.id, pin: pin, device: "web" }).then(function (r) {
           st2.className = "status show" + (r && r.ok ? "" : " error");
-          if (r && r.ok) { st2.textContent = r.already ? "حضورك متسجل قبل كده." : (r.state === "late" ? "اتسجل متأخر." : "اتسجل حاضر."); }
+          if (r && r.ok) {
+            st2.textContent = r.already ? "حضورك متسجل قبل كده — بنفتحلك الحصة." : (r.state === "late" ? "اتسجل متأخر — بنفتحلك الحصة." : "اتسجل حاضر — بنفتحلك الحصة.");
+            setTimeout(function () { location.href = "room.html"; }, 900);
+          }
           else {
             var e = (r && r.error) || "";
             st2.textContent = e === "pin" ? "كود الحصة مش مظبوط." : e === "early" ? "الحضور بيفتح قبل الحصة بنص ساعة." :

@@ -662,3 +662,19 @@ footer .brand-en{display:block;font-family:"Inter","Segoe UI",system-ui,sans-ser
 .watch-empty{color:#9fb8d4;font-size:.86rem;font-weight:700;text-align:center;padding:14px;line-height:1.7;}
 .watch-note{font-size:.78rem;font-weight:700;color:var(--muted);margin:8px 0 0;}
 .watch-note a{color:#1d5fd0;text-decoration:underline;}
+
+/* ===== الحصة المباشرة: شاشة الحصة + ملف المحاضرة ===== */
+.live-split{display:grid;gap:12px;margin:var(--s2) 0 var(--s3);}
+@media(min-width:900px){.live-split{grid-template-columns:1.55fr 1fr;align-items:start;}}
+.live-pane{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-soft);overflow:hidden;}
+.live-pane h2{font-size:1rem;margin:0;padding:12px 14px;border-bottom:1px solid var(--line);background:#f4f8fd;color:var(--navy);}
+.live-body{padding:12px 14px;}
+.live-screen{position:relative;aspect-ratio:16/9;background:#0b1a2b;display:grid;place-items:center;border-radius:12px;overflow:hidden;}
+.live-screen .big{color:#cfe2f8;font-weight:800;text-align:center;padding:16px;line-height:1.8;}
+.live-screen iframe{position:absolute;inset:0;width:100%;height:100%;border:0;}
+.pdf-scroll{max-height:62vh;overflow:auto;-webkit-overflow-scrolling:touch;}
+.pdf-scroll iframe{width:100%;height:62vh;border:0;display:block;background:#fff;}
+.live-acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;}
+.live-note{font-size:.8rem;font-weight:700;color:var(--muted);margin:8px 0 0;line-height:1.7;}
+.live-note a{color:#1d5fd0;text-decoration:underline;}
+@media(max-width:899px){ .pdf-scroll{max-height:none;} .pdf-scroll iframe{height:70vh;} }
