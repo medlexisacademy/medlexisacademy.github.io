@@ -852,3 +852,14 @@ footer .soc-row{margin-top:16px;}
   .float-actions .fa-fold{width:21px;height:13px;}
 }
 
+
+/* ===== الفوتر: بعرض الشاشة بالكامل ويملأ باقي الطول ===== */
+body{display:flex;flex-direction:column;min-height:100vh;}
+main{flex:1 0 auto;}
+footer{margin-top:auto;flex:1 0 auto;}
+@media(max-width:1100px){
+  footer{margin-left:-36px;padding-left:36px;}
+}
+@media(max-width:760px){
+  footer{margin-left:-36px;padding-left:36px;}
+}
