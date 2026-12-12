@@ -301,13 +301,6 @@
         else vStart();
       } else if (vTimer) { clearInterval(vTimer); vTimer = null; }
     });
-    window.addEventListener("pagehide", function () {
-      var c3 = vLoad();
-      if (c3 && c3.vid && navigator.sendBeacon) {
-        try { navigator.sendBeacon(API, new Blob([JSON.stringify({ action: "visit", data: { step: "end", vid: c3.vid } })], { type: "text/plain;charset=utf-8" })); } catch (e) {}
-      }
-      vClear();
-    });
   }
 
   function renderStudent(res) {
