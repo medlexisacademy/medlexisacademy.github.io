@@ -58,7 +58,7 @@
 <body>
 <header class="site-head">
   <div class="wrap head-in">
-    <a class="brand" href="index.html"><span class="logo">M</span><span class="brand-txt"><strong>أكاديمية ميدليكسيس</strong><small>حسابي — Medlexis Academy</small></span></a>
+    <a class="brand" href="index.html"><span class="logo">M</span><span class="brand-txt"><strong>أكاديمية ميدليكسيس</strong><small>دخول المدرّس — Medlexis Academy</small></span></a>
     <nav class="nav">
       <span class="nav-side">
         <a href="my.html" class="nav-quiet"><span class="bi"><span>حسابي</span><span class="bi-en">My Account</span></span></a>
@@ -80,6 +80,28 @@
   <h1 style="font-size:22px;margin:6px 0 4px;">دخول المدرّس</h1>
   <p class="muted" style="margin:0 0 16px;">دخول المدرّس والإدارة بالإيميل وكلمة المرور.</p>
 
+  <section id="entry">
+    <div class="my-grid">
+      <div class="card">
+        <h3>دخول المدرّس</h3>
+        <p class="muted" style="margin:0 0 4px;">بنفس بيانات لوحة الأكاديمية.</p>
+        <form id="tch-form">
+          <label for="t-email">الإيميل</label>
+          <input id="t-email" name="email" type="email" dir="ltr" autocomplete="username" required>
+          <label for="t-pass">كلمة المرور</label>
+          <input id="t-pass" name="password" type="password" dir="ltr" autocomplete="current-password" required>
+          <div class="acts"><button class="btn ok wide" type="submit">دخول</button></div>
+        </form>
+        <div id="code-host"></div>
+        <div class="form-status" id="tch-msg"></div>
+      </div>
+    </div>
+  </section>
+    </div>
+  </section>
+
+  <!-- المدرّس / الإدارة -->
+  <section id="tch" hidden>
   <section id="tch" hidden>
     <div class="card">
       <div class="row">
@@ -91,8 +113,7 @@
     <div id="adm-create"></div>
     <div id="tch-list"></div>
     <div id="tch-detail"></div>
-    
-  <section id="tch" hidden>
+  </section>
 </main>
 
 <footer class="site-foot">
@@ -105,413 +126,6 @@
 <script src="track.js?v=1"></script>
 <script src="subjects.js?v=1"></script>
 <script src="panel.js?v=1"></script>
-<!--
-  var API = window.MEDLEXIS_API || "";
-  var TOKEN_KEY = "mdx-mydrosy-token";
-  var DEV_KEY = "mdx-device";
-  var token = localStorage.getItem(TOKEN_KEY) || "";
-  var state = { role: "", email: "", sessions: [], detail: null, stu: null };
-
-  function $(id) { return document.getElementById(id); }
-  function esc(s) {
-    return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-  }
-  function say(el, msg, isErr) {
-    var n = $(el); if (!n) return;
-    n.textContent = msg; n.classList.add("show");
-    if (isErr) n.classList.add("error"); else n.classList.remove("error");
-  }
-  function hide(el) { var n = $(el); if (n) n.classList.remove("show"); }
-  function post(body) {
-    return fetch(API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(body) })
-      .then(function (r) { return r.text(); })
-      .then(function (t) { try { return JSON.parse(t); } catch (e) { throw new Error("bad json"); } });
-  }
-  function call(doWhat, data) { return post({ action: "admin", token: token, do: doWhat, data: data || {} }); }
-  function device() {
-    var d = localStorage.getItem(DEV_KEY);
-    if (!d) { d = "d" + Math.random().toString(36).slice(2, 10); localStorage.setItem(DEV_KEY, d); }
-    return d;
-  }
-  var DEVTOK_KEY = "mdx-devtok";
-  function devTok() { return localStorage.getItem(DEVTOK_KEY) || ""; }
-  function devSave(t) { if (t) { try { localStorage.setItem(DEVTOK_KEY, t); } catch (e) {} } }
-  function devUa() { return String(navigator.userAgent || "").slice(0, 120); }
-  function ar(dt) {
-    if (!dt) return "—";
-    var d = new Date(dt);
-    var days = ["الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"];
-    var h = d.getHours(), m = d.getMinutes();
-    var ap = h < 12 ? "ص" : "م";
-    var hh = h % 12; if (hh === 0) hh = 12;
-    return days[d.getDay()] + " " + d.getDate() + "/" + (d.getMonth() + 1) + " — " + hh + ":" + (m < 10 ? "0" + m : m) + " " + ap;
-  }
-  function hrsTxt(mins) {
-    var h = Number(mins || 0) / 60;
-    if (h === 1) return "ساعة";
-    if (h === 1.5) return "ساعة ونص";
-    if (h === 2) return "ساعتين";
-    if (h === 2.5) return "ساعتين ونص";
-    return (Math.round(h * 10) / 10) + " ساعة";
-  }
-  function downloadCsv(res) {
-    var rows = [["serial", "name", "phone", "zoom_display", "state", "time", "note"]];
-    (res.roster || []).forEach(function (r) {
-      rows.push([r.serial, r.name, r.phone, r.display || "", r.state || "", r.at ? new Date(r.at).toISOString() : "", r.note || ""]);
-    });
-    var csv = rows.map(function (r) {
-      return r.map(function (v) { return '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"'; }).join(",");
-    }).join("\n");
-    var blob = new Blob(["\ufeff" + csv], { type: "text/csv;charset=utf-8" });
-    var a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = "attendance-" + ((res.session && res.session.id) || "session") + ".csv";
-    document.body.appendChild(a); a.click(); document.body.removeChild(a);
-  }
-  function stateBadge(st) {
-    if (st === "open") return '<span class="badge b-open">التسجيل مفتوح</span>';
-    if (st === "soon") return '<span class="badge b-soon">لسه ما فتحش</span>';
-    return '<span class="badge b-closed">قفل</span>';
-  }
-  function attBadge(st) {
-    if (st === "present") return '<span class="badge b-open">حاضر</span>';
-    if (st === "late") return '<span class="badge b-late">متأخر</span>';
-    if (st === "absent") return '<span class="badge b-abs">غايب</span>';
-    if (st === "upcoming") return '<span class="badge b-soon">جاية</span>';
-    return '<span class="badge b-closed">لسه</span>';
-  }
-
-  /* ---------- الطالب ---------- */
-  var stuForm = $("stu-form");
-  if (stuForm) stuForm.addEventListener("submit", function (e) {
-    e.preventDefault();
-    var serial = (stuForm.querySelector('[name="serial"]').value || "").trim().toUpperCase();
-    var code = (stuForm.querySelector('[name="code"]').value || "").trim().toUpperCase();
-    if (!serial || !code) { say("stu-msg", "اكتب الرقم التسلسلي والكود.", true); return; }
-    say("stu-msg", "بنجهّز محاضراتك...");
-    post({ action: "myday", data: { serial: serial, code: code, device: devTok(), ua: devUa() } })
-      .then(function (res) {
-        if (!res || !res.ok) {
-          var er = (res && res.error) || "";
-          if (er === "device") { say("stu-msg", "الكود ده مربوط بجهاز تاني — كل طالب بيدخل من جهاز واحد بس. لو غيّرت الموبايل كلّم الأكاديمية على واتساب 01289499878 عشان يفكّوا الربط، وبعدها ادخل من الجهاز الجديد.", true); return; }
-          say("stu-msg", er === "notfound" ? "الرقم التسلسلي مش موجود." : er === "code" ? "الكود مش مظبوط مع الرقم." : "حصلت مشكلة، جرّب تاني.", true);
-          return;
-        }
-        hide("stu-msg");
-        devSave(res.device);
-        state.stu = { serial: serial, code: code };
-        localStorage.setItem("mdx-stu", JSON.stringify(state.stu));
-        renderStudent(res);
-      })
-      .catch(function () { say("stu-msg", "النت مش واصل. جرّب تاني.", true); });
-  });
-
-  /* ===== عداد الدخول ===== */
-  var VIS_KEY = "mdx-visit";
-  var vTimer = null;
-  function vSave(o) { try { sessionStorage.setItem(VIS_KEY, JSON.stringify(o)); } catch (e) {} }
-  function vLoad() { try { return JSON.parse(sessionStorage.getItem(VIS_KEY) || "null"); } catch (e) { return null; } }
-  function vClear() { try { sessionStorage.removeItem(VIS_KEY); } catch (e) {} }
-  function vPost(step, extra) {
-    var st = state.stu || {};
-    var body = { action: "visit", data: { step: step, serial: st.serial, code: st.code, vid: (vLoad() || {}).vid || "", device: device() } };
-    if (extra) for (var k in extra) body.data[k] = extra[k];
-    return post(body);
-  }
-  function vStart() {
-    vPost("auto").then(function (r) {
-      if (r && r.ok && r.vid) { vSave({ vid: r.vid }); vSchedule(); }
-    }).catch(function () {});
-  }
-  function vSchedule() {
-    if (vTimer) clearInterval(vTimer);
-    vTimer = setInterval(function () {
-      if (document.visibilityState !== "visible") return;
-      var cur = vLoad();
-      if (!cur || !cur.vid) return;
-      vPost("ping").then(function (r) {
-        if (r && r.ended) { vClear(); if (vTimer) clearInterval(vTimer); vTimer = null; }
-      }).catch(function () {});
-    }, 60000);
-  }
-  function vBoot() {
-    if (!state.stu) return;
-    vStart();
-    document.addEventListener("visibilitychange", function () {
-      if (document.visibilityState === "visible") {
-        vStart();
-      } else if (vTimer) { clearInterval(vTimer); vTimer = null; }
-    });
-  }
-
-  function renderStudent(res) {
-    vBoot();
-    $("entry").hidden = true;
-    $("stu").hidden = false;
-    $("stu-name").textContent = "أهلاً " + (res.name || "");
-    var h = res.history || {};
-    $("stu-hist").innerHTML = '<span>حضر <b>' + (h.present || 0) + '</b></span><span>متأخر <b>' + (h.late || 0) + '</b></span><span>غاب <b>' + (h.absent || 0) + '</b></span>';
-    var hh = res.hours || {};
-    if (hh.total) {
-      $("stu-hours").innerHTML = 'حضرت <b>' + (hh.done || 0) + '</b> ساعة · فاضل لك <b>' + (hh.left || 0) + '</b> ساعة من ' + hh.total + ' ساعة مدفوعة';
-    } else {
-      $("stu-hours").textContent = "";
-    }
-    var stMap = { awaiting_proof: "مستني صورة التحويل", pending: "تحت المراجعة", approved: "مفعّل", rejected: "مرفوض" };
-    var stTxt = stMap[String(res.status || "")] || String(res.status || "");
-    if (stTxt) {
-      $("stu-hours").innerHTML += '<br><span class="badge" style="margin-top:8px;display:inline-block;">حالة الدفع: ' + stTxt + '</span>';
-    }
-    var jf = res.justFinished;
-    $("stu-just").innerHTML = jf ? '<div class="card" style="margin-top:14px;background:#eefaf1;border-color:#bfe6c9;"><h3 style="margin:0;">تم تسجيل المحاضرة — ' + hrsTxt(jf.minutes) + '</h3><p class="muted" style="margin:6px 0 0;">' + esc(jf.title || "") + ' · ' + ar(jf.at) + '</p></div>' : "";
-    var box = $("stu-session");
-    if (!res.approved) {
-      box.innerHTML = '<div class="card" style="margin-top:14px;"><h3>حسابك لسه تحت المراجعة</h3><p class="muted">أول ما نأكد التحويل هتلاقي حصصك ومحاضراتك هنا.</p></div>';
-      $("stu-lessons").innerHTML = "";
-      return;
-    }
-    var s = res.session;
-    if (!s) {
-      box.innerHTML = '<div class="card" style="margin-top:14px;"><h3>مفيش حصة قريبة</h3><p class="muted">أول ما نضيف حصة لمستواك هتظهر هنا مع ميعاد الزووم.</p></div>';
-    } else {
-      var html = '<div class="card" style="margin-top:14px;"><h3>' + esc(s.title || "حصة") + '</h3>' +
-        '<p class="muted" style="margin:0 0 8px;">' + ar(s.starts_at) + ' · ' + stateBadge(s.state) + '</p>';
-      if (s.checked_state) {
-        html += '<p style="margin:0 0 8px;">' + attBadge(s.checked_state) + ' — <b>حضورك تم الساعة ' + ar(s.checked_at) + '</b></p>' +
-          '<div class="rules"><b>قواعد الحضور:</b> التسجيل بيفتح نص ساعة قبل ميعاد الزووم ويقفل نص ساعة بعده، وبعد كده الزووم بيتقفل. اللي ميسجّلش حضوره في الوقت ده بيتحسب غايب.</div>' +
-          '<p class="muted" style="margin:10px 0 4px;">اكتب اسمك في الزووم بالظبط كده عشان المدرّس يتأكد إنك من الطلبة:</p>' +
-          '<p style="margin:0 0 8px;font-weight:800;font-size:16px;" dir="ltr">' + esc(state.stu.serial) + ' · ' + esc(state.stu.code) + '</p>';
-        if (s.zoom) html += '<a class="btn ok zoom" href="' + esc(s.zoom) + '" target="_blank" rel="noopener">افتح الزووم</a>';
-        else html += '<p class="muted">لينك الزووم هيوصلك على واتساب.</p>';
-      } else if (s.state === "open") {
-        html += '<div class="rules"><b>قواعد الحضور:</b> التسجيل بيفتح نص ساعة قبل ميعاد الزووم ويقفل نص ساعة بعده، وبعد كده الزووم بيتقفل.</div>' +
-          '<p class="muted" style="margin:10px 0 4px;">اسمك في الزووم لازم يبقى: <b dir="ltr">' + esc(state.stu.serial) + ' · ' + esc(state.stu.code) + '</b></p>' +
-          '<p class="muted" style="margin:0 0 4px;">سجّل حضورك قبل ما الحصة تبدأ. كود الحصة بيقوله المدرّس في أول دقيقة.</p>' +
-          '<div class="pinbox"><input id="pin" inputmode="numeric" maxlength="4" placeholder="0000" dir="ltr" autocomplete="off">' +
-          '<button class="btn ok" type="button" id="do-attend">سجّل حضوري</button></div>' +
-          '<div class="form-status" id="att-msg"></div>';
-      } else if (s.state === "soon") {
-        html += '<p class="muted">التسجيل بيفتح قبل الحصة بنص ساعة — ' + ar(s.open_at) + '.</p>';
-      } else {
-        html += '<p class="muted">التسجيل قفل على الحصة دي.</p>';
-      }
-      html += '</div>';
-      box.innerHTML = html;
-      var b = $("do-attend");
-      if (b) b.addEventListener("click", function () {
-        var pin = ($("pin").value || "").replace(/[^0-9]/g, "");
-        b.disabled = true; b.textContent = "بنسجّل...";
-        post({ action: "attend", data: { serial: state.stu.serial, code: state.stu.code, session_id: s.id, pin: pin, device: device() } })
-          .then(function (r) {
-            b.disabled = false; b.textContent = "سجّل حضوري";
-            if (!r || !r.ok) {
-              var er = (r && r.error) || "";
-              say("att-msg", er === "pin" ? "كود الحصة مش مظبوط. اسأل المدرّس في الزووم." :
-                er === "early" ? "التسجيل لسه ما فتحش." : er === "closed" ? "وقت التسجيل خلص." :
-                er === "notapproved" ? "حسابك لسه مش مفعّل." : "حصلت مشكلة، جرّب تاني.", true);
-              return;
-            }
-            post({ action: "myday", data: { serial: state.stu.serial, code: state.stu.code, device: devTok(), ua: devUa() } })
-              .then(function (res2) { if (res2 && res2.ok) renderStudent(res2); });
-          })
-          .catch(function () { b.disabled = false; b.textContent = "سجّل حضوري"; say("att-msg", "النت مش واصل.", true); });
-      });
-    }
-    loadLessons(state.stu);
-  }
-
-  function loadLessons(stu) {
-    post({ action: "check", data: { serial: stu.serial, code: stu.code, device: devTok(), ua: devUa() } }).then(function (res) {
-      var vids = (res && res.videos) || [];
-      if (!vids.length) { $("stu-lessons").innerHTML = ""; return; }
-      $("stu-lessons").innerHTML = '<div class="card" style="margin-top:14px;"><h3>محاضراتك</h3>' +
-        vids.map(function (v) {
-          return '<p style="margin:10px 0 0;"><a class="btn ghost" href="https://www.youtube.com/watch?v=' + encodeURIComponent(v.id) + '" target="_blank" rel="noopener">' + esc(v.title || "درس") + '</a></p>';
-        }).join("") + '</div>';
-    }).catch(function () {});
-  }
-
-  var stuOut = $("stu-out");
-  if (stuOut) stuOut.addEventListener("click", function () {
-    localStorage.removeItem("mdx-stu");
-    location.reload();
-  });
-
-  /* ---------- المدرّس والإدارة ---------- */
-  var tchForm = $("tch-form");
-  var pending = null;
-
-  if (tchForm) tchForm.addEventListener("submit", function (e) {
-    e.preventDefault();
-    var email = (tchForm.querySelector('[name="email"]').value || "").trim().toLowerCase();
-    var pw = tchForm.querySelector('[name="password"]').value || "";
-    if (!email || !pw) { say("tch-msg", "اكتب الإيميل وكلمة المرور.", true); return; }
-    say("tch-msg", "بندخل...");
-    post({ action: "login", data: { email: email, password: pw } })
-      .then(function (res) {
-        if (res && res.ok === true && res.token) { token = res.token; localStorage.setItem(TOKEN_KEY, token); hide("tch-msg"); loadTeacher(); return; }
-        if (res && res.step === "code") { pending = { email: email }; hide("tch-msg"); showCode(email); return; }
-        var er = (res && res.error) || "";
-        say("tch-msg", er === "bad" ? "الإيميل أو كلمة المرور مش مظبوطين." : er === "locked" ? "الحساب مقفول مؤقتًا بعد محاولات كتير. جرّب بعد ربع ساعة." : "حصلت مشكلة، جرّب تاني.", true);
-      })
-      .catch(function () { say("tch-msg", "النت مش واصل.", true); });
-  });
-
-  function showCode(email) {
-    $("code-host").innerHTML = '<div style="margin-top:12px;border-top:1px solid var(--line);padding-top:10px;">' +
-      '<h4 style="margin:0 0 6px;font-size:14px;">اكتب الكود اللي وصلك على الإيميل</h4>' +
-      '<p class="muted" style="margin:0 0 8px;">كود 6 أرقام على <b dir="ltr">' + esc(email) + '</b>، صالح 10 دقايق.</p>' +
-      '<input id="t-code" inputmode="numeric" maxlength="6" dir="ltr" placeholder="000000" autocomplete="one-time-code">' +
-      '<div class="acts"><button class="btn ok" type="button" id="t-verify">تأكيد الدخول</button></div>' +
-      '<div class="form-status" id="t-code-msg"></div></div>';
-    $("t-verify").addEventListener("click", function () {
-      var code = ($("t-code").value || "").replace(/[^0-9]/g, "");
-      if (code.length !== 6) { say("t-code-msg", "اكتب الكود كامل — 6 أرقام.", true); return; }
-      post({ action: "verify", data: { email: pending.email, code: code } })
-        .then(function (res) {
-          if (!res || res.ok !== true) { say("t-code-msg", "الكود مش مظبوط أو خلص.", true); return; }
-          token = res.token; localStorage.setItem(TOKEN_KEY, token);
-          hide("t-code-msg"); loadTeacher();
-        })
-        .catch(function () { say("t-code-msg", "النت مش واصل.", true); });
-    });
-  }
-
-  function loadTeacher() {
-    call("sessions").then(function (res) {
-      if (!res || !res.ok) {
-        if (res && res.error === "auth") { localStorage.removeItem(TOKEN_KEY); token = ""; return; }
-        say("tch-msg", "حصلت مشكلة: " + ((res && res.error) || ""), true);
-        return;
-      }
-      state.role = res.role; state.email = res.email; state.sessions = res.sessions || [];
-      $("entry").hidden = true; $("tch").hidden = false;
-      $("tch-name").textContent = res.email;
-      $("tch-sub").textContent = res.role === "teacher" ? "جدول حصصك وطلابك" : "كل الحصص والحضور";
-      if (res.role === "owner" || res.role === "admin") $("adm-create").innerHTML = createForm();
-      renderSessions();
-      bindCreate();
-    }).catch(function () { say("tch-msg", "النت مش واصل.", true); });
-  }
-
-  function createForm() {
-    return '<div class="card" style="margin-top:14px;"><h3>حصة جديدة</h3>' +
-      '<div class="my-grid">' +
-      '<div><label for="n-level">المستوى</label><select id="n-level"><option value="1">الأول</option><option value="2">الثاني</option></select></div>' +
-      '<div><label for="n-subject">المادة</label><select id="n-subject"><option value="">— من غير مادة —</option></select></div>' +
-      '<div><label for="n-title">اسم الحصة</label><input id="n-title" placeholder="حصة 3 — الترجمة الطبية"></div>' +
-      '<div><label for="n-start">ميعاد الزووم</label><input id="n-start" type="datetime-local"></div>' +
-      '<div><label for="n-teacher">إيميل المدرّس (اختياري)</label><input id="n-teacher" dir="ltr" placeholder="teacher@..."></div>' +
-      '<div><label for="n-zoom">لينك الزووم</label><input id="n-zoom" dir="ltr" placeholder="https://zoom.us/j/..."></div>' +
-      '<div><label for="n-dur">مدة الحصة</label><select id="n-dur"><option value="60">ساعة</option><option value="90">ساعة ونص</option><option value="120">ساعتين</option></select></div>' +
-      '<div><label for="n-pin">كود الحصة (فاضي = يتولّد)</label><input id="n-pin" inputmode="numeric" maxlength="4" dir="ltr" placeholder="0000"></div>' +
-      '</div><div class="acts"><button class="btn ok" type="button" id="n-save">أضف الحصة</button></div>' +
-      '<div class="form-status" id="n-msg"></div></div>';
-  }
-
-  function fillSubjects() {
-    var sel = $("n-subject");
-    if (!sel || sel.getAttribute("data-filled")) return;
-    (window.MDX_SUBJECTS || []).forEach(function (s) {
-      var o = document.createElement("option"); o.value = s.slug; o.textContent = s.name; sel.appendChild(o);
-    });
-    sel.setAttribute("data-filled", "1");
-  }
-
-  function bindCreate() {
-    var b = $("n-save");
-    if (!b) return;
-    fillSubjects();
-    b.addEventListener("click", function () {
-      var start = $("n-start").value;
-      if (!start) { say("n-msg", "اختار ميعاد الزووم.", true); return; }
-      b.disabled = true; b.textContent = "بنحفظ...";
-      call("session_save", {
-        level: $("n-level").value, title: $("n-title").value, starts_at: start,
-        teacher: $("n-teacher").value, zoom: $("n-zoom").value, pin: $("n-pin").value,
-        duration_min: $("n-dur").value, subject: ($("n-subject") ? $("n-subject").value : "")
-      }).then(function (res) {
-        b.disabled = false; b.textContent = "أضف الحصة";
-        if (!res || !res.ok) { say("n-msg", "مش اتحفظت: " + ((res && res.error) || ""), true); return; }
-        say("n-msg", "اتضافت. كود الحصة: " + res.pin);
-        $("n-pin").value = res.pin;
-        loadTeacher();
-      }).catch(function () { b.disabled = false; b.textContent = "أضف الحصة"; say("n-msg", "النت مش واصل.", true); });
-    });
-  }
-
-  function renderSessions() {
-    var box = $("tch-list");
-    if (!state.sessions.length) { box.innerHTML = '<div class="card" style="margin-top:14px;"><h3>مفيش حصص</h3><p class="muted">' + (state.role === "teacher" ? "لسه مفيش حصص متسندة لك." : "أضف أول حصة من الفورم فوق.") + '</p></div>'; return; }
-    box.innerHTML = '<div class="card" style="margin-top:14px;"><h3>الحصص</h3>' + state.sessions.map(function (s) {
-      var c = s.counts || {};
-      return '<div class="sess"><div class="row"><h4>' + esc(s.title || "حصة") + ' · مستوى ' + esc(s.level) + '</h4>' + stateBadge(s.state) + '</div>' +
-        '<p class="muted" style="margin:0;">' + ar(s.starts_at) + '</p>' +
-        '<p class="muted" style="margin:6px 0 0;">حاضر ' + (c.present || 0) + ' · متأخر ' + (c.late || 0) + ' · غايب ' + (c.absent || 0) + ' · لسه ' + (c.none || 0) +
-        (s.pin ? ' · كود الحصة <b dir="ltr">' + esc(s.pin) + '</b>' : '') + '</p>' +
-        '<div class="acts"><button class="btn sm ok" type="button" data-open="' + esc(s.id) + '">افتح الحضور</button></div></div>';
-    }).join("") + '</div>';
-    box.querySelectorAll("[data-open]").forEach(function (b) {
-      b.addEventListener("click", function () { openSession(b.getAttribute("data-open")); });
-    });
-  }
-
-  function openSession(id) {
-    call("session_att", { id: id }).then(function (res) {
-      if (!res || !res.ok) { $("tch-detail").innerHTML = '<div class="card" style="margin-top:14px;"><p class="muted">مش قادر أفتح الحصة.</p></div>'; return; }
-      state.detail = res;
-      var c = res.counts || {};
-      $("tch-detail").innerHTML = '<div class="card" style="margin-top:14px;"><h3>' + esc(res.session.title || "حصة") + '</h3>' +
-        '<p class="muted" style="margin:0 0 6px;">' + ar(res.session.starts_at) + ' · حاضر ' + (c.present || 0) + ' · متأخر ' + (c.late || 0) + ' · غايب ' + (c.absent || 0) + ' · لسه ' + (c.none || 0) + '</p>' +
-        '<p class="muted" style="margin:0 0 6px;">كود الحصة: <b dir="ltr">' + esc(res.session.pin || "—") + '</b></p>' +
-        (res.roster || []).map(function (r) {
-          return '<div class="stu-row"><div><b>' + esc(r.name) + '</b> <span class="muted" dir="ltr">' + esc(r.serial) + '</span><br>' +
-            '<span class="muted">اسم الزووم: <b dir="ltr">' + esc(r.display || r.serial) + '</b></span><br>' +
-            '<span class="muted">' + (r.at ? ar(r.at) : "—") + '</span></div>' +
-            '<div class="acts" style="margin:0;">' +
-            '<button class="btn sm ' + (r.state === "present" ? "ok" : "ghost") + '" type="button" data-set="present" data-s="' + esc(r.serial) + '">حاضر</button>' +
-            '<button class="btn sm ' + (r.state === "late" ? "ok" : "ghost") + '" type="button" data-set="late" data-s="' + esc(r.serial) + '">متأخر</button>' +
-            '<button class="btn sm ' + (r.state === "absent" ? "ok" : "ghost") + '" type="button" data-set="absent" data-s="' + esc(r.serial) + '">غايب</button>' +
-            '</div></div>';
-        }).join("") + '<div class="acts"><button class="btn sm ghost" type="button" id="d-csv">صدّر CSV</button></div>' +
-        '<div class="form-status" id="d-msg"></div></div>';
-      $("tch-detail").querySelectorAll("[data-set]").forEach(function (b) {
-        b.addEventListener("click", function () {
-          b.disabled = true;
-          call("att_set", { id: id, serial: b.getAttribute("data-s"), state: b.getAttribute("data-set") })
-            .then(function (r2) {
-              if (!r2 || !r2.ok) { b.disabled = false; say("d-msg", "مش اتحفظ: " + ((r2 && r2.error) || ""), true); return; }
-              openSession(id); loadTeacher();
-            })
-            .catch(function () { b.disabled = false; say("d-msg", "النت مش واصل.", true); });
-        });
-      });
-      var csvBtn = $("d-csv");
-      if (csvBtn) csvBtn.addEventListener("click", function () { downloadCsv(res); });
-      var d = $("tch-detail"); if (d) d.scrollIntoView({ behavior: "smooth", block: "start" });
-    });
-  }
-
-  var tchOut = $("tch-out");
-  if (tchOut) tchOut.addEventListener("click", function () {
-    localStorage.removeItem(TOKEN_KEY); token = ""; location.reload();
-  });
-
-  /* استرجاع الجلسة لو موجودة */
-  var savedStu = localStorage.getItem("mdx-stu");
-  if (savedStu) {
-    try {
-      var s0 = JSON.parse(savedStu);
-      post({ action: "myday", data: { serial: s0.serial, code: s0.code, device: devTok(), ua: devUa() } }).then(function (res) {
-        if (res && res.ok) { devSave(res.device); state.stu = s0; renderStudent(res); }
-        else if (res && res.error === "device") { localStorage.removeItem("mdx-stu"); say("stu-msg", "الكود ده مربوط بجهاز تاني — كل طالب بيدخل من جهاز واحد بس. كلّم الأكاديمية على واتساب 01289499878 عشان يفكّوا الربط.", true); }
-      }).catch(function () {});
-    } catch (e) {}
-  } else if (token) {
-    loadTeacher();
-  }
-})();
-</script>
 <script src="float.js?v=5"></script>
 </body>
 </html>
