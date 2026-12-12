@@ -951,3 +951,7 @@ footer .soc-row .soc{width:30px;height:30px;border-radius:8px;}
 .head-top{flex-direction:row!important;}
 .head-top .brand{order:1!important;}
 .head-top .float-account{order:2!important;margin-left:0!important;}
+
+/* ===== v101: floating icons in the upper third, left edge ===== */
+.float-actions{top:28vh!important;left:0!important;right:auto!important;}
+@media(max-width:760px){.float-actions{top:28vh!important;}}
