@@ -138,6 +138,7 @@
 
 <script src="config.js?v=8"></script>
 <script src="track.js?v=1"></script>
+<script src="subjects.js?v=1"></script>
 <script>
 (function () {
   var API = window.MEDLEXIS_API || "";
@@ -382,6 +383,7 @@
     return '<div class="card" style="margin-top:14px;"><h3>حصة جديدة</h3>' +
       '<div class="my-grid">' +
       '<div><label for="n-level">المستوى</label><select id="n-level"><option value="1">الأول</option><option value="2">الثاني</option></select></div>' +
+      '<div><label for="n-subject">المادة</label><select id="n-subject"><option value="">— من غير مادة —</option></select></div>' +
       '<div><label for="n-title">اسم الحصة</label><input id="n-title" placeholder="حصة 3 — الترجمة الطبية"></div>' +
       '<div><label for="n-start">ميعاد الزووم</label><input id="n-start" type="datetime-local"></div>' +
       '<div><label for="n-teacher">إيميل المدرّس (اختياري)</label><input id="n-teacher" dir="ltr" placeholder="teacher@..."></div>' +
@@ -392,9 +394,19 @@
       '<div class="form-status" id="n-msg"></div></div>';
   }
 
+  function fillSubjects() {
+    var sel = $("n-subject");
+    if (!sel || sel.getAttribute("data-filled")) return;
+    (window.MDX_SUBJECTS || []).forEach(function (s) {
+      var o = document.createElement("option"); o.value = s.slug; o.textContent = s.name; sel.appendChild(o);
+    });
+    sel.setAttribute("data-filled", "1");
+  }
+
   function bindCreate() {
     var b = $("n-save");
     if (!b) return;
+    fillSubjects();
     b.addEventListener("click", function () {
       var start = $("n-start").value;
       if (!start) { say("n-msg", "اختار ميعاد الزووم.", true); return; }
@@ -402,7 +414,7 @@
       call("session_save", {
         level: $("n-level").value, title: $("n-title").value, starts_at: start,
         teacher: $("n-teacher").value, zoom: $("n-zoom").value, pin: $("n-pin").value,
-        duration_min: $("n-dur").value
+        duration_min: $("n-dur").value, subject: ($("n-subject") ? $("n-subject").value : "")
       }).then(function (res) {
         b.disabled = false; b.textContent = "أضف الحصة";
         if (!res || !res.ok) { say("n-msg", "مش اتحفظت: " + ((res && res.error) || ""), true); return; }
