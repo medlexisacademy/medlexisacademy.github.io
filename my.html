@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>حسابي — أكاديمية ميدليكسيس</title>
 <meta name="description" content="حسابي: محاضراتك وحضورك، وجدول المعلمين في أكاديمية ميدليكسيس.">
-<link rel="manifest" href="admin.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="stylesheet" href="style.css?v=24">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-9GB6H92V43"></script>
@@ -77,7 +76,7 @@
 
 <main class="my-wrap">
   <h1 style="font-size:22px;margin:6px 0 4px;">حسابي</h1>
-  <p class="muted" style="margin:0 0 16px;">الطالب بيدخل بالرقم التسلسلي والكود، والمدرّس بيدخل بإيميله وكلمة المرور. من هنا الحضور والجدول والمحاضرات.</p>
+  <p class="muted" style="margin:0 0 16px;">دخول الطالب بالرقم التسلسلي والكود. من هنا حضورك وجدولك ومحاضراتك.</p>
 
   <!-- الدخول -->
   <section id="entry">
@@ -94,24 +93,11 @@
         </form>
         <div class="form-status" id="stu-msg"></div>
       </div>
-
-      <div class="card">
-        <h3>دخول المدرّس</h3>
-        <p class="muted" style="margin:0 0 4px;">بنفس بيانات لوحة الأكاديمية.</p>
-        <form id="tch-form">
-          <label for="t-email">الإيميل</label>
-          <input id="t-email" name="email" type="email" dir="ltr" autocomplete="username" required>
-          <label for="t-pass">كلمة المرور</label>
-          <input id="t-pass" name="password" type="password" dir="ltr" autocomplete="current-password" required>
-          <div class="acts"><button class="btn ok wide" type="submit">دخول</button></div>
-        </form>
-        <div id="code-host"></div>
-        <div class="form-status" id="tch-msg"></div>
-      </div>
     </div>
   </section>
 
   <!-- الطالب -->
+  <section id="stu" hidden>
   <section id="stu" hidden>
     <div class="card">
       <div class="row">
@@ -125,20 +111,6 @@
     <div id="stu-session"></div>
     <div id="stu-lessons"></div>
   </section>
-
-  <!-- المدرّس / الإدارة -->
-  <section id="tch" hidden>
-    <div class="card">
-      <div class="row">
-        <h3 style="margin:0;" id="tch-name">—</h3>
-        <button class="btn sm ghost" type="button" id="tch-out">خروج</button>
-      </div>
-      <p class="muted" id="tch-sub" style="margin:8px 0 0;"></p>
-    </div>
-    <div id="adm-create"></div>
-    <div id="tch-list"></div>
-    <div id="tch-detail"></div>
-  </section>
 </main>
 
 <footer class="site-foot">
@@ -150,8 +122,8 @@
 <script src="config.js?v=23"></script>
 <script src="track.js?v=1"></script>
 <script src="subjects.js?v=1"></script>
-<script>
-(function () {
+<script src="panel.js?v=1"></script>
+<!--
   var API = window.MEDLEXIS_API || "";
   var TOKEN_KEY = "mdx-mydrosy-token";
   var DEV_KEY = "mdx-device";
