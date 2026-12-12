@@ -303,11 +303,18 @@
       '<div id="lt-list"></div></div>';
     var msg = document.getElementById("lt-msg");
     function sayT(t, bad) { msg.textContent = t; msg.classList.add("show"); if (bad) msg.classList.add("error"); else msg.classList.remove("error"); }
+    function fillSubjects(subjects) {
+      if (!subjects || !subjects.length) return;
+      var sel = document.getElementById("lt-subject");
+      if (!sel) return;
+      COURSES = subjects.map(function (x) { return [String(x[0]), String(x[1])]; });
+      sel.innerHTML = COURSES.map(function (c) { return '<option value="' + c[0] + '">' + c[1] + '</option>'; }).join("");
+    }
     function render(list) {
       var box = document.getElementById("lt-list");
       if (!list || !list.length) { box.innerHTML = '<p class="muted" style="margin:10px 0 0;">مفيش محاضرين مضافين لسه.</p>'; return; }
       box.innerHTML = '<div class="card" style="margin-top:10px;padding:0;border:0;background:transparent;">' + list.map(function (t) {
-        return '<div class="sess"><div class="row"><h4 dir="ltr" style="margin:0;">' + esc(t.email || "") + '</h4><span class="badge">' + esc(courseName(t.subject)) + '</span></div>' +
+        return '<div class="sess"><div class="row"><h4 dir="ltr" style="margin:0;">' + esc(t.email || "") + '</h4><span class="badge">' + esc(t.subject_name || courseName(t.subject)) + '</span></div>' +
           '<p class="muted" style="margin:6px 0 0;">' + (t.active === false ? "موقوف" : "مفعّل") + '</p>' +
           '<div class="acts"><button class="btn sm ghost" type="button" data-edit="' + esc(t.email || "") + '" data-subject="' + esc(t.subject || "") + '">تعديل</button>' +
           '<button class="btn sm ghost" type="button" data-toggle="' + esc(t.email || "") + '" data-subject="' + esc(t.subject || "") + '" data-active="' + (t.active === false ? "0" : "1") + '">' +
@@ -333,9 +340,10 @@
     }
     function loadT() {
       call("teacher_list").then(function (res) {
-        if (res && res.ok && res.teachers) { render(res.teachers); return; }
+        if (res && res.ok && res.teachers) { fillSubjects(res.subjects); render(res.teachers); return; }
         render([]);
-        sayT("الخدمة غير جاهزة بعد.", true);
+        var e = (res && res.error) || "";
+        sayT(e === "forbidden" ? "مش مسموح لك بالإجراء ده." : "الخدمة غير جاهزة بعد.", true);
       }).catch(function () { render([]); });
     }
     document.getElementById("lt-save").addEventListener("click", function () {
@@ -344,6 +352,7 @@
       var subject = document.getElementById("lt-subject").value;
       var editing = document.getElementById("lt-email").getAttribute("readonly") === "readonly";
       if (!email || (!pw && !editing)) { sayT("اكتب الإيميل وكلمة المرور.", true); return; }
+      if (pw && pw.length < 8) { sayT("كلمة المرور لازم 8 حروف على الأقل.", true); return; }
       sayT("بنحفظ...");
       var payload = { email: email, subject: subject, active: true };
       if (pw) payload.password = pw;
@@ -356,7 +365,9 @@
           document.getElementById("lt-save").textContent = "أضف المحاضر";
           loadT();
         } else {
-          sayT("الخدمة غير جاهزة بعد.", true);
+          var er = (res && res.error) || "";
+          sayT(er === "forbidden" ? "مش مسموح لك بالإجراء ده." : er === "password" ? "كلمة المرور لازم 8 حروف على الأقل." :
+               er === "email" ? "الإيميل مش مظبوط." : "الخدمة غير جاهزة بعد.", true);
         }
       }).catch(function () { sayT("النت مش واصل.", true); });
     });
