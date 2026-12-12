@@ -640,7 +640,7 @@ footer .brand-en{display:block;font-family:"Inter","Segoe UI",system-ui,sans-ser
 @media(max-width:719px){
   .course-tabs{gap:4px;padding:8px 8px;}
   .course-tabs a{font-size:.66rem;padding:6px 7px;}
-  .course-tabs a span{font-size:.55em;}
+  .course-tabs a span{display:none;}
   .course-stats{gap:8px;}
   .course-stats .st{padding:12px 5px;}
   .course-stats .st b{font-size:.98rem;}
