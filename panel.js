@@ -374,6 +374,79 @@
     loadT();
   }
 
+
+  /* ===== ملفات المحاضرات (PDF) للمحاضر ===== */
+  function pdfUI() {
+    var host = document.getElementById("tch-pdfs");
+    if (!host) return;
+    host.innerHTML = '<div class="card" style="margin-top:14px;"><h3>ملفات المحاضرات (PDF)</h3>' +
+      '<p class="muted" style="margin:0 0 10px;">ارفع ملف المحاضرة، وهيظهر لطلابك جوه الموقع على طول.</p>' +
+      '<label for="pdf-file">ملف PDF</label><input id="pdf-file" type="file" accept="application/pdf">' +
+      '<div class="acts"><button class="btn ok" type="button" id="pdf-up">ارفع الملف</button></div>' +
+      '<div class="form-status" id="pdf-msg"></div>' +
+      '<div id="pdf-list"></div>' +
+      '<div id="pdf-view"></div></div>';
+    var msg = document.getElementById("pdf-msg");
+    function sayP(t, bad) { msg.textContent = t; msg.classList.add("show"); if (bad) msg.classList.add("error"); else msg.classList.remove("error"); }
+    function embed(u) {
+      var m = /\/d\/([\w-]{10,})/.exec(u) || /[?&]id=([\w-]{10,})/.exec(u);
+      return m ? "https://drive.google.com/file/d/" + m[1] + "/preview" : u;
+    }
+    function download(u) {
+      var m = /\/d\/([\w-]{10,})/.exec(u) || /[?&]id=([\w-]{10,})/.exec(u);
+      return m ? "https://drive.google.com/uc?export=download&id=" + m[1] : u;
+    }
+    function render(list) {
+      var box = document.getElementById("pdf-list");
+      if (!list || !list.length) { box.innerHTML = '<p class="muted" style="margin:10px 0 0;">مفيش ملفات مرفوعة لسه.</p>'; return; }
+      box.innerHTML = list.map(function (f, i) {
+        return '<div class="sess"><div class="row"><h4 style="margin:0;">' + esc(f.name || "ملف") + '</h4>' +
+          '<span class="pdf-acts"><a class="pdf-ico" href="#" data-view="' + i + '" title="مشاهدة">مشاهدة</a>' +
+          '<a class="pdf-ico" href="' + download(f.url) + '" data-dl="' + i + '" title="تحميل">تحميل</a></span></div>' +
+          '<p class="muted" style="margin:6px 0 0;">' + (f.uploaded_at ? ar(f.uploaded_at) : "") + '</p></div>';
+      }).join("");
+      box.querySelectorAll("[data-view]").forEach(function (a) {
+        a.addEventListener("click", function (e) {
+          e.preventDefault();
+          var f = list[Number(a.getAttribute("data-view"))];
+          document.getElementById("pdf-view").innerHTML =
+            '<div class="pdf-scroll" style="margin-top:12px;"><iframe src="' + embed(f.url) + '" title="ملف المحاضرة" loading="lazy"></iframe></div>' +
+            '<div class="live-acts"><a class="btn btn-outline btn-sm" href="' + f.url + '" target="_blank" rel="noopener">افتح في تاب جديد</a>' +
+            '<a class="btn btn-sm" href="' + download(f.url) + '">تحميل</a></div>';
+        });
+      });
+    }
+    function loadP() {
+      call("teacher_pdf_list").then(function (res) {
+        if (res && res.ok && res.files) { render(res.files); return; }
+        render([]);
+        var e = (res && res.error) || "";
+        sayP(e === "forbidden" ? "مش مسموح لك بالإجراء ده." : "الخدمة غير جاهزة بعد.", true);
+      }).catch(function () { render([]); });
+    }
+    document.getElementById("pdf-up").addEventListener("click", function () {
+      var inp = document.getElementById("pdf-file");
+      var f = inp.files && inp.files[0];
+      if (!f) { sayP("اختار ملف PDF الأول.", true); return; }
+      if (!/pdf$/i.test(f.type) && !/\.pdf$/i.test(f.name)) { sayP("الملف لازم يكون PDF.", true); return; }
+      if (f.size > 15 * 1024 * 1024) { sayP("الملف أكبر من 15 ميجا.", true); return; }
+      sayP("بنرفع الملف...");
+      var fr = new FileReader();
+      fr.onload = function () {
+        var b64 = String(fr.result || "").split(",")[1] || "";
+        call("teacher_pdf_save", { name: f.name, data: b64, mime: "application/pdf" }).then(function (res) {
+          if (res && res.ok) { sayP("اترفع الملف."); inp.value = ""; loadP(); }
+          else {
+            var e = (res && res.error) || "";
+            sayP(e === "forbidden" ? "مش مسموح لك بالإجراء ده." : "الخدمة غير جاهزة بعد.", true);
+          }
+        }).catch(function () { sayP("النت مش واصل.", true); });
+      };
+      fr.readAsDataURL(f);
+    });
+    loadP();
+  }
+
   function loadTeacher() {
     if (!$("tch")) return;
     call("sessions").then(function (res) {
@@ -387,6 +460,7 @@
       $("tch-name").textContent = res.email;
       $("tch-sub").textContent = res.role === "teacher" ? "جدول حصصك وطلابك" : "كل الحصص والحضور";
       if (res.role === "owner" || res.role === "admin") { $("adm-create").innerHTML = createForm(); teachersUI(); }
+      pdfUI();
       renderSessions();
       bindCreate();
     }).catch(function () { say("tch-msg", "النت مش واصل.", true); });

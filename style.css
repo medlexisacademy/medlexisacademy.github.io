@@ -678,3 +678,9 @@ footer .brand-en{display:block;font-family:"Inter","Segoe UI",system-ui,sans-ser
 .live-note{font-size:.8rem;font-weight:700;color:var(--muted);margin:8px 0 0;line-height:1.7;}
 .live-note a{color:#1d5fd0;text-decoration:underline;}
 @media(max-width:899px){ .pdf-scroll{max-height:none;} .pdf-scroll iframe{height:70vh;} }
+
+/* ===== أيقونات ملف المحاضرة ===== */
+.pdf-acts{display:flex;gap:8px;align-items:center;}
+.pdf-ico{font-size:.76rem;font-weight:800;color:#1d5fd0;text-decoration:none;background:#eef4fd;border:1px solid var(--line);
+  border-radius:999px;padding:4px 10px;white-space:nowrap;}
+.pdf-ico:hover{background:#e0ecfb;text-decoration:none;}
