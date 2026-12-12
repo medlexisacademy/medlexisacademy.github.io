@@ -10,6 +10,8 @@
     me: '<circle cx="12" cy="8" r="3.6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4.5 20.5c0-4 3.4-6 7.5-6s7.5 2 7.5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'
   };
 
+  if (document.querySelector(".float-account")) { /* chip lives in the header markup */ }
+  else {
   var me = document.createElement("a");
   me.id = "mdx-float";
   me.className = "float-account";
@@ -18,6 +20,7 @@
   me.setAttribute("aria-label", "حسابي");
   me.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + ico.me + '</svg><span>حسابي</span>';
   document.body.appendChild(me);
+  }
 
   var wrap = document.createElement("div");
   wrap.className = "float-actions collapsed";

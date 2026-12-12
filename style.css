@@ -938,3 +938,11 @@ footer .soc-row .soc{width:30px;height:30px;border-radius:8px;}
 
 /* ===== v96: حسابي scrolls with the page (inside the header), only icons float ===== */
 .float-account{position:absolute!important;left:8px!important;top:8px!important;right:auto!important;z-index:6!important;}
+
+/* ===== v97: حسابي sits in the header row (normal flow), left end ===== */
+.head-top{justify-content:space-between!important;align-items:center!important;}
+.float-account{position:static!important;left:auto!important;top:auto!important;right:auto!important;z-index:1!important;
+  margin:2px 0 0 0!important;padding:5px 9px!important;border-radius:9px!important;display:inline-flex!important;align-items:center!important;gap:5px!important;
+  background:linear-gradient(135deg,#ffd45e,#f2b32a)!important;color:#3a2a00!important;text-decoration:none!important;
+  font-family:"Cairo",sans-serif;font-weight:800;font-size:.68rem;line-height:1;white-space:nowrap;box-shadow:0 6px 14px -10px rgba(10,27,43,.5);}
+.float-account svg{width:14px!important;height:14px!important;}
