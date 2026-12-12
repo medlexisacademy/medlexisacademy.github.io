@@ -33,7 +33,7 @@
     '</div>';
   document.body.appendChild(wrap);
 
-  var VISIBLE_MS = 3000, HIDDEN_MS = 20000, timer = null;
+  var VISIBLE_MS = 5000, HIDDEN_MS = 60000, timer = null;
   function setHidden(v) {
     wrap.classList.toggle("collapsed", v);
     wrap.querySelector(".fa-toggle svg").style.transform = v ? "rotate(180deg)" : "none";
