@@ -830,7 +830,7 @@ footer .soc-row{margin-top:16px;}
   .head-top{gap:7px;}
 }
 /* شريط الأيقونات على الشمال: ممر آمن فاضي فمفيش حاجة مغطّية */
-.float-actions{position:fixed;left:2px;top:6px;z-index:80;display:flex;flex-direction:column;align-items:center;gap:2px;}
+.float-actions{position:fixed;left:6px;top:8px;z-index:80;display:flex;flex-direction:column;align-items:flex-start;gap:3px;}
 .float-actions .fa{display:flex;align-items:center;justify-content:center;width:30px;height:30px;padding:0;border:0;
   background:transparent!important;box-shadow:none!important;text-decoration:none;border-radius:0;}
 .float-actions .fa svg{width:17px;height:17px;display:block;background:transparent;}
@@ -869,3 +869,11 @@ footer{margin-top:auto;flex:1 0 auto;}
 .foot-mail a{color:#dbe9ff;text-decoration:none;}
 .foot-mail a:hover{text-decoration:underline;}
 .foot-note{margin:8px 0 0;clear:both;}
+
+/* «حسابي» فوق الأيقونات في الركن الشمال */
+.float-actions .fa-me{display:inline-flex;align-items:center;gap:5px;padding:5px 9px;border-radius:9px;text-decoration:none;
+  font-family:"Cairo",sans-serif;font-weight:800;font-size:.68rem;line-height:1;color:#3a2a00;white-space:nowrap;
+  background:linear-gradient(135deg,#ffd45e,#f2b32a);box-shadow:0 6px 14px -10px rgba(10,27,43,.5);}
+.float-actions .fa-me svg{width:14px;height:14px;}
+.float-actions .fa-me:hover{text-decoration:none;filter:brightness(1.05);}
+.float-actions .fa-stack{margin-left:1px;}

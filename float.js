@@ -12,6 +12,9 @@
   wrap.id = "mdx-float";
   wrap.className = "float-actions";
   wrap.innerHTML =
+    '<a class="fa-me" href="' + base + 'my.html" title="حسابي" aria-label="حسابي">' +
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4.5 20.5c0-4 3.4-6 7.5-6s7.5 2 7.5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>' +
+      '<span>حسابي</span></a>' +
     '<button type="button" class="fa-fold" aria-label="إخفاء أو إظهار الأزرار" title="إخفاء/إظهار">' +
       '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
     '</button>' +
