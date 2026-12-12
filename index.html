@@ -12,6 +12,18 @@
 <link rel="stylesheet" href="style.css?v=5">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-9GB6H92V43"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-9GB6H92V43");</script>
+<style>
+  .sl{position:relative;overflow:hidden;border-radius:18px;background:#fff;border:1px solid #dde8f5}
+  .sl-track{display:flex;transition:transform .55s ease;will-change:transform}
+  .sl-slide{flex:0 0 100%;box-sizing:border-box;padding:16px;text-align:center}
+  .sl-ph{width:100%;max-width:220px;height:220px;margin:0 auto 10px;border:2px dashed #b9cde4;border-radius:16px;background:#f4f8fd;display:flex;align-items:center;justify-content:center;text-align:center;color:#7b8fa6;font-size:13px;font-weight:700;padding:10px;box-sizing:border-box}
+  .sl-ph img{width:100%;height:100%;object-fit:cover;border-radius:14px}
+  .sl-cap{font-size:15px;font-weight:800;margin:0}
+  .sl-sub{font-size:13px;color:#5c7186;margin:4px 0 0}
+  .sl-dots{display:flex;gap:6px;justify-content:center;padding:0 0 12px}
+  .sl-dots button{width:9px;height:9px;border-radius:99px;border:0;background:#c9d8ea;padding:0;cursor:pointer}
+  .sl-dots button.on{background:#1d6fd8;width:22px}
+</style>
 </head>
 <body>
 
@@ -57,6 +69,15 @@
         <div class="level-line">المستوى الأول: <b>20 ساعة</b></div>
         <div class="level-line">المستوى الثاني — التفصيلي الكامل: <b>50 ساعة</b></div>
       </div>
+    </section>
+
+    <section id="teachers-slider">
+      <h2>المدرسين والمواد</h2>
+      <div class="sl">
+        <div class="sl-track" id="sl-track"></div>
+        <div class="sl-dots" id="sl-dots"></div>
+      </div>
+      <p class="muted" style="font-size:13px;color:#5c7186;margin:8px 0 0;">مكان صورة كل مدرس بيتحط هنا أول ما توصل. الصور والكلام بيتقروا من سجل المدرسين والمسارات.</p>
     </section>
 
     <section>
@@ -215,8 +236,62 @@
   </div>
 </footer>
 
-<script src="config.js?v=8"></script>
+<script src="config.js?v=9"></script>
 <script src="track.js?v=1"></script>
+<script src="subjects.js?v=1"></script>
+<script>
+(function(){
+  var API = window.MEDLEXIS_API || "";
+  var SUBJ = window.MDX_SUBJECTS || [];
+  var track = document.getElementById("sl-track"), dots = document.getElementById("sl-dots");
+  if (!track || !SUBJ.length) return;
+  function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+  function api(a, d) {
+    return fetch(API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({ action: a, data: d || {} }) }).then(function (r) { return r.json(); });
+  }
+  track.innerHTML = SUBJ.map(function (s) {
+    return '<div class="sl-slide" data-slug="' + esc(s.slug) + '">' +
+      '<div class="sl-ph" data-ph="' + esc(s.slug) + '">مكان صورة المدرس<br>في انتظار وصول الصورة</div>' +
+      '<p class="sl-cap">' + esc(s.name) + '</p>' +
+      '<p class="sl-sub" data-sub="' + esc(s.slug) + '"></p></div>';
+  }).join("");
+  dots.innerHTML = SUBJ.map(function (s, i) {
+    return '<button type="button" aria-label="' + esc(s.name) + '" data-i="' + i + '"' + (i === 0 ? ' class="on"' : '') + '></button>';
+  }).join("");
+
+  var i = 0, timer = null;
+  function go(n) {
+    i = (n + SUBJ.length) % SUBJ.length;
+    track.style.transform = "translateX(" + (i * (100 / SUBJ.length)) + "%)";
+    document.querySelectorAll(".sl-dots button").forEach(function (b, j) { b.classList.toggle("on", j === i); });
+  }
+  function start() { stop(); timer = setInterval(function () { go(i + 1); }, 4500); }
+  function stop() { if (timer) clearInterval(timer); timer = null; }
+  dots.addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (!b) return;
+    go(Number(b.getAttribute("data-i"))); start();
+  });
+  var sl = document.getElementById("teachers-slider");
+  sl.addEventListener("mouseenter", stop); sl.addEventListener("mouseleave", start);
+  start();
+
+  api("teachers", {}).then(function (res) {
+    (res && res.teachers || []).forEach(function (t) {
+      if (!t.photo) return;
+      var ph = document.querySelector('[data-ph="' + t.subject + '"]');
+      if (ph) ph.innerHTML = '<img src="' + esc(t.photo) + '" alt="' + esc(t.name || "") + '">';
+    });
+  }).catch(function(){});
+  api("tracks", {}).then(function (res) {
+    (res && res.tracks || []).forEach(function (t) {
+      var el = document.querySelector('[data-sub="' + t.subject + '"]');
+      if (!el || el.textContent) return;
+      if (t.track === "foundation") el.textContent = t.desc || "";
+    });
+  }).catch(function(){});
+})();
+</script>
 <script src="app.js?v=5"></script>
 </body>
 </html>
