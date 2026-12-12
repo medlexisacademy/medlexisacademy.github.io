@@ -830,25 +830,28 @@ footer .soc-row{margin-top:16px;}
   .head-top{gap:7px;}
 }
 /* شريط الأيقونات على الشمال: ممر آمن فاضي فمفيش حاجة مغطّية */
-.float-actions{position:fixed;left:6px;top:6px;z-index:80;display:flex;flex-direction:column;align-items:flex-start;gap:3px;}
-.float-actions .fa{display:flex;align-items:center;justify-content:center;width:30px;height:30px;padding:0;border:0;
-  background:transparent!important;box-shadow:none!important;text-decoration:none;border-radius:0;}
-.float-actions .fa svg{width:17px;height:17px;display:block;background:transparent;}
+.float-account{position:fixed;left:6px;top:6px;z-index:82;display:inline-flex;align-items:center;gap:5px;padding:5px 9px;border-radius:9px;
+  text-decoration:none;font-family:"Cairo",sans-serif;font-weight:800;font-size:.68rem;line-height:1;color:#3a2a00;white-space:nowrap;
+  background:linear-gradient(135deg,#ffd45e,#f2b32a);box-shadow:0 6px 14px -10px rgba(10,27,43,.5);}
+.float-account svg{width:14px;height:14px;}
+.float-account:hover{text-decoration:none;filter:brightness(1.05);}
+.float-actions{position:fixed;right:2px;top:120px;z-index:81;display:flex;flex-direction:column;align-items:flex-end;gap:2px;}
+.float-actions .fa{display:flex;align-items:center;justify-content:center;width:30px;height:30px;padding:0;border:0;background:transparent!important;
+  box-shadow:none!important;text-decoration:none;}
+.float-actions .fa svg{width:17px;height:17px;display:block;}
 .float-actions .fa-help{color:#0f5257;}
 .float-actions .fa-wa{color:#1faa53;}
 .float-actions .fa-pay{color:#1d5fd0;}
-.float-actions .fa-stack{display:flex;flex-direction:column;align-items:center;gap:3px;}
-.float-actions .fa-fold{width:30px;height:16px;border:0;background:transparent;color:#7b8a9b;display:flex;align-items:center;
-  justify-content:center;padding:0;cursor:pointer;box-shadow:none;}
-.float-actions .fa-fold svg{width:13px;height:13px;transition:transform .18s ease;}
+.float-actions .fa-stack{display:flex;flex-direction:column;align-items:flex-end;gap:2px;}
+.float-actions .fa-toggle{width:24px;height:26px;border:1px solid var(--line);border-radius:7px 0 0 7px;background:#eef3fa;color:#1d5fd0;
+  display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer;}
+.float-actions .fa-toggle svg{width:14px;height:14px;transition:transform .18s ease;}
 .float-actions.collapsed .fa-stack{display:none;}
-.float-actions.collapsed .fa-fold svg{transform:rotate(180deg);}
 .float-actions.student .fa-pay{display:none;}
-@media(max-width:1100px){body{padding-left:36px;}}
 @media(max-width:760px){
-  body{padding-left:36px;}
-  .float-actions{left:2px;gap:2px;}
-  .float-actions .fa{width:30px;height:30px;}
+  body{padding-right:32px;}
+  .float-actions{right:2px;top:118px;gap:2px;}
+  .float-actions .fa{width:28px;height:28px;}
   .float-actions .fa svg{width:16px;height:16px;}
   .float-actions .fa-fold{width:21px;height:13px;}
 }
