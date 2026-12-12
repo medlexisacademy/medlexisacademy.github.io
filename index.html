@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800&family=Amiri:wght@400;700&family=Reem+Kufi:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=22">
+<link rel="stylesheet" href="style.css?v=23">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-9GB6H92V43"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-9GB6H92V43");</script>
 <style>
@@ -96,8 +96,7 @@
 <style>
   .lc-frame{position:relative;}
   .lc-track{position:relative;min-height:430px;}
-  .lc-slide{position:absolute;inset:0;opacity:0;transform:translateY(10px);transition:opacity .55s ease,transform .55s ease;
-    pointer-events:none;}
+  .lc-slide{position:absolute;inset:0;opacity:0;transform:translateX(-16px) scale(.985);transition:opacity .7s cubic-bezier(.22,.61,.36,1),transform .7s cubic-bezier(.22,.61,.36,1);pointer-events:none;}
   .lc-slide.on{opacity:1;transform:none;pointer-events:auto;}
   .lc-role{font-weight:800;color:var(--navy);font-size:1.05rem;margin:0 0 10px;}
   .lc-role-en{display:block;font-size:.72em;font-weight:600;color:var(--muted);direction:ltr;letter-spacing:.2px;}
@@ -299,7 +298,7 @@
 })();
 </script>
 <script src="app.js?v=5"></script>
-<script src="float.js?v=3"></script>
+<script src="float.js?v=4"></script>
 <script>
 (function(){
   document.querySelectorAll(".lec-photo[data-photos]").forEach(function(box){

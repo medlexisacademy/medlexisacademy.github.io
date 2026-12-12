@@ -407,6 +407,7 @@ section{margin:0 0 var(--s4);}
 .float-actions .fa svg{width:22px;height:22px;display:block;}
 .float-actions .fa-pay{background:linear-gradient(135deg,#3f86e8,#1d5fd0);color:#fff;}
 .float-actions .fa-wa{background:#1faa53;color:#fff;}
+.float-actions .fa-help{background:var(--navy);color:#fff;}
 @media(max-width:760px){
 
   .float-actions{top:auto;bottom:0;left:0;right:0;transform:none;flex-direction:row;gap:0;
