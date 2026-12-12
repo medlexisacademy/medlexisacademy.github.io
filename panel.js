@@ -87,7 +87,7 @@
       .then(function (res) {
         if (!res || !res.ok) {
           var er = (res && res.error) || "";
-          if (er === "device") { say("stu-msg", "الكود ده مربوط بجهاز تاني — كل طالب بيدخل من جهاز واحد بس. لو غيّرت الموبايل كلّم الأكاديمية على واتساب 01289499878 عشان يفكّوا الربط، وبعدها ادخل من الجهاز الجديد.", true); return; }
+          if (er === "device") { say("stu-msg", "الكود ده مربوط بجهاز تاني — كل طالب بيدخل من جهاز واحد بس. لو غيّرت الموبايل كلّم الأكاديمية على واتساب عشان يفكّوا الربط، وبعدها ادخل من الجهاز الجديد.", true); return; }
           say("stu-msg", er === "notfound" ? "الرقم التسلسلي مش موجود." : er === "code" ? "الكود مش مظبوط مع الرقم." : "حصلت مشكلة، جرّب تاني.", true);
           return;
         }
@@ -576,7 +576,7 @@
       var s0 = JSON.parse(savedStu);
       post({ action: "myday", data: { serial: s0.serial, code: s0.code, device: devTok(), ua: devUa() } }).then(function (res) {
         if (res && res.ok) { devSave(res.device); state.stu = s0; renderStudent(res); }
-        else if (res && res.error === "device") { localStorage.removeItem("mdx-stu"); say("stu-msg", "الكود ده مربوط بجهاز تاني — كل طالب بيدخل من جهاز واحد بس. كلّم الأكاديمية على واتساب 01289499878 عشان يفكّوا الربط.", true); }
+        else if (res && res.error === "device") { localStorage.removeItem("mdx-stu"); say("stu-msg", "الكود ده مربوط بجهاز تاني — كل طالب بيدخل من جهاز واحد بس. كلّم الأكاديمية على واتساب عشان يفكّوا الربط.", true); }
       }).catch(function () {});
     } catch (e) {}
   } else if (token) {
