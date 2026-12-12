@@ -161,12 +161,20 @@
     return fetch(API, { method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"},
       body: JSON.stringify({ action: action, data: data || {} }) }).then(function(r){ return r.json(); });
   }
+  function wmSpans(wm){
+    var out = "";
+    for (var i = 0; i < 6; i++) {
+      out += '<span style="animation-delay:-' + (i * 4) + 's;animation-duration:' + (20 + i * 3) + 's;opacity:' +
+        (0.45 + (i % 3) * 0.14).toFixed(2) + '">' + esc(wm) + '</span>';
+    }
+    return out;
+  }
   function player(v, wm){
     return '<div class="rec-player"><iframe src="https://www.youtube-nocookie.com/embed/' + encodeURIComponent(v.id) +
       '?rel=0&modestbranding=1&playsinline=1" title="' + esc(v.title || "درس") + '" loading="lazy" ' +
       'allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" ' +
       'referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>' +
-      '<div class="rec-wm" aria-hidden="true"><span>' + esc(wm) + '</span></div></div>' +
+      '<div class="rec-wm" aria-hidden="true">' + wmSpans(wm) + '</div></div>' +
       '<p class="form-note" style="margin:-6px 0 16px;">' + esc(v.title || "") + '</p>';
   }
   function previewUrl(u){
@@ -190,7 +198,7 @@
         say("حسابك لسه تحت المراجعة. أول ما نأكد التحويل هتفتح الدروس هنا.", true);
         return;
       }
-      var wm = (res.name || "") + " · " + serial;
+      var wm = (res.name || "") + " · " + serial + " · " + code;
       var vids = res.videos || [];
       var files = res.files || [];
       var html = '<h3 style="margin:0 0 4px;">أهلاً ' + esc(res.name || "") + '</h3>' +
@@ -207,7 +215,7 @@
       } else {
         html += '<h3 style="margin:18px 0 8px;">ملفات الدرس</h3><p class="form-note">الملفات هتظهر هنا أول ما تُرفع — يُكتب من الإدارة.</p>';
       }
-      html += '<div class="rec-terms">المحتوى للاستخدام الشخصي، وممنوع تصويره أو إعادة نشره، والحساب بيتقفل لو حصل ده. العلامة اللي بتتحرك على الفيديو باسمك ورقمك التسلسلي موجودة عشان الحماية.</div>';
+      html += '<div class="rec-terms">المحتوى للاستخدام الشخصي، وممنوع تصويره أو إعادة نشره، والحساب بيتقفل لو حصل ده. العلامة اللي بتتحرك على الفيديو باسمك ورقمك التسلسلي وكودك موجودة عشان الحماية، وبتتكرر على أكتر من مكان.</div>';
       out.innerHTML = html;
       gateSec.hidden = true;
       contentSec.hidden = false;
