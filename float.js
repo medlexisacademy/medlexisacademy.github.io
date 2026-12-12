@@ -69,20 +69,4 @@
   window.addEventListener("storage", gate);
   setHidden(false);
   cycle();
-  /* chips row: full phone width, no dead space at the edges */
-  var nav = document.querySelector(".nav.course-row");
-  if (nav && nav.parentElement) {
-    var ps = getComputedStyle(nav.parentElement);
-    var pr = parseFloat(ps.paddingRight) || 0, pl = parseFloat(ps.paddingLeft) || 0;
-    nav.style.marginRight = (-pr) + "px";
-    nav.style.marginLeft = (-pl) + "px";
-    nav.style.maxWidth = "none";
-    nav.style.width = "auto";
-    /* clamp so the row never pokes past the viewport (no side scroll on any width) */
-    var vw = document.documentElement.clientWidth || window.innerWidth;
-    var r = nav.getBoundingClientRect();
-    if (Math.abs(r.left) > 0.5) { nav.style.marginLeft = (parseFloat(nav.style.marginLeft) - r.left) + "px"; }
-    var r2 = nav.getBoundingClientRect();
-    if (r2.right > vw) { nav.style.marginRight = (parseFloat(nav.style.marginRight) + (r2.right - vw)) + "px"; }
-  }
 })();

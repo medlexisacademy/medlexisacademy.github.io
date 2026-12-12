@@ -999,3 +999,15 @@ footer .soc-row.foot-icons .soc:hover{transform:translateY(-1px);}
 footer .soc-row.foot-icons{justify-content:center!important;flex-wrap:nowrap!important;gap:10px!important;width:100%!important;margin:0!important;}
 footer .soc-row.foot-icons.row-b{margin-top:10px!important;}
 @media(max-width:400px){footer .soc-row.foot-icons{gap:6px!important;}footer .soc-row.foot-icons.row-b{margin-top:8px!important;}}
+
+/* ===== v111: chips inside the viewport, header full width on desktop, icon rows flush left ===== */
+.nav.course-row{width:100%!important;max-width:100%!important;margin-left:0!important;margin-right:0!important;padding:8px 0 4px!important;
+  display:flex!important;flex-wrap:nowrap!important;gap:3px!important;box-sizing:border-box!important;overflow:hidden!important;}
+.nav.course-row>a{flex:1 1 0!important;min-width:0!important;padding:7px 1px!important;font-size:.6rem!important;}
+.nav.course-row>a .bi{overflow:hidden!important;text-overflow:clip!important;}
+@media(min-width:1100px){
+  .site-head>.wrap{max-width:none!important;width:100%!important;padding-left:16px!important;padding-right:16px!important;}
+  .head-top{width:100%!important;}
+  .nav.course-row>a{font-size:.86rem!important;}
+}
+footer .soc-row.foot-icons{justify-content:flex-start!important;}
