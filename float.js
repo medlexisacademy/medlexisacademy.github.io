@@ -25,11 +25,6 @@
     '</div>';
   document.body.appendChild(wrap);
 
-  function place() {
-    var head = document.querySelector(".site-head");
-    var bottom = head ? head.getBoundingClientRect().bottom : 130;
-    wrap.style.top = Math.round(Math.max(6, bottom + 8)) + "px";
-  }
   wrap.querySelector(".fa-fold").addEventListener("click", function () {
     wrap.classList.toggle("collapsed");
   });
@@ -46,7 +41,4 @@
   }
   gate();
   window.addEventListener("storage", gate);
-  window.addEventListener("resize", place);
-  window.addEventListener("load", place);
-  place();
 })();
