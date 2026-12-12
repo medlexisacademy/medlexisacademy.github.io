@@ -29,15 +29,15 @@
       var vids = res.videos || [];
       out.innerHTML = '<h3>أهلاً ' + esc(res.name) + '</h3>' +
         (vids.length
-          ? '<p class="form-note">دروسك جاهزة تحت. بتتفرج هنا جوه الصفحة.</p>' + vids.map(player).join("")
-          : '<p class="form-note">حسابك مفعّل، لكن الدروس لسه بتترفع. كلّمنا على واتساب لو استنيت كتير.</p>') +
+          ? '<p class="form-note">محاضراتك جاهزة تحت. بتتفرج هنا جوه الصفحة.</p>' + vids.map(player).join("")
+          : '<p class="form-note">حسابك مفعّل، لكن المحاضرات لسه بتترفع. كلّمنا على واتساب لو استنيت كتير.</p>') +
         '<p class="form-note">مفيش تحميل ولا لينك مباشر للملفات. التصوير بالكاميرا أو الاسكرين شوت مفيش حد يقدر يمنعه على الويب.</p>' +
         '<button class="btn btn-outline btn-sm" type="button" id="gate-back">خروج</button>';
       var back = document.getElementById("gate-back");
       if (back) back.addEventListener("click", function () { out.hidden = true; form.hidden = false; form.reset(); });
       if (window.mdxEvent) window.mdxEvent("event", "view_lectures", { level: res.level });
     } else {
-      out.innerHTML = '<h3>جاري المراجعة</h3><p>بياناتك وصلت وحسابك لسه تحت المراجعة. أول ما نأكد التحويل هتقدر تشوف دروسك هنا.</p>' +
+      out.innerHTML = '<h3>جاري المراجعة</h3><p>بياناتك وصلت وحسابك لسه تحت المراجعة. أول ما نأكد التحويل هتقدر تشوف محاضراتك هنا.</p>' +
         '<a class="btn btn-wa btn-sm" href="https://wa.me/201289499878?text=' +
         encodeURIComponent("أنا " + (res.name || "") + " — رقمي التسلسلي في الأكاديمية، عايز أتابع حالة المراجعة.") +
         '" target="_blank" rel="noopener">تابع على واتساب</a>';
@@ -48,7 +48,7 @@
     var serial = (form.querySelector('[name="serial"]').value || "").trim().toUpperCase();
     var code = (form.querySelector('[name="code"]').value || "").trim().toUpperCase();
     if (!serial || !code) { say("اكتب الرقم التسلسلي والكود.", true); return; }
-    say("بنجهّز دروسك...");
+    say("بنجهّز محاضراتك...");
     fetch(API, {
       method: "POST",
       headers: { "Content-Type": "text/plain;charset=utf-8" },

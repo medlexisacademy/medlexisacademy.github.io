@@ -34,7 +34,7 @@
     </div>
     <nav class="nav">
       <a href="index.html">الرئيسية</a><a href="s/medical-translation/course.html">كورس الترجمة الطبية</a>
-      <a href="my.html">دروسي</a>
+      <a href="my.html">حسابي</a>
       <a href="subjects.html">المواد</a>
       <a href="payment.html">الدفع</a>
       <a href="https://wa.me/201289499878" target="_blank" rel="noopener">اتصل الآن</a>
@@ -84,7 +84,7 @@
 
     <section id="packs">
       <h2>اختار الباقة</h2>
-      <p class="form-note" style="margin-top:-6px;">السعر بيشمل المحاضرات المباشرة على الزوم والدروس المسجلة. الشهادة اختيارية بـ500 جنيه.</p>
+      <p class="form-note" style="margin-top:-6px;">السعر بيشمل المحاضرات المباشرة على الزوم والمحاضرات المسجلة. الشهادة اختيارية بـ500 جنيه.</p>
       <div class="grid two">
         <div class="card pack" id="pack-1">
           <span class="tagline">ابدأ من هنا</span>
@@ -93,7 +93,7 @@
           <ul>
             <li>20 ساعة محاضرات مباشرة على الزوم</li>
             <li>تسجيلات كل محاضرة تتفرج عليها وقت ما تحب</li>
-            <li>حضورك وغيابك وساعاتك متسجلة في «دروسي»</li>
+            <li>حضورك وغيابك وساعاتك متسجلة في «حسابي»</li>
             <li>متابعة على واتساب مع فريق الأكاديمية</li>
           </ul>
           <div class="price">
@@ -109,7 +109,7 @@
           <ul>
             <li>50 ساعة محاضرات مباشرة على الزوم</li>
             <li>تسجيلات كل محاضرة</li>
-            <li>حضورك وساعاتك متسجلة في «دروسي»</li>
+            <li>حضورك وساعاتك متسجلة في «حسابي»</li>
             <li>بيفضّل تبدأ بالمستوى الأول الأول</li>
           </ul>
           <div class="price">
@@ -126,7 +126,7 @@
         <div id="pay-head"></div>
         <div class="modes" id="modes">
           <button type="button" data-mode="online">أونلاين (زوم مباشر)</button>
-          <button type="button" data-mode="recorded">دروس مسجلة</button>
+          <button type="button" data-mode="recorded">محاضرات مسجلة</button>
         </div>
         <div id="routes"></div>
         <p class="form-note" style="margin:10px 0 0;">بعد التحويل لازم ترفع صورة التحويل في آخر خطوة (أو تبعتها على واتساب). من غير صورة التحويل الطلب بيفضل «بانتظار صورة التحويل» ومش بيتراجع.</p>
@@ -158,7 +158,7 @@
               <label for="mode">نوع الحضور</label>
               <select id="mode" name="mode" data-label="نوع الحضور">
                 <option value="online">أونلاين (زوم مباشر)</option>
-                <option value="recorded">دروس مسجلة</option>
+                <option value="recorded">محاضرات مسجلة</option>
               </select>
             </div>
             <div class="field">
@@ -256,7 +256,7 @@
           <li>تبعت بيانات الحجز من الفورم.</li>
           <li>بنأكدلك المكان على واتساب ونبعتلك تفاصيل الدفع.</li>
           <li>بعد التحويل، بنبعتلك كود التفعيل.</li>
-          <li>تفعّل الكود وتستلم رابط الزووم أو الدروس المسجلة.</li>
+          <li>تفعّل الكود وتستلم رابط الزووم أو المحاضرات المسجلة.</li>
         </ol>
       </div>
     </section>
@@ -322,7 +322,7 @@
   function esc(x) { return String(x == null ? "" : x).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
   function waText() {
     var p = PRICES[state.level];
-    var modeTxt = state.mode === "online" ? "أونلاين (زوم مباشر)" : "دروس مسجلة";
+    var modeTxt = state.mode === "online" ? "أونلاين (زوم مباشر)" : "محاضرات مسجلة";
     return "عايز أشتري " + p.name + " — " + modeTxt + " — " + money(p[state.mode]) +
       ". جاهز أحوّل وأبعت صورة التحويل. اسمي: ";
   }

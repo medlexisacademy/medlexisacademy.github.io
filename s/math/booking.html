@@ -18,7 +18,7 @@
     <a class="brand" href="../../index.html"><span class="logo">M</span><span class="brand-txt"><strong>أكاديمية ميدليكسيس</strong><small>رياضيات</small></span></a>
     <nav class="nav">
       <a href="../../index.html">الرئيسية</a><a href="../../s/medical-translation/course.html">كورس الترجمة الطبية</a>
-      <a href="../../my.html">دروسي</a>
+      <a href="../../my.html">حسابي</a>
       <a href="../../subjects.html">المواد</a>
       <a href="../../payment.html">الدفع</a>
       <a href="https://wa.me/201289499878" target="_blank" rel="noopener">اتصل الآن</a>
@@ -31,7 +31,7 @@
     <h1>رياضيات</h1>
     <p class="muted" style="margin:0;">الحجز والدفع</p>
   </div>
-  <div class="tabs"><a href="teacher.html">المدرس</a><a href="levels.html">المستويات والأسعار</a><a href="schedule.html">الجدول</a><a href="booking.html" class="on">الحجز والدفع</a><a href="my.html">دروسي</a></div>
+  <div class="tabs"><a href="teacher.html">المدرس</a><a href="levels.html">المستويات والأسعار</a><a href="schedule.html">الجدول</a><a href="booking.html" class="on">الحجز والدفع</a><a href="my.html">حسابي</a></div>
   
 
   <div class="card">
@@ -40,7 +40,7 @@
       <li>اكتب بياناتك واختار المستوى.</li>
       <li>حوّل المبلغ على فودافون كاش أو إنستاباي.</li>
       <li>ارفع صورة التحويل (من غيرها الطلب مش بيتحسب).</li>
-      <li>بعد المراجعة بيوصلك التفعيل والكود، وتلاقيه في «دروسي».</li>
+      <li>بعد المراجعة بيوصلك التفعيل والكود، وتلاقيه في «حسابي».</li>
     </ol>
   </div>
 
@@ -54,8 +54,8 @@
     <input type="email" id="b-email" dir="ltr" placeholder="name@gmail.com">
     <label for="b-level">المستوى</label>
     <select id="b-level"><option value="1">المستوى الأول</option><option value="2">المستوى الثاني</option></select>
-    <select id="b-mode" hidden><option value="recorded" selected>دروس مسجلة</option></select>
-    <p class="muted" style="margin:10px 0 0;">نوع الحضور: <b>دروس مسجلة</b></p>
+    <select id="b-mode" hidden><option value="recorded" selected>محاضرات مسجلة</option></select>
+    <p class="muted" style="margin:10px 0 0;">نوع الحضور: <b>محاضرات مسجلة</b></p>
     <label for="b-pay">هتحوّل على</label>
     <select id="b-pay"><option value="vodafone">فودافون كاش</option><option value="instapay">إنستاباي</option></select>
     <p class="muted" style="margin:10px 0 0;">المادة: <b>رياضيات</b> — السعر بيتحدد من الأكاديمية حسب المستوى، والأرقام تحت للتحويل.</p>
@@ -84,7 +84,7 @@
         <button class="btn" type="button" data-copy="01289499878">نسخ</button></div>
       <div class="num"><div><b>01211616982</b><span class="muted">إنستاباي (رقم الموبايل)</span></div>
         <button class="btn" type="button" data-copy="01211616982">نسخ</button></div>
-      <p class="muted" style="margin:8px 0 0;">رقم طلبك: <b id="b-serial" dir="ltr">—</b> · كودك: <b id="b-code" dir="ltr">—</b> — احتفظ بيهم، هتحتاجهم في «دروسي».</p>
+      <p class="muted" style="margin:8px 0 0;">رقم طلبك: <b id="b-serial" dir="ltr">—</b> · كودك: <b id="b-code" dir="ltr">—</b> — احتفظ بيهم، هتحتاجهم في «حسابي».</p>
     </div>
 
     <div class="card">
@@ -104,7 +104,7 @@
   </div>
 
   <div class="note">الطلب ما بيتحولش للمراجعة غير بعد صورة التحويل. لو حصلت مشكلة في التحويل كلّمنا على واتساب 01289499878.</div>
-  <p class="muted" style="margin:0;">حالة طلبك وحالة الدفع بتظهر في <a href="my.html">دروسي</a> بالرقم التسلسلي والكود.</p>
+  <p class="muted" style="margin:0;">حالة طلبك وحالة الدفع بتظهر في <a href="my.html">حسابي</a> بالرقم التسلسلي والكود.</p>
 
 </main>
 <footer class="site-foot"><div class="wrap"><p class="foot-note">© <span data-year>2026</span> أكاديمية ميدليكسيس.</p></div></footer>
@@ -153,7 +153,7 @@
       document.getElementById("b-pay-step").style.display = "block";
       say("اتسجل. رقم طلبك " + r.serial + " — كمّل التحويل وارفع الصورة.");
       var lvlTxt = document.getElementById("b-level").value === "2" ? "الثاني" : "الأول";
-      var modeTxt = document.getElementById("b-mode").value === "recorded" ? "دروس مسجلة" : "أونلاين (زوم مباشر)";
+      var modeTxt = document.getElementById("b-mode").value === "recorded" ? "محاضرات مسجلة" : "أونلاين (زوم مباشر)";
       var payTxt = document.getElementById("b-pay").value === "instapay" ? "إنستاباي" : "فودافون كاش";
       var wtxt = "طلب جديد — أكاديمية ميدليكسيس\n" +
         "المادة: " + SUBJNAME + "\n" +

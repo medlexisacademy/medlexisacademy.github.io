@@ -9,9 +9,9 @@
   var API = window.MEDLEXIS_API || "";
   var PRICES = {
     "1|online": { now: 1500, was: 2000, level: "المستوى الأول", mode: "أونلاين (زوم مباشر)" },
-    "1|recorded": { now: 1000, was: 2000, level: "المستوى الأول", mode: "دروس مسجلة" },
+    "1|recorded": { now: 1000, was: 2000, level: "المستوى الأول", mode: "محاضرات مسجلة" },
     "2|online": { now: 3000, was: 4000, level: "المستوى الثاني — التفصيلي الكامل", mode: "أونلاين (زوم مباشر)" },
-    "2|recorded": { now: 2000, was: 4000, level: "المستوى الثاني — التفصيلي الكامل", mode: "دروس مسجلة" }
+    "2|recorded": { now: 2000, was: 4000, level: "المستوى الثاني — التفصيلي الكامل", mode: "محاضرات مسجلة" }
   };
   var CERT = 500;
 

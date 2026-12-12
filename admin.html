@@ -102,17 +102,17 @@
     </div>
     <div class="card" style="display:flex;gap:8px;align-items:center;justify-content:space-between;">
       <span class="muted">كل البيانات من نفس الشيت</span>
-      <a class="btn" id="sheet" href="#" target="_blank" rel="noopener">افتح الشيت</a><a class="btn" href="my.html">دروسي والحضور</a>
+      <a class="btn" id="sheet" href="#" target="_blank" rel="noopener">افتح الشيت</a><a class="btn" href="my.html">حسابي والحضور</a>
     </div>
     <div id="list"></div>
     <div class="card" id="owner-box" hidden>
       <h2>إعدادات المالك</h2>
-      <p class="muted" style="margin:0 0 8px;">كل درس في سطر لوحده، بالشكل ده:<br><code dir="ltr" style="font-size:12px;">YOUTUBE_ID | عنوان الدرس | اسم الملف=لينك الملف ; ملف2=لينك2</code><br>الجزء بتاع الملفات اختياري، والترتيب اللي بتكتب بيه هو ترتيب ظهور الدروس للطالب.</p>
-      <label for="v1">دروس المستوى الأول</label>
+      <p class="muted" style="margin:0 0 8px;">كل درس في سطر لوحده، بالشكل ده:<br><code dir="ltr" style="font-size:12px;">YOUTUBE_ID | عنوان الدرس | اسم الملف=لينك الملف ; ملف2=لينك2</code><br>الجزء بتاع الملفات اختياري، والترتيب اللي بتكتب بيه هو ترتيب ظهور المحاضرات للطالب.</p>
+      <label for="v1">محاضرات المستوى الأول</label>
       <textarea id="v1" dir="ltr" rows="6" placeholder="YOUTUBE_ID | عنوان الدرس | اسم الملف=لينك الملف"></textarea>
-      <label for="v2">دروس المستوى الثاني</label>
+      <label for="v2">محاضرات المستوى الثاني</label>
       <textarea id="v2" dir="ltr" rows="6" placeholder="YOUTUBE_ID | عنوان الدرس | اسم الملف=لينك الملف"></textarea>
-      <div class="acts"><button class="btn ok" id="save-videos">حفظ الدروس</button></div>
+      <div class="acts"><button class="btn ok" id="save-videos">حفظ المحاضرات</button></div>
       <h3 style="margin:18px 0 6px;">بادئات الأرقام التسلسلية</h3>
       <p class="muted" style="margin:0 0 8px;">كل كورس ليه بادئته وأرقامه بتبدأ من 01 لوحده (مثال: TRANS-01، KIDS-01).</p>
       <div id="pfx-box"></div>
@@ -230,7 +230,7 @@
     }).join("");
   }
   function payLabel(p) { return p === "instapay" ? "إنستاباي" : p === "vodafone" ? "فودافون كاش" : "—"; }
-  function modeLabel(m2) { return m2 === "recorded" ? "دروس مسجلة" : m2 === "online" ? "أونلاين" : "—"; }
+  function modeLabel(m2) { return m2 === "recorded" ? "محاضرات مسجلة" : m2 === "online" ? "أونلاين" : "—"; }
 
   function renderList() {
     var box = document.getElementById("list");
@@ -512,7 +512,7 @@
 
   document.getElementById("out").addEventListener("click", function () { signedOut(); location.reload(); });
 
-  /* الدروس بتتخزن في نفس الحقل النصي القديم: كل درس في سطر.
+  /* المحاضرات بتتخزن في نفس الحقل النصي القديم: كل درس في سطر.
      الشكل اللي بيتكتب في اللوحة:  ID | العنوان | ملف=لينك ; ملف2=لينك
      والشكل اللي بيتخزن:            ID | العنوان ~ ملف=لينك ; ملف2=لينك
      (الفاصل ~ محتاجينه لأن الـ API بيرجّع أول جزئين بس من السطر) */

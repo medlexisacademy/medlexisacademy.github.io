@@ -93,7 +93,7 @@
     </div>
     <div class="card" style="display:flex;gap:8px;align-items:center;justify-content:space-between;">
       <span class="muted">كل البيانات من نفس الشيت</span>
-      <a class="btn" id="sheet" href="#" target="_blank" rel="noopener">افتح الشيت</a><a class="btn" href="my.html">دروسي والحضور</a>
+      <a class="btn" id="sheet" href="#" target="_blank" rel="noopener">افتح الشيت</a><a class="btn" href="my.html">حسابي والحضور</a>
     </div>
     <div id="list"></div>
     <div class="card" id="owner-box" hidden>
@@ -190,7 +190,7 @@
     return '<span class="badge b-pending">تحت المراجعة</span>';
   }
   function payLabel(p) { return p === "instapay" ? "إنستاباي" : p === "vodafone" ? "فودافون كاش" : "—"; }
-  function modeLabel(m2) { return m2 === "recorded" ? "دروس مسجلة" : m2 === "online" ? "أونلاين" : "—"; }
+  function modeLabel(m2) { return m2 === "recorded" ? "محاضرات مسجلة" : m2 === "online" ? "أونلاين" : "—"; }
 
   function renderList() {
     var box = document.getElementById("list");
