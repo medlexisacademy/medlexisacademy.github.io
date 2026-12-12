@@ -961,3 +961,11 @@ footer .soc-row .soc{width:30px;height:30px;border-radius:8px;}
 .float-actions .fa-stack{align-items:flex-start!important;margin:0!important;padding:0!important;}
 .float-actions .fa{justify-content:flex-start!important;margin:0!important;padding-left:2px!important;}
 .float-actions .fa-toggle{margin-left:0!important;border-radius:0 8px 8px 0!important;}
+
+/* ===== v104: one single footer icon row, 8 icons, never wraps ===== */
+footer .soc-row.foot-icons{display:flex!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:flex-start!important;
+  gap:8px!important;width:100%!important;max-width:100%!important;overflow:visible!important;}
+footer .soc-row.foot-icons .soc{flex:0 0 auto!important;width:30px!important;height:30px!important;display:flex!important;align-items:center!important;justify-content:center!important;
+  border-radius:8px!important;background:rgba(255,255,255,.92)!important;box-shadow:none!important;margin:0!important;padding:0!important;}
+footer .soc-row.foot-icons .soc svg{width:19px!important;height:19px!important;display:block;}
+@media(max-width:400px){footer .soc-row.foot-icons{gap:5px!important;}footer .soc-row.foot-icons .soc{width:27px!important;height:27px!important;}footer .soc-row.foot-icons .soc svg{width:17px!important;height:17px!important;}}
