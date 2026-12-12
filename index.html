@@ -92,6 +92,32 @@
   .brand-txt strong{font-size:1rem;}
   .brand-txt span{font-size:.72rem;}
 </style>
+
+<style>
+  .lc-frame{position:relative;}
+  .lc-track{position:relative;min-height:430px;}
+  .lc-slide{position:absolute;inset:0;opacity:0;transform:translateY(10px);transition:opacity .55s ease,transform .55s ease;
+    pointer-events:none;}
+  .lc-slide.on{opacity:1;transform:none;pointer-events:auto;}
+  .lc-role{font-weight:800;color:var(--navy);font-size:1.05rem;margin:0 0 10px;}
+  .lc-role-en{display:block;font-size:.72em;font-weight:600;color:var(--muted);direction:ltr;letter-spacing:.2px;}
+  .lc-body{display:flex;flex-direction:column;gap:14px;background:var(--paper);border:1px solid var(--line);
+    border-radius:var(--radius);box-shadow:var(--shadow-soft);padding:var(--s2);}
+  .lc-photo{border-radius:calc(var(--radius) - 4px);overflow:hidden;background:#eef3f9;height:300px;}
+  .lc-photo img{width:100%;height:100%;object-fit:cover;object-position:center 8%;display:block;}
+  .lc-photo-empty{background:repeating-linear-gradient(135deg,#f2f6fb,#f2f6fb 10px,#e9f0f8 10px,#e9f0f8 20px);}
+  .lc-name-en{font-size:.85rem;color:var(--muted);font-weight:600;margin:2px 0 8px;}
+  .lc-name .lc-name-en{display:block;}
+  .lc-dots{display:flex;gap:8px;justify-content:center;padding:14px 0 0;}
+  .lc-dots button{width:9px;height:9px;border-radius:999px;border:0;background:#c9d8ea;padding:0;cursor:pointer;}
+  .lc-dots button.on{background:var(--accent);width:24px;}
+  @media(min-width:760px){
+    .lc-track{min-height:360px;}
+    .lc-body{flex-direction:row;align-items:center;gap:var(--s3);}
+    .lc-photo{flex:0 0 260px;width:260px;height:320px;}
+    .lc-info{flex:1;min-width:0;}
+  }
+</style>
 </head>
 <body>
 
@@ -112,16 +138,7 @@
 
 <main>
   <div class="wrap">
-    <div class="nav course-row">
-      <a href="index.html" class="nav-quiet"><span class="bi"><span>الرئيسية</span><span class="bi-en">Home</span></span></a>
-      <a href="s/medical-translation/course.html" class="nav-course"><span class="bi"><span>كورس الترجمة الطبية</span><span class="bi-en">Medical Translation</span></span></a>
-      <a href="s/interpreting/details.html" class="nav-course"><span class="bi"><span>كورس الترجمة الفورية</span><span class="bi-en">Simultaneous Interpreting</span></span></a>
-      <a href="s/kids-english/index.html" class="nav-course"><span class="bi"><span>تأسيس الإنجليزي</span><span class="bi-en">English Foundation for Kids</span></span></a>
-      <a href="s/conversation/index.html" class="nav-course"><span class="bi"><span>كورس المحادثة</span><span class="bi-en">Conversation</span></span></a>
-      <a href="s/arabic-foreigners/index.html" class="nav-course"><span class="bi"><span>تأهيل الأعاجم</span><span class="bi-en">Arabic for Non-Native Speakers</span></span></a>
-      <a href="my.html" class="nav-quiet"><span class="bi"><span>حسابي</span><span class="bi-en">My Account</span></span></a>
-      <a href="payment.html" class="nav-quiet"><span class="bi"><span>الدفع</span><span class="bi-en">Payment</span></span></a>
-    </div>
+        
   </div>
   <div class="wrap">
     <div class="nav course-row">
@@ -133,19 +150,68 @@
     </div>
   </div>
   <div class="wrap">
-    <section class="lec-sec" style="margin-top:var(--s3);">
+    <section class="lec-sec lc" id="lc">
       <h2>نبذة عن المحاضر<span class="h-en">About the Lecturer</span></h2>
-      <div class="lec-wrap">
-        <div class="lec-slide">
-          <div class="lec-card">
+      <div class="lc-frame">
+        <div class="lc-track">
+      <article class="lc-slide on">
+        <div class="lc-role">محاضرة كورس الترجمة الطبية<span class="lc-role-en">Medical Translation Lecturer</span></div>
+        <div class="lc-body">
+          <div class="lc-photo"><img src="img/lecturer-aya-v2.jpg" alt="آية عبد الله النجار"></div>
+          <div class="lc-info">
             <div class="lec-name">آية عبد الله النجار</div>
             <div class="lec-name-en">Aya Abdallah Elnaggar</div>
-            <div class="lec-role" style="text-align:right;">محاضرة كورس الترجمة الطبية</div>
             <p class="lec-bio">أكثر من 3 سنوات خبرة في الترجمة الطبية إنجليزي–عربي. ترجمة تقارير المرضى والروشتات ونماذج الموافقات المستنيرة ووثائق التجارب السريرية والأوراق البحثية الطبية، مع مراجعة وتدقيق الترجمة. ترجمة للمستشفيات والعيادات وشركات الأدوية ودور النشر الطبية، وأدلة الأجهزة الطبية والوثائق التنظيمية.</p>
             <div class="lec-actions"><a class="btn ok lec-btn" href="lecturer/aya-elnaggar.html"><span class="bi"><span>نبذة عن المحاضرة</span><span class="bi-en">About the Lecturer</span></span></a></div>
           </div>
-          <div class="lec-photo" data-photos='["img/lecturer-aya-v2.jpg"]'><img class="on" src="img/lecturer-aya-v2.jpg" alt="آية عبد الله النجار"></div>
         </div>
+      </article>
+      <article class="lc-slide">
+        <div class="lc-role">محاضرة كورس الترجمة الفورية<span class="lc-role-en">Simultaneous Interpreting Lecturer</span></div>
+        <div class="lc-body">
+          <div class="lc-photo lc-photo-empty" aria-hidden="true"></div>
+          <div class="lc-info">
+            <div class="lec-name">يُعلن قريبًا<span class="lc-name-en">To be announced</span></div>
+            <p class="lec-bio">بيانات المحاضرة هتتنشر هنا أول ما توصل.</p>
+            <div class="lec-actions"><span class="btn lec-btn is-off" aria-disabled="true"><span class="bi"><span>نبذة عن المحاضرة</span><span class="bi-en">About the Lecturer</span></span></span></div>
+          </div>
+        </div>
+      </article>
+      <article class="lc-slide">
+        <div class="lc-role">محاضرة تأسيس الإنجليزي<span class="lc-role-en">English Foundation for Kids Lecturer</span></div>
+        <div class="lc-body">
+          <div class="lc-photo lc-photo-empty" aria-hidden="true"></div>
+          <div class="lc-info">
+            <div class="lec-name">يُعلن قريبًا<span class="lc-name-en">To be announced</span></div>
+            <p class="lec-bio">بيانات المحاضرة هتتنشر هنا أول ما توصل.</p>
+            <div class="lec-actions"><span class="btn lec-btn is-off" aria-disabled="true"><span class="bi"><span>نبذة عن المحاضرة</span><span class="bi-en">About the Lecturer</span></span></span></div>
+          </div>
+        </div>
+      </article>
+      <article class="lc-slide">
+        <div class="lc-role">محاضرة كورس المحادثة<span class="lc-role-en">Conversation Lecturer</span></div>
+        <div class="lc-body">
+          <div class="lc-photo lc-photo-empty" aria-hidden="true"></div>
+          <div class="lc-info">
+            <div class="lec-name">يُعلن قريبًا<span class="lc-name-en">To be announced</span></div>
+            <p class="lec-bio">بيانات المحاضرة هتتنشر هنا أول ما توصل.</p>
+            <div class="lec-actions"><span class="btn lec-btn is-off" aria-disabled="true"><span class="bi"><span>نبذة عن المحاضرة</span><span class="bi-en">About the Lecturer</span></span></span></div>
+          </div>
+        </div>
+      </article>
+      <article class="lc-slide">
+        <div class="lc-role">محاضرة تأهيل الأعاجم<span class="lc-role-en">Arabic for Non-Native Speakers Lecturer</span></div>
+        <div class="lc-body">
+          <div class="lc-photo lc-photo-empty" aria-hidden="true"></div>
+          <div class="lc-info">
+            <div class="lec-name">يُعلن قريبًا<span class="lc-name-en">To be announced</span></div>
+            <p class="lec-bio">بيانات المحاضرة هتتنشر هنا أول ما توصل.</p>
+            <div class="lec-actions"><span class="btn lec-btn is-off" aria-disabled="true"><span class="bi"><span>نبذة عن المحاضرة</span><span class="bi-en">About the Lecturer</span></span></span></div>
+          </div>
+        </div>
+      </article>
+        </div>
+        <div class="lc-dots"><button type="button" aria-label="1" class="on"></button><button type="button" aria-label="2"></button><button type="button" aria-label="3"></button><button type="button" aria-label="4"></button><button type="button" aria-label="5"></button></div>
       </div>
     </section>
   </div>
@@ -243,6 +309,31 @@
       imgs[i].classList.add("on");
     },5000);
   });
+})();
+</script>
+
+<script>
+(function(){
+  var slides = [].slice.call(document.querySelectorAll('.lc-slide'));
+  var dots = [].slice.call(document.querySelectorAll('.lc-dots button'));
+  if (slides.length < 2) return;
+  var i = 0, timer = null, paused = false;
+  function show(n){
+    slides[i].classList.remove('on'); if (dots[i]) dots[i].classList.remove('on');
+    i = (n + slides.length) % slides.length;
+    slides[i].classList.add('on'); if (dots[i]) dots[i].classList.add('on');
+  }
+  function play(){ stop(); timer = setInterval(function(){ if (!paused) show(i + 1); }, 4500); }
+  function stop(){ if (timer) { clearInterval(timer); timer = null; } }
+  dots.forEach(function(d, n){ d.addEventListener('click', function(){ show(n); play(); }); });
+  var frame = document.querySelector('.lc-frame');
+  if (frame) {
+    frame.addEventListener('mouseenter', function(){ paused = true; });
+    frame.addEventListener('mouseleave', function(){ paused = false; });
+    frame.addEventListener('touchstart', function(){ paused = true; }, {passive:true});
+  }
+  document.addEventListener('visibilitychange', function(){ paused = document.hidden; });
+  play();
 })();
 </script>
 </body>
