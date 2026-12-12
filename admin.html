@@ -38,6 +38,10 @@
   .pays b { font-family:ui-monospace,monospace; }
   .notebox { display:none; margin-top:8px; gap:8px; }
   .notebox.on { display:flex; flex-wrap:wrap; }
+  .linkbox { display:none; margin-top:8px; gap:8px; flex-wrap:wrap; }
+  .linkbox.on { display:flex; }
+  .linkbox input { flex:1 1 100%; min-width:0; font-family:ui-monospace,monospace; font-size:11px; padding:9px 10px; border:1px solid var(--line); border-radius:10px; direction:ltr; }
+  .linkbox .hint { flex:1 1 100%; font-size:11px; line-height:1.7; color:#8a5b00; background:#fff8e6; border:1px solid #f0dfae; border-radius:10px; padding:7px 9px; }
   .notebox input { flex:1 1 190px; min-width:0; font-family:inherit; font-size:13px; padding:9px 10px; border:1px solid var(--line); border-radius:10px; }
   .b-rejected { background:#fde2e1; color:#992018; }
   .acts { display:flex; gap:6px; margin-top:8px; flex-wrap:wrap; }
@@ -135,7 +139,7 @@
     </div>
   <p class="err" id="err"></p>
 </main>
-<script src="config.js?v=12"></script>
+<script src="config.js?v=13"></script>
 <script>
 (function () {
   var API = window.MEDLEXIS_API || "";
@@ -219,6 +223,13 @@
         '<button class="btn no" data-note="' + esc(r.serial) + '">رفض / التحويل مش واضح</button>' +
         (st !== "pending" ? '<button class="btn" data-set="pending" data-s="' + esc(r.serial) + '">رجّع للمراجعة</button>' : '') +
         '<a class="btn" href="' + wa + '" target="_blank" rel="noopener">واتساب</a>' +
+        (st !== "approved" ? '<button class="btn" data-link="' + esc(r.serial) + '">لينك تفعيل</button>' : '') +
+        '</div>' +
+        '<div class="linkbox" id="lb-' + esc(r.serial) + '">' +
+        '<div class="hint">اللينك ده بيفعّل الطالب أول ما تفتحه — صالح 72 ساعة وبشتغل مرة واحدة، ولو الطالب لسه ما رفعش صورة التحويل مش هيفعّل حاجة.</div>' +
+        '<input type="text" readonly id="lbv-' + esc(r.serial) + '" value="">' +
+        '<button class="btn ok" data-open="' + esc(r.serial) + '">افتح اللينك</button>' +
+        '<button class="btn" data-copy="' + esc(r.serial) + '">انسخ</button>' +
         '</div>' +
         '<div class="notebox" id="nb-' + esc(r.serial) + '">' +
         '<input type="text" placeholder="اكتب سبب الرفض أو اللي ناقص في التحويل" data-note-input="' + esc(r.serial) + '">' +
@@ -232,6 +243,41 @@
         b.disabled = true;
         call("set", { serial: b.getAttribute("data-s"), status: b.getAttribute("data-set") })
           .then(function () { load(); }).catch(function () { b.disabled = false; });
+      });
+    });
+    box.querySelectorAll("[data-link]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var serial = b.getAttribute("data-link");
+        var lb = document.getElementById("lb-" + serial);
+        var inp = document.getElementById("lbv-" + serial);
+        if (lb && lb.classList.contains("on") && inp && inp.value) { lb.classList.remove("on"); return; }
+        b.disabled = true; b.textContent = "بنجهّز...";
+        call("approvelink", { serial: serial }).then(function (res) {
+          b.disabled = false; b.textContent = "لينك تفعيل";
+          if (!res || !res.ok || !res.url) { alert("مش قادرين نطلع اللينك. جرّب تاني."); return; }
+          if (inp) inp.value = res.url;
+          if (lb) lb.classList.add("on");
+        }).catch(function () { b.disabled = false; b.textContent = "لينك تفعيل"; });
+      });
+    });
+    box.querySelectorAll("[data-open]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var serial = b.getAttribute("data-open");
+        var inp = document.getElementById("lbv-" + serial);
+        if (!inp || !inp.value) return;
+        if (!window.confirm("اللينك بيفعّل الطالب على طول. تفتحه؟")) return;
+        window.open(inp.value, "_blank", "noopener");
+      });
+    });
+    box.querySelectorAll("[data-copy]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var serial = b.getAttribute("data-copy");
+        var inp = document.getElementById("lbv-" + serial);
+        if (!inp || !inp.value) return;
+        inp.removeAttribute("readonly"); inp.select();
+        try { document.execCommand("copy"); b.textContent = "اتنسخ"; } catch (e) { b.textContent = "اختار وانسخ"; }
+        inp.setAttribute("readonly", "readonly");
+        setTimeout(function () { b.textContent = "انسخ"; }, 2500);
       });
     });
     box.querySelectorAll("[data-note]").forEach(function (b) {
