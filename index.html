@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800&family=Amiri:wght@400;700&family=Reem+Kufi:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=82">
+<link rel="stylesheet" href="style.css?v=83">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-9GB6H92V43"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-9GB6H92V43");</script>
 <style>
@@ -108,6 +108,8 @@
     <section class="lec-sec lc" id="lc">
       <h2>نبذة عن المحاضر<span class="h-en">About the Lecturer</span></h2>
       <div class="lc-frame">
+        <button type="button" class="lc-nav lc-prev" aria-label="السابق">‹</button>
+        <button type="button" class="lc-nav lc-next" aria-label="التالي">›</button>
         <div class="lc-track">
       <article class="lc-slide on">
         <div class="lc-role">محاضرة كورس الترجمة الطبية<span class="lc-role-en">Medical Translation Lecturer</span></div>
@@ -135,7 +137,7 @@
       <article class="lc-slide">
         <div class="lc-role">محاضرة تأسيس الإنجليزي<span class="lc-role-en">English Foundation for Kids Lecturer</span></div>
         <div class="lc-body">
-          <div class="lc-photo lc-photo-empty" aria-hidden="true"></div>
+          <div class="lc-photo" data-photo="img/lecturers/kids-english.jpg"><img src="img/lecturers/kids-english.jpg" alt="" onerror="this.parentNode.classList.add('lc-photo-empty');this.remove();"></div>
           <div class="lc-info">
             <div class="lec-name">يُعلن قريبًا<span class="lc-name-en">To be announced</span></div>
             <p class="lec-bio">بيانات المحاضرة هتتنشر هنا أول ما توصل.</p>
@@ -146,7 +148,7 @@
       <article class="lc-slide">
         <div class="lc-role">محاضرة كورس المحادثة<span class="lc-role-en">Conversation Lecturer</span></div>
         <div class="lc-body">
-          <div class="lc-photo lc-photo-empty" aria-hidden="true"></div>
+          <div class="lc-photo" data-photo="img/lecturers/conversation.jpg"><img src="img/lecturers/conversation.jpg" alt="" onerror="this.parentNode.classList.add('lc-photo-empty');this.remove();"></div>
           <div class="lc-info">
             <div class="lec-name">يُعلن قريبًا<span class="lc-name-en">To be announced</span></div>
             <p class="lec-bio">بيانات المحاضرة هتتنشر هنا أول ما توصل.</p>
@@ -157,7 +159,7 @@
       <article class="lc-slide">
         <div class="lc-role">محاضرة تأهيل الأعاجم<span class="lc-role-en">Arabic for Non-Native Speakers Lecturer</span></div>
         <div class="lc-body">
-          <div class="lc-photo lc-photo-empty" aria-hidden="true"></div>
+          <div class="lc-photo" data-photo="img/lecturers/arabic-foreigners.jpg"><img src="img/lecturers/arabic-foreigners.jpg" alt="" onerror="this.parentNode.classList.add('lc-photo-empty');this.remove();"></div>
           <div class="lc-info">
             <div class="lec-name">يُعلن قريبًا<span class="lc-name-en">To be announced</span></div>
             <p class="lec-bio">بيانات المحاضرة هتتنشر هنا أول ما توصل.</p>
@@ -290,7 +292,7 @@
     i = (n + slides.length) % slides.length;
     slides[i].classList.add('on'); if (dots[i]) dots[i].classList.add('on');
   }
-  function play(){ stop(); timer = setInterval(function(){ if (!paused) show(i + 1); }, 7000); }
+  function play(){ stop(); timer = setInterval(function(){ if (!paused) show(i + 1); }, 8000); }
   function stop(){ if (timer) { clearInterval(timer); timer = null; } }
   dots.forEach(function(d, n){ d.addEventListener('click', function(){ show(n); play(); }); });
   var frame = document.querySelector('.lc-frame');
@@ -318,6 +320,20 @@
       sl.style.display = ''; sl.style.visibility = '';
     });
     track.style.minHeight = Math.ceil(max) + 'px';
+  }
+  var prev = document.querySelector('.lc-prev'), next = document.querySelector('.lc-next');
+  function manual(n){ show(n); paused = true; clearTimeout(resumeT); resumeT = setTimeout(function(){ paused = false; }, 12000); }
+  if (prev) prev.addEventListener('click', function(){ manual(i - 1); });
+  if (next) next.addEventListener('click', function(){ manual(i + 1); });
+  var sx = null;
+  var frame2 = document.querySelector('.lc-frame');
+  if (frame2) {
+    frame2.addEventListener('touchstart', function(e){ sx = e.touches[0].clientX; }, {passive:true});
+    frame2.addEventListener('touchend', function(e){
+      if (sx === null) return;
+      var dx = e.changedTouches[0].clientX - sx; sx = null;
+      if (Math.abs(dx) > 40) manual(dx < 0 ? i + 1 : i - 1);
+    }, {passive:true});
   }
   window.addEventListener('load', fitHeight);
   window.addEventListener('resize', fitHeight);
