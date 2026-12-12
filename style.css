@@ -878,3 +878,19 @@ html,body{overflow-x:hidden!important;max-width:100vw;}
   .float-actions{top:50vh!important;}
   .float-account{left:6px!important;top:6px!important;}
 }
+
+/* ===== v87: icons on the LEFT, account scrolls, warning styling ===== */
+.float-account{position:absolute!important;left:8px!important;right:auto!important;top:8px!important;z-index:5!important;}
+.float-actions{left:0!important;right:auto!important;align-items:flex-start!important;top:48vh!important;}
+.float-actions .fa-stack{align-items:flex-start!important;}
+.float-actions .fa-toggle{border-right:1px solid #cfdcea!important;border-left:0!important;border-radius:0 8px 8px 0!important;}
+.float-actions .fa-toggle::after{left:4px!important;right:auto!important;}
+.float-actions.collapsed .fa-toggle svg{transform:none!important;}
+.float-actions:not(.collapsed) .fa-toggle svg{transform:rotate(180deg)!important;}
+/* carousel arrows sit outside the photo, at the page edges */
+.lc-prev{right:0!important;left:auto!important;}
+.lc-next{left:0!important;right:auto!important;}
+/* payment warning: red line matching the text width, bigger triangle */
+.pb-txt::after{width:100%!important;height:3px!important;border-radius:2px!important;background:#e02424!important;margin:6px 0 0!important;display:block!important;}
+.pb-ico{font-size:1.45rem!important;line-height:1!important;}
+.pb-ico svg{width:24px!important;height:24px!important;}

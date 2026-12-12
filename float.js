@@ -36,7 +36,7 @@
   var VISIBLE_MS = 12000, HIDDEN_MS = 60000, timer = null;
   function setHidden(v) {
     wrap.classList.toggle("collapsed", v);
-    wrap.querySelector(".fa-toggle svg").style.transform = v ? "rotate(180deg)" : "none";
+    
   }
   function cycle() {
     clearTimeout(timer);
