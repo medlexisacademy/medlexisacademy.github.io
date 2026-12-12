@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>فيزياء — دروسي | أكاديمية ميدليكسيس</title>
+<meta name="description" content="فيزياء شرح ومسائل.">
+<link rel="manifest" href="../../admin.webmanifest">
+<link rel="icon" href="../../icon-192.png">
+<link rel="stylesheet" href="../../style.css?v=9">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9GB6H92V43"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-9GB6H92V43");</script>
+<style>
+  .pg{max-width:980px;margin:0 auto;padding:16px}
+  .card{background:#fff;border:1px solid #dde8f5;border-radius:16px;padding:16px;margin-bottom:12px}
+  .muted{color:#5c7186;font-size:13px}
+  h1{font-size:22px;margin:6px 0 4px}
+  h2{font-size:17px;margin:0 0 8px}
+  .subhead{margin-bottom:12px}
+  .tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;margin-bottom:14px}
+  .tabs a{flex:0 0 auto;font-size:13px;font-weight:700;text-decoration:none;color:#12263a;background:#fff;border:1px solid #dde8f5;border-radius:10px;padding:9px 12px}
+  .tabs a.on{background:#12263a;color:#fff;border-color:#12263a}
+  .tracks{display:flex;gap:8px;margin:0 0 14px}
+  .tracks a{flex:1;text-align:center;font-size:13px;font-weight:700;text-decoration:none;color:#12263a;border:1px solid #dde8f5;background:#fff;border-radius:12px;padding:10px}
+  .tracks a.on{background:#1d6fd8;color:#fff;border-color:#1d6fd8}
+  .photo-slot{width:100%;max-width:240px;height:240px;border:2px dashed #b9cde4;border-radius:16px;background:#f4f8fd;display:flex;align-items:center;justify-content:center;text-align:center;padding:12px;color:#7b8fa6;font-size:13px;font-weight:700;box-sizing:border-box;margin:0 auto 12px}
+  .photo-slot img{width:100%;height:100%;object-fit:cover;border-radius:14px}
+  .cv-slot{border:2px dashed #b9cde4;border-radius:14px;background:#f4f8fd;padding:16px;color:#7b8fa6;font-size:13px;font-weight:700;text-align:center;min-height:90px;display:flex;align-items:center;justify-content:center;white-space:pre-wrap}
+  .cv-slot.filled{border-style:solid;background:#fff;color:#12263a;font-weight:400;font-size:14px;line-height:1.9;text-align:right;display:block}
+  .btn{font-family:inherit;font-size:14px;font-weight:700;border-radius:10px;border:1px solid #dde8f5;background:#fff;padding:11px 14px;cursor:pointer;color:#12263a;text-decoration:none;display:inline-block}
+  .btn.ok{background:#1d6fd8;border-color:#1d6fd8;color:#fff}
+  .btn.wide{width:100%;text-align:center;box-sizing:border-box}
+  .note{background:#fff8e6;border:1px solid #f0dca8;border-radius:12px;padding:12px;font-size:13px;color:#6b5316;margin:12px 0}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{border-bottom:1px solid #e6eef7;padding:10px 8px;text-align:right}
+  th{font-size:12px;color:#5c7186}
+  .sess{border:1px solid #dde8f5;border-radius:14px;padding:14px;background:#f9fbfe;margin-bottom:10px}
+  .sess h4{margin:0 0 6px;font-size:15px}
+  .badge{display:inline-block;font-size:12px;font-weight:700;border-radius:99px;padding:3px 9px;background:#e8eefc;color:#1d3f8a}
+  label{display:block;font-size:13px;font-weight:700;margin:10px 0 4px;color:#33475b}
+  input{width:100%;box-sizing:border-box;font-family:inherit;font-size:15px;padding:11px 12px;border:1px solid #dde8f5;border-radius:10px}
+  .status{display:none;margin-top:10px;font-size:13px;font-weight:700;color:#116b2c;background:#e8f7ec;border:1px solid #bfe6c9;border-radius:10px;padding:10px}
+  .status.show{display:block}
+  .status.error{color:#a3231b;background:#fdeceb;border-color:#f3c9c5}
+  .num{display:flex;justify-content:space-between;align-items:center;gap:8px;border:1px solid #dde8f5;border-radius:12px;padding:12px;margin-bottom:8px;background:#f9fbfe}
+  .num b{direction:ltr;display:block;font-size:16px}
+  .subs{display:grid;grid-template-columns:1fr;gap:10px}
+  .sub{display:block;text-decoration:none;color:#12263a;background:#fff;border:1px solid #dde8f5;border-radius:14px;padding:14px}
+  .sub b{font-size:15px;display:block;margin-bottom:4px}
+  @media(min-width:640px){.subs{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="brand" href="../../index.html"><span class="logo">M</span><span class="brand-txt"><strong>أكاديمية ميدليكسيس</strong><small>فيزياء</small></span></a>
+    <nav class="nav">
+      <a href="../../index.html">الرئيسية</a>
+      <a href="../../subjects.html">المواد</a>
+      <a href="../../my.html">دروسي</a>
+      <a href="../../buy.html">شراء</a>
+      <a href="../../schedule.html">الجدول</a>
+      <a href="../../cert.html">شهادة</a>
+    </nav>
+  </div>
+</header>
+<main class="pg">
+  <div class="subhead">
+    <h1>فيزياء</h1>
+    <p class="muted" style="margin:0;">تأسيس · دروسي</p>
+  </div>
+  <div class="tracks"><a href="my.html?track=foundation" class="on">تأسيس</a><a href="my.html?track=curriculum">دراسة مناهج</a></div>
+  <div class="tabs"><a href="teacher.html">المدرس</a><a href="levels.html">المستويات والأسعار</a><a href="schedule.html">الجدول</a><a href="booking.html">الحجز والدفع</a><a href="my.html" class="on">دروسي</a></div>
+
+  <div class="card">
+    <h2>دروسي — فيزياء</h2>
+    <p class="muted" style="margin:0 0 8px;">اكتب الرقم التسلسلي والكود اللي وصلك بعد التحويل. لو نسيتهم كلّمنا على واتساب.</p>
+    <label>الرقم التسلسلي</label>
+    <input id="serial" placeholder="MDX-0000" autocomplete="off">
+    <label>الكود</label>
+    <input id="code" placeholder="الكود" autocomplete="off">
+    <div style="display:flex;gap:8px;margin-top:12px;">
+      <button class="btn ok" id="go" type="button">افتح دروسي</button>
+      <a class="btn" href="../../my.html">دروسي الكامل</a>
+    </div>
+    <div class="status" id="st"></div>
+  </div>
+  <div id="out"></div>
+
+</main>
+<footer class="site-foot"><div class="wrap"><p class="foot-note">© <span data-year>2026</span> أكاديمية ميدليكسيس.</p></div></footer>
+<script src="../../config.js?v=8"></script>
+<script src="../../track.js?v=1"></script>
+<script src="../../subjects.js?v=1"></script>
+<script>
+(function(){
+  var q = location.search || "";
+  document.querySelectorAll(".tabs a").forEach(function(a){ if(q) a.setAttribute("href", a.getAttribute("href") + q); });
+})();
+</script>
+<script>
+(function(){
+
+  var API = window.MEDLEXIS_API || "";
+  function api(action, data) {
+    return fetch(API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({ action: action, data: data || {} }) }).then(function (r) { return r.json(); });
+  }
+  function esc(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+  function ar(ts) { var d = new Date(ts); var days = ["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
+    var h = d.getHours(), m = d.getMinutes(), ap = h < 12 ? "ص" : "م", hh = h % 12; if (hh === 0) hh = 12;
+    return days[d.getDay()] + " " + d.getDate() + "/" + (d.getMonth() + 1) + " — " + hh + ":" + (m < 10 ? "0" + m : m) + " " + ap; }
+  function dur(m) { var h = m / 60; return h === 1 ? "ساعة" : h === 1.5 ? "ساعة ونص" : h === 2 ? "ساعتين" : (Math.round(h * 10) / 10) + " ساعة"; }
+
+  var SUBJ = "physics";
+  var st = document.getElementById("st");
+  function say(msg, bad) { st.className = "status show" + (bad ? " error" : ""); st.textContent = msg; }
+  function load() {
+    var serial = document.getElementById("serial").value.trim().toUpperCase();
+    var code = document.getElementById("code").value.trim().toUpperCase();
+    if (!serial || !code) { say("اكتب الرقم التسلسلي والكود.", true); return; }
+    say("بنجيب بياناتك...");
+    api("myday", { serial: serial, code: code }).then(function (res) {
+      if (!res || !res.ok) {
+        var e = (res && res.error) || "";
+        say(e === "notfound" ? "الرقم التسلسلي مش موجود." : e === "code" ? "الكود مش مظبوط." : "مش قادرين نفتح دروسي دلوقتي.", true);
+        return;
+      }
+      var s = res.session;
+      if (s && s.subject && s.subject !== SUBJ) s = null;
+      var html = '<div class="card"><h2>' + esc(res.name || "") + '</h2>' +
+        '<p class="muted" style="margin:0 0 6px;">المستوى ' + (String(res.level) === "2" ? "الثاني" : "الأول") + ' · الساعات: ' + res.hours.done + ' من ' + res.hours.total + '</p>';
+      if (!res.approved) html += '<p class="muted">حسابك لسه تحت المراجعة.</p>';
+      html += '</div>';
+      if (s) {
+        html += '<div class="card"><h3 style="margin:0 0 6px;font-size:16px;">الحصة الجاية</h3>' +
+          '<p class="muted" style="margin:0 0 6px;">' + esc(s.title || "حصة") + ' — ' + ar(s.starts_at) + ' · ' + dur(s.duration_min) + '</p>' +
+          '<label>كود الحصة (بيقولك عليه المدرس في الأول)</label><input id="pin" inputmode="numeric" placeholder="0000">' +
+          '<button class="btn ok" id="att" type="button" style="margin-top:10px;">سجل حضوري</button>' +
+          '<div class="status" id="st2"></div></div>';
+      } else {
+        html += '<div class="card"><p class="muted" style="margin:0;">مفيش حصة جاية للمادة دي مسجلة دلوقتي.</p></div>';
+      }
+      document.getElementById("out").innerHTML = html;
+      var b = document.getElementById("att");
+      if (b) b.addEventListener("click", function () {
+        var st2 = document.getElementById("st2");
+        var pin = (document.getElementById("pin").value || "").trim();
+        api("attend", { serial: serial, code: code, session_id: s.id, pin: pin, device: "web" }).then(function (r) {
+          st2.className = "status show" + (r && r.ok ? "" : " error");
+          if (r && r.ok) { st2.textContent = r.already ? "حضورك متسجل قبل كده." : (r.state === "late" ? "اتسجل متأخر." : "اتسجل حاضر."); }
+          else {
+            var e = (r && r.error) || "";
+            st2.textContent = e === "pin" ? "كود الحصة مش مظبوط." : e === "early" ? "الحضور بيفتح قبل الحصة بنص ساعة." :
+              e === "closed" ? "وقت الحضور خلص." : e === "notapproved" ? "حسابك لسه تحت المراجعة." : "مش قادرين نسجل الحضور دلوقتي.";
+          }
+        });
+      });
+    }).catch(function () { say("النت مش واصل. جرّب تاني.", true); });
+  }
+  document.getElementById("go").addEventListener("click", load);
+})();
+</script>
+</body>
+</html>
