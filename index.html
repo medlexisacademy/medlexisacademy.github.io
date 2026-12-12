@@ -12,6 +12,15 @@
 <link rel="stylesheet" href="style.css?v=10">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-9GB6H92V43"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-9GB6H92V43");</script>
+<style>
+  .top-hero{display:flex;flex-direction:row-reverse;gap:var(--s3);align-items:center;margin:var(--s2) 0 var(--s4);}
+  .top-hero .th-slider{flex:1 1 58%;min-width:0;}
+  .top-hero .th-side{flex:1 1 42%;min-width:0;}
+  .top-hero .th-side h1{margin:0 0 var(--s2);font-size:1.9rem;}
+  .th-links{display:flex;flex-wrap:wrap;gap:10px;}
+  .th-links .btn{width:auto;padding:12px 20px;font-size:.95rem;}
+  @media(max-width:760px){.top-hero{flex-direction:column;align-items:stretch;}.top-hero .th-slider,.top-hero .th-side{flex:1 1 auto;}}
+</style>
 </head>
 <body>
 
@@ -49,18 +58,28 @@
 <main>
   <div class="wrap">
 
-    <section class="hero">
-      <h1>أكاديمية ميدليكسيس</h1>
+    <section class="top-hero">
+      <div class="th-slider">
+        <section id="teachers-slider">
+          <h2>المدرسين والمواد</h2>
+          <div class="sl">
+            <div class="sl-track" id="sl-track"></div>
+            <div class="sl-dots" id="sl-dots"></div>
+          </div>
+          <p class="muted" style="font-size:13px;color:#5c7186;margin:8px 0 0;">مكان صورة كل مدرس بيتحط هنا أول ما توصل. الصور والكلام بيتقروا من سجل المدرسين والمسارات.</p>
+        </section>
+      </div>
+      <div class="th-side">
+        <h1>أكاديمية ميدليكسيس</h1>
+        <div class="th-links">
+          <a class="btn btn-book" href="subjects.html">المواد</a>
+          <a class="btn btn-outline" href="my.html">دروسي</a>
+          <a class="btn btn-outline" href="https://wa.me/201289499878" target="_blank" rel="noopener">اتصل الآن</a>
+          <a class="btn btn-outline" href="social.html">سوشيال ميديا</a>
+        </div>
+      </div>
     </section>
 
-    <section id="teachers-slider">
-      <h2>المدرسين والمواد</h2>
-      <div class="sl">
-        <div class="sl-track" id="sl-track"></div>
-        <div class="sl-dots" id="sl-dots"></div>
-      </div>
-      <p class="muted" style="font-size:13px;color:#5c7186;margin:8px 0 0;">مكان صورة كل مدرس بيتحط هنا أول ما توصل. الصور والكلام بيتقروا من سجل المدرسين والمسارات.</p>
-    </section>
 
     <section>
       <h2 class="section-title">بانرات المواد</h2>
