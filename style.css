@@ -750,3 +750,5 @@ a.soc:not(.on){cursor:default;opacity:.75;}
 .foot-courses a{font-size:.78rem;font-weight:700;color:#e8f0fb;text-decoration:none;white-space:nowrap;}
 .foot-courses a:hover{text-decoration:underline;color:#fff;}
 @media(max-width:719px){ .foot-courses{gap:6px 12px;} .foot-courses a{font-size:.74rem;} }
+
+.sup-tiles.sup-two{grid-template-columns:repeat(2,1fr);max-width:520px;}
