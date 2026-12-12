@@ -985,3 +985,12 @@ footer .soc-row.foot-icons .soc{width:40px!important;height:40px!important;backg
 footer .soc-row.foot-icons .soc svg{width:100%!important;height:100%!important;border-radius:7px;}
 footer .soc-row.foot-icons .soc:hover{transform:translateY(-1px);}
 @media(max-width:400px){footer .soc-row.foot-icons{gap:6px!important;}footer .soc-row.foot-icons .soc{width:34px!important;height:34px!important;border-radius:9px!important;padding:4px!important;}}
+
+/* ===== v108: Gmail centred under the icon row ===== */
+.foot-gmail{display:flex!important;align-items:center!important;justify-content:center!important;gap:9px!important;flex-wrap:wrap!important;
+  width:100%!important;margin:14px 0 10px!important;padding:0!important;}
+.foot-gmail .gmail-ico{display:flex!important;align-items:center!important;justify-content:center!important;width:34px!important;height:34px!important;
+  background:#fff!important;border-radius:9px!important;padding:5px!important;box-sizing:border-box!important;box-shadow:0 3px 8px rgba(0,0,0,.28)!important;text-decoration:none!important;}
+.foot-gmail .gmail-ico svg{width:100%!important;height:100%!important;display:block;}
+.foot-gmail .gmail-addr{color:#eaf2fd!important;font-size:.82rem!important;font-weight:700!important;text-decoration:none!important;direction:ltr!important;letter-spacing:.2px;}
+.foot-gmail .gmail-addr:hover{text-decoration:underline!important;}
