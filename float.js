@@ -28,14 +28,6 @@
     '</div>';
   document.body.appendChild(wrap);
 
-  function place() {
-    var head = document.querySelector(".site-head");
-    var bottom = head ? head.getBoundingClientRect().bottom : 130;
-    wrap.style.top = Math.round(Math.max(8, bottom + 12)) + "px";
-  }
-  window.addEventListener("resize", place);
-  window.addEventListener("load", place);
-  place();
   wrap.querySelector(".fa-fold").addEventListener("click", function () {
     wrap.classList.toggle("collapsed");
   });

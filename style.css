@@ -830,7 +830,7 @@ footer .soc-row{margin-top:16px;}
   .head-top{gap:7px;}
 }
 /* شريط الأيقونات على الشمال: ممر آمن فاضي فمفيش حاجة مغطّية */
-.float-actions{position:fixed;left:6px;top:8px;z-index:80;display:flex;flex-direction:column;align-items:flex-start;gap:3px;}
+.float-actions{position:fixed;left:6px;top:6px;z-index:80;display:flex;flex-direction:column;align-items:flex-start;gap:3px;}
 .float-actions .fa{display:flex;align-items:center;justify-content:center;width:30px;height:30px;padding:0;border:0;
   background:transparent!important;box-shadow:none!important;text-decoration:none;border-radius:0;}
 .float-actions .fa svg{width:17px;height:17px;display:block;background:transparent;}
