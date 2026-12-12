@@ -928,3 +928,10 @@ footer .soc-row{display:flex;gap:10px;justify-content:flex-start;margin:2px 0 0!
   background:#fff8f8!important;padding:8px 10px!important;box-sizing:border-box!important;width:100%!important;max-width:100%!important;overflow-wrap:anywhere!important;}
 .pb-txt{border:0!important;background:none!important;padding:0!important;margin:0!important;flex:1 1 auto!important;min-width:0!important;}
 .pb-ico{flex:0 0 auto!important;font-size:1.5rem!important;line-height:1.1!important;color:#e02424!important;}
+
+/* ===== v95: footer order per 00:05 ===== */
+.foot-mail{display:block!important;text-align:left!important;width:100%!important;margin:2px 0 0!important;font-size:.76rem!important;direction:ltr;}
+.foot-mail a{color:#dbe8fb!important;}
+.foot-extra{margin-top:8px!important;gap:12px!important;}
+.foot-extra .soc{width:30px;height:30px;}
+footer .soc-row .soc{width:30px;height:30px;border-radius:8px;}
