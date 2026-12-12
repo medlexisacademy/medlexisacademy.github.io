@@ -743,3 +743,10 @@ a.soc:not(.on){cursor:default;opacity:.75;}
 .st-soon{font-size:.72rem;font-weight:800;color:#9a6b00;background:#fff4d9;border:1px solid #f0d69a;border-radius:999px;padding:2px 10px;}
 .sup-tile.is-off{opacity:.85;cursor:default;}
 .sup-tile.is-off:hover{transform:none;box-shadow:var(--shadow-soft);}
+
+/* لينكات الكورسات في الفوتر — خط صغير وسطر بيلف بنضافة */
+.foot-courses{display:flex;flex-wrap:wrap;gap:6px 14px;margin:0 0 10px;padding:0;list-style:none;}
+.foot-courses li{margin:0;}
+.foot-courses a{font-size:.78rem;font-weight:700;color:#e8f0fb;text-decoration:none;white-space:nowrap;}
+.foot-courses a:hover{text-decoration:underline;color:#fff;}
+@media(max-width:719px){ .foot-courses{gap:6px 12px;} .foot-courses a{font-size:.74rem;} }
