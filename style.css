@@ -478,3 +478,16 @@ section{margin:0 0 var(--s4);}
 /* outline buttons inside the dark primary-course block must stay readable */
 .primary-course .btn-outline{color:#e8f0fb;border-color:rgba(200,220,245,.7);background:rgba(255,255,255,.07);}
 .primary-course .btn-outline:hover{background:rgba(255,255,255,.16);color:#fff;}
+
+/* course entries in the top bar read as real buttons; the rest stay quiet */
+.nav a.nav-course{display:inline-flex;align-items:center;justify-content:center;min-height:44px;
+  padding:11px 18px;border:1.5px solid var(--accent);border-radius:14px;background:var(--accent);
+  color:#fff;font-size:.95rem;font-weight:800;line-height:1.25;box-shadow:0 3px 10px rgba(29,95,208,.22);}
+.nav a.nav-course:hover{background:#1747a6;border-color:#1747a6;color:#fff;text-decoration:none;}
+.nav a.nav-quiet{border:0;background:transparent;padding:8px 6px;font-weight:700;color:var(--navy);box-shadow:none;}
+.nav a.nav-quiet:hover{background:transparent;text-decoration:underline;}
+@media(max-width:719px){
+  .nav{gap:8px;}
+  .nav a.nav-course{flex:1 1 calc(50% - 8px);min-height:48px;font-size:.92rem;padding:12px 10px;}
+  .nav a.nav-quiet{padding:6px 4px;font-size:.9rem;}
+}
