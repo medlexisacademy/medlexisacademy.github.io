@@ -407,7 +407,7 @@ section{margin:0 0 var(--s4);}
 .float-actions .fa svg{width:22px;height:22px;display:block;}
 .float-actions .fa-pay{background:linear-gradient(135deg,#3f86e8,#1d5fd0);color:#fff;}
 .float-actions .fa-wa{background:#1faa53;color:#fff;}
-.float-actions .fa-help{background:var(--navy);color:#fff;}
+.float-actions .fa-help{background:#0f5257;color:#fff;}
 @media(max-width:760px){
 
   .float-actions{top:auto;bottom:0;left:0;right:0;transform:none;flex-direction:row;gap:0;
@@ -525,9 +525,9 @@ section{margin:0 0 var(--s4);}
 
 /* الاسم الإنجليزي تحت الاسم العربي في الهيدر */
 .brand{align-items:center;}
-.brand-text{flex:1;min-width:0;text-align:center;}
+.brand-text{flex:1;min-width:0;text-align:start;}
 .brand-text strong{display:block;font-family:"Tajawal","Cairo",sans-serif;font-weight:800;
   font-size:clamp(1.06rem,4.9vw,1.32rem);letter-spacing:.01em;color:var(--navy);line-height:1.15;}
-.brand-text .brand-en{display:block;font-family:"Reem Kufi","Tajawal",sans-serif;font-weight:600;
-  font-size:.72rem;letter-spacing:.42em;color:var(--navy);line-height:1.2;margin-top:2px;
-  text-align:center;text-transform:none;}
+.brand-text .brand-en{display:block;font-family:"Inter","Segoe UI",system-ui,-apple-system,sans-serif;font-weight:600;
+  font-size:.95rem;letter-spacing:.3em;color:var(--navy);line-height:1.25;margin-top:3px;
+  text-align:start;text-transform:none;}
