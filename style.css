@@ -303,7 +303,7 @@ section > h2::after{content:"";position:absolute;inset-inline-start:0;bottom:0;w
 .cert-total{margin:4px 0 0;font-size:.98rem;color:#5d6f7f;}
 .cert-total strong{font-family:"Cairo",sans-serif;font-size:1.35rem;color:#1d5fd0;}
 
-.hp-field{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;}
+.hp-field{position:absolute!important;left:auto!important;right:auto!important;top:auto!important;width:1px!important;height:1px!important;overflow:hidden!important;opacity:0!important;pointer-events:none!important;clip-path:inset(50%)!important;margin:0!important;padding:0!important;}
 .form-status.error{background:#fdeaea;border-color:#f3c2c2;color:#8a2020;}
 .order-received{background:#eef4fd;border:1px solid #c7dcf7;border-radius:14px;padding:18px;margin-top:16px;}
 .order-received h3{margin-top:0;}
@@ -1020,3 +1020,6 @@ footer .foot-links.foot-util{display:none!important;}
 
 /* ===== v113: icon block flush to the LEFT edge of the footer (RTL cross-end) ===== */
 footer .wrap .foot-iconwrap{align-self:flex-end!important;margin-right:0!important;margin-left:0!important;}
+
+/* v114: honeypot must never create page overflow */
+.hp-field{clip-path:inset(50%)!important;}
