@@ -2,7 +2,7 @@
    حسابات الأكاديمية — حط الروابط الخمسة هنا وبس
    ============================================================ */
 window.MDX_SOCIAL = {
-  facebook:  "",   /* رابط صفحة الفيسبوك */
+  facebook:  "https://www.facebook.com/profile.php?id=100064192116522",   /* رابط صفحة الفيسبوك */
   tiktok:    "",   /* رابط حساب تيك توك */
   instagram: "",   /* رابط حساب إنستجرام */
   linkedin:  "",   /* رابط صفحة لينكد إن */
@@ -18,9 +18,12 @@ window.MDX_SOCIAL = {
       a.setAttribute("rel", "noopener");
       a.classList.add("on");
     } else {
-      a.removeAttribute("href");
-      a.removeAttribute("target");
-      a.setAttribute("aria-disabled", "true");
+      var cur = a.getAttribute("href");
+      if (!cur || cur === "#") {
+        a.removeAttribute("href");
+        a.removeAttribute("target");
+        a.setAttribute("aria-disabled", "true");
+      }
       a.classList.remove("on");
     }
   });
