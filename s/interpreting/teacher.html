@@ -40,17 +40,9 @@
     <div id="trkdesc" class="muted">الوصف بيتكتب من الإدارة — المسارين ليهم وصف ومستويات وأسعار مختلفة.</div>
   </div>
 
-  <div class="card">
+  <div class="card" id="lectcard">
     <h2>المحاضرة</h2>
-    <div id="tslot"><div class="photo-slot"><img src="../../img/lecturer-aya-v2.jpg" alt="آية عبد الله النجار"></div></div>
-    <div class="lec-head">
-      <div class="lec-name2" id="tname">آية عبد الله النجار</div>
-      <div class="lec-name-en">Aya Abdallah Elnaggar</div>
-      <div class="lec-role">محاضرة كورس الترجمة الفورية</div>
-    </div>
-    <p class="lec-bio2">خريجة بكالوريوس اللغات والترجمة الفورية، قسم اللغة الإنجليزية، جامعة الأزهر ٢٠٢٠. معاها شهادة في السبتايتل وخبرة في الترجمة السمعية البصرية وتوقيت النصوص. بتشتغل إنجليزي–عربي في الاتجاهين، وبتدقق وتراجع الترجمة.</p>
-    <a class="btn btn-outline" style="margin:2px 0 4px;" href="../../files/aya-elnaggar-cv.pdf" target="_blank" rel="noopener">السيرة الذاتية كاملة (PDF)</a>
-    
+    <a class="btn ok" href="../../lecturer/aya-elnaggar.html">نبذة عن المحاضرة</a>
   </div>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Aya Abdallah Elnaggar","alternateName":"آية عبد الله النجار","jobTitle":"Interpreter / Medical Translator","alumniOf":{"@type":"CollegeOrUniversity","name":"Al-Azhar University"},"knowsLanguage":["ar","en"]}</script>
 
@@ -77,6 +69,11 @@
 
   var API = window.MEDLEXIS_API || "";
   var TRACK = (new URLSearchParams(location.search)).get("track") || "foundation";
+  var TP = (new URLSearchParams(location.search)).get("track");
+  if (TP === "foundation") {
+    var lc = document.getElementById("lectcard");
+    if (lc) lc.innerHTML = '<h2>محاضرة مسار التأسيس</h2><p class="muted" style="margin:0;">يُكتب من الإدارة</p>';
+  }
   document.querySelectorAll(".tracks a").forEach(function (a) {
     if ((a.getAttribute("href") || "").indexOf("track=" + TRACK) > -1) a.classList.add("on");
   });
@@ -98,13 +95,6 @@
         if (ls[i].title || ls[i].desc) box.textContent = (ls[i].title ? ls[i].title + " — " : "") + (ls[i].desc || "");
       }
     }
-  }).catch(function(){});
-  api("teachers", { subject: "interpreting", track: TRACK }).then(function (res) {
-    var t = (res && res.teachers && res.teachers[0]) || null;
-    if (!t) return;
-    if (t.photo) document.getElementById("tslot").innerHTML = '<div class="photo-slot"><img src="' + esc(t.photo) + '" alt="صورة المدرس"></div>';
-    if (t.name) document.getElementById("tname").textContent = t.name;
-    if (t.cv) { var c = document.getElementById("tcv"); c.className = "cv-slot filled"; c.textContent = t.cv; }
   }).catch(function(){});
 })();
 </script>

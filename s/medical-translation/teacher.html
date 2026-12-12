@@ -40,17 +40,9 @@
     <div id="trkdesc" class="muted">الوصف بيتكتب من الإدارة — المسارين ليهم وصف ومستويات وأسعار مختلفة.</div>
   </div>
 
-  <div class="card">
+  <div class="card" id="lectcard">
     <h2>المحاضرة</h2>
-    <div id="tslot"><div class="photo-slot"><img src="../../img/lecturer-aya-v2.jpg" alt="آية عبد الله النجار"></div></div>
-    <div class="lec-head">
-      <div class="lec-name2" id="tname">آية عبد الله النجار</div>
-      <div class="lec-name-en">Aya Abdallah Elnaggar</div>
-      <div class="lec-role">مترجمة طبية (عربي – إنجليزي)</div>
-    </div>
-    <p class="lec-bio2">مترجمة طبية ثنائية اللغة (عربي – إنجليزي) بخبرة تزيد عن 3 سنوات في الترجمة الطبية. تتخصص في ترجمة تقارير المرضى والروشتات ونماذج الموافقات المستنيرة ووثائق التجارب السريرية والأوراق البحثية الطبية. تعمل على أدوات الترجمة بمساعدة الحاسوب SDL Trados وmemoQ، مع المراجعة والتدقيق للحفاظ على الدقة اللغوية والملاءمة الثقافية.</p>
-    
-    <h2 style="margin-top:18px;">السيرة الذاتية</h2><div class="cv-slot filled" id="tcv"><div class="cv-row"><div class="cv-label">المؤهل الدراسي</div><div class="cv-val">بكالوريوس اللغات والترجمة الفورية – قسم اللغة الإنجليزية، جامعة الأزهر 2020</div></div><div class="cv-row"><div class="cv-label">الخبرة</div><div class="cv-val">أكثر من 3 سنوات خبرة في الترجمة الطبية إنجليزي–عربي.</div></div><div class="cv-row"><div class="cv-label">مجالات الترجمة</div><ul class="badges"><li>تقارير المرضى</li><li>الروشتات</li><li>نماذج الموافقات المستنيرة</li><li>وثائق التجارب السريرية</li><li>الأوراق البحثية الطبية</li><li>أدلة الأجهزة الطبية</li><li>الوثائق التنظيمية</li></ul></div><div class="cv-row"><div class="cv-label">أدوات الترجمة</div><ul class="badges"><li>SDL Trados</li><li>memoQ</li></ul></div><div class="cv-row"><div class="cv-label">مهارات إضافية</div><ul class="badges"><li>مراجعة وتدقيق الترجمة</li><li>السبتايتل والترجمة السمعية البصرية</li><li>إدارة مشروعات الترجمة</li><li>التعريب (localization)</li></ul></div></div>
+    <a class="btn ok" href="../../lecturer/aya-elnaggar.html">نبذة عن المحاضرة</a>
   </div>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Aya Abdallah Elnaggar","alternateName":"آية عبد الله النجار","jobTitle":"Interpreter / Medical Translator","alumniOf":{"@type":"CollegeOrUniversity","name":"Al-Azhar University"},"knowsLanguage":["ar","en"]}</script>
 
@@ -79,6 +71,11 @@
 
   var API = window.MEDLEXIS_API || "";
   var TRACK = (new URLSearchParams(location.search)).get("track") || "foundation";
+  var TP = (new URLSearchParams(location.search)).get("track");
+  if (TP === "foundation") {
+    var lc = document.getElementById("lectcard");
+    if (lc) lc.innerHTML = '<h2>محاضرة مسار التأسيس</h2><p class="muted" style="margin:0;">يُكتب من الإدارة</p>';
+  }
   document.querySelectorAll(".tracks a").forEach(function (a) {
     if ((a.getAttribute("href") || "").indexOf("track=" + TRACK) > -1) a.classList.add("on");
   });
@@ -100,13 +97,6 @@
         if (ls[i].title || ls[i].desc) box.textContent = (ls[i].title ? ls[i].title + " — " : "") + (ls[i].desc || "");
       }
     }
-  }).catch(function(){});
-  api("teachers", { subject: "medical-translation", track: TRACK }).then(function (res) {
-    var t = (res && res.teachers && res.teachers[0]) || null;
-    if (!t) return;
-    if (t.photo) document.getElementById("tslot").innerHTML = '<div class="photo-slot"><img src="' + esc(t.photo) + '" alt="صورة المدرس"></div>';
-    if (t.name) document.getElementById("tname").textContent = t.name;
-    if (t.cv) { var c = document.getElementById("tcv"); c.className = "cv-slot filled"; c.textContent = t.cv; }
   }).catch(function(){});
 })();
 </script>

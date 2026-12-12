@@ -429,3 +429,7 @@ section{margin:0 0 var(--s4);}
 
 .brand-txt{display:flex;flex-direction:column;line-height:1.25;}
 .brand-txt small{font-size:.72rem;color:var(--muted);font-weight:700;}
+
+.lec-course{padding:14px 0;border-top:1px dashed var(--line);}
+.lec-course:first-of-type{border-top:0;padding-top:0;}
+.lec-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;}
