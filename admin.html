@@ -45,6 +45,9 @@
   .notebox input { flex:1 1 190px; min-width:0; font-family:inherit; font-size:13px; padding:9px 10px; border:1px solid var(--line); border-radius:10px; }
   .b-rejected { background:#fde2e1; color:#992018; }
   .acts { display:flex; gap:6px; margin-top:8px; flex-wrap:wrap; }
+  .pfx-row { display:flex; gap:8px; align-items:center; margin-bottom:6px; }
+  .pfx-row label { flex:1 1 auto; font-size:13px; }
+  .pfx-row input { flex:0 0 120px; min-width:0; font-family:ui-monospace,monospace; font-size:13px; padding:8px 10px; border:1px solid var(--line); border-radius:10px; }
   button, .btn { font-family:inherit; font-size:13px; font-weight:700; border-radius:10px; border:1px solid var(--line); background:#fff; padding:9px 12px; cursor:pointer; color:#12263a; text-decoration:none; display:inline-block; }
   .ok { background:var(--blue); color:#fff; border-color:var(--blue); }
   .no { background:#fff; color:#992018; border-color:#f0b7b3; }
@@ -108,6 +111,10 @@
       <label for="v2">دروس المستوى الثاني</label>
       <textarea id="v2" dir="ltr" rows="6" placeholder="YOUTUBE_ID | عنوان الدرس | اسم الملف=لينك الملف"></textarea>
       <div class="acts"><button class="btn ok" id="save-videos">حفظ الدروس</button></div>
+      <h3 style="margin:18px 0 6px;">بادئات الأرقام التسلسلية</h3>
+      <p class="muted" style="margin:0 0 8px;">كل كورس ليه بادئته وأرقامه بتبدأ من 01 لوحده (مثال: TRANS-01، KIDS-01).</p>
+      <div id="pfx-box"></div>
+      <div class="acts"><button class="btn ok" id="save-pfx">حفظ البادئات</button></div>
     </div>
 
     <div class="card" id="owner-users" hidden>
@@ -139,7 +146,7 @@
     </div>
   <p class="err" id="err"></p>
 </main>
-<script src="config.js?v=14"></script>
+<script src="config.js?v=15"></script>
 <script>
 (function () {
   var API = window.MEDLEXIS_API || "";
@@ -194,6 +201,32 @@
     if (st === "awaiting_proof") return '<span class="badge b-wait">بانتظار صورة التحويل</span>';
     return '<span class="badge b-pending">تحت المراجعة</span>';
   }
+  var COURSES = {
+    "medical-translation": "الترجمة الطبية",
+    "interpreting": "الترجمة الفورية",
+    "kids-foundation": "كورس تأسيس الأطفال",
+    "general-english": "الترجمة العامة والإنجليزي",
+    "arabic": "لغة عربية",
+    "biology": "أحياء وعلوم",
+    "chemistry": "كيمياء",
+    "physics": "فيزياء",
+    "math": "رياضيات",
+    "computer": "حاسب وبرمجة",
+    "social": "دراسات"
+  };
+  function courseName(k) { return COURSES[String(k || "")] || (String(k || "") ? String(k) : "—"); }
+  function renderPfx(st) {
+    var box = document.getElementById("pfx-box");
+    if (!box) return;
+    var subs = (st && st.subjects) || [];
+    var pfx = (st && st.prefixes) || {};
+    if (!subs.length) { box.innerHTML = '<p class="muted">مش لاقيين الكورسات.</p>'; return; }
+    box.innerHTML = subs.map(function (s) {
+      var key = String(s[0] || "");
+      return '<div class="pfx-row"><label for="pfx-' + esc(key) + '">' + esc(s[1]) + '</label>' +
+        '<input id="pfx-' + esc(key) + '" dir="ltr" value="' + esc(pfx[key] || "") + '" data-pfx="' + esc(key) + '"></div>';
+    }).join("");
+  }
   function payLabel(p) { return p === "instapay" ? "إنستاباي" : p === "vodafone" ? "فودافون كاش" : "—"; }
   function modeLabel(m2) { return m2 === "recorded" ? "دروس مسجلة" : m2 === "online" ? "أونلاين" : "—"; }
 
@@ -212,7 +245,7 @@
         : '<div class="proof"><div class="nop">مفيش صورة تحويل على الطلب — اطلبها منه على واتساب قبل ما تفعّل</div></div>';
       return '<div class="row">' +
         '<div class="top"><span class="name">' + esc(r.name) + '</span><span class="ser" dir="ltr">' + esc(r.serial) + '</span></div>' +
-        '<div class="meta">' + badge(st) + ' · المستوى ' + (String(r.level) === "2" ? "الثاني" : "الأول") + ' · ' + modeLabel(String(r.mode)) +
+        '<div class="meta">' + badge(st) + ' · <b>' + esc(courseName(r.subject)) + '</b> · المستوى ' + (String(r.level) === "2" ? "الثاني" : "الأول") + ' · ' + modeLabel(String(r.mode)) +
         '<br>' + esc(r.phone) + (r.email ? ' · ' + esc(r.email) : '') + '<br>الدفع: ' + payLabel(String(r.payment)) +
         ' · الكود: <span dir="ltr">' + esc(r.code) + '</span></div>' +
         proofHtml +
@@ -334,6 +367,7 @@
         call("settings").then(function (st) {
           document.getElementById("v1").value = lessonsDecode(st.video1 || "");
           document.getElementById("v2").value = lessonsDecode(st.video2 || "");
+          renderPfx(st || {});
         });
         call("users").then(function (al) {
           if (!al.ok) return;
@@ -462,6 +496,16 @@
       return left + (files ? " | " + files : "");
     }).filter(Boolean).join("\n");
   }
+  var sp = document.getElementById("save-pfx");
+  if (sp) sp.addEventListener("click", function () {
+    var map = {};
+    document.querySelectorAll("[data-pfx]").forEach(function (inp) { map[inp.getAttribute("data-pfx")] = String(inp.value || "").trim().toUpperCase(); });
+    sp.disabled = true; sp.textContent = "بنحفظ...";
+    call("settings", { prefixes: map }).then(function (st) {
+      sp.disabled = false; sp.textContent = "اتحفظت"; renderPfx(st || {});
+      setTimeout(function () { sp.textContent = "حفظ البادئات"; }, 1800);
+    }).catch(function () { sp.disabled = false; sp.textContent = "حفظ البادئات"; });
+  });
   var sv = document.getElementById("save-videos");
   if (sv) sv.addEventListener("click", function () {
     call("settings", { video1: lessonsEncode(document.getElementById("v1").value), video2: lessonsEncode(document.getElementById("v2").value) })

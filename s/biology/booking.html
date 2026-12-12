@@ -51,6 +51,8 @@
     <input type="text" id="b-name" placeholder="الاسم بالكامل">
     <label for="b-phone">رقم الموبايل (واتساب)</label>
     <input type="tel" id="b-phone" inputmode="tel" dir="ltr" placeholder="01xxxxxxxxx">
+    <label for="b-email">الإيميل (اختياري)</label>
+    <input type="email" id="b-email" dir="ltr" placeholder="name@gmail.com">
     <label for="b-level">المستوى</label>
     <select id="b-level"><option value="1">المستوى الأول</option><option value="2">المستوى الثاني</option></select>
     <label for="b-mode">نوع الحضور</label>
@@ -99,7 +101,7 @@
 
 </main>
 <footer class="site-foot"><div class="wrap"><p class="foot-note">© <span data-year>2026</span> أكاديمية ميدليكسيس.</p></div></footer>
-<script src="../../config.js?v=14"></script>
+<script src="../../config.js?v=15"></script>
 <script src="../../track.js?v=1"></script>
 <script src="../../subjects.js?v=1"></script>
 <script src="../../float.js?v=2"></script>
@@ -133,11 +135,12 @@
   document.getElementById("b-send").addEventListener("click", function () {
     var nm = document.getElementById("b-name").value.trim();
     var ph = document.getElementById("b-phone").value.trim();
+    var em = document.getElementById("b-email").value.trim();
     if (nm.length < 3) { say("اكتب الاسم.", true); return; }
     if (ph.replace(/\D/g, "").length < 10) { say("اكتب رقم موبايل صح.", true); return; }
     say("بنسجل الطلب...");
     api("register", { name: nm, phone: ph, level: document.getElementById("b-level").value,
-      mode: document.getElementById("b-mode").value, payment: document.getElementById("b-pay").value,
+      email: em, mode: document.getElementById("b-mode").value, payment: document.getElementById("b-pay").value,
       subject: SUBJ, notes: "المادة: " + SUBJNAME }).then(function (r) {
       if (!r || !r.ok) { say("مش اتسجل: " + ((r && r.error) || ""), true); return; }
       serial = r.serial;
@@ -151,6 +154,8 @@
       var wtxt = "طلب جديد — أكاديمية ميدليكسيس\n" +
         "المادة: " + SUBJNAME + "\n" +
         "الاسم: " + nm + "\n" +
+        "الموبايل: " + ph + "\n" +
+        "الإيميل: " + (em || "—") + "\n" +
         "المستوى: " + lvlTxt + "\n" +
         "نوع الحضور: " + modeTxt + "\n" +
         "طريقة الدفع: " + payTxt + "\n" +
