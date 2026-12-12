@@ -271,6 +271,96 @@
     });
   }
 
+
+  /* ===== المحاضرون: لكل محاضر مادة واحدة، والمالك هو اللي بيضيفهم ===== */
+  var COURSES = [
+    ["medical-translation", "كورس الترجمة الطبية"],
+    ["interpreting", "كورس الترجمة الفورية"],
+    ["kids-english", "تأسيس الإنجليزي"],
+    ["conversation", "كورس المحادثة"],
+    ["arabic-foreigners", "كورس تأهيل الأعاجم"]
+  ];
+  function courseName(k) {
+    for (var i = 0; i < COURSES.length; i++) if (COURSES[i][0] === k) return COURSES[i][1];
+    return k || "—";
+  }
+  function teachersUI() {
+    var host = document.getElementById("adm-teachers");
+    if (!host) return;
+    host.innerHTML = '<div class="card" style="margin-top:14px;"><h3>المحاضرون</h3>' +
+      '<p class="muted" style="margin:0 0 8px;">كل محاضر بيدخل بإيميله وكلمة المرور، وبيشوف مادته هو بس: حضور وغياب طلابه والتحكم في الحصة المباشرة.</p>' +
+      '<div class="my-grid">' +
+      '<div><label for="lt-email">إيميل المحاضر</label><input id="lt-email" dir="ltr" placeholder="name@example.com"></div>' +
+      '<div><label for="lt-pass">كلمة المرور</label><input id="lt-pass" dir="ltr" type="text" placeholder="كلمة مرور مؤقتة"></div>' +
+      '<div><label for="lt-subject">المادة</label><select id="lt-subject">' +
+      COURSES.map(function (c) { return '<option value="' + c[0] + '">' + c[1] + '</option>'; }).join("") +
+      '</select></div>' +
+      '</div>' +
+      '<div class="acts"><button class="btn ok" type="button" id="lt-save">أضف المحاضر</button></div>' +
+      '<div class="form-status" id="lt-msg"></div>' +
+      '<div id="lt-list"></div></div>';
+    var msg = document.getElementById("lt-msg");
+    function sayT(t, bad) { msg.textContent = t; msg.classList.add("show"); if (bad) msg.classList.add("error"); else msg.classList.remove("error"); }
+    function render(list) {
+      var box = document.getElementById("lt-list");
+      if (!list || !list.length) { box.innerHTML = '<p class="muted" style="margin:10px 0 0;">مفيش محاضرين مضافين لسه.</p>'; return; }
+      box.innerHTML = '<div class="card" style="margin-top:10px;padding:0;border:0;background:transparent;">' + list.map(function (t) {
+        return '<div class="sess"><div class="row"><h4 dir="ltr" style="margin:0;">' + esc(t.email || "") + '</h4><span class="badge">' + esc(courseName(t.subject)) + '</span></div>' +
+          '<p class="muted" style="margin:6px 0 0;">' + (t.active === false ? "موقوف" : "مفعّل") + '</p>' +
+          '<div class="acts"><button class="btn sm ghost" type="button" data-edit="' + esc(t.email || "") + '" data-subject="' + esc(t.subject || "") + '">تعديل</button>' +
+          '<button class="btn sm ghost" type="button" data-toggle="' + esc(t.email || "") + '" data-subject="' + esc(t.subject || "") + '" data-active="' + (t.active === false ? "0" : "1") + '">' +
+          (t.active === false ? "تفعيل" : "إيقاف") + '</button></div></div>';
+      }).join("") + '</div>';
+      box.querySelectorAll("[data-edit]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          document.getElementById("lt-email").value = b.getAttribute("data-edit");
+          document.getElementById("lt-subject").value = b.getAttribute("data-subject") || COURSES[0][0];
+          document.getElementById("lt-pass").value = "";
+          document.getElementById("lt-email").setAttribute("readonly", "readonly");
+          document.getElementById("lt-save").textContent = "حفظ التعديل";
+          sayT("بتعدّل: " + b.getAttribute("data-edit") + " — سيب كلمة المرور فاضية لو مش عايز تغيّرها.");
+        });
+      });
+      box.querySelectorAll("[data-toggle]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          call("teacher_save", { email: b.getAttribute("data-toggle"), subject: b.getAttribute("data-subject"), active: b.getAttribute("data-active") !== "1" }).then(function (r) {
+            if (r && r.ok) { sayT("اتحدّث."); loadT(); } else sayT("الخدمة غير جاهزة بعد.", true);
+          }).catch(function () { sayT("النت مش واصل.", true); });
+        });
+      });
+    }
+    function loadT() {
+      call("teacher_list").then(function (res) {
+        if (res && res.ok && res.teachers) { render(res.teachers); return; }
+        render([]);
+        sayT("الخدمة غير جاهزة بعد.", true);
+      }).catch(function () { render([]); });
+    }
+    document.getElementById("lt-save").addEventListener("click", function () {
+      var email = (document.getElementById("lt-email").value || "").trim().toLowerCase();
+      var pw = (document.getElementById("lt-pass").value || "").trim();
+      var subject = document.getElementById("lt-subject").value;
+      var editing = document.getElementById("lt-email").getAttribute("readonly") === "readonly";
+      if (!email || (!pw && !editing)) { sayT("اكتب الإيميل وكلمة المرور.", true); return; }
+      sayT("بنحفظ...");
+      var payload = { email: email, subject: subject, active: true };
+      if (pw) payload.password = pw;
+      call("teacher_save", payload).then(function (res) {
+        if (res && res.ok) {
+          sayT("اتضاف المحاضر.");
+          document.getElementById("lt-email").value = "";
+          document.getElementById("lt-pass").value = "";
+          document.getElementById("lt-email").removeAttribute("readonly");
+          document.getElementById("lt-save").textContent = "أضف المحاضر";
+          loadT();
+        } else {
+          sayT("الخدمة غير جاهزة بعد.", true);
+        }
+      }).catch(function () { sayT("النت مش واصل.", true); });
+    });
+    loadT();
+  }
+
   function loadTeacher() {
     if (!$("tch")) return;
     call("sessions").then(function (res) {
@@ -283,7 +373,7 @@
       $("entry").hidden = true; $("tch").hidden = false;
       $("tch-name").textContent = res.email;
       $("tch-sub").textContent = res.role === "teacher" ? "جدول حصصك وطلابك" : "كل الحصص والحضور";
-      if (res.role === "owner" || res.role === "admin") $("adm-create").innerHTML = createForm();
+      if (res.role === "owner" || res.role === "admin") { $("adm-create").innerHTML = createForm(); teachersUI(); }
       renderSessions();
       bindCreate();
     }).catch(function () { say("tch-msg", "النت مش واصل.", true); });
