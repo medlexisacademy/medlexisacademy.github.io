@@ -69,6 +69,8 @@
       <h2>ابعت بياناتك على واتساب</h2>
       <p class="muted" style="margin:0 0 10px;">الرسالة جاهزة وفيها كل بياناتك ورقم طلبك. بعد ما تبعت الرسالة، ابعت صورة التحويل في نفس المحادثة.</p>
       <a class="btn ok wide" id="b-wa" href="#" target="_blank" rel="noopener">ابعت بياناتك على واتساب</a>
+      <a class="btn wide" id="b-wa2" href="#" target="_blank" rel="noopener" style="margin-top:8px;">ابعت الكود لوحده (عشان تنسخه بضغطة)</a>
+      <p class="muted" style="margin:8px 0 0;font-size:12px;">الزرار التاني بيبعت رسالة تانية صغيرة فيها الرقم التسلسلي والكود بس بين علامتين ` ` — دوسة طويلة على الرسالة بتنسخهم على طول.</p>
       <p class="form-note" style="margin-top:10px;">مهم: صورة التحويل بتتبعت في نفس المحادثة — الرسالة لوحدها مش بتفعّل الحساب.</p>
     </div>
     <div class="card">
@@ -163,6 +165,8 @@
         "الكود: " + r.code;
       var wa = document.getElementById("b-wa");
       if (wa) wa.href = "https://wa.me/201289499878?text=" + encodeURIComponent(wtxt);
+      var wa2 = document.getElementById("b-wa2");
+      if (wa2) wa2.href = "https://wa.me/201289499878?text=" + encodeURIComponent("```\n" + r.serial + "\n" + r.code + "\n```");
     }).catch(function () { say("النت مش واصل. جرّب تاني.", true); });
   });
   document.getElementById("b-proof").addEventListener("click", function () {
