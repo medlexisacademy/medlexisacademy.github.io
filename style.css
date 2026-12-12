@@ -217,11 +217,11 @@ details p{margin:0;padding:0 16px 16px;color:#42566a;font-size:.96rem;}
 .badges li{background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:.84rem;font-weight:700;color:var(--navy);}
 
 /* footer */
-footer{background:var(--navy);color:rgba(255,255,255,.72);margin-top:var(--s4);padding:var(--s3) 0 var(--s4);}
+footer{background:#1d5fd0;color:rgba(255,255,255,.85);margin-top:var(--s4);padding:var(--s3) 0 var(--s4);}
 footer strong{color:#fff;font-family:"Cairo",sans-serif;}
 footer a{color:#fff;}
 footer .foot-links{display:flex;flex-wrap:wrap;gap:10px 18px;margin:12px 0;padding:0;list-style:none;font-size:.9rem;}
-footer .foot-note{font-size:.8rem;color:rgba(255,255,255,.5);}
+footer .foot-note{font-size:.8rem;color:rgba(255,255,255,.8);}
 
 /* sticky bottom bar (mobile) */
 .bottom-bar{
