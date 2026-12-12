@@ -805,7 +805,9 @@ footer .soc-row{margin-top:16px;}
 
 /* ===== الهيدر: البراند على اليمين + «حسابي» صغير في نفس السطر + سطر واحد للكورسات ===== */
 .site-head .wrap{position:relative;}
-.site-head .nav-my-sm{position:absolute;left:18px;top:22px;z-index:2;font-family:"Cairo",sans-serif;font-weight:800;
+.head-top{display:flex;align-items:center;gap:10px;justify-content:flex-start;}
+.head-top .brand{padding:12px 0 4px;flex:0 0 auto;}
+.site-head .nav-my-sm{position:static;z-index:2;font-family:"Cairo",sans-serif;font-weight:800;
   font-size:.7rem;line-height:1;padding:6px 10px;border-radius:9px;color:#3a2a00;text-decoration:none;
   background:linear-gradient(135deg,#ffd45e,#f2b32a);box-shadow:0 6px 14px -10px rgba(10,27,43,.5);white-space:nowrap;}
 .site-head .nav-my-sm:hover{text-decoration:none;filter:brightness(1.04);}
@@ -823,7 +825,8 @@ footer .soc-row{margin-top:16px;}
   .nav.course-row .nav-course{font-size:8.4px;padding:5px 0;}
   .nav.course-row .nav-course .bi{font-size:8.4px;}
   .nav.course-row .nav-ico{width:13px;height:13px;flex:0 0 13px;}
-  .site-head .nav-my-sm{left:12px;top:20px;font-size:.66rem;padding:5px 9px;}
+  .site-head .nav-my-sm{font-size:.64rem;padding:5px 8px;}
+  .head-top{gap:7px;}
 }
 /* شريط الأيقونات على الشمال: ممر آمن فاضي فمفيش حاجة مغطّية */
 .float-actions{position:fixed;left:5px;top:132px;z-index:80;display:flex;flex-direction:column;align-items:center;gap:2px;}
