@@ -946,3 +946,8 @@ footer .soc-row .soc{width:30px;height:30px;border-radius:8px;}
   background:linear-gradient(135deg,#ffd45e,#f2b32a)!important;color:#3a2a00!important;text-decoration:none!important;
   font-family:"Cairo",sans-serif;font-weight:800;font-size:.68rem;line-height:1;white-space:nowrap;box-shadow:0 6px 14px -10px rgba(10,27,43,.5);}
 .float-account svg{width:14px!important;height:14px!important;}
+
+/* ===== v99: chip at the LEFT end of the header row ===== */
+.head-top{flex-direction:row!important;}
+.head-top .brand{order:1!important;}
+.head-top .float-account{order:2!important;margin-left:0!important;}
