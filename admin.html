@@ -98,11 +98,12 @@
     <div id="list"></div>
     <div class="card" id="owner-box" hidden>
       <h2>إعدادات المالك</h2>
-      <label for="v1">فيديو المستوى الأول (ID)</label>
-      <input id="v1" dir="ltr" placeholder="xxxxxxxxxxx">
-      <label for="v2">فيديو المستوى الثاني (ID)</label>
-      <input id="v2" dir="ltr" placeholder="xxxxxxxxxxx">
-      <div class="acts"><button class="btn ok" id="save-videos">حفظ الفيديوهات</button></div>
+      <p class="muted" style="margin:0 0 8px;">كل درس في سطر لوحده، بالشكل ده:<br><code dir="ltr" style="font-size:12px;">YOUTUBE_ID | عنوان الدرس | اسم الملف=لينك الملف ; ملف2=لينك2</code><br>الجزء بتاع الملفات اختياري، والترتيب اللي بتكتب بيه هو ترتيب ظهور الدروس للطالب.</p>
+      <label for="v1">دروس المستوى الأول</label>
+      <textarea id="v1" dir="ltr" rows="6" placeholder="YOUTUBE_ID | عنوان الدرس | اسم الملف=لينك الملف"></textarea>
+      <label for="v2">دروس المستوى الثاني</label>
+      <textarea id="v2" dir="ltr" rows="6" placeholder="YOUTUBE_ID | عنوان الدرس | اسم الملف=لينك الملف"></textarea>
+      <div class="acts"><button class="btn ok" id="save-videos">حفظ الدروس</button></div>
     </div>
 
     <div class="card" id="owner-users" hidden>
@@ -285,8 +286,8 @@
         document.getElementById("owner-box").hidden = false;
         document.getElementById("owner-users").hidden = false;
         call("settings").then(function (st) {
-          document.getElementById("v1").value = st.video1 || "";
-          document.getElementById("v2").value = st.video2 || "";
+          document.getElementById("v1").value = lessonsDecode(st.video1 || "");
+          document.getElementById("v2").value = lessonsDecode(st.video2 || "");
         });
         call("users").then(function (al) {
           if (!al.ok) return;
@@ -388,9 +389,36 @@
 
   document.getElementById("out").addEventListener("click", function () { signedOut(); location.reload(); });
 
+  /* الدروس بتتخزن في نفس الحقل النصي القديم: كل درس في سطر.
+     الشكل اللي بيتكتب في اللوحة:  ID | العنوان | ملف=لينك ; ملف2=لينك
+     والشكل اللي بيتخزن:            ID | العنوان ~ ملف=لينك ; ملف2=لينك
+     (الفاصل ~ محتاجينه لأن الـ API بيرجّع أول جزئين بس من السطر) */
+  function lessonsEncode(txt) {
+    return String(txt || "").split(/\r?\n/).map(function (line) {
+      line = line.trim();
+      if (!line) return "";
+      var ch = line.split("|");
+      var id = (ch[0] || "").trim();
+      var title = (ch[1] || "").trim();
+      var files = ch.slice(2).join("|").trim();
+      if (!id && !title) return "";
+      return id + " | " + title + (files ? " ~ " + files : "");
+    }).filter(Boolean).join("\n");
+  }
+  function lessonsDecode(txt) {
+    return String(txt || "").split(/\r?\n/).map(function (line) {
+      line = line.trim();
+      if (!line) return "";
+      var i = line.indexOf("~");
+      if (i < 0) return line;
+      var left = line.slice(0, i).trim();
+      var files = line.slice(i + 1).trim();
+      return left + (files ? " | " + files : "");
+    }).filter(Boolean).join("\n");
+  }
   var sv = document.getElementById("save-videos");
   if (sv) sv.addEventListener("click", function () {
-    call("settings", { video1: document.getElementById("v1").value.trim(), video2: document.getElementById("v2").value.trim() })
+    call("settings", { video1: lessonsEncode(document.getElementById("v1").value), video2: lessonsEncode(document.getElementById("v2").value) })
       .then(function () { sv.textContent = "تم الحفظ"; setTimeout(function () { sv.textContent = "حفظ الفيديوهات"; }, 1500); });
   });
 

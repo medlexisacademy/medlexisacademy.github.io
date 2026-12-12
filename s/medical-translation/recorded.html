@@ -200,20 +200,38 @@
       }
       var wm = (res.name || "") + " · " + serial + " · " + code;
       var vids = res.videos || [];
-      var files = res.files || [];
+      var files = [];
       var html = '<h3 style="margin:0 0 4px;">أهلاً ' + esc(res.name || "") + '</h3>' +
         '<p class="muted" style="margin:0 0 16px;">دروسك بتتفرج هنا جوه الصفحة.</p>';
-      if (vids.length) html += vids.map(function(v){ return player(v, wm); }).join("");
-      else html += '<p class="form-note">الدروس لسه بتترفع — يُكتب من الإدارة.</p>';
-      if (files.length) {
-        html += '<h3 style="margin:18px 0 8px;">ملفات الدرس</h3>';
-        files.forEach(function(f, i){
-          html += '<div class="rec-file"><b>' + esc(f.name || ("ملف " + (i+1))) + '</b>' +
-            '<button class="btn btn-outline btn-sm" type="button" data-file="' + i + '">اعرض الملف</button></div>';
+      if (vids.length) {
+        vids.forEach(function(v, vi){
+          var raw = String(v.title || "");
+          var cut = raw.indexOf("~");
+          var filesRaw = cut > -1 ? raw.slice(cut + 1).trim() : "";
+          v.title = cut > -1 ? raw.slice(0, cut).trim() : raw;
+          html += player(v, wm);
+          var fl = [];
+          if (filesRaw) {
+            filesRaw.split(";").forEach(function(p){
+              p = String(p || "").trim();
+              if (!p) return;
+              var eq = p.indexOf("=");
+              if (eq < 0) fl.push({ name: p, url: "" });
+              else fl.push({ name: p.slice(0, eq).trim(), url: p.slice(eq + 1).trim() });
+            });
+          }
+          if (fl.length) {
+            html += '<div class="rec-filebox"><h4 style="margin:0 0 8px;font-size:15px;">ملفات الدرس</h4>';
+            fl.forEach(function(f){
+              var idx = files.push(f) - 1;
+              html += '<div class="rec-file"><b>' + esc(f.name || "ملف") + '</b>' +
+                '<button class="btn btn-outline btn-sm" type="button" data-file="' + idx + '">اعرض الملف</button></div>';
+            });
+            html += '<div class="rec-viewer" id="rc-viewer-' + vi + '"></div></div>';
+          }
         });
-        html += '<div class="rec-viewer" id="rc-viewer"></div>';
       } else {
-        html += '<h3 style="margin:18px 0 8px;">ملفات الدرس</h3><p class="form-note">الملفات هتظهر هنا أول ما تُرفع — يُكتب من الإدارة.</p>';
+        html += '<p class="form-note">الدروس لسه بتترفع — يُكتب من الإدارة.</p>';
       }
       html += '<div class="rec-terms">المحتوى للاستخدام الشخصي، وممنوع تصويره أو إعادة نشره، والحساب بيتقفل لو حصل ده. العلامة اللي بتتحرك على الفيديو باسمك ورقمك التسلسلي وكودك موجودة عشان الحماية، وبتتكرر على أكتر من مكان.</div>';
       out.innerHTML = html;
@@ -222,8 +240,11 @@
       contentSec.scrollIntoView({block:"start"});
       out.querySelectorAll("[data-file]").forEach(function(b){
         b.addEventListener("click", function(){
-          var f = files[Number(b.getAttribute("data-file"))] || {};
-          document.getElementById("rc-viewer").innerHTML = '<iframe src="' + esc(previewUrl(f.url)) + '" title="' + esc(f.name || "ملف") + '" loading="lazy"></iframe>';
+          var idx = Number(b.getAttribute("data-file"));
+          var f = files[idx] || {};
+          var box = b.closest(".rec-filebox");
+          var viewer = box ? box.querySelector(".rec-viewer") : null;
+          if (viewer) viewer.innerHTML = '<iframe src="' + esc(previewUrl(f.url)) + '" title="' + esc(f.name || "ملف") + '" loading="lazy"></iframe>';
         });
       });
     }).catch(function(){ say("النت مش واصل. جرّب تاني.", true); });
