@@ -431,7 +431,8 @@
     if (!serial) { perr("ابعت بياناتك الأول فوق."); return; }
     var sp2 = proofBtn.querySelector(".bi span") || proofBtn, oldT = sp2.textContent;
     proofBtn.disabled = true; sp2.textContent = "جاري رفع الصورة...";
-    toB64(f2).then(function (b64) { return api("proofup", { serial: serial, data: b64, mime: "image/jpeg", name: "transfer.jpg" }); })
+    var sentVal = (document.getElementById("b-sent").value || "").replace(/[^0-9]/g, "");
+    toB64(f2).then(function (b64) { return api("proofup", { serial: serial, data: b64, mime: "image/jpeg", name: "transfer.jpg", sent: sentVal, from: from }); })
       .then(function (p) {
         proofBtn.disabled = false; sp2.textContent = oldT;
         if (p && p.ok) { perr(""); say("تم استلام صورة التحويل — الكود بيوصلك على واتساب."); finish(false, null); }
