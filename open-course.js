@@ -41,7 +41,8 @@
     function say(t, bad) {
       if (opened) return;
       msg.style.display = "block"; msg.textContent = t;
-      msg.className = "status" + (bad ? " err" : "");
+      if (bad) { msg.className = "status"; msg.style.background = "#fdecec"; msg.style.color = "#a11616"; msg.style.border = "1px solid #f3c9c9"; }
+      else { msg.className = "status"; msg.style.background = ""; msg.style.color = ""; msg.style.border = ""; }
     }
     function markDone() {
       var st = document.getElementById("b-state");
@@ -59,12 +60,14 @@
       var dest = rec ? "recorded.html" : "live.html";
       var note = document.getElementById("oc-note");
       if (note) note.textContent = "تم دخول بوابة الكورس بنجاح.";
+      out.innerHTML = "";
       out.hidden = false;
-      out.innerHTML = '<h3 style="margin:4px 0 6px;font-size:15px;color:#0d2f4f;">أهلاً ' + esc(res.name) + '</h3>' +
+      out.insertAdjacentHTML("beforeend",
+        '<h3 style="margin:4px 0 6px;font-size:15px;color:#0d2f4f;">أهلاً ' + esc(res.name) + '</h3>' +
         '<p class="muted" style="margin:0 0 4px;font-weight:800;color:#0d2f4f;">حسابك مفعل الآن</p>' +
         '<p class="muted" style="margin:0 0 12px;">يمكنك الآن مشاهدة المحاضرة بكل سهولة.</p>' +
         '<a class="btn ok wide" href="' + dest + '"><span class="bi"><span>افتح الكورس</span><span class="bi-en">Open the Course</span></span></a>' +
-        '<button class="btn wide" type="button" id="oc-back" style="margin-top:8px;">خروج</button>';
+        '<button class="btn wide" type="button" id="oc-back" style="margin-top:8px;">خروج</button>');
       var b = out.querySelector("#oc-back");
       if (b) b.addEventListener("click", function () {
         try { localStorage.removeItem(KEY); } catch (e) {}
