@@ -56,10 +56,9 @@
     var zn = document.getElementById("lg-zname");
     if (zn) zn.textContent = saved.s + " " + saved.c;
     var who = document.getElementById("lg-who");
-    var mn = document.getElementById("lg-myname"), mc = document.getElementById("lg-mycode");
-    if (who && mn && mc) {
+    var mn = document.getElementById("lg-myname");
+    if (who && mn) {
       mn.textContent = (saved.n || "") || "";
-      mc.textContent = saved.c || "";
       who.hidden = false;
     }
     setTimeout(pdfPanel, 1500);
