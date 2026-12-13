@@ -96,7 +96,7 @@
         hide("stu-msg");
         devSave(res.device);
         state.stu = { serial: serial, code: code, name: nameIn };
-        localStorage.setItem("mdx-stu", JSON.stringify(state.stu));
+        try { sessionStorage.setItem("mdx-stu", JSON.stringify(state.stu)); } catch (e) {}
         if (window.MDX_SESSION) window.MDX_SESSION.set({ serial: serial, code: code, name: nameIn });
         res.name = nameIn;
         renderStudent(res);
@@ -231,7 +231,7 @@
 
   var stuOut = $("stu-out");
   if (stuOut) stuOut.addEventListener("click", function () {
-    localStorage.removeItem("mdx-stu");
+    try { sessionStorage.removeItem("mdx-stu"); localStorage.removeItem("mdx-stu"); } catch (e) {}
     if (window.MDX_SESSION) window.MDX_SESSION.clear(); else localStorage.removeItem("mdx_stu");
     location.reload();
   });
@@ -573,13 +573,14 @@
   });
 
   /* استرجاع الجلسة لو موجودة */
-  var savedStu = localStorage.getItem("mdx-stu");
+  try { try { sessionStorage.removeItem("mdx-stu"); localStorage.removeItem("mdx-stu"); } catch (e) {} } catch (e) {}
+  var savedStu = sessionStorage.getItem("mdx-stu");
   if (savedStu) {
     try {
       var s0 = JSON.parse(savedStu);
       post({ action: "myday", data: { serial: s0.serial, code: s0.code, device: devTok(), ua: devUa() } }).then(function (res) {
         if (res && res.ok) { devSave(res.device); state.stu = s0; renderStudent(res); }
-        else if (res && res.error === "device") { localStorage.removeItem("mdx-stu"); say("stu-msg", "الكود ده مربوط بجهاز تاني — كل طالب بيدخل من جهاز واحد بس. كلّم الأكاديمية على واتساب عشان يفكّوا الربط.", true); }
+        else if (res && res.error === "device") { try { sessionStorage.removeItem("mdx-stu"); localStorage.removeItem("mdx-stu"); } catch (e) {} say("stu-msg", "الكود ده مربوط بجهاز تاني — كل طالب بيدخل من جهاز واحد بس. كلّم الأكاديمية على واتساب عشان يفكّوا الربط.", true); }
       }).catch(function () {});
     } catch (e) {}
   } else if (token) {

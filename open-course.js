@@ -22,7 +22,7 @@
     var box = document.createElement("div");
     box.id = "oc-box";
     box.className = "card";
-    box.style.cssText = "margin-top:14px;";
+    box.style.cssText = "margin-top:14px;display:none;";
     box.innerHTML =
       '<p class="muted" id="oc-note" style="margin:0 0 10px;">اكتب رقم طلبك والكود اللي وصل لك على واتساب، والكورس هيفتح هنا على طول.</p>' +
 
@@ -105,7 +105,7 @@
           if (!quiet) say("الرقم أو الكود مش مظبوطين، أو الطلب لسه تحت المراجعة. راجع رسالتك أو كلّمنا على واتساب.", true);
           return;
         }
-        try { localStorage.setItem(KEY, JSON.stringify({ s: serial, c: code, d: res.device || "", n: nm || "" })); } catch (e) {}
+        try { localStorage.setItem(KEY, JSON.stringify({ s: serial, d: res.device || "", n: nm || "" })); } catch (e) {}
         try { if (res.gov) localStorage.setItem("mx_gov", String(res.gov)); } catch (e) {}
         msg.style.display = "none";
         render(res, serial, nm);
@@ -117,6 +117,18 @@
       if (!nm || !s || !c) { say("اكتب اسمك بالإنجليزي ورقم الطلب والكود.", true); return; }
       open(s, c, "", false, nm);
     });
+    // the code box appears only after the student has sent his data
+    (function () {
+      function sync() {
+        var show = done && !done.hidden && getComputedStyle(done).display !== "none";
+        box.style.display = show ? "" : "none";
+      }
+      try {
+        new MutationObserver(sync).observe(done, { attributes: true, attributeFilter: ["hidden", "style"] });
+      } catch (e) {}
+      sync();
+    })();
+
     // serial auto-fill after a fresh submit
     var ser = document.getElementById("b-serial");
     if (ser) {
@@ -126,7 +138,9 @@
     }
     try {
       var saved = JSON.parse(localStorage.getItem(KEY) || "null");
-      if (saved && saved.s && saved.c) { sIn.value = saved.s; cIn.value = saved.c; if (saved.n && nIn) nIn.value = saved.n; }
+      if (saved && saved.s) { sIn.value = saved.s; if (saved.n && nIn) nIn.value = saved.n; }
+      if (saved && saved.c) { saved.c = ""; try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {} }
+      cIn.value = "";
     } catch (e) {}
   }
 
