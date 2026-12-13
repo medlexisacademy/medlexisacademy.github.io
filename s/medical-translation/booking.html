@@ -67,8 +67,12 @@
       <p class="muted" style="margin:6px 0 0;font-size:13px;">
         السعر قبل الخصم: <s id="b-was">—</s> جنيه ·
         السعر الحالي: <b id="b-now">—</b> جنيه ·
-        <span style="color:#0d2f4f;font-weight:800;">وفّرت <span id="b-saved">—</span> جنيه</span>
+        <span style="color:#0f7a4d;font-weight:900;">وفّرت <span id="b-saved">—</span> جنيه</span>
       </p>
+      <label style="display:flex;align-items:center;gap:8px;margin:10px 0 0;font-weight:800;font-size:14px;">
+        <input type="checkbox" id="b-cert" style="width:auto;margin:0;">
+        <span>عايز الشهادة المعتمدة + <span id="b-cert-fee">—</span> جنيه</span>
+      </label>
       <p id="b-soon" hidden style="margin:8px 0 0;font-weight:800;color:#c62828;font-size:13px;"></p>
     </div>
 
@@ -81,10 +85,6 @@
     <label for="b-mode">نوع الحضور</label>
     <select id="b-mode"><option value="online">أونلاين (زوم مباشر)</option><option value="recorded">محاضرات مسجلة</option></select>
 
-    <label style="display:flex;align-items:center;gap:8px;margin:14px 0 0;font-weight:800;">
-      <input type="checkbox" id="b-cert" style="width:auto;margin:0;">
-      <span>شهادة معتمدة + <span id="b-cert-fee">—</span> جنيه</span>
-    </label>
 
     <label for="b-pay" style="margin-top:14px;">هتحوّل على</label>
     <select id="b-pay"><option value="vodafone">فودافون كاش</option><option value="instapay">إنستاباي</option></select>
