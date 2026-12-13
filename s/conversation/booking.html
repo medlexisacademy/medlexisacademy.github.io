@@ -94,15 +94,13 @@
     <button class="btn ok wide" id="b-send" type="button" hidden><span class="bi"><span>ابعت بياناتي</span></span></button>
   </div>
 
-  <div class="card" id="b-done" hidden>
-    <style>#b-done .sp{display:inline-block;width:13px;height:13px;margin-inline-start:6px;border:2px solid #cfdcea;border-top-color:#1d6fd8;border-radius:50%;vertical-align:-2px;animation:mdxspin .8s linear infinite}@keyframes mdxspin{to{transform:rotate(360deg)}}</style>
-    <h2>تم إرسال بياناتك</h2>
-    <p class="muted" id="b-state" style="margin:0 0 6px;font-weight:800;color:#0d2f4f;">طلبك تحت المراجعة<span class="sp" aria-hidden="true"></span></p>
-    <p class="muted" style="margin:0 0 8px;">هنراجع صورة التحويل، وبعد تأكيد استلام المبلغ هيوصلك الكود على واتساب.</p>
+  <div class="card" id="b-done" hidden style="display:none">
+    <h2>تم إرسال بياناتك بنجاح</h2>
+    <p class="muted" style="margin:0 0 8px;">هنراجع صورة التحويل بعد تأكيد استلام المبلغ.</p>
+    <p class="muted" style="margin:0 0 8px;">هيوصلك كود على واتساب.</p>
     <p class="muted" style="margin:0 0 8px;">الطلب ما بيتحولش للمراجعة غير بعد صورة التحويل.</p>
     <p class="muted" style="margin:0 0 12px;">رقم طلبك: <b id="b-serial"></b></p>
-    <p class="muted" style="margin:0 0 12px;">وصلك الكود؟ <a href="activate.html"><b>افتح صفحة الكود</b></a> وحطه هناك مع اسمك.</p>
-    <a class="btn ok wide" id="b-wa" href="#" target="_blank" rel="noopener"><span class="bi"><span>لو حصل مشكلة كلم الإدارة على واتساب</span></span></a>
+    <a class="btn ok wide" id="b-wa" href="https://wa.me/201289499878" target="_blank" rel="noopener">اضغط هنا عشان تاخد كود التفعيل</a>
   </div>
 
 </main>
@@ -269,7 +267,7 @@
       "طريقة الدفع: " + pay + "\n" +
       "وأنا عايز كود التفعيل.";
     document.getElementById("b-wa").href = "https://wa.me/201289499878?text=" + encodeURIComponent(wtxt);
-    document.getElementById("b-done").hidden = false;
+    document.getElementById("b-done").hidden = false; document.getElementById("b-done").style.display = "";
     msg.className = "status"; msg.textContent = "";
     document.getElementById("b-done").scrollIntoView({ block: "start" });
   }
@@ -306,6 +304,6 @@
 <script src="/salawat.js?v=9" defer></script>
 <script src="/prayer.js?v=7" defer></script>
 <script src="/live-chip.js?v=2" defer></script>
-<script src="/open-course.js?v=12" defer></script>
+<script src="/open-course.js?v=13" defer></script>
 </body>
 </html>
