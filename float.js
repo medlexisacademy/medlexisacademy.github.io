@@ -49,9 +49,7 @@
     entryBtn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
     var stackEl = wrap.querySelector(".fa-stack");
     var helpEl = stackEl.querySelector(".fa-help");
-    if (helpEl && helpEl.nextSibling) stackEl.insertBefore(entryBtn, helpEl.nextSibling);
-    else if (helpEl) stackEl.appendChild(entryBtn);
-    else stackEl.insertBefore(entryBtn, stackEl.firstChild);
+    stackEl.appendChild(entryBtn);
     entryBtn.addEventListener("click", function () {
       try { stopEntryPeek(); } catch (e) {}
       var open = panel.hidden;

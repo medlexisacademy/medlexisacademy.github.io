@@ -1273,7 +1273,7 @@ footer .wrap .foot-iconwrap{align-self:flex-end!important;margin-right:0!importa
 .float-actions{top:22vh!important;}
 .float-actions .fa-entry{width:23px!important;height:28px!important;padding:0!important;border:1px solid #cfdcea!important;
   border-radius:0 8px 8px 0!important;background:#eef3fa!important;color:#1d5fd0!important;display:flex;align-items:center;
-  justify-content:center;cursor:pointer;margin:6px 0 0!important;box-shadow:none!important;font-size:0;line-height:0;}
+  justify-content:center;cursor:pointer;margin:14px 0 0!important;box-shadow:none!important;font-size:0;line-height:0;}
 .float-actions .fa-entry svg{width:14px;height:14px;transition:transform .18s ease;}
 .float-actions .fa-entry.on svg{transform:rotate(180deg);}
 .lg-panel{left:50%!important;right:auto!important;transform:translateX(-50%);bottom:14px!important;top:auto!important;
