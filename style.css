@@ -1186,14 +1186,18 @@ footer .wrap .foot-iconwrap{align-self:flex-end!important;margin-right:0!importa
     100%{--navAng:360deg;opacity:0;}
   }
 
-  /* Arabic letters: kept connected (one shaped word), each letter glows and hops in turn */
-  .brand-text strong .bwrap>.al{position:relative;display:inline;animation:brandArLetter 100s cubic-bezier(.45,0,.25,1) infinite;}
-  @keyframes brandArLetter{
-    0%{top:0;color:var(--navy);text-shadow:none;}
-    0.18%{top:-5px;color:var(--accent);text-shadow:0 0 12px rgba(29,95,208,.45);}
-    0.42%{top:-4px;color:var(--accent);text-shadow:0 0 12px rgba(29,95,208,.35);}
-    0.72%{top:0;color:var(--navy);text-shadow:none;}
-    100%{top:0;color:var(--navy);text-shadow:none;}
+  /* Arabic name: one smooth white shine sweeps across the whole word, right to left */
+  .brand-text strong .bwrap{
+    background-image:linear-gradient(100deg,var(--navy) 0%,var(--navy) 38%,#ffffff 50%,var(--navy) 62%,var(--navy) 100%);
+    background-size:300% 100%;background-repeat:no-repeat;background-position:0% 0;
+    -webkit-background-clip:text;background-clip:text;
+    -webkit-text-fill-color:transparent;color:transparent;
+    animation:brandSweepAr 100s cubic-bezier(.45,0,.25,1) infinite;
+  }
+  @keyframes brandSweepAr{
+    0%{background-position:100% 0;}
+    10%{background-position:0% 0;}
+    100%{background-position:0% 0;}
   }
 
   /* English letters: each one grows about 1.45x, hops, and settles */
@@ -1208,19 +1212,11 @@ footer .wrap .foot-iconwrap{align-self:flex-end!important;margin-right:0!importa
   }
 
   /* the light line riding along each name */
-  .brand-text strong .bwrap::after,.brand-text .brand-en .bwrap::after{
+  .brand-text .brand-en .bwrap::after{
     content:"";position:absolute;bottom:-2px;width:24%;height:2px;border-radius:2px;opacity:0;
     background:linear-gradient(90deg,rgba(29,95,208,0),rgba(29,95,208,.85),rgba(29,95,208,0));
   }
-  .brand-text strong .bwrap::after{right:0;animation:brandLineAr 100s cubic-bezier(.45,0,.25,1) infinite;}
   .brand-text .brand-en .bwrap::after{left:0;animation:brandLineEn 100s cubic-bezier(.45,0,.25,1) infinite;}
-  @keyframes brandLineAr{
-    0%{right:76%;opacity:0;}
-    1%{opacity:1;}
-    8.6%{opacity:1;}
-    10%{right:0;opacity:0;}
-    100%{right:0;opacity:0;}
-  }
   @keyframes brandLineEn{
     0%{left:76%;opacity:0;}
     11%{opacity:1;}
@@ -1228,23 +1224,6 @@ footer .wrap .foot-iconwrap{align-self:flex-end!important;margin-right:0!importa
     50%{left:0;opacity:0;}
     100%{left:0;opacity:0;}
   }
-  .brand-text strong .bwrap>.al:nth-child(1){animation-delay:0.000s;}
-  .brand-text strong .bwrap>.al:nth-child(2){animation-delay:0.588s;}
-  .brand-text strong .bwrap>.al:nth-child(3){animation-delay:1.176s;}
-  .brand-text strong .bwrap>.al:nth-child(4){animation-delay:1.765s;}
-  .brand-text strong .bwrap>.al:nth-child(5){animation-delay:2.353s;}
-  .brand-text strong .bwrap>.al:nth-child(6){animation-delay:2.941s;}
-  .brand-text strong .bwrap>.al:nth-child(7){animation-delay:3.529s;}
-  .brand-text strong .bwrap>.al:nth-child(8){animation-delay:4.118s;}
-  .brand-text strong .bwrap>.al:nth-child(9){animation-delay:4.706s;}
-  .brand-text strong .bwrap>.al:nth-child(10){animation-delay:5.294s;}
-  .brand-text strong .bwrap>.al:nth-child(11){animation-delay:5.882s;}
-  .brand-text strong .bwrap>.al:nth-child(12){animation-delay:6.471s;}
-  .brand-text strong .bwrap>.al:nth-child(13){animation-delay:7.059s;}
-  .brand-text strong .bwrap>.al:nth-child(14){animation-delay:7.647s;}
-  .brand-text strong .bwrap>.al:nth-child(15){animation-delay:8.235s;}
-  .brand-text strong .bwrap>.al:nth-child(16){animation-delay:8.824s;}
-  .brand-text strong .bwrap>.al:nth-child(17){animation-delay:9.412s;}
   .brand-text .brand-en .bwrap>.bl:nth-child(1){animation-delay:10.000s;}
   .brand-text .brand-en .bwrap>.bl:nth-child(2){animation-delay:12.667s;}
   .brand-text .brand-en .bwrap>.bl:nth-child(3){animation-delay:15.333s;}
