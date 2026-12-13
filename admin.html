@@ -101,7 +101,7 @@
     <strong>لوحة ميدليكسيس</strong>
     <div style="font-size:11px;color:#bcd3ea;margin-top:2px;">اللهم صل على محمد</div>
     <div class="who" id="who">—</div>
-    <div class="who" id="ver" style="background:#1d6fd8;color:#fff;display:inline-block;padding:2px 8px;border-radius:99px;font-weight:700;margin-top:4px;">نسخة v25</div>
+    <div class="who" id="ver" style="background:#1d6fd8;color:#fff;display:inline-block;padding:2px 8px;border-radius:99px;font-weight:700;margin-top:4px;">نسخة v26</div>
   </div>
   <div style="display:flex;gap:6px;">
     <button id="out" hidden style="background:transparent;color:#fff;border-color:#2f5678;white-space:nowrap;font-size:11.5px;padding:6px 10px;">خروج</button>
@@ -127,7 +127,7 @@
         </div>
         <div class="acts" style="margin-top:12px;"><button class="btn ok wide" type="button" id="l-code-btn">ابعتلي كود على الإيميل</button></div>
         <p class="muted" style="margin-top:10px;">الكود بيوصل على إيميل الأكاديمية بس. مفيش كود على الموبايل ولا واتساب.</p>
-        <p class="muted" id="stamp" style="margin-top:6px;font-size:11px;color:#7f96ad;">نسخة v25</p>
+        <p class="muted" id="stamp" style="margin-top:6px;font-size:11px;color:#7f96ad;">نسخة v26</p>
       </form>
 
     </div>
@@ -231,7 +231,7 @@
     var e = document.getElementById("err");
     if (e) { e.textContent = "خطأ في الصفحة: " + msg; }
     var st = document.getElementById("stamp");
-    if (st) { st.textContent = "نسخة v25 · خطأ"; }
+    if (st) { st.textContent = "نسخة v26 · خطأ"; }
   }
   window.onerror = function (m, src, line, col) { showFatal(String(m) + " @" + (line || 0)); };
   window.addEventListener("unhandledrejection", function (ev) {
@@ -284,15 +284,10 @@
   var COURSES = {
     "medical-translation": "الترجمة الطبية",
     "interpreting": "الترجمة الفورية",
-    "kids-foundation": "تأسيس الإنجليزي",
-    "general-english": "الترجمة العامة والإنجليزي",
-    "arabic": "لغة عربية",
-    "biology": "أحياء وعلوم",
-    "chemistry": "كيمياء",
-    "physics": "فيزياء",
-    "math": "رياضيات",
-    "computer": "حاسب وبرمجة",
-    "social": "دراسات"
+    "kids-english": "تأسيس إنجليزي",
+    "conversation": "كورس المحادثة",
+    "arabic-foreigners": "تأهيل الأعاجم",
+    "kids-foundation": "تأسيس إنجليزي"
   };
   function courseName(k) { return COURSES[String(k || "")] || (String(k || "") ? String(k) : "—"); }
   function renderPfx(st) {
@@ -939,7 +934,7 @@
     <ul class="foot-links foot-courses">
       <li><a href="/s/medical-translation/course.html">كورس الترجمة الطبية</a></li>
       <li><a href="/s/interpreting/details.html">كورس الترجمة الفورية</a></li>
-      <li><a href="/s/kids-english/index.html">تأسيس الإنجليزي</a></li>
+      <li><a href="/s/kids-english/index.html">تأسيس إنجليزي</a></li>
       <li><a href="/s/conversation/index.html">كورس المحادثة</a></li>
       <li><a href="/s/arabic-foreigners/index.html">تأهيل الأعاجم</a></li>
     </ul>

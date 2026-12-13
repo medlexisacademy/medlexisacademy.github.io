@@ -278,7 +278,7 @@
   var COURSES = [
     ["medical-translation", "كورس الترجمة الطبية"],
     ["interpreting", "كورس الترجمة الفورية"],
-    ["kids-english", "تأسيس الإنجليزي"],
+    ["kids-english", "تأسيس إنجليزي"],
     ["conversation", "كورس المحادثة"],
     ["arabic-foreigners", "كورس تأهيل الأعاجم"]
   ];

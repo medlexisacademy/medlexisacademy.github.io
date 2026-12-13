@@ -15,7 +15,7 @@
   function num(n) { return Number(n || 0).toLocaleString("en-US"); }
 
   var ROWS = [], VISITS = {}, STATS = { range: 7, from: "", to: "" };
-  var COURSES = { "medical-translation": "الترجمة الطبية", "interpreting": "الترجمة الفورية", "kids-foundation": "تأسيس الإنجليزي", "general-english": "الترجمة العامة والإنجليزي", "arabic": "لغة عربية", "biology": "أحياء وعلوم", "chemistry": "كيمياء", "physics": "فيزياء", "math": "رياضيات", "conversation": "المحادثة", "kids-english": "إنجليزي الأطفال", "arabic-foreigners": "تأهيل الأعاجم" };
+  var COURSES = { "medical-translation": "الترجمة الطبية", "interpreting": "الترجمة الفورية", "kids-english": "تأسيس إنجليزي", "conversation": "كورس المحادثة", "arabic-foreigners": "تأهيل الأعاجم", "kids-foundation": "تأسيس إنجليزي" };
   function courseName(k) { return COURSES[String(k || "")] || String(k || "—"); }
   function payLabel(k) { k = String(k || ""); if (k === "instapay") return "إنستاباي"; if (k === "vodafone") return "فودافون كاش"; return k || "—"; }
   function modeLabel(k) { k = String(k || ""); if (k === "online") return "أونلاين"; if (k === "recorded") return "مسجّل"; return k || "—"; }
