@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>كورس المحادثة — حجز مكانك | أكاديمية ميدليكسيس</title>
-<meta name="description" content="كورس المحادثة — احجز مكانك في أكاديمية ميدليكسيس.">
+<title>الترجمة الطبية — حجز مكانك | أكاديمية ميدليكسيس</title>
+<meta name="description" content="الترجمة الطبية والمصطلحات في المجال الصحي.">
 <link rel="manifest" href="../../admin.webmanifest">
 <link rel="icon" href="../../icon-192.png">
 <link rel="stylesheet" href="../../style.css?v=158">
@@ -36,14 +36,14 @@
 <main class="pg">
   <p class="muted" style="margin:0 0 10px;"><a href="course.html">← رجوع لصفحة الكورس</a></p>
   <div class="subhead">
-    <h1>كورس المحادثة</h1>
+    <h1>الترجمة الطبية</h1>
   <div class="tabs"><a href="details.html">صفحة الكورس</a><a href="booking.html" class="on">احجز مكانك</a><a href="../../my.html">حسابي</a></div>
     <p class="muted" style="margin:0;">حجز مكانك</p>
   </div>
   
 
   <div class="card">
-    <h2>حجز مكانك — كورس المحادثة</h2>
+    <h2>حجز مكانك — الترجمة الطبية</h2>
     <ol style="margin:0 0 6px;">
       <li>اكتب بياناتك واختار المحافظة ونوع الحضور.</li>
       <li>حوّل المبلغ على فودافون كاش أو إنستاباي (زرار النسخ جوه الصفحة).</li>
@@ -102,7 +102,7 @@
       <button class="btn" type="button" data-copy-pay="instapay">تحويل إنستا · نسخ</button></div>
 
     <p class="f-err" id="e-gov"></p>
-    <p class="muted" style="margin:10px 0 0;">المادة: <b>كورس المحادثة</b></p>
+    <p class="muted" style="margin:10px 0 0;">المادة: <b>الترجمة الطبية</b></p>
     <div class="status" id="b-msg"></div>
     <p class="send-err" id="b-send-err"></p>
     <button class="btn ok wide" id="b-send" type="button"><span class="bi"><span>ابعت بياناتي</span></span></button>
@@ -149,7 +149,7 @@
   <div class="wrap">
     <div class="foot-brand"><strong>أكاديمية ميدليكسيس</strong><span class="brand-en">Medlexis Academy</span></div>
     <ul class="foot-links foot-courses">
-      <li><a href="/s/conversation/details.html">كورس كورس المحادثة</a></li>
+      <li><a href="/s/medical-translation/course.html">كورس الترجمة الطبية</a></li>
       <li><a href="/s/interpreting/details.html">كورس الترجمة الفورية</a></li>
       <li><a href="/s/kids-english/index.html">تأسيس إنجليزي</a></li>
       <li><a href="/s/conversation/index.html">كورس المحادثة</a></li>
@@ -188,7 +188,7 @@
 <script>
 (function(){
   var API = window.MEDLEXIS_API || "";
-  var SUBJ = "conversation", SUBJNAME = "كورس المحادثة", serial = "";
+  var SUBJ = "medical-translation", SUBJNAME = "الترجمة الطبية", serial = "";
   function api(action, data) {
     var ctl = null, timer = null, opts = { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" },
       body: JSON.stringify({ action: action, data: data || {} }) };
@@ -256,7 +256,7 @@
     var p = priceOf(lv, md);
     var cert = document.getElementById("b-cert").checked;
     var add = cert ? p.cert : 0;
-    return { now: p.now + add, was: p.was + add, saved: (p.was - p.now), cert: cert, level: lv, mode: md, soon: !!p.soon };
+    return { now: p.now + add, was: p.was + add, saved: (p.was - p.now), cert: cert, level: lv, mode: md, soon: !!p.soon, nop: !!p.nop };
   }
   function p0now() { var p = priceOf(document.getElementById("b-level").value, document.getElementById("b-mode").value); return p.now; }
   function certFee() { return (window.MDX_PRICES && window.MDX_PRICES.cert) || 0; }
@@ -278,7 +278,6 @@
     var sent = document.getElementById("b-sent");
     if (sent && !sent.dataset.touched) sent.value = m.now;
     var soonBox = document.getElementById("b-soon");
-    if (m.nop) { if (t) t.textContent = "—"; if (n) n.textContent = "—"; if (w) w.textContent = ""; if (sv) sv.textContent = ""; if (ra) ra.textContent = "—"; if (sm) { sm.hidden = true; sm.textContent = ""; } if (soonBox) { soonBox.hidden = false; soonBox.textContent = "سعر الكورس ده لسه مش متحدد — كلّمنا على واتساب ونقولك السعر قبل ما تحجز."; } var sb0 = document.getElementById("b-send"); if (sb0) sb0.disabled = true; return; }
     if (soonBox) {
       soonBox.hidden = !m.soon;
       soonBox.textContent = m.soon ? "المسجّل في المستوى الأول لسه مش متاح للحجز — قريباً. اختار أونلاين دلوقتي، أو استنى لما نفتحه." : "";
