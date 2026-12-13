@@ -13,8 +13,9 @@
         if (!v || v.charAt(0) !== "{") continue;
         var o = null;
         try { o = JSON.parse(v); } catch (e) { continue; }
-        if (!o || !o.serial || !o.code) continue;
-        var c = { serial: o.serial, code: o.code, device: o.d || o.device || "", name: o.name || "" };
+        var ser = o.serial || o.s, cod = o.code || o.c;
+        if (!ser || !cod) continue;
+        var c = { serial: ser, code: cod, device: o.d || o.device || "", name: o.name || "" };
         if (/^mdx[-_]stu/.test(k)) pref = c; else out = c;
       }
     } catch (e) {}
