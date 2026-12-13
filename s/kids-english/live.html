@@ -148,6 +148,9 @@
       }
       html += '</div>';
       out.innerHTML = html;
+      var gate = document.getElementById('livegate');
+      if (gate) gate.style.display = 'none';
+      try { out.scrollIntoView({ block: 'start' }); } catch (e) {}
     }).catch(function(){ say("النت مش واصل. جرّب تاني.", true); });
   });
 })();
