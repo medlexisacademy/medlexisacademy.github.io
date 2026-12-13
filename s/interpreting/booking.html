@@ -247,7 +247,24 @@
     say("جاري إرسال البيانات...");
     api("register", { name: nm, phone: ph, email: em, mode: mode, payment: pay, subject: SUBJ,
       notes: "المادة: " + SUBJNAME + " | المحافظة: " + gov + " | المحوّل منه: " + from }).then(function (r) {
-      if (!r || !r.ok) { sending(false); say("مش اتسجل: " + ((r && r.error) || ""), true); return null; }
+      if (!r || !r.ok) {
+        sending(false);
+        var er0 = String((r && r.error) || "");
+        if (er0 === "cooldown") {
+          var mins = Number(r.minutes_left || r.wait_min || 60);
+          var at = r.retry_at ? new Date(r.retry_at) : null;
+          var when = "";
+          if (at) {
+            var hh = at.getHours(), mm2 = at.getMinutes(), ap = hh < 12 ? "ص" : "م", h12 = hh % 12;
+            if (h12 === 0) h12 = 12;
+            when = " — تقدر تبعت تاني بعد " + h12 + ":" + (mm2 < 10 ? "0" : "") + mm2 + " " + ap;
+          }
+          say("الرقم ده بعت طلب قريب، ولسه فاضل " + mins + " دقيقة قبل ما تقدر تبعت طلب جديد" + when + ".", true);
+        } else {
+          say("مش اتسجل: " + er0, true);
+        }
+        return null;
+      }
       serial = r.serial;
       if (r.repeat) { finish(true, r.name); return null; }
       return toB64(f).then(function (b64) {
