@@ -111,6 +111,7 @@
           return;
         }
         try { localStorage.setItem(KEY, JSON.stringify({ s: serial, d: res.device || "", n: nm || "" })); } catch (e) {}
+        try { if (window.MDX_SESSION && window.MDX_SESSION.set) window.MDX_SESSION.set({ serial: serial, code: code, name: nm || "" }); } catch (e) {}
         try { if (res.gov) localStorage.setItem("mx_gov", String(res.gov)); } catch (e) {}
         msg.style.display = "none";
         render(res, serial, nm);
