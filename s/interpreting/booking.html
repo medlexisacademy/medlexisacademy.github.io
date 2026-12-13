@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>الترجمة الفورية — حجز مكانك | أكاديمية ميدليكسيس</title>
-<meta name="description" content="كورس الترجمة الفورية.">
+<meta name="description" content="الترجمة الفورية — احجز مكانك في أكاديمية ميدليكسيس.">
 <link rel="manifest" href="../../admin.webmanifest">
 <link rel="icon" href="../../icon-192.png">
 <link rel="stylesheet" href="../../style.css?v=158">
@@ -34,7 +34,7 @@
 </header>
 
 <main class="pg">
-  <p class="muted" style="margin:0 0 10px;"><a href="details.html">← رجوع لصفحة الكورس</a></p>
+  <p class="muted" style="margin:0 0 10px;"><a href="course.html">← رجوع لصفحة الكورس</a></p>
   <div class="subhead">
     <h1>الترجمة الفورية</h1>
   <div class="tabs"><a href="details.html">صفحة الكورس</a><a href="booking.html" class="on">احجز مكانك</a><a href="../../my.html">حسابي</a></div>
@@ -67,53 +67,81 @@
     <select id="b-gov">
     <option value="">اختار المحافظة</option><option value="القاهرة">القاهرة</option><option value="الجيزة">الجيزة</option><option value="الإسكندرية">الإسكندرية</option><option value="القليوبية">القليوبية</option><option value="الشرقية">الشرقية</option><option value="الدقهلية">الدقهلية</option><option value="الغربية">الغربية</option><option value="المنوفية">المنوفية</option><option value="البحيرة">البحيرة</option><option value="كفر الشيخ">كفر الشيخ</option><option value="دمياط">دمياط</option><option value="بورسعيد">بورسعيد</option><option value="الإسماعيلية">الإسماعيلية</option><option value="السويس">السويس</option><option value="شمال سيناء">شمال سيناء</option><option value="جنوب سيناء">جنوب سيناء</option><option value="الفيوم">الفيوم</option><option value="بني سويف">بني سويف</option><option value="المنيا">المنيا</option><option value="أسيوط">أسيوط</option><option value="سوهاج">سوهاج</option><option value="قنا">قنا</option><option value="الأقصر">الأقصر</option><option value="أسوان">أسوان</option><option value="البحر الأحمر">البحر الأحمر</option><option value="الوادي الجديد">الوادي الجديد</option><option value="مطروح">مطروح</option></select>
     <p class="f-err" id="e-gov"></p>
+
+    <div id="b-money" style="margin:14px 0 4px;padding:12px 14px;border:1px solid #dbe6f3;border-radius:12px;background:#f6faff;">
+      <p class="muted" style="margin:0 0 6px;">المبلغ المطلوب</p>
+      <p style="margin:0;font-weight:900;font-size:22px;color:#0d2f4f;"><span id="b-total">—</span> جنيه</p>
+      <label style="display:flex;align-items:center;gap:8px;margin:10px 0 0;font-weight:800;font-size:14px;">
+        <input type="checkbox" id="b-cert" style="width:auto;margin:0;">
+        <span>عايز الشهادة المعتمدة + <span id="b-cert-fee">—</span> جنيه</span>
+      </label>
+      <p id="b-sum" hidden style="margin:8px 0 0;font-weight:900;font-size:14px;color:#0d2f4f;"></p>
+      <p class="muted" style="margin:6px 0 0;font-size:13px;">
+        السعر قبل الخصم: <s id="b-was">—</s> جنيه ·
+        السعر الحالي: <b id="b-now">—</b> جنيه ·
+        <span style="color:#0f7a4d;font-weight:900;">وفّرت <span id="b-saved">—</span> جنيه</span>
+      </p>
+      <p id="b-soon" hidden style="margin:8px 0 0;font-weight:800;color:#c62828;font-size:13px;"></p>
+    </div>
+
+    <label for="b-level">المستوى</label>
+    <select id="b-level">
+      <option value="1">المستوى الأول</option>
+      <option value="2">المستوى الثاني — التفصيلي الكامل</option>
+    </select>
+
     <label for="b-mode">نوع الحضور</label>
     <select id="b-mode"><option value="online">أونلاين (زوم مباشر)</option><option value="recorded">محاضرات مسجلة</option></select>
-    <label for="b-pay">هتحوّل على</label>
-    <select id="b-pay"><option value="vodafone">فودافون كاش</option><option value="instapay">إنستاباي</option></select>
-    <p class="muted" style="margin:10px 0 0;">المادة: <b>الترجمة الفورية</b></p>
-    <div class="status" id="b-msg"></div>
-  </div>
 
-  <div class="card">
-    <h2>2) حوّل المبلغ</h2>
-    <label for="b-from" id="b-from-lbl">رقم الكاش اللي حوّلت منه</label>
-    <input type="tel" id="b-from" inputmode="tel" dir="ltr" placeholder="01xxxxxxxxx">
-    <p class="f-err" id="e-from"></p>
-    <p class="muted" style="margin:6px 0 12px;">اكتب الرقم اللي هتحوّل منه بالظبط، عشان الإدارة تقدر تطابق التحويل.</p>
-    <p class="muted" style="margin:0 0 10px;">اضغط على زرار التحويل عشان الرقم يتنسخ، حوّل المبلغ، وبعدها ارجع كمّل الخطوة اللي تحت.</p>
-    <div class="num"><div><b data-pay="vodafone"></b><span class="muted">فودافون كاش</span></div>
+
+    <label for="b-pay" style="margin-top:14px;">هتحوّل على</label>
+    <select id="b-pay"><option value="vodafone">فودافون كاش</option><option value="instapay">إنستاباي</option></select>
+    <div class="num" style="margin-top:10px;"><div><b data-pay="vodafone"></b><span class="muted">فودافون كاش</span></div>
       <button class="btn" type="button" data-copy-pay="vodafone">تحويل فودافون كاش · نسخ</button></div>
     <div class="num"><div><b data-pay="instapay"></b><span class="muted">إنستاباي (رقم الموبايل)</span></div>
       <button class="btn" type="button" data-copy-pay="instapay">تحويل إنستا · نسخ</button></div>
+
+    <p class="f-err" id="e-gov"></p>
+    <p class="muted" style="margin:10px 0 0;">المادة: <b>الترجمة الفورية</b></p>
+    <div class="status" id="b-msg"></div>
+    <p class="send-err" id="b-send-err"></p>
+    <button class="btn ok wide" id="b-send" type="button"><span class="bi"><span>ابعت بياناتي</span></span></button>
+  </div>
+
+  <div id="b-pay-step" hidden>
+  <div class="card">
+    <h2>2) التحويل</h2>
+    <label for="b-from" id="b-from-lbl">الرقم اللي حوّلت منه</label>
+    <input type="tel" id="b-from" inputmode="tel" dir="ltr" placeholder="01xxxxxxxxx">
+    <p class="f-err" id="e-from"></p>
+    <p class="muted" style="margin:6px 0 12px;">اكتب الرقم اللي حوّلت منه بالظبط، عشان الإدارة تقدر تطابق التحويل.</p>
+    <label for="b-sent">المبلغ اللي حوّلت</label>
+    <input type="tel" id="b-sent" inputmode="numeric" dir="ltr" placeholder="">
+    <p class="muted" style="margin:6px 0 0;">المطلوب: <b id="b-req-amt">—</b> جنيه</p>
   </div>
 
   <div class="card">
     <h2>3) ارفع صورة التحويل</h2>
     <p class="muted" style="margin:0 0 8px;">بعد ما تحوّل، صوّر التحويل وارفعه هنا. من غير الصورة الطلب مش بيتحسب.</p>
+    <p class="muted" style="margin:0 0 8px;font-size:12px;">الصورة بتتربط برقم طلبك (الرقم التسلسلي) اللي فوق.</p>
     <p id="b-req1" style="margin:0 0 8px;font-weight:800;color:#c62828;">لا يتم الطلب إلا بعد صورة المبلغ المطلوب.</p>
     <input id="b-file" type="file" accept="image/*">
     <p id="b-file-err" hidden style="margin:8px 0 0;color:#c62828;font-weight:800;font-size:12.5px;">لا يتم إرسال البيانات إلا بعد إرسال صورة التحويل</p>
     <div id="b-prev" hidden style="margin-top:10px;"></div>
+    <p class="send-err" id="b-proof-err"></p>
+    <button class="btn ok wide" id="b-proof" type="button"><span class="bi"><span>ارفع صورة التحويل</span></span></button>
+  </div>
   </div>
 
-  <div class="card">
-    <h2>4) ابعت بياناتي</h2>
-    <p id="b-req2" style="margin:0 0 10px;font-weight:800;color:#c62828;">لا يتم الطلب إلا بعد صورة المبلغ المطلوب.</p>
-    <p class="muted" style="margin:0 0 10px;" id="b-send-note">الزرار بيظهر بعد ما ترفع صورة التحويل. دوس عليه عشان طلبك يوصل للإدارة وتستلم كود التفعيل.</p>
-    <p class="send-err" id="b-send-err"></p>
-    <button class="btn ok wide" id="b-send" type="button"><span class="bi"><span>ابعت بياناتي</span></span></button>
-  </div>
 
   <div class="card" id="b-done" hidden style="display:none">
-    <h2 style="margin:0 0 8px;">أهلاً <b id="b-name-out"></b></h2>
-    <p data-head style="margin:0 0 10px;font-weight:800;color:#0d2f4f;">تم إرسال بياناتك بنجاح</p>
-    <p class="muted" style="margin:0 0 4px;">احفظ رقم الطلب أو الرقم التسلسلي عشان هتدخل بيه كل مرة</p>
-    <p class="muted" style="margin:0 0 10px;">كود التفعيل بيشتغل مرة واحدة لفرد واحد</p>
-    <p class="muted" style="margin:0 0 12px;">رقم طلبك (وهو نفسه الرقم التسلسلي بتاعك): <b id="b-serial"></b></p>
-    <p class="muted" style="margin:0 0 4px;">هنراجع صورة التحويل بعد تأكيد استلام المبلغ</p>
-    <p class="muted" style="margin:0 0 10px;">الطلب ما بيتحولش للمراجعة غير بعد صورة التحويل</p>
-    <a class="btn ok wide" id="b-wa" href="https://wa.me/201289499878" target="_blank" rel="noopener noreferrer">اضغط هنا عشان تاخد كود التفعيل على الواتساب</a>
+    <h2 style="margin:0 0 8px;">أهلاً بيك <b id="b-name-out"></b></h2>
+    <p data-head style="margin:0 0 8px;font-weight:900;color:#0d2f4f;">تم إرسال طلبك بنجاح</p>
+    <p style="margin:0 0 10px;font-weight:800;color:#0f7a4d;">الكود هيوصلك على الواتساب، والكورس هيفتح معاك هنا على طول.</p>
+    <p class="muted" style="margin:0 0 6px;">رقم طلبك / الرقم التسلسلي — زي TRANS-01: <b id="b-serial"></b></p>
+    <p class="muted" style="margin:0 0 12px;font-size:12px;">ده رقم طلبك نفسه. أما كود التفعيل فهو ٦ حروف بيوصلك على واتساب لوحده — الاتنين مختلفين.</p>
+    <a class="btn ok wide" id="b-wa" href="https://wa.me/201289499878" target="_blank" rel="noopener noreferrer">اضغط هنا عشان تاخد كود التفعيل</a>
+    <p class="muted" style="margin:12px 0 0;">وبعد التحويل، حوّل المبلغ على الرقم اللي تحت وارفع صورة التحويل — والكود بيوصلك على واتساب بعد ما نتأكد من استلام المبلغ.</p>
   </div>
 
 </main>
@@ -121,7 +149,7 @@
   <div class="wrap">
     <div class="foot-brand"><strong>أكاديمية ميدليكسيس</strong><span class="brand-en">Medlexis Academy</span></div>
     <ul class="foot-links foot-courses">
-      <li><a href="/s/medical-translation/course.html">كورس الترجمة الطبية</a></li>
+      <li><a href="/s/interpreting/details.html">كورس الترجمة الفورية</a></li>
       <li><a href="/s/interpreting/details.html">كورس الترجمة الفورية</a></li>
       <li><a href="/s/kids-english/index.html">تأسيس إنجليزي</a></li>
       <li><a href="/s/conversation/index.html">كورس المحادثة</a></li>
@@ -155,6 +183,7 @@
   document.querySelectorAll(".tabs a").forEach(function(a){ if(q) a.setAttribute("href", a.getAttribute("href") + q); });
 })();
 </script>
+<script src="../../prices.js?v=3"></script>
 <script src="../../booking-guard.js?v=2"></script>
 <script>
 (function(){
@@ -173,6 +202,19 @@
     });
   }
   var msg = document.getElementById("b-msg");
+  ["b-name", "b-phone", "b-email", "b-gov", "b-from"].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    var ev = el.tagName === "SELECT" ? "change" : "input";
+    el.addEventListener(ev, function () {
+      var key = id.replace(/^b-/, "");
+      var e = document.getElementById("e-" + key);
+      if (e && e.classList.contains("on")) { e.textContent = ""; e.classList.remove("on"); }
+      el.classList.remove("field-bad");
+      var se = document.getElementById("b-send-err");
+      if (se) { se.textContent = ""; se.classList.remove("on"); }
+    });
+  });
   function fieldErr(id, txt) {
     var key = String(id).replace(/^b-/, "");
     var inp = document.getElementById(id);
@@ -202,6 +244,85 @@
       else fallback();
     });
   });
+
+  /* الأسعار بتتقرا من جدول واحد في الموقع: prices.js */
+  function priceOf(lv, md) {
+    var p = (window.MDX_PRICE ? window.MDX_PRICE(SUBJ, lv, md) : null);
+    return p || { was: 0, now: 0, cert: 500, nop: true };
+  }
+  function money() {
+    var lv = document.getElementById("b-level").value;
+    var md = document.getElementById("b-mode").value;
+    var p = priceOf(lv, md);
+    var cert = document.getElementById("b-cert").checked;
+    var add = cert ? p.cert : 0;
+    return { now: p.now + add, was: p.was + add, saved: (p.was - p.now), cert: cert, level: lv, mode: md, soon: !!p.soon };
+  }
+  function p0now() { var p = priceOf(document.getElementById("b-level").value, document.getElementById("b-mode").value); return p.now; }
+  function certFee() { return (window.MDX_PRICES && window.MDX_PRICES.cert) || 0; }
+  function recalc() {
+    var m = money();
+    var t = document.getElementById("b-total"); if (t) t.textContent = m.soon ? "قريباً" : m.now;
+    var w = document.getElementById("b-was"); if (w) w.textContent = m.was;
+    var n = document.getElementById("b-now"); if (n) n.textContent = m.now;
+    var sv = document.getElementById("b-saved"); if (sv) sv.textContent = m.saved;
+    var ra = document.getElementById("b-req-amt"); if (ra) ra.textContent = m.now;
+    var sm = document.getElementById("b-sum");
+    if (sm) {
+      if (m.cert) {
+        sm.hidden = false;
+        sm.textContent = p0now() + " جنيه + شهادة معتمدة " + certFee() + " جنيه = " + m.now + " جنيه السعر المطلوب";
+      } else { sm.hidden = true; sm.textContent = ""; }
+    }
+    var ce = document.getElementById("b-cert-fee"); if (ce) ce.textContent = (window.MDX_PRICES && window.MDX_PRICES.cert) || "";
+    var sent = document.getElementById("b-sent");
+    if (sent && !sent.dataset.touched) sent.value = m.now;
+    var soonBox = document.getElementById("b-soon");
+    if (m.nop) { if (t) t.textContent = "—"; if (n) n.textContent = "—"; if (w) w.textContent = ""; if (sv) sv.textContent = ""; if (ra) ra.textContent = "—"; if (sm) { sm.hidden = true; sm.textContent = ""; } if (soonBox) { soonBox.hidden = false; soonBox.textContent = "سعر الكورس ده لسه مش متحدد — كلّمنا على واتساب ونقولك السعر قبل ما تحجز."; } var sb0 = document.getElementById("b-send"); if (sb0) sb0.disabled = true; return; }
+    if (soonBox) {
+      soonBox.hidden = !m.soon;
+      soonBox.textContent = m.soon ? "المسجّل في المستوى الأول لسه مش متاح للحجز — قريباً. اختار أونلاين دلوقتي، أو استنى لما نفتحه." : "";
+    }
+    var sendBtn2 = document.getElementById("b-send");
+    if (sendBtn2 && m.soon) sendBtn2.disabled = true;
+    else if (sendBtn2) sendBtn2.disabled = false;
+  }
+  function lockOptions() {
+    var lvSel = document.getElementById("b-level"), mdSel = document.getElementById("b-mode");
+    if (!lvSel || !mdSel) return;
+    var lv2 = (window.MDX_PRICE ? window.MDX_PRICE(SUBJ, "2", "online") : null);
+    var lv2b = (window.MDX_PRICE ? window.MDX_PRICE(SUBJ, "2", "recorded") : null);
+    var l2soon = !!(lv2 && lv2.soon) && !!(lv2b && lv2b.soon);
+    for (var i = 0; i < lvSel.options.length; i++) {
+      var op = lvSel.options[i];
+      if (op.value === "2") {
+        op.disabled = l2soon;
+        op.text = l2soon ? "المستوى الثاني — قريباً" : "المستوى الثاني — التفصيلي الكامل";
+      }
+    }
+    var cur = lvSel.value;
+    for (var j = 0; j < mdSel.options.length; j++) {
+      var om = mdSel.options[j];
+      if (om.value === "recorded") {
+        var pr = (window.MDX_PRICE ? window.MDX_PRICE(SUBJ, cur, "recorded") : null);
+        var soon = !!(pr && pr.soon);
+        om.disabled = soon;
+        om.text = soon ? "محاضرات مسجلة — قريباً" : "محاضرات مسجلة";
+      }
+    }
+    if (mdSel.options[mdSel.selectedIndex] && mdSel.options[mdSel.selectedIndex].disabled) mdSel.value = "online";
+    if (lvSel.options[lvSel.selectedIndex] && lvSel.options[lvSel.selectedIndex].disabled) lvSel.value = "1";
+  }
+  ["b-level", "b-mode"].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) el.addEventListener("change", function () { lockOptions(); recalc(); });
+  });
+  lockOptions();
+  var certEl = document.getElementById("b-cert");
+  if (certEl) certEl.addEventListener("change", recalc);
+  var sentEl = document.getElementById("b-sent");
+  if (sentEl) sentEl.addEventListener("input", function () { sentEl.dataset.touched = "1"; });
+  recalc();
 
   var paySel = document.getElementById("b-pay");
   var fromLbl = document.getElementById("b-from-lbl");
@@ -259,27 +380,20 @@
     if (ph.replace(/\D/g, "").length < 10) { sending(false); fieldErr("b-phone", "رقم تليفونك مش مظبوط"); return; }
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) { sending(false); fieldErr("b-email", "اكتب إيميل صح"); return; }
     if (!gov) { sending(false); fieldErr("b-gov", "اختار المحافظة"); return; }
-    var from = (document.getElementById("b-from").value || "").trim();
-    if (from.replace(/\D/g, "").length < 10) { sending(false); fieldErr("b-from", pay === "instapay" ? "اكتب رقم إنستا اللي حوّلت منه" : "اكتب رقم الكاش اللي حوّلت منه"); return; }
-    if (!f) {
-      sending(false);
-      fieldErr("b-file", "لازم صورة التحويل");
-      var fe = document.getElementById("b-file-err");
-      if (fe) { fe.hidden = false; fe.scrollIntoView({ block: "center" }); }
-      say("لا يتم إرسال البيانات إلا بعد إرسال صورة التحويل", true);
-      return;
-    }
     try { localStorage.setItem("mx_gov", gov); } catch (e) {}
     function sending(on, txt) {
       sendBtn.disabled = !!on;
       var sp = sendBtn.querySelector(".bi span") || sendBtn;
       sp.textContent = on ? (txt || "جاري إرسال البيانات...") : "ابعت بياناتي";
     }
+    if (money().soon) { sending(false); say("المسجّل في المستوى الأول لسه مش متاح للحجز — قريباً. اختار أونلاين دلوقتي، أو استنى لما نفتحه.", true); return; }
     var cg = window.MdxGuard ? window.MdxGuard.check(ph, SUBJ) : "";
     if (cg) { sending(false); say(cg, true); return; }
     sending(true);
-    api("register", { name: nm, phone: ph, email: em, mode: mode, payment: pay, subject: SUBJ,
-      notes: "المادة: " + SUBJNAME + " | المحافظة: " + gov + " | المحوّل منه: " + from }).then(function (r) {
+    var mm = money();
+    api("register", { name: nm, phone: ph, email: em, mode: mode, payment: pay, subject: SUBJ, level: mm.level,
+      notes: "المادة: " + SUBJNAME + " | المحافظة: " + gov +
+        " | المطلوب: " + mm.now + " جنيه | الشهادة: " + (mm.cert ? "مع الشهادة (+500)" : "بدون شهادة") }).then(function (r) {
       if (!r || !r.ok) {
         sending(false);
         var er0 = String((r && r.error) || "");
@@ -299,26 +413,46 @@
         return null;
       }
       serial = r.serial;
-      if (r.repeat) { finish(true, r.name); return null; }
-      return toB64(f).then(function (b64) {
-        return api("proofup", { serial: serial, data: b64, mime: "image/jpeg", name: "transfer.jpg" });
-      });
-    }).then(function (p) {
-      if (p === null) return;
       sending(false);
-      if (!p || !p.ok) {
-        if (p && p.error === "already") { finish(false, r && r.name); return; }
-        say("الصورة مش اتبعتت (" + ((p && p.error) || "") + "). جرّب تاني.", true); return;
-      }
-      finish(!!(r && r.repeat), r && r.name);
+      finish(!!r.repeat, r.name);
+      return null;
     }).catch(function () { sending(false); say("النت بطيء أو مش واصل. لو الطلب اترسل هيظهرلك رقمه — استنى لحظة ودوس تاني لو ما ظهرش.", true); });
   });
 
+  var proofBtn = document.getElementById("b-proof");
+  if (proofBtn) proofBtn.addEventListener("click", function () {
+    var pe = document.getElementById("b-proof-err");
+    function perr(t) { if (pe) { pe.textContent = t || ""; pe.classList.toggle("on", !!t); } }
+    perr("");
+    var from = (document.getElementById("b-from").value || "").trim();
+    if (from.replace(/\D/g, "").length < 10) { perr("اكتب الرقم اللي حوّلت منه"); try { document.getElementById("b-from").focus(); } catch (e) {} return; }
+    var f2 = (fileInput.files || [])[0];
+    if (!f2) { perr("لازم صورة التحويل"); return; }
+    if (!serial) { perr("ابعت بياناتك الأول فوق."); return; }
+    var sp2 = proofBtn.querySelector(".bi span") || proofBtn, oldT = sp2.textContent;
+    proofBtn.disabled = true; sp2.textContent = "جاري رفع الصورة...";
+    var sentVal = (document.getElementById("b-sent").value || "").replace(/[^0-9]/g, "");
+    toB64(f2).then(function (b64) { return api("proofup", { serial: serial, data: b64, mime: "image/jpeg", name: "transfer.jpg", sent: sentVal, from: from }); })
+      .then(function (p) {
+        proofBtn.disabled = false; sp2.textContent = oldT;
+        if (p && p.ok) { perr(""); say("تم استلام صورة التحويل — الكود بيوصلك على واتساب."); finish(false, null); }
+        else if (p && p.error === "already") { perr(""); finish(false, null); }
+        else { perr("الصورة مش اتبعتت. جرّب تاني."); }
+      }).catch(function () { proofBtn.disabled = false; sp2.textContent = oldT; perr("النت مش واصل. جرّب تاني."); });
+  });
+
   function finish(isRepeat, respName) {
+    var payStep = document.getElementById("b-pay-step");
+    if (payStep && !isRepeat) { payStep.hidden = false; setTimeout(function () { try { payStep.scrollIntoView({ block: "start" }); } catch (e) {} }, 120); }
+
     var rq2 = document.getElementById("b-req2"); if (rq2) rq2.hidden = true;
     var rq1b = document.getElementById("b-req1"); if (rq1b) rq1b.hidden = true;
     if (!isRepeat && window.MdxGuard) window.MdxGuard.mark(document.getElementById("b-phone").value, SUBJ);
     document.getElementById("b-serial").textContent = serial;
+    try {
+      var cm2 = (location.pathname.match(/\/s\/([a-z0-9-]+)\//) || [])[1] || "";
+      if (cm2 && serial) { localStorage.setItem("mdx-ordered-" + cm2, serial); localStorage.setItem("mdx-ordered", serial); }
+    } catch (e) {}
     var nm = document.getElementById("b-name").value.trim();
     var ph = document.getElementById("b-phone").value.trim();
     var em = document.getElementById("b-email").value.trim();
@@ -333,6 +467,9 @@
       "المحافظة: " + gov + "\n" +
       "نوع الحضور: " + mode + "\n" +
       "طريقة الدفع: " + pay + "\n" +
+      "المطلوب: " + money().now + " جنيه\n" +
+      "حوّلت: " + ((document.getElementById("b-sent").value || "").replace(/[^0-9]/g, "") || "—") + " جنيه\n" +
+      "الشهادة المعتمدة: " + (money().cert ? "مع الشهادة (+500)" : "بدون") + "\n" +
       "وأنا عايز كود التفعيل.";
     document.getElementById("b-wa").href = "https://wa.me/201289499878?text=" + encodeURIComponent(wtxt);
     try { var cm = (location.pathname.match(/\/s\/([a-z0-9-]+)\//) || [])[1] || "course"; localStorage.removeItem("mdx-act-" + cm); } catch (e) {}
