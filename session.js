@@ -73,8 +73,8 @@
     st.textContent =
       ".mdx-acct{position:relative;display:inline-block}" +
       ".mdx-acct>a{cursor:pointer}" +
-      ".mdx-menu{position:absolute;top:calc(100% + 6px);left:0;z-index:9999;background:#fff;border:1px solid #dbe6f3;" +
-      "border-radius:12px;box-shadow:0 12px 30px rgba(13,47,79,.16);min-width:168px;padding:6px;display:none}" +
+      ".mdx-menu{position:fixed;top:44px;left:6px;z-index:9999;background:#fff;border:1px solid #dbe6f3;" +
+      "border-radius:12px;box-shadow:0 12px 30px rgba(13,47,79,.16);min-width:172px;padding:6px;display:none}" +
       ".mdx-menu.on{display:block}" +
       ".mdx-menu a{display:block;padding:10px 12px;border-radius:8px;color:#0d2f4f;text-decoration:none;font-size:13.5px;font-weight:700}" +
       ".mdx-menu a:hover{background:#eef4fb}" +
