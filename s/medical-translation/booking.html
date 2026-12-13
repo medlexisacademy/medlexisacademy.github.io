@@ -64,15 +64,16 @@
     <div id="b-money" style="margin:14px 0 4px;padding:12px 14px;border:1px solid #dbe6f3;border-radius:12px;background:#f6faff;">
       <p class="muted" style="margin:0 0 6px;">المبلغ المطلوب</p>
       <p style="margin:0;font-weight:900;font-size:22px;color:#0d2f4f;"><span id="b-total">—</span> جنيه</p>
+      <label style="display:flex;align-items:center;gap:8px;margin:10px 0 0;font-weight:800;font-size:14px;">
+        <input type="checkbox" id="b-cert" style="width:auto;margin:0;">
+        <span>عايز الشهادة المعتمدة + <span id="b-cert-fee">—</span> جنيه</span>
+      </label>
+      <p id="b-sum" hidden style="margin:8px 0 0;font-weight:900;font-size:14px;color:#0d2f4f;"></p>
       <p class="muted" style="margin:6px 0 0;font-size:13px;">
         السعر قبل الخصم: <s id="b-was">—</s> جنيه ·
         السعر الحالي: <b id="b-now">—</b> جنيه ·
         <span style="color:#0f7a4d;font-weight:900;">وفّرت <span id="b-saved">—</span> جنيه</span>
       </p>
-      <label style="display:flex;align-items:center;gap:8px;margin:10px 0 0;font-weight:800;font-size:14px;">
-        <input type="checkbox" id="b-cert" style="width:auto;margin:0;">
-        <span>عايز الشهادة المعتمدة + <span id="b-cert-fee">—</span> جنيه</span>
-      </label>
       <p id="b-soon" hidden style="margin:8px 0 0;font-weight:800;color:#c62828;font-size:13px;"></p>
     </div>
 
@@ -184,7 +185,7 @@
   document.querySelectorAll(".tabs a").forEach(function(a){ if(q) a.setAttribute("href", a.getAttribute("href") + q); });
 })();
 </script>
-<script src="../../prices.js?v=2"></script>
+<script src="../../prices.js?v=3"></script>
 <script src="../../booking-guard.js?v=2"></script>
 <script>
 (function(){
@@ -238,6 +239,8 @@
     var add = cert ? p.cert : 0;
     return { now: p.now + add, was: p.was + add, saved: (p.was - p.now), cert: cert, level: lv, mode: md, soon: !!p.soon };
   }
+  function p0now() { var p = priceOf(document.getElementById("b-level").value, document.getElementById("b-mode").value); return p.now; }
+  function certFee() { return (window.MDX_PRICES && window.MDX_PRICES.cert) || 0; }
   function recalc() {
     var m = money();
     var t = document.getElementById("b-total"); if (t) t.textContent = m.soon ? "قريباً" : m.now;
@@ -245,6 +248,13 @@
     var n = document.getElementById("b-now"); if (n) n.textContent = m.now;
     var sv = document.getElementById("b-saved"); if (sv) sv.textContent = m.saved;
     var ra = document.getElementById("b-req-amt"); if (ra) ra.textContent = m.now;
+    var sm = document.getElementById("b-sum");
+    if (sm) {
+      if (m.cert) {
+        sm.hidden = false;
+        sm.textContent = p0now() + " جنيه + شهادة معتمدة " + certFee() + " جنيه = " + m.now + " جنيه السعر المطلوب";
+      } else { sm.hidden = true; sm.textContent = ""; }
+    }
     var ce = document.getElementById("b-cert-fee"); if (ce) ce.textContent = (window.MDX_PRICES && window.MDX_PRICES.cert) || "";
     var sent = document.getElementById("b-sent");
     if (sent && !sent.dataset.touched) sent.value = m.now;
