@@ -132,7 +132,7 @@
       menu.innerHTML =
         '<a href="/my.html">حسابي</a>' +
         '<a href="/admin.html">الإدارة</a>' +
-        '<a href="/my.html">الإعدادات</a>' +
+        '<a href="/admin.html">الإعدادات</a>' +
         '<div class="sep"></div>' +
         '<a href="#" class="out" id="mdx-out">تسجيل الخروج</a>';
       w.appendChild(menu);
