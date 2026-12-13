@@ -66,6 +66,7 @@
       if (b) b.addEventListener("click", function () {
         try { localStorage.removeItem(KEY); } catch (e) {}
         out.hidden = true;
+        if (note) note.textContent = "اكتب رقم طلبك والكود اللي وصل لك على واتساب، والكورس هيفتح هنا على طول.";
         box.querySelectorAll(".field, #oc-go").forEach(function (x) { x.hidden = false; });
       });
     }
