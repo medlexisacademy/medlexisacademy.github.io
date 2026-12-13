@@ -24,7 +24,7 @@
     box.className = "card";
     box.style.cssText = "margin-top:14px;";
     box.innerHTML =
-      '<h2 style="font-size:15px;">داخل عندك بالفعل؟<span class="h-en">Already Registered?</span></h2><p class="muted" id="oc-note" style="margin:0 0 10px;">اكتب رقم طلبك والكود اللي وصل لك على واتساب، والكورس هيفتح هنا على طول.</p>' +
+      '<p class="muted" id="oc-note" style="margin:0 0 10px;">اكتب رقم طلبك والكود اللي وصل لك على واتساب، والكورس هيفتح هنا على طول.</p>' +
       '<div class="field"><label for="oc-name">اسمك</label>' +
       '<input id="oc-name" type="text" autocomplete="name" placeholder="اكتب اسمك زي ما تحب يظهر للمدرّس"></div>' +
       '<div class="field"><label for="oc-serial">رقم الطلب</label>' +
@@ -65,10 +65,8 @@
       out.innerHTML = "";
       out.hidden = false;
       out.insertAdjacentHTML("beforeend",
-        '<p style="margin:0 0 6px;font-weight:800;color:#0a8f4a;">تم دخول بوابة الكورس بنجاح.</p>' +
-        '<h3 style="margin:4px 0 6px;font-size:15px;color:#0d2f4f;">أهلاً ' + esc((nIn && nIn.value || "").trim() || res.name) + '</h3>' +
-        '<p class="muted" style="margin:0 0 4px;font-weight:800;color:#0d2f4f;">حسابك مفعل الآن</p>' +
-        '<p class="muted" style="margin:0 0 12px;">يمكنك الآن مشاهدة المحاضرة بكل سهولة.</p>' +
+        '<h3 style="margin:4px 0 8px;font-size:16px;color:#0d2f4f;">أهلاً ' + esc(res.name || (nIn && nIn.value || "").trim()) + '</h3>' +
+        '<p class="muted" style="margin:0 0 12px;">حسابك تم دخولك بوابة الكورس بنجاح. حسابك الآن مفعل، يمكنك الآن مشاهدة الكورس بسهولة.</p>' +
         '<a class="btn ok wide" href="' + dest + '">افتح الكورس</a>' +
         '<button class="btn wide" type="button" id="oc-back" style="margin-top:8px;">خروج</button>');
       var b = out.querySelector("#oc-back");

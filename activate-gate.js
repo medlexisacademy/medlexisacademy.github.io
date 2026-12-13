@@ -20,6 +20,8 @@
   var nf = document.createElement("form");
   nf.id = "activate-form";
   nf.innerHTML =
+    '<div class="field"><label for="ag-name">اسمك</label>' +
+    '<input id="ag-name" type="text" autocomplete="name" placeholder="اكتب اسمك زي ما تحب يظهر للمدرّس"></div>' +
     '<div class="field"><label for="ag-serial">الرقم التسلسلي</label>' +
     '<input id="ag-serial" type="text" dir="ltr" autocomplete="off" placeholder="TRANS-01" required></div>' +
     '<div class="field"><label for="ag-code">كود التفعيل</label>' +
@@ -34,6 +36,7 @@
 
   var msg = nf.querySelector("#ag-msg");
   var out = nf.querySelector("#ag-out");
+  var nIn = nf.querySelector("#ag-name");
   var sIn = nf.querySelector("#ag-serial");
   var cIn = nf.querySelector("#ag-code");
 
@@ -68,12 +71,12 @@
     nf.querySelectorAll(".field, button[type=submit]").forEach(function (x) { x.hidden = v; x.style.display = v ? "none" : ""; });
   }
 
-  function render(res) {
+  function render(res, typed) {
     hideFields(true);
     hideIntro(true);
     out.hidden = false;
     var vids = res.videos || [];
-    out.innerHTML = '<h3 style="margin:6px 0 8px;">أهلاً ' + esc(res.name) + '</h3>' +
+    out.innerHTML = '<h3 style="margin:6px 0 8px;">أهلاً ' + esc(typed || res.name) + '</h3>' +
       '<p class="form-note">حسابك مفعل الآن.</p>' +
       '<p class="form-note">يمكنك مشاهدة المحاضرة بكل سهولة.</p>' +
       (vids.length ? vids.map(player).join("") : '') +
@@ -93,7 +96,7 @@
     return fetch(API, {
       method: "POST",
       headers: { "Content-Type": "text/plain;charset=utf-8" },
-      body: JSON.stringify({ action: "check", data: { serial: serial, code: code, device: dev || "", ua: navigator.userAgent } })
+      body: JSON.stringify({ action: "check", data: { serial: serial, code: code, device: dev || "", ua: navigator.userAgent, name: (nIn && nIn.value || "").trim() } })
     }).then(function (r) { return r.json(); }).then(function (res) {
       if (!res || !res.ok) {
         msg.style.display = "none";
@@ -103,7 +106,7 @@
       try { localStorage.setItem(KEY, JSON.stringify({ s: serial, c: code, d: (res && res.device) || "" })); } catch (e) {}
       try { if (res && res.gov) localStorage.setItem("mx_gov", String(res.gov)); } catch (e) {}
       msg.style.display = "none";
-      render(res);
+      render(res, (nIn && nIn.value || "").trim());
     }).catch(function () {
       msg.style.display = "none";
       if (!quiet) say("النت مش واصل دلوقتي. جرّب تاني بعد لحظة.", true);
