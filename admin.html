@@ -332,8 +332,8 @@
         '<div class="meta">' + badge(st) + ' · <b>' + esc(courseName(r.subject)) + '</b> · المستوى ' + (String(r.level) === "2" ? "الثاني" : "الأول") + ' · ' + modeLabel(String(r.mode)) +
         '<br>' + esc(r.phone) + (r.email ? ' · ' + esc(r.email) : '') + '<br>الدفع: ' + payLabel(String(r.payment)) +
         (String(r.code || '').trim()
-          ? '<div class="codebox">كود التفعيل: <b dir="ltr">' + esc(r.code) + '</b><button class="btn" type="button" data-codecopy="' + esc(r.code) + '">انسخ الكود</button></div>'
-          : '<div class="codebox off">الكود بيتصدر أول ما تدوس «تم استلام المبلغ»</div>') +
+          ? '<div class="codebox"><b>كود التفعيل بتاع الطالب:</b> <b dir="ltr" style="font-size:16px;letter-spacing:1px;">' + esc(r.code) + '</b> <button class="btn" type="button" data-codecopy="' + esc(r.code) + '">انسخ الكود</button></div>'
+          : '<div class="codebox off"><b>كود التفعيل:</b> لسه مفيش كود — بيتصدر أول ما تدوس «تم استلام المبلغ» فوق.</div>') +
         '<br><span class="visits">' + fmtVisit(String(r.serial || '').toUpperCase()) + '</span>' +
         '<br><span class="devline">' + fmtDevice(String(r.serial || '').toUpperCase()) + '</span></div>' +
         proofHtml +
@@ -347,8 +347,8 @@
         (st !== "pending" ? '<button class="btn" data-set="pending" data-s="' + esc(r.serial) + '">رجّع للمراجعة</button>' : '') +
         '<a class="btn" href="' + wa + '" target="_blank" rel="noopener"><span class="bi"><span>واتساب</span></span></a>' +
         (st !== "approved" ? '<button class="btn" data-link="' + esc(r.serial) + '">لينك تفعيل</button>' : '') +
-        '<button class="btn" data-resetdev="' + esc(r.serial) + '">فك ربط الجهاز</button>' +
-        '<button class="btn ok" data-newcode="' + esc(r.serial) + '">كود جديد</button>' +
+        '<button class="btn" data-resetdev="' + esc(r.serial) + '">فك ربط الجهاز (لو الطالب غيّر موبايله — بيمسح ربط الجهاز القديم)</button>' +
+        '<button class="btn ok" data-newcode="' + esc(r.serial) + '">كود جديد (يلغي القديم — لو الطالب ضيّع الكود أو غيّر الموبايل)</button>' +
         '</div>' +
         '<div class="linkbox" id="lb-' + esc(r.serial) + '">' +
         '<div class="hint">اللينك ده بيفعّل الطالب أول ما تفتحه — صالح 72 ساعة وبشتغل مرة واحدة، ولو الطالب لسه ما رفعش صورة التحويل مش هيفعّل حاجة.</div>' +
@@ -387,10 +387,10 @@
         if (!window.confirm("هيفكّ ربط الجهاز عن الطالب " + serial + "، وأول جهاز يدخل بعد كده هو اللي هيتربط. متأكد؟")) return;
         b.disabled = true; b.textContent = "بيفك...";
         call("resetdevice", { serial: serial }).then(function (res) {
-          b.disabled = false; b.textContent = "فك ربط الجهاز";
+          b.disabled = false; b.textContent = "فك ربط الجهاز (لو الطالب غيّر موبايله — بيمسح ربط الجهاز القديم)";
           if (!res || !res.ok) { alert("مش اتعمل. جرّب تاني."); return; }
           load();
-        }).catch(function () { b.disabled = false; b.textContent = "فك ربط الجهاز"; });
+        }).catch(function () { b.disabled = false; b.textContent = "فك ربط الجهاز (لو الطالب غيّر موبايله — بيمسح ربط الجهاز القديم)"; });
       });
     });
 
@@ -400,11 +400,11 @@
         if (!window.confirm("كود جديد للطالب " + serial + "؟ الكود القديم هيتقفل، والجهاز اللي كان مربوط هيتفك.")) return;
         b.disabled = true; b.textContent = "بيتصدر...";
         call("reissue", { serial: serial }).then(function (res) {
-          b.disabled = false; b.textContent = "كود جديد";
+          b.disabled = false; b.textContent = "كود جديد (يلغي القديم — لو الطالب ضيّع الكود أو غيّر الموبايل)";
           if (!res || !res.ok) { alert("مش اتعمل: " + ((res && res.error) || "")); return; }
           alert("الكود الجديد للطلب " + res.serial + ": " + res.code + "\nابعته للطالب على واتساب.");
           load();
-        }).catch(function () { b.disabled = false; b.textContent = "كود جديد"; });
+        }).catch(function () { b.disabled = false; b.textContent = "كود جديد (يلغي القديم — لو الطالب ضيّع الكود أو غيّر الموبايل)"; });
       });
     });
     box.querySelectorAll("[data-link]").forEach(function (b) {

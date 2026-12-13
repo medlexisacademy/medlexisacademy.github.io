@@ -55,7 +55,7 @@
 
   <div class="card" id="livegate">
     <h2>دخول الحصة</h2>
-    <p class="muted" style="margin:0 0 4px;">الرقم التسلسلي والكود اللي وصلك بعد التأكيد.</p>
+    <p class="muted" style="margin:0 0 4px;">اسمك بالإنجليزي والرقم التسلسلي والكود اللي وصلك بعد التأكيد.</p>
     <form id="lg-form">
       <label for="lg-serial">الرقم التسلسلي</label>
       <input id="lg-serial" name="serial" dir="ltr" placeholder="MDX-0001" autocomplete="off" required>
@@ -119,7 +119,9 @@
     e.preventDefault();
     var serial = (form.querySelector('[name="serial"]').value || "").trim().toUpperCase();
     var code = (form.querySelector('[name="code"]').value || "").trim().toUpperCase();
-    if (!serial || !code) { say("اكتب الرقم التسلسلي والكود.", true); return; }
+    var nm = ((form.querySelector('[name="name"]') || {}).value || "").trim().split(/\s+/).slice(0, 2).join(" ");
+    if (!nm || !serial || !code) { say("اكتب اسمك بالإنجليزي والرقم التسلسلي والكود.", true); return; }
+    try { if (window.MDX_SESSION) window.MDX_SESSION.set({ serial: serial, code: code, name: nm }); } catch (e) {}
     say("بنجهّز حصتك...");
     post("myday", { serial: serial, code: code }).then(function(res){
       if (!res || !res.ok) {
@@ -129,7 +131,7 @@
       }
       msg.className = "form-status";
       var s = res.session;
-      var html = '<div class="card"><h3>أهلاً ' + esc(res.name || "") + '</h3>';
+      var html = '<div class="card"><h3>أهلاً بيك ' + esc(nm) + '</h3>';
       if (!res.approved) {
         html += '<p class="muted" style="margin:0;">حسابك لسه تحت المراجعة. أول ما نأكد التحويل هتلاقي لينك الزووم هنا.</p>';
       } else if (!s) {
