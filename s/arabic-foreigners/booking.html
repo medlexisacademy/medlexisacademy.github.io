@@ -231,24 +231,29 @@
       return;
     }
     try { localStorage.setItem("mx_gov", gov); } catch (e) {}
-    sendBtn.disabled = true;
-    say("بنبعت بياناتك...");
+    function sending(on) {
+      sendBtn.disabled = !!on;
+      var sp = sendBtn.querySelector(".bi span") || sendBtn;
+      sp.textContent = on ? "جاري إرسال البيانات..." : "ابعت بياناتي";
+    }
+    sending(true);
+    say("جاري إرسال البيانات...");
     api("register", { name: nm, phone: ph, email: em, mode: mode, payment: pay, subject: SUBJ,
       notes: "المادة: " + SUBJNAME + " | المحافظة: " + gov + " | المحوّل منه: " + from }).then(function (r) {
-      if (!r || !r.ok) { sendBtn.disabled = false; say("مش اتسجل: " + ((r && r.error) || ""), true); return null; }
+      if (!r || !r.ok) { sending(false); say("مش اتسجل: " + ((r && r.error) || ""), true); return null; }
       serial = r.serial;
       return toB64(f).then(function (b64) {
         return api("proofup", { serial: serial, data: b64, mime: "image/jpeg", name: "transfer.jpg" });
       });
     }).then(function (p) {
       if (p === null) return;
-      sendBtn.disabled = false;
+      sending(false);
       if (!p || !p.ok) {
         if (p && p.error === "already") { finish(); return; }
         say("الصورة مش اتبعتت (" + ((p && p.error) || "") + "). جرّب تاني.", true); return;
       }
       finish();
-    }).catch(function () { sendBtn.disabled = false; say("النت مش واصل. جرّب تاني.", true); });
+    }).catch(function () { sending(false); say("النت مش واصل. جرّب تاني.", true); });
   });
 
   function finish() {
