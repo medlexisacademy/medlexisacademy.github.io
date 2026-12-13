@@ -77,7 +77,8 @@
     var sEl = document.getElementById("recv-serial");
     if (sEl) {
       if (serial) {
-        sEl.innerHTML = 'رقمك التسلسلي: <strong dir="ltr">' + serial + '</strong>' + (code ? ' — كودك: <strong dir="ltr">' + code + '</strong>' : '');
+        /* الكود ما بيتعرضش للطالب قبل تأكيد الدفع — بيتقال إن الطلب تحت المراجعة بس */
+        sEl.innerHTML = 'رقم طلبك: <strong dir="ltr">' + serial + '</strong> — طلبك تحت المراجعة، والكود هيوصلك على واتساب بعد تأكيد استلام المبلغ.';
         sEl.hidden = false;
       } else {
         sEl.textContent = "رقمك التسلسلي هيوصلك على واتساب بعد استلام الطلب.";
@@ -87,7 +88,7 @@
     var wa = document.getElementById("wa-proof");
     if (wa) {
       var text = "أنا " + name + " — حجزت " + level + (mode ? " (" + mode + ")" : "") +
-        (serial ? ". رقمي التسلسلي: " + serial : "") + (code ? ". كودي: " + code : "") +
+        (serial ? ". رقم طلبي: " + serial : "") +
         (phone ? ". موبايلي: " + phone : "") + (email ? ". إيميلي: " + email : "") +
         (pay ? ". هحوّل على: " + pay : "") + ". دي صورة التحويل.";
       wa.href = "https://wa.me/201289499878?text=" + encodeURIComponent(text);
