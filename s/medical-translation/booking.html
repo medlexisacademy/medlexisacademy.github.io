@@ -245,7 +245,7 @@
     var n = document.getElementById("b-now"); if (n) n.textContent = m.now;
     var sv = document.getElementById("b-saved"); if (sv) sv.textContent = m.saved;
     var ra = document.getElementById("b-req-amt"); if (ra) ra.textContent = m.now;
-    var ce = document.getElementById("b-cert"); if (ce) ce.textContent = m.cert;
+    var ce = document.getElementById("b-cert"); if (ce) ce.textContent = (window.MDX_PRICES && window.MDX_PRICES.cert) || "";
     var sent = document.getElementById("b-sent");
     if (sent && !sent.dataset.touched) sent.value = m.now;
     var soonBox = document.getElementById("b-soon");
