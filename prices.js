@@ -11,7 +11,7 @@ window.MDX_PRICES = {
       "1|recorded": { was: 3000, now: 1000, soon: true },  /* المستوى الأول — مسجّل: قريباً، مش متاح للحجز */
       "2|online":   { soon: true },   /* المستوى الثاني — قريباً، مش متاح للحجز */
       "2|recorded": { soon: true }    /* المستوى الثاني — قريباً، مش متاح للحجز */
-    }
+    },
 
     "interpreting": { "1|online": { was: 5000, now: 5000 } },
     "kids-english": { "1|online": { was: 1500, now: 1500 } },
