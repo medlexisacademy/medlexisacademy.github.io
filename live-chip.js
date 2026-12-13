@@ -1,11 +1,11 @@
 /* علامة «لايف» على شريط الكورسات لما يكون فيه محاضرة شغالة */
 (function () {
   var API = "https://script.google.com/macros/s/AKfycbxrle0Rpx9pDVc9OVGadc9gTUtUUG8aC8xdd3AOErvmN3Cib_4huSmyPnnU2Amr-Ptc/exec";
-  var CSS = "a.nav-course.mx-live{background:#b3261e !important;border-color:#b3261e !important;color:#fff !important}" +
+  var CSS = "a.nav-course.mx-live{position:relative;background:#b3261e !important;border-color:#b3261e !important;color:#fff !important}" +
     "a.nav-course.mx-live svg{stroke:#fff !important}" +
     "a.nav-course.mx-live .lbl-full,a.nav-course.mx-live .lbl-short{color:#fff !important}" +
-    ".mx-live-badge{display:inline-block;margin-inline-start:5px;background:#fff;color:#b3261e;font-size:9px;" +
-    "font-weight:800;border-radius:9px;padding:1px 6px;line-height:1.6;vertical-align:middle}";
+    ".mx-live-badge{position:absolute;top:-7px;inset-inline-start:-5px;background:#fff;color:#b3261e;font-size:9px;" +
+    "font-weight:800;border-radius:9px;padding:1px 6px;line-height:1.6;box-shadow:0 1px 4px rgba(120,20,20,.25)}";
   var marked = {};
 
   function style() {
