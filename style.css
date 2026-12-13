@@ -1196,3 +1196,6 @@ footer .wrap .foot-iconwrap{align-self:flex-end!important;margin-right:0!importa
 .brand-text .brand-en .bwrap>.bl:nth-child(14){animation-delay:12s;}
 .brand-text .brand-en .bwrap>.bl:nth-child(15){animation-delay:13s;}
 .brand-text .brand-en .bwrap>.bl:nth-child(16){animation-delay:14s;}
+
+/* the word space never animates */
+.brand-text .brand-en .bwrap>.bl.sp{animation:none!important;}
