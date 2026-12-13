@@ -69,6 +69,9 @@
 
   var ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4.5 20.5c0-4 3.4-6 7.5-6s7.5 2 7.5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
 
+  function isAdmin() {
+    try { return !!localStorage.getItem("mdx-mydrosy-token"); } catch (e) { return false; }
+  }
   function chipHtml(nm) {
     return ICON + '<span class="acct-txt"><b class="acct-name">' + (nm ? esc(nm) : '') + '</b><i class="acct-lbl">' + (nm ? 'حسابي' : 'تسجيل الدخول') + '</i></span>';
   }
@@ -131,8 +134,8 @@
       menu.id = "mdx-menu";
       menu.innerHTML =
         '<a href="/my.html">حسابي</a>' +
-        '<a href="/admin.html">الإدارة</a>' +
-        '<a href="/admin.html">الإعدادات</a>' +
+        (isAdmin() ? '<a href="/admin.html">الإدارة</a>' +
+        '<a href="/admin.html">الإعدادات</a>' : '') +
         '<div class="sep"></div>' +
         '<a href="#" class="out" id="mdx-out">تسجيل الخروج</a>';
       w.appendChild(menu);
