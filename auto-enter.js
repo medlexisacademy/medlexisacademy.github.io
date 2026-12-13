@@ -13,8 +13,7 @@
     var form = si.form || si.closest("form");
     if (!form) return null;
     var card = form.closest(".card") || form.parentNode;
-    var sec = card ? (card.closest("section") || card) : null;
-    if (sec) sec.hidden = true;
+    if (card) card.hidden = true;
     return { form: form, card: card };
   }
 
