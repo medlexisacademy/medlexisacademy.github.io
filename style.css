@@ -1235,3 +1235,9 @@ footer .wrap .foot-iconwrap{align-self:flex-end!important;margin-right:0!importa
 /* سهم الرجوع */
 .mdx-back{display:inline-flex;align-items:center;gap:6px;margin:0 0 10px;padding:6px 12px;border-radius:999px;border:1px solid #dbe6f3;background:#fff;color:#0d2f4f;font-weight:800;font-size:13px;text-decoration:none;box-shadow:0 2px 6px rgba(13,47,79,.06)}
 .mdx-back:hover{background:#eef4fb}
+
+/* تاب الحجز: أخضر وبينوّر ويطفي */
+.course-tabs a.book-tab{background:#0f9d58;color:#fff;border-radius:10px;animation:mdxBookBlink 2s steps(1,end) infinite}
+.course-tabs a.book-tab span{color:rgba(255,255,255,.9)}
+@keyframes mdxBookBlink{0%,55%{opacity:1}56%,100%{opacity:.25}}
+@media (prefers-reduced-motion: reduce){.course-tabs a.book-tab{animation:none}}
