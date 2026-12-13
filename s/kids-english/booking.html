@@ -59,7 +59,6 @@
     <input type="tel" id="b-phone" inputmode="tel" dir="ltr" placeholder="01xxxxxxxxx">
     <label for="b-email">الإيميل</label>
     <input type="email" id="b-email" dir="ltr" placeholder="name@gmail.com" required>
-    <input type="hidden" id="b-level" value="1">
     <label for="b-mode">نوع الحضور</label>
     <select id="b-mode"><option value="online">أونلاين (زوم مباشر)</option><option value="recorded">محاضرات مسجلة</option></select>
     <label for="b-pay">هتحوّل على</label>
@@ -173,7 +172,7 @@
     if (nm.length < 3) { say("اكتب الاسم.", true); return; }
     if (ph.replace(/\D/g, "").length < 10) { say("اكتب رقم موبايل صح.", true); return; }
     say("بنسجل الطلب...");
-    api("register", { name: nm, phone: ph, level: document.getElementById("b-level").value,
+    api("register", { name: nm, phone: ph, 
       email: em, mode: document.getElementById("b-mode").value, payment: document.getElementById("b-pay").value,
       subject: SUBJ, notes: "الكورس: " + SUBJNAME }).then(function (r) {
       if (!r || !r.ok) { say("مش اتسجل: " + ((r && r.error) || ""), true); return; }
@@ -181,7 +180,7 @@
       var se = document.getElementById("b-serial"); if (se) se.textContent = r.serial;
       var ps = document.getElementById("b-pay-step"); if (ps) ps.style.display = "block";
       say("اتسجل. رقم طلبك " + r.serial + " — كمّل التحويل وارفع الصورة.");
-      var lvlTxt = document.getElementById("b-level").value === "2" ? "الثاني" : "الأول";
+      
       var modeTxt = document.getElementById("b-mode").value === "recorded" ? "محاضرات مسجلة" : "أونلاين (زوم مباشر)";
       var payTxt = document.getElementById("b-pay").value === "instapay" ? "إنستا" : "كاش";
       var wtxt = "السلام عليكم، أنا " + nm + "\n" +
