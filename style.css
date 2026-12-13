@@ -1122,17 +1122,17 @@ footer .wrap .foot-iconwrap{align-self:flex-end!important;margin-right:0!importa
 /* lecturer avatar placeholder (no photo yet) */
 .lec-page .cv-avatar.ph{border:3px dashed #b9c9dc;background:#fff;font-size:.7rem;font-weight:700;color:#5b7396;text-align:center;line-height:1.35;padding:6px}
 
-/* ===== header motion: 40s cycle, 20s pass + 20s rest ===== */
+/* ===== header motion: nav 40s pass, brand 50s pass, all slow and soft ===== */
 .brand-text .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;}
-.brand-text .bwrap{display:inline-block;font-size:inherit;letter-spacing:inherit;color:inherit;}
-.brand-text .bwrap>span{font-size:inherit;letter-spacing:inherit;color:inherit;line-height:inherit;}
+.brand-text .bwrap{display:inline-block;position:relative;font-size:inherit;letter-spacing:inherit;color:inherit;}
+.brand-text .bwrap>span{font-size:inherit;letter-spacing:inherit;line-height:inherit;}
 .brand-text .brand-en .bwrap{direction:ltr;unicode-bidi:isolate;white-space:nowrap;}
 
 @media (prefers-reduced-motion:no-preference){
   @property --navAng{syntax:"<angle>";inherits:false;initial-value:0deg;}
 
-  /* nav chips: a soft white line traces each chip border in turn */
-  .nav.course-row>a.nav-course{position:relative;animation:navChipGlow 40s cubic-bezier(.45,0,.25,1) infinite;}
+  /* nav chips: white line traces each chip frame, 40s pass then 40s rest */
+  .nav.course-row>a.nav-course{position:relative;animation:navChipGlow 80s cubic-bezier(.45,0,.25,1) infinite;}
   .nav.course-row>a.nav-course::after{
     content:"";position:absolute;inset:-1.6px;border-radius:inherit;padding:1.6px;pointer-events:none;
     background:conic-gradient(from var(--navAng) at 50% 50%,
@@ -1142,30 +1142,30 @@ footer .wrap .foot-iconwrap{align-self:flex-end!important;margin-right:0!importa
     -webkit-mask-composite:xor;
     mask:linear-gradient(#000,#000) content-box,linear-gradient(#000,#000);
     mask-composite:exclude;
-    opacity:0;animation:navChipLine 40s cubic-bezier(.45,0,.25,1) infinite;
+    opacity:0;animation:navChipLine 80s cubic-bezier(.45,0,.25,1) infinite;
   }
   .nav.course-row>a.nav-course:nth-of-type(1),.nav.course-row>a.nav-course:nth-of-type(1)::after{animation-delay:0s;}
-  .nav.course-row>a.nav-course:nth-of-type(2),.nav.course-row>a.nav-course:nth-of-type(2)::after{animation-delay:3.333s;}
-  .nav.course-row>a.nav-course:nth-of-type(3),.nav.course-row>a.nav-course:nth-of-type(3)::after{animation-delay:6.667s;}
-  .nav.course-row>a.nav-course:nth-of-type(4),.nav.course-row>a.nav-course:nth-of-type(4)::after{animation-delay:10s;}
-  .nav.course-row>a.nav-course:nth-of-type(5),.nav.course-row>a.nav-course:nth-of-type(5)::after{animation-delay:13.333s;}
-  .nav.course-row>a.nav-course:nth-of-type(6),.nav.course-row>a.nav-course:nth-of-type(6)::after{animation-delay:16.667s;}
+  .nav.course-row>a.nav-course:nth-of-type(2),.nav.course-row>a.nav-course:nth-of-type(2)::after{animation-delay:6.667s;}
+  .nav.course-row>a.nav-course:nth-of-type(3),.nav.course-row>a.nav-course:nth-of-type(3)::after{animation-delay:13.333s;}
+  .nav.course-row>a.nav-course:nth-of-type(4),.nav.course-row>a.nav-course:nth-of-type(4)::after{animation-delay:20s;}
+  .nav.course-row>a.nav-course:nth-of-type(5),.nav.course-row>a.nav-course:nth-of-type(5)::after{animation-delay:26.667s;}
+  .nav.course-row>a.nav-course:nth-of-type(6),.nav.course-row>a.nav-course:nth-of-type(6)::after{animation-delay:33.333s;}
   @keyframes navChipGlow{
     0%{transform:none;box-shadow:0 3px 10px rgba(29,95,208,.22);}
-    1.8%{transform:translateY(-2px) scale(1.04);box-shadow:0 10px 22px -10px rgba(29,95,208,.48);}
-    6.4%{transform:translateY(-2px) scale(1.04);box-shadow:0 10px 22px -10px rgba(29,95,208,.48);}
-    9.4%{transform:none;box-shadow:0 3px 10px rgba(29,95,208,.22);}
+    1.4%{transform:translateY(-2px) scale(1.04);box-shadow:0 10px 22px -10px rgba(29,95,208,.48);}
+    6.6%{transform:translateY(-2px) scale(1.04);box-shadow:0 10px 22px -10px rgba(29,95,208,.48);}
+    8.6%{transform:none;box-shadow:0 3px 10px rgba(29,95,208,.22);}
     100%{transform:none;box-shadow:0 3px 10px rgba(29,95,208,.22);}
   }
   @keyframes navChipLine{
     0%{--navAng:0deg;opacity:0;}
-    1.8%{opacity:1;}
-    6.4%{opacity:1;}
-    9.4%{--navAng:360deg;opacity:0;}
+    1.4%{opacity:1;}
+    6.6%{opacity:1;}
+    8.6%{--navAng:360deg;opacity:0;}
     100%{--navAng:360deg;opacity:0;}
   }
 
-  /* brand: lap around the M mark, then a shimmer over the two names */
+  /* brand: slow lap around the M mark (40s), then the two names letter by letter (50s) */
   .brand-mark{position:relative;}
   .brand-mark::after{
     content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;pointer-events:none;
@@ -1176,46 +1176,83 @@ footer .wrap .foot-iconwrap{align-self:flex-end!important;margin-right:0!importa
     -webkit-mask-composite:xor;
     mask:linear-gradient(#000,#000) content-box,linear-gradient(#000,#000);
     mask-composite:exclude;
-    opacity:0;animation:brandLap 40s cubic-bezier(.45,0,.25,1) infinite;
+    opacity:0;animation:brandLap 100s cubic-bezier(.45,0,.25,1) infinite;
   }
-  .brand-text strong .bwrap>.bw{display:inline-block;animation:brandWord 40s cubic-bezier(.45,0,.25,1) infinite;}
-  .brand-text .brand-en .bwrap>.bl{display:inline-block;animation:brandLetter 40s cubic-bezier(.45,0,.25,1) infinite;}
-  .brand-text .brand-en .bwrap>.bl.sp{width:.34em;}
   @keyframes brandLap{
     0%{--navAng:0deg;opacity:0;}
-    0.8%{opacity:1;}
-    4.8%{opacity:1;}
-    6.25%{--navAng:360deg;opacity:0;}
+    1.2%{opacity:1;}
+    38%{opacity:1;}
+    40%{--navAng:360deg;opacity:0;}
     100%{--navAng:360deg;opacity:0;}
   }
-  @keyframes brandWord{
+  .brand-text strong .bwrap>.al{display:inline;animation:brandArLetter 100s cubic-bezier(.45,0,.25,1) infinite;}
+  .brand-text .brand-en .bwrap>.bl{display:inline-block;animation:brandEnLetter 100s cubic-bezier(.45,0,.25,1) infinite;}
+  .brand-text .brand-en .bwrap>.bl.sp{width:.34em;}
+  @keyframes brandArLetter{
+    0%{color:var(--navy);text-shadow:none;}
+    0.6%{color:var(--accent);text-shadow:0 0 12px rgba(29,95,208,.45);}
+    1.5%{color:var(--accent);text-shadow:0 0 12px rgba(29,95,208,.35);}
+    2.4%{color:var(--navy);text-shadow:none;}
+    100%{color:var(--navy);text-shadow:none;}
+  }
+  @keyframes brandEnLetter{
     0%{transform:none;color:var(--navy);}
-    1.2%{transform:scale(1.08);color:var(--accent);}
-    4.5%{transform:scale(1.055);color:var(--accent);}
-    6.5%{transform:none;color:var(--navy);}
+    0.6%{transform:scale(1.08);color:var(--accent);}
+    1.5%{transform:scale(1.05);color:var(--accent);}
+    2.4%{transform:none;color:var(--navy);}
     100%{transform:none;color:var(--navy);}
   }
-  @keyframes brandLetter{
-    0%{transform:none;color:var(--navy);}
-    0.45%{transform:scale(1.08);color:var(--accent);}
-    1.8%{transform:none;color:var(--navy);}
-    100%{transform:none;color:var(--navy);}
+  /* a light line riding along each name as its letters light up */
+  .brand-text strong .bwrap::after,.brand-text .brand-en .bwrap::after{
+    content:"";position:absolute;bottom:-2px;width:24%;height:2px;border-radius:2px;opacity:0;
+    background:linear-gradient(90deg,rgba(29,95,208,0),rgba(29,95,208,.85),rgba(29,95,208,0));
   }
-  .brand-text strong .bwrap>.bw:nth-child(1){animation-delay:2.5s;}
-  .brand-text strong .bwrap>.bw:nth-child(2){animation-delay:5.5s;}
-  .brand-text .brand-en .bwrap>.bl:nth-child(1){animation-delay:8.500s;}
-  .brand-text .brand-en .bwrap>.bl:nth-child(2){animation-delay:9.267s;}
-  .brand-text .brand-en .bwrap>.bl:nth-child(3){animation-delay:10.033s;}
-  .brand-text .brand-en .bwrap>.bl:nth-child(4){animation-delay:10.800s;}
-  .brand-text .brand-en .bwrap>.bl:nth-child(5){animation-delay:11.567s;}
-  .brand-text .brand-en .bwrap>.bl:nth-child(6){animation-delay:12.333s;}
-  .brand-text .brand-en .bwrap>.bl:nth-child(7){animation-delay:13.100s;}
-  .brand-text .brand-en .bwrap>.bl:nth-child(8){animation-delay:13.867s;}
-  .brand-text .brand-en .bwrap>.bl:nth-child(9){animation-delay:14.633s;}
-  .brand-text .brand-en .bwrap>.bl:nth-child(10){animation-delay:15.400s;}
-  .brand-text .brand-en .bwrap>.bl:nth-child(11){animation-delay:16.167s;}
-  .brand-text .brand-en .bwrap>.bl:nth-child(12){animation-delay:16.933s;}
-  .brand-text .brand-en .bwrap>.bl:nth-child(13){animation-delay:17.700s;}
-  .brand-text .brand-en .bwrap>.bl:nth-child(14){animation-delay:18.467s;}
-  .brand-text .brand-en .bwrap>.bl:nth-child(15){animation-delay:19.233s;}
+  .brand-text strong .bwrap::after{right:0;animation:brandLineAr 100s cubic-bezier(.45,0,.25,1) infinite;}
+  .brand-text .brand-en .bwrap::after{left:0;animation:brandLineEn 100s cubic-bezier(.45,0,.25,1) infinite;}
+  @keyframes brandLineAr{
+    0%{right:76%;opacity:0;}
+    2%{opacity:1;}
+    23%{opacity:1;}
+    25%{right:0;opacity:0;}
+    100%{right:0;opacity:0;}
+  }
+  @keyframes brandLineEn{
+    0%{left:76%;opacity:0;}
+    27%{opacity:1;}
+    48%{opacity:1;}
+    50%{left:0;opacity:0;}
+    100%{left:0;opacity:0;}
+  }
+  .brand-text strong .bwrap>.al:nth-child(1){animation-delay:0.000s;}
+  .brand-text strong .bwrap>.al:nth-child(2){animation-delay:1.471s;}
+  .brand-text strong .bwrap>.al:nth-child(3){animation-delay:2.941s;}
+  .brand-text strong .bwrap>.al:nth-child(4){animation-delay:4.412s;}
+  .brand-text strong .bwrap>.al:nth-child(5){animation-delay:5.882s;}
+  .brand-text strong .bwrap>.al:nth-child(6){animation-delay:7.353s;}
+  .brand-text strong .bwrap>.al:nth-child(7){animation-delay:8.824s;}
+  .brand-text strong .bwrap>.al:nth-child(8){animation-delay:10.294s;}
+  .brand-text strong .bwrap>.al:nth-child(9){animation-delay:11.765s;}
+  .brand-text strong .bwrap>.al:nth-child(10){animation-delay:13.235s;}
+  .brand-text strong .bwrap>.al:nth-child(11){animation-delay:14.706s;}
+  .brand-text strong .bwrap>.al:nth-child(12){animation-delay:16.176s;}
+  .brand-text strong .bwrap>.al:nth-child(13){animation-delay:17.647s;}
+  .brand-text strong .bwrap>.al:nth-child(14){animation-delay:19.118s;}
+  .brand-text strong .bwrap>.al:nth-child(15){animation-delay:20.588s;}
+  .brand-text strong .bwrap>.al:nth-child(16){animation-delay:22.059s;}
+  .brand-text strong .bwrap>.al:nth-child(17){animation-delay:23.529s;}
+  .brand-text .brand-en .bwrap>.bl:nth-child(1){animation-delay:25.000s;}
+  .brand-text .brand-en .bwrap>.bl:nth-child(2){animation-delay:26.667s;}
+  .brand-text .brand-en .bwrap>.bl:nth-child(3){animation-delay:28.333s;}
+  .brand-text .brand-en .bwrap>.bl:nth-child(4){animation-delay:30.000s;}
+  .brand-text .brand-en .bwrap>.bl:nth-child(5){animation-delay:31.667s;}
+  .brand-text .brand-en .bwrap>.bl:nth-child(6){animation-delay:33.333s;}
+  .brand-text .brand-en .bwrap>.bl:nth-child(7){animation-delay:35.000s;}
+  .brand-text .brand-en .bwrap>.bl:nth-child(8){animation-delay:36.667s;}
+  .brand-text .brand-en .bwrap>.bl:nth-child(9){animation-delay:38.333s;}
+  .brand-text .brand-en .bwrap>.bl:nth-child(10){animation-delay:40.000s;}
+  .brand-text .brand-en .bwrap>.bl:nth-child(11){animation-delay:41.667s;}
+  .brand-text .brand-en .bwrap>.bl:nth-child(12){animation-delay:43.333s;}
+  .brand-text .brand-en .bwrap>.bl:nth-child(13){animation-delay:45.000s;}
+  .brand-text .brand-en .bwrap>.bl:nth-child(14){animation-delay:46.667s;}
+  .brand-text .brand-en .bwrap>.bl:nth-child(15){animation-delay:48.333s;}
 }
