@@ -39,7 +39,18 @@
   /* زر «دخول الحصة» في نفس العمود، تحت أيقونة الدعم الفني — بيفتح ويقفل بإيده */
   var panel = document.getElementById("lg-panel");
   var entryBtn = null;
-  if (panel) {
+  function hasEntryRight() {
+    var signed = false;
+    try { signed = !!(window.MDX_SESSION && window.MDX_SESSION.signedIn && window.MDX_SESSION.signedIn()); } catch (e) {}
+    if (signed) return true;
+    var mk = (location.pathname.match(/\/s\/([a-z0-9-]+)\//) || [])[1] || "";
+    try {
+      if (mk && localStorage.getItem("mdx-ordered-" + mk)) return true;
+      if (localStorage.getItem("mdx-ordered")) return true;
+    } catch (e) {}
+    return false;
+  }
+  if (panel && hasEntryRight()) {
     entryBtn = document.createElement("button");
     entryBtn.type = "button";
     entryBtn.id = "fa-entry";

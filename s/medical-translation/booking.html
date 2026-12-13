@@ -426,6 +426,10 @@
     var rq1b = document.getElementById("b-req1"); if (rq1b) rq1b.hidden = true;
     if (!isRepeat && window.MdxGuard) window.MdxGuard.mark(document.getElementById("b-phone").value, SUBJ);
     document.getElementById("b-serial").textContent = serial;
+    try {
+      var cm2 = (location.pathname.match(/\/s\/([a-z0-9-]+)\//) || [])[1] || "";
+      if (cm2 && serial) { localStorage.setItem("mdx-ordered-" + cm2, serial); localStorage.setItem("mdx-ordered", serial); }
+    } catch (e) {}
     var nm = document.getElementById("b-name").value.trim();
     var ph = document.getElementById("b-phone").value.trim();
     var em = document.getElementById("b-email").value.trim();
