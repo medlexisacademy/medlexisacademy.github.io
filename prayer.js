@@ -157,7 +157,6 @@
 
   function start() {
     try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) { tz = ""; }
-    if (location.search.indexOf("ptest=1") > -1) { city = CITIES["Africa/Cairo"]; setTimeout(function () { say("باقي ١٠ دقايق", city.n + " · العصر"); }, 1500); return; }
     city = CITIES[tz];
     if (!city) return;
     tick();
