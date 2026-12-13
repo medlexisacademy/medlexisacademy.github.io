@@ -183,26 +183,22 @@
       say("اتسجل. رقم طلبك " + r.serial + " — كمّل التحويل وارفع الصورة.");
       var lvlTxt = document.getElementById("b-level").value === "2" ? "الثاني" : "الأول";
       var modeTxt = document.getElementById("b-mode").value === "recorded" ? "محاضرات مسجلة" : "أونلاين (زوم مباشر)";
-      var payTxt = document.getElementById("b-pay").value === "instapay" ? "إنستاباي" : "فودافون كاش";
-      var wtxt = "السلام عليكم ورحمة الله وبركاته،
+      var payTxt = document.getElementById("b-pay").value === "instapay" ? "إنستا" : "كاش";
+      var wtxt = "السلام عليكم، أنا " + nm + "
 " +
-        "أنا " + nm + "
+        "الرقم التسلسلي: " + r.serial + "
 " +
-        "رقمي: " + ph + "
+        "من كورس " + SUBJNAME + " – أكاديمية ميدليكسيس
 " +
-        "الإيميل: " + (em || "—") + "
+        "رقم تليفوني: " + ph + "
 " +
-        "الكورس: " + SUBJNAME + "
-" +
-        "المستوى: " + lvlTxt + "
-" +
+        (em ? ("الإيميل: " + em + "
+") : "") +
         "نوع الحضور: " + modeTxt + "
 " +
         "طريقة الدفع: " + payTxt + "
 " +
-        "الرقم التسلسلي: " + r.serial + "
-" +
-        "وأنا عايز الكود.";
+        "وأنا عايز كود التفعيل.";
       var wa = document.getElementById("b-wa");
       if (wa) wa.href = "https://wa.me/201289499878?text=" + encodeURIComponent(wtxt);
       var s2 = document.getElementById("b-serial2");
