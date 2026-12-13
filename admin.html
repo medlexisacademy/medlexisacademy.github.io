@@ -855,7 +855,16 @@
   });
 
   wireStats();
-  if (token) { load(); } else { gate.hidden = false; }
+  if (token && token !== "null" && token !== "undefined") {
+    load();
+    /* لو التحميل فشل أو التوكن بايظ: ما نسيبهاش شاشة فاضية */
+    setTimeout(function () {
+      if (panel.hidden && gate.hidden) {
+        gate.hidden = false;
+        if (err) err.textContent = "مش قادر أحمّل البيانات بالتوكن الحالي. سجّل الدخول تاني.";
+      }
+    }, 7000);
+  } else { gate.hidden = false; }
   if ("serviceWorker" in navigator && location.search.indexOf("nosw=1") === -1) { navigator.serviceWorker.register("sw.js").catch(function () {}); }
 })();
 </script>
