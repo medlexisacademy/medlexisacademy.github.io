@@ -133,9 +133,10 @@
   function css() {
     var s = document.createElement("style");
     s.textContent =
-      '#stats-btn-l{position:fixed;left:0;top:max(178px,calc(28vh - 46px));z-index:82;width:32px;height:32px;border-radius:0 9px 9px 0;background:#eef3fa;border:1px solid #cfdcea;border-left:0;box-shadow:0 4px 12px -8px rgba(13,47,79,.5);color:#1d5fd0;display:grid;place-items:center;cursor:pointer;padding:0}' +
-      '#stats-btn-l svg{width:18px;height:18px}' +
-      '#stats-drawer{position:fixed;top:0;right:0;bottom:0;width:min(94vw,430px);background:#f4f7fb;box-shadow:-10px 0 30px -12px rgba(13,47,79,.45);z-index:70;overflow-y:auto;padding:0 12px 80px;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif}' +
+      '#stats-btn-r{position:fixed;right:10px;top:180px;z-index:82;width:34px;height:34px;border-radius:10px;background:#fff;border:1px solid #cfdcea;box-shadow:0 6px 16px -9px rgba(13,47,79,.55);color:#1d5fd0;display:grid;place-items:center;cursor:pointer;padding:0}' +
+      '#stats-btn-r svg{width:19px;height:19px}' +
+      '#stats-drawer{position:fixed;top:0;right:0;bottom:0;width:min(100vw,430px);background:#f4f7fb;opacity:1;isolation:isolate;box-shadow:-10px 0 30px -12px rgba(13,47,79,.45);z-index:90;overflow-y:auto;padding:0 12px 80px;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif}' +
+      '#stats-drawer .sr-card,#stats-drawer .sr-stat,#stats-drawer .sr-head{background:#fff}' +
       '#stats-drawer[hidden]{display:none}' +
       '#stats-drawer .sr-head{position:sticky;top:0;background:#f4f7fb;padding:12px 0;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #dbe6f2;margin:0 -12px 10px;padding-inline:12px;z-index:2}' +
       '#stats-drawer .sr-head b{font-size:15px;color:#12263a}' +
@@ -158,7 +159,7 @@
   function build() {
     css();
     var btn = document.createElement("button");
-    btn.type = "button"; btn.id = "stats-btn-l"; btn.title = "الإحصائيات"; btn.setAttribute("aria-label", "الإحصائيات");
+    btn.type = "button"; btn.id = "stats-btn-r"; btn.title = "الإحصائيات"; btn.setAttribute("aria-label", "الإحصائيات");
     btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>';
     var drawer = document.createElement("div");
     drawer.id = "stats-drawer"; drawer.hidden = true;
@@ -166,6 +167,26 @@
     document.body.appendChild(btn); document.body.appendChild(drawer);
     btn.addEventListener("click", function () { drawer.hidden = false; render(); drawer.scrollTop = 0; });
     drawer.querySelector("#sr-close").addEventListener("click", function () { drawer.hidden = true; });
+    function anchor() {
+      var links = document.querySelectorAll(".nav a, nav a");
+      var home = null;
+      for (var i = 0; i < links.length; i++) {
+        var t = (links[i].textContent || "").trim();
+        if (t.indexOf("الرئيسية") === 0 || t.indexOf("الرئيسية") > -1) { home = links[i]; break; }
+      }
+      var top = 180;
+      if (home) top = Math.round(home.getBoundingClientRect().bottom + 10);
+      btn.style.top = Math.max(120, top) + "px";
+      if (home) {
+        var r = home.getBoundingClientRect();
+        var right = Math.max(6, Math.round(window.innerWidth - r.right + (r.width - 34) / 2));
+        btn.style.right = right + "px";
+      }
+    }
+    anchor();
+    window.addEventListener("resize", anchor);
+    window.addEventListener("scroll", anchor, { passive: true });
+    setTimeout(anchor, 400);
     window.mdxStatsBtn = btn;
   }
 
