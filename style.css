@@ -1199,3 +1199,28 @@ footer .wrap .foot-iconwrap{align-self:flex-end!important;margin-right:0!importa
 
 /* the word space never animates */
 .brand-text .brand-en .bwrap>.bl.sp{animation:none!important;}
+
+/* ===== صفحة اللايف: الزوم في النص، والباقي ناحية اليمين والشمال ===== */
+@media (min-width:900px){
+  main.lg-live{display:grid;grid-template-columns:1fr 1.7fr 1fr;gap:16px;align-items:start}
+  main.lg-live > .subhead{grid-column:1/-1}
+  main.lg-live > #livegate{grid-column:2}
+  main.lg-live > #lg-out{grid-column:2}
+  main.lg-live > #att-card{grid-column:3}
+  main.lg-live > #lg-who{grid-column:3}
+  main.lg-live > #hw-card, main.lg-live > #hw-docs{grid-column:1}
+  main.lg-live > div:has(#hw-card){grid-column:1}
+  main.lg-live > .card{grid-column:1}
+  main.lg-live > #livegate.card{grid-column:2}
+}
+@media (max-width:899px){
+  main.lg-live{display:flex;flex-direction:column;gap:12px}
+  main.lg-live > .subhead{order:0}
+  main.lg-live > #livegate{order:1}
+  main.lg-live > #lg-out{order:2}
+  main.lg-live > div:has(#hw-card){order:3}
+  main.lg-live > #hw-card{order:3}
+  main.lg-live > #att-card{order:4}
+  main.lg-live > .card{order:5}
+  main.lg-live > #lg-who{order:6}
+}
