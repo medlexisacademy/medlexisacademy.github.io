@@ -50,6 +50,22 @@
   }
   function esc(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
 
+  var ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4.5 20.5c0-4 3.4-6 7.5-6s7.5 2 7.5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+
+  function chipHtml(nm) {
+    return ICON + '<span class="acct-txt"><b class="acct-name">' + (nm ? esc(nm) : '') + '</b><i class="acct-lbl">' + (nm ? 'حسابي' : 'تسجيل الدخول') + '</i></span>';
+  }
+  function ensureChip() {
+    var c = document.querySelector(".float-account");
+    if (c) return c;
+    var a = document.createElement("a");
+    a.className = "float-account";
+    a.href = "/my.html";
+    a.setAttribute("aria-label", "حسابي");
+    a.innerHTML = chipHtml("");
+    document.body.appendChild(a);
+    return a;
+  }
   function css() {
     if (document.getElementById("mdx-acct-css")) return;
     var st = document.createElement("style");
@@ -64,22 +80,27 @@
       ".mdx-menu a:hover{background:#eef4fb}" +
       ".mdx-menu a.out{color:#a3231b}" +
       ".mdx-menu .sep{height:1px;background:#e8eef6;margin:5px 4px}" +
+      ".acct-txt{display:inline-flex;flex-direction:column;line-height:1.05;text-align:center}" +
+      ".acct-name{font-size:11px;font-weight:800;display:block}" +
+      ".acct-name:empty{display:none}" +
+      ".acct-lbl{font-size:10px;font-weight:700;font-style:normal;opacity:.9;display:block}" +
       ".sess-bar{display:none}";
     document.head.appendChild(st);
   }
 
   function paint() {
     var s = read();
-    if (!s || !s.serial) return;
-    var chip = document.querySelector(".float-account");
-    if (!chip) return;
+    var signed = !!(s && s.serial);
+    var chip = ensureChip();
     css();
-    var nm = latinName(s.name) || "";
-    var label = nm || String(s.serial || "").toUpperCase();
-    var sp = chip.querySelector("span");
-    if (sp) sp.textContent = label; else chip.appendChild(document.createTextNode(label));
-    chip.setAttribute("aria-label", "حسابك");
-    chip.setAttribute("title", "حسابك");
+    var nm = signed ? (latinName(s.name) || String(s.serial || "").toUpperCase()) : "";
+    chip.innerHTML = chipHtml(nm);
+    chip.setAttribute("aria-label", signed ? "حسابي" : "تسجيل الدخول");
+    chip.setAttribute("title", signed ? "حسابي" : "تسجيل الدخول");
+    if (!signed) {
+      chip.setAttribute("href", "/my.html");
+      return;
+    }
     chip.removeAttribute("href");
 
     var wrap = chip.parentNode;
@@ -92,6 +113,7 @@
       menu.className = "mdx-menu";
       menu.id = "mdx-menu";
       menu.innerHTML =
+        '<a href="/my.html">حسابي</a>' +
         '<a href="/admin.html">الإدارة</a>' +
         '<a href="/my.html">الإعدادات</a>' +
         '<div class="sep"></div>' +
