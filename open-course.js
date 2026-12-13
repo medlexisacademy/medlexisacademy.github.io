@@ -1,12 +1,12 @@
-/* ÙØªØ­ Ø§ÙÙÙØ±Ø³ ÙÙ ÙÙØ³ ØµÙØ­Ø© Ø§ÙØ­Ø¬Ø²: Ø±ÙÙ Ø§ÙØ·ÙØ¨ + ÙÙØ¯ Ø§ÙØªÙØ¹ÙÙ */
+/* فتح الكورس من نفس صفحة الحجز: رقم الطلب + كود التفعيل */
 (function () {
   var API = "https://script.google.com/macros/s/AKfycbxrle0Rpx9pDVc9OVGadc9gTUtUUG8aC8xdd3AOErvmN3Cib_4huSmyPnnU2Amr-Ptc/exec";
   var m = location.pathname.match(/\/s\/([a-z0-9-]+)\//);
   var course = m ? m[1] : "course";
 
-  /* ÙÙØ¯ Ø§ÙØªÙØ¹ÙÙ ÙÙÙØ±Ø³ ÙØ§Ø­Ø¯ Ø¨Ø³: Ø£ÙÙ Ø­Ø±ÙÙ Ø±ÙÙ Ø§ÙØ·ÙØ¨ Ø¨ØªÙÙÙ Ø§ÙÙÙØ±Ø³ */
+  /* كود التفعيل لكورس واحد بس: أول حروف رقم الطلب بتقول الكورس */
   var PFX = { "medical-translation": "TRANS", interpreting: "INT", "kids-english": "KIDS", conversation: "CONV", "arabic-foreigners": "AJM" };
-  var CNAME = { "medical-translation": "Ø§ÙØªØ±Ø¬ÙØ© Ø§ÙØ·Ø¨ÙØ©", interpreting: "Ø§ÙØªØ±Ø¬ÙØ© Ø§ÙÙÙØ±ÙØ©", "kids-english": "ØªØ£Ø³ÙØ³ Ø¥ÙØ¬ÙÙØ²Ù", conversation: "ÙÙØ±Ø³ Ø§ÙÙØ­Ø§Ø¯Ø«Ø©", "arabic-foreigners": "ØªØ£ÙÙÙ Ø§ÙØ£Ø¹Ø§Ø¬Ù" };
+  var CNAME = { "medical-translation": "الترجمة الطبية", interpreting: "الترجمة الفورية", "kids-english": "تأسيس إنجليزي", conversation: "كورس المحادثة", "arabic-foreigners": "تأهيل الأعاجم" };
   var COURSE_OF = { TRANS: "medical-translation", INT: "interpreting", KIDS: "kids-english", CONV: "conversation", AJM: "arabic-foreigners" };
   var wantPfx = PFX[course] || "";
   function otherCourse(serial) {
@@ -17,7 +17,7 @@
     var oc = otherCourse(serial);
     if (!wantPfx) return "";
     if (!oc || oc === course) return "";
-    return "Ø§ÙÙÙØ¯ Ø§ÙÙÙ ÙØ¹Ø§Ù Ø¨ØªØ§Ø¹ ÙÙØ±Ø³ " + (CNAME[oc] || "") + ". ÙÙ ÙÙØ±Ø³ ÙÙ ÙÙØ¯ ÙÙØ­Ø¯ÙØ ÙØ§ÙÙÙØ±Ø³ Ø¯Ù ÙØ­ØªØ§Ø¬ ÙÙØ¯ Ø®Ø§Øµ Ø¨ÙÙ â ØªÙØ¯Ø± ØªØªÙØ±Ø¬ Ø¹ÙÙ ØµÙØ­Ø© Ø§ÙÙÙØ±Ø³ Ø¹Ø§Ø¯ÙØ ÙÙÙØ¯Ø®ÙÙ ÙÙÙØ­Ø§Ø¶Ø±Ø§Øª Ø§Ø·ÙØ¨ ÙÙØ¯ ÙÙÙÙØ±Ø³ Ø¯Ù ÙÙ Ø§ÙØ£ÙØ§Ø¯ÙÙÙØ© Ø¹ÙÙ ÙØ§ØªØ³Ø§Ø¨.";
+    return "الكود اللي معاك بتاع كورس " + (CNAME[oc] || "") + ". كل كورس له كود لوحده، والكورس ده محتاج كود خاص بيه — تقدر تتفرج على صفحة الكورس عادي، وللدخول للمحاضرات اطلب كود للكورس ده من الأكاديمية على واتساب.";
   }
   var KEY = "mdx-act-" + course;
 
@@ -25,9 +25,9 @@
     return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   }
   function player(v) {
-    return '<div class="player-wrap"><div class="player-title">' + esc(v.title || "ÙØ­Ø§Ø¶Ø±Ø©") + '</div>' +
+    return '<div class="player-wrap"><div class="player-title">' + esc(v.title || "محاضرة") + '</div>' +
       '<div class="player"><iframe src="https://www.youtube-nocookie.com/embed/' + encodeURIComponent(v.id) +
-      '?rel=0&modestbranding=1&playsinline=1" title="' + esc(v.title || "ÙØ­Ø§Ø¶Ø±Ø©") + '" loading="lazy" ' +
+      '?rel=0&modestbranding=1&playsinline=1" title="' + esc(v.title || "محاضرة") + '" loading="lazy" ' +
       'allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" ' +
       'referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div></div>';
   }
@@ -40,8 +40,8 @@
     return false;
   }
   function build() {
-    /* Ø§ÙØ²Ø§Ø¦Ø±: ÙÙÙØ´ Ø®Ø§ÙØ© ÙÙØ¯ ÙÙØ§ Ø´Ø§Ø´Ø© ØªÙØ¹ÙÙ Ø¹ÙÙ ØµÙØ­Ø© Ø§ÙØ­Ø¬Ø² Ø®Ø§ÙØµ.
-       Ø§ÙØ´Ø§Ø´Ø© Ø¨ØªØ¸ÙØ± Ø¨Ø³ ÙÙÙ Ø¨Ø¹Øª Ø·ÙØ¨ ÙØ¹ÙØ§Ù Ø¹ÙÙ Ø§ÙØ¬ÙØ§Ø² Ø¯Ù. */
+    /* الزائر: مفيش خانة كود ولا شاشة تفعيل على صفحة الحجز خالص.
+       الشاشة بتظهر بس للي بعت طلب فعلاً على الجهاز ده. */
     if (!hasOrdered()) {
       var old = document.getElementById("oc-box");
       if (old && old.parentNode) old.parentNode.removeChild(old);
@@ -54,15 +54,15 @@
     box.className = "card";
     box.style.cssText = "margin-top:14px;display:none;";
     box.innerHTML =
-      '<p class="muted" id="oc-note" style="margin:0 0 10px;">Ø§ÙØªØ¨ Ø±ÙÙ Ø·ÙØ¨Ù ÙØ§ÙÙÙØ¯ Ø§ÙÙÙ ÙØµÙ ÙÙ Ø¹ÙÙ ÙØ§ØªØ³Ø§Ø¨Ø ÙØ§ÙÙÙØ±Ø³ ÙÙÙØªØ­ ÙÙØ§ Ø¹ÙÙ Ø·ÙÙ.</p>' +
+      '<p class="muted" id="oc-note" style="margin:0 0 10px;">اكتب رقم طلبك والكود اللي وصل لك على واتساب، والكورس هيفتح هنا على طول.</p>' +
 
-      '<div class="field"><label for="oc-name">Ø§Ø³ÙÙ Ø¨Ø§ÙØ¥ÙØ¬ÙÙØ²Ù</label>' +
+      '<div class="field"><label for="oc-name">اسمك بالإنجليزي</label>' +
       '<input id="oc-name" type="text" dir="ltr" autocomplete="given-name" placeholder="Ali"></div>' +
-      '<div class="field"><label for="oc-serial">Ø±ÙÙ Ø·ÙØ¨Ù (ÙÙÙ ÙÙØ³Ù Ø§ÙØ±ÙÙ Ø§ÙØªØ³ÙØ³ÙÙ Ø¨ØªØ§Ø¹Ù)</label>' +
+      '<div class="field"><label for="oc-serial">رقم طلبك (وهو نفسه الرقم التسلسلي بتاعك)</label>' +
       '<input id="oc-serial" type="text" dir="ltr" autocomplete="off" placeholder="TRANS-01" readonly style="background:#eef4fb;font-weight:800;"></div>' +
-      '<div class="field"><label for="oc-code">ÙÙØ¯ Ø§ÙØªÙØ¹ÙÙ</label>' +
+      '<div class="field"><label for="oc-code">كود التفعيل</label>' +
       '<input id="oc-code" type="text" dir="ltr" autocomplete="new-password" name="mdx-otp-code" data-lpignore="true" data-1p-ignore autocapitalize="characters" placeholder="XXXXXX"></div>' +
-      '<button class="btn ok wide" type="button" id="oc-go">Ø§ÙØ¯Ø®ÙÙ Ø¥ÙÙ Ø§ÙÙØ­Ø§Ø¶Ø±Ø©</button>' +
+      '<button class="btn ok wide" type="button" id="oc-go">الدخول إلى المحاضرة</button>' +
       '<div id="oc-msg" class="status" style="display:none;"></div>' +
       '<div id="oc-out" hidden></div>';
     done.parentNode.insertBefore(box, done.nextSibling);
@@ -83,12 +83,12 @@
     }
     function markDone() {}
     function devLink(serial) {
-    var t = "Ø§ÙØ³ÙØ§Ù Ø¹ÙÙÙÙØ ÙØ­ØªØ§Ø¬ ØªÙÙÙÙØ§ Ø±Ø¨Ø· Ø§ÙØ¬ÙØ§Ø² Ø¹Ù Ø±ÙÙ Ø§ÙØ·ÙØ¨ " + serial + " Ø¹Ø´Ø§Ù Ø£ÙØªØ­ Ø§ÙÙØ­Ø§Ø¶Ø±Ø© ÙÙ ÙÙØ¨Ø§ÙÙÙ Ø§ÙØ¬Ø¯ÙØ¯.";
-    return 'Ø§ÙÙÙØ¯ Ø¯Ù ÙØ±Ø¨ÙØ· Ø¨Ø¬ÙØ§Ø² ØªØ§ÙÙ. <a class="btn btn-wa btn-sm" style="display:inline-block;margin-top:8px;" href="https://wa.me/201289499878?text=' + encodeURIComponent(t) + '" target="_blank" rel="noopener">Ø§Ø·ÙØ¨ ÙÙ Ø§ÙØ±Ø¨Ø· Ø¹ÙÙ ÙØ§ØªØ³Ø§Ø¨</a>';
+    var t = "السلام عليكم، محتاج تفكّوا ربط الجهاز عن رقم الطلب " + serial + " عشان أفتح المحاضرة من موبايلي الجديد.";
+    return 'الكود ده مربوط بجهاز تاني. <a class="btn btn-wa btn-sm" style="display:inline-block;margin-top:8px;" href="https://wa.me/201289499878?text=' + encodeURIComponent(t) + '" target="_blank" rel="noopener">اطلب فك الربط على واتساب</a>';
   }
   function firstLatin(n) {
       var w = String(n || "").trim().split(/\s+/)[0] || "";
-      w = w.replace(/[^A-Za-z'â-]/g, "");
+      w = w.replace(/[^A-Za-z'’-]/g, "");
       if (!w) return "";
       return w.charAt(0).toUpperCase() + w.slice(1);
     }
@@ -102,7 +102,7 @@
         var nt = document.getElementById("oc-note");
         if (nt) { nt.textContent = ""; nt.style.display = "none"; }
         out.hidden = false;
-        out.innerHTML = '<p style="margin:0;font-weight:800;color:#b3261e;">Ø­Ø³Ø§Ø¨Ù ÙÙÙÙÙ ÙØ­Ø¯ ÙØ§ Ø§ÙÙÙØ¯ ÙÙØµÙÙ.</p>';
+        out.innerHTML = '<p style="margin:0;font-weight:800;color:#b3261e;">حسابك مقفول لحد ما الكود يوصلك.</p>';
         return;
       }
       msg.style.display = "none";
@@ -117,24 +117,24 @@
       out.innerHTML = "";
       out.hidden = false;
       out.insertAdjacentHTML("beforeend",
-        '<h3 style="margin:4px 0 6px;font-size:16px;color:#0d2f4f;">Ø£ÙÙØ§Ù ' + esc(firstLatin(nm) || nm || res.name || "") + '</h3>' +
-        '<p style="margin:0 0 8px;font-weight:800;color:#0d2f4f;">ØªÙ Ø¯Ø®ÙÙ Ø¨ÙØ§Ø¨Ø© Ø§ÙÙÙØ±Ø³ Ø¨ÙØ¬Ø§Ø­</p>' +
-        '<p class="muted" style="margin:0 0 6px;">Ø±ÙÙÙ Ø§ÙØªØ³ÙØ³ÙÙ (ÙÙÙ ÙÙØ³Ù Ø±ÙÙ Ø·ÙØ¨Ù): <b dir="ltr">' + esc(ser) + '</b></p>' +
-        '<p class="muted" style="margin:0 0 4px;">Ø§Ø­ÙØ¸ Ø±ÙÙ Ø§ÙØ·ÙØ¨ Ø£Ù Ø§ÙØ±ÙÙ Ø§ÙØªØ³ÙØ³ÙÙ Ø¹Ø´Ø§Ù ÙØªØ¯Ø®Ù Ø¨ÙÙ ÙÙ ÙØ±Ø©.</p>' +
-        '<p class="muted" style="margin:0 0 12px;">ÙÙØ¯ Ø§ÙØªÙØ¹ÙÙ Ø¨ÙØ´ØªØºÙ ÙØ±Ø© ÙØ§Ø­Ø¯Ø© ÙÙØ±Ø¯ ÙØ§Ø­Ø¯.</p>' +
-        '<a class="btn ok wide" href="' + dest + '">Ø§ÙØªØ­ Ø§ÙÙÙØ±Ø³</a>' +
-        '<button class="btn wide" type="button" id="oc-back" style="margin-top:8px;">Ø®Ø±ÙØ¬</button>');
+        '<h3 style="margin:4px 0 6px;font-size:16px;color:#0d2f4f;">أهلاً ' + esc(firstLatin(nm) || nm || res.name || "") + '</h3>' +
+        '<p style="margin:0 0 8px;font-weight:800;color:#0d2f4f;">تم دخول بوابة الكورس بنجاح</p>' +
+        '<p class="muted" style="margin:0 0 6px;">رقمك التسلسلي (وهو نفسه رقم طلبك): <b dir="ltr">' + esc(ser) + '</b></p>' +
+        '<p class="muted" style="margin:0 0 4px;">احفظ رقم الطلب أو الرقم التسلسلي عشان هتدخل بيه كل مرة.</p>' +
+        '<p class="muted" style="margin:0 0 12px;">كود التفعيل بيشتغل مرة واحدة لفرد واحد.</p>' +
+        '<a class="btn ok wide" href="' + dest + '">افتح الكورس</a>' +
+        '<button class="btn wide" type="button" id="oc-back" style="margin-top:8px;">خروج</button>');
       try { location.href = dest; return; } catch (e) {}
       var b = out.querySelector("#oc-back");
       if (b) b.addEventListener("click", function () {
         try { localStorage.removeItem(KEY); } catch (e) {}
         out.hidden = true;
-        if (note) { note.style.display = ""; note.textContent = "Ø§ÙØªØ¨ Ø±ÙÙ Ø·ÙØ¨Ù ÙØ§ÙÙÙØ¯ Ø§ÙÙÙ ÙØµÙ ÙÙ Ø¹ÙÙ ÙØ§ØªØ³Ø§Ø¨Ø ÙØ§ÙÙÙØ±Ø³ ÙÙÙØªØ­ ÙÙØ§ Ø¹ÙÙ Ø·ÙÙ."; }
+        if (note) { note.style.display = ""; note.textContent = "اكتب رقم طلبك والكود اللي وصل لك على واتساب، والكورس هيفتح هنا على طول."; }
         box.querySelectorAll(".field, #oc-go").forEach(function (x) { x.hidden = false; });
       });
     }
     function open(serial, code, dev, quiet, nm) {
-      if (!quiet) say("Ø¨ÙØ¬ÙÙØ² Ø§ÙÙÙØ±Ø³...");
+      if (!quiet) say("بنجهّز الكورس...");
       return fetch(API, {
         method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" },
         body: JSON.stringify({ action: "check", data: { serial: serial, code: code, device: dev || "", ua: navigator.userAgent } })
@@ -143,11 +143,11 @@
           msg.style.display = "none";
           if (!quiet) {
             var e0 = String(res.error || "");
-            say(e0 === "used" ? "Ø§ÙÙÙØ¯ Ø¯Ù Ø§ØªØ³ØªØ®Ø¯Ù ÙØ¨Ù ÙØ¯Ù ÙÙØ´ Ø¨ÙØ´ØªØºÙ ØªØ§ÙÙ. Ø§Ø·ÙØ¨ ÙÙØ¯ Ø¬Ø¯ÙØ¯ ÙÙ Ø§ÙØ£ÙØ§Ø¯ÙÙÙØ© Ø¹ÙÙ ÙØ§ØªØ³Ø§Ø¨." :
+            say(e0 === "used" ? "الكود ده اتستخدم قبل كده ومش بيشتغل تاني. اطلب كود جديد من الأكاديمية على واتساب." :
                 e0 === "device" ? devLink(serial) :
-                e0 === "notfound" ? "Ø±ÙÙ Ø§ÙØ·ÙØ¨ Ø¯Ù ÙØ´ ÙÙØ¬ÙØ¯. Ø±Ø§Ø¬Ø¹ Ø±ÙÙ Ø·ÙØ¨Ù." :
-                e0 === "code" ? "Ø§ÙÙÙØ¯ ÙØ´ ÙØ¸Ø¨ÙØ· ÙØ¹ Ø±ÙÙ Ø§ÙØ·ÙØ¨." :
-                "Ø§ÙØ±ÙÙ Ø£Ù Ø§ÙÙÙØ¯ ÙØ´ ÙØ¸Ø¨ÙØ·ÙÙ. Ø±Ø§Ø¬Ø¹ Ø±Ø³Ø§ÙØªÙ Ø£Ù ÙÙÙÙÙØ§ Ø¹ÙÙ ÙØ§ØªØ³Ø§Ø¨.", true);
+                e0 === "notfound" ? "رقم الطلب ده مش موجود. راجع رقم طلبك." :
+                e0 === "code" ? "الكود مش مظبوط مع رقم الطلب." :
+                "الرقم أو الكود مش مظبوطين. راجع رسالتك أو كلّمنا على واتساب.", true);
           }
           return;
         }
@@ -157,13 +157,13 @@
         try { if (res.gov) localStorage.setItem("mx_gov", String(res.gov)); } catch (e) {}
         msg.style.display = "none";
         render(res, serial, nm);
-      }).catch(function () { msg.style.display = "none"; if (!quiet) say("Ø§ÙÙØª ÙØ´ ÙØ§ØµÙ. Ø¬Ø±ÙØ¨ ØªØ§ÙÙ.", true); });
+      }).catch(function () { msg.style.display = "none"; if (!quiet) say("النت مش واصل. جرّب تاني.", true); });
     }
     box.querySelector("#oc-go").addEventListener("click", function () {
       var s = (sIn.value || "").trim().toUpperCase(), c = (cIn.value || "").trim().toUpperCase();
       var nm = (nIn.value || "").trim().split(/\s+/)[0] || "";
-      if (!nm || !s || !c) { say("Ø§ÙØªØ¨ Ø§Ø³ÙÙ Ø¨Ø§ÙØ¥ÙØ¬ÙÙØ²Ù ÙØ±ÙÙ Ø§ÙØ·ÙØ¨ ÙØ§ÙÙÙØ¯.", true); return; }
-      if (/[\u0600-\u06FF]/.test(nm)) { say("Ø§ÙØªØ¨ Ø§Ø³ÙÙ Ø¨Ø­Ø±ÙÙ Ø¥ÙØ¬ÙÙØ²ÙØ©Ø Ø²Ù Ali.", true); return; }
+      if (!nm || !s || !c) { say("اكتب اسمك بالإنجليزي ورقم الطلب والكود.", true); return; }
+      if (/[\u0600-\u06FF]/.test(nm)) { say("اكتب اسمك بحروف إنجليزية، زي Ali.", true); return; }
       var wc = wrongCourse(s);
       if (wc) { say(wc, true); return; }
       open(s, c, "", false, nm);
