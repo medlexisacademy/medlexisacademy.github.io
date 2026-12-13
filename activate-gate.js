@@ -43,12 +43,20 @@
     msg.classList.toggle("error", !!bad);
   }
 
+  function hideIntro(v) {
+    var hero = document.querySelector("main .hero");
+    if (hero) hero.style.display = v ? "none" : "";
+    var h2 = document.querySelector("main section > h2");
+    if (h2) { var sec = h2.closest("section"); if (sec && !sec.querySelector(".card")) sec.style.display = v ? "none" : ""; }
+  }
+
   function hideFields(v) {
     nf.querySelectorAll(".field, button[type=submit]").forEach(function (x) { x.hidden = v; x.style.display = v ? "none" : ""; });
   }
 
   function render(res) {
     hideFields(true);
+    hideIntro(true);
     out.hidden = false;
     var vids = res.videos || [];
     out.innerHTML = '<h3 style="margin:6px 0 8px;">أهلاً ' + esc(res.name) + '</h3>' +
@@ -61,6 +69,7 @@
       try { localStorage.removeItem(KEY); } catch (e) {}
       out.hidden = true;
       hideFields(false);
+      hideIntro(false);
       msg.style.display = "none";
     });
   }

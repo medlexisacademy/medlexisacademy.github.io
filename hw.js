@@ -38,14 +38,14 @@
     var wrap = document.createElement("div");
     wrap.innerHTML =
       '<div class="card" id="hw-card">' +
-      '<h2>ارفع واجبك<span class="h-en">Your homework</span></h2>' +
+      '<h2>واجبك</h2>' +
       '<p class="muted" style="margin:0 0 10px;">ملف واحد في اليوم. تقدر ترفع PDF أو صورة أو ملف Word.</p>' +
       '<input type="file" id="hw-file" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png,.txt,.ppt,.pptx,.xls,.xlsx" style="display:block;margin:0 0 10px;width:100%;">' +
       '<div class="acts"><button class="btn ok" type="button" id="hw-send">ارفع الملف</button></div>' +
       '<div class="form-status" id="hw-msg" style="margin-top:8px;"></div>' +
       '</div>' +
       '<div class="card" id="hw-docs" hidden>' +
-      '<h2>ملفاتك<span class="h-en">Your files</span></h2>' +
+      '<h2>ملفاتك</h2>' +
       '<div id="hw-list"></div>' +
       '</div>';
     card.parentNode.insertBefore(wrap, card.nextSibling);
