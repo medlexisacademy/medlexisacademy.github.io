@@ -61,19 +61,19 @@
     });
   }
 
-  function run(serial, code, quiet) {
+  function run(serial, code, quiet, dev) {
     if (!quiet) say("بنجهّز محتوى الكورس...");
     return fetch(API, {
       method: "POST",
       headers: { "Content-Type": "text/plain;charset=utf-8" },
-      body: JSON.stringify({ action: "check", data: { serial: serial, code: code } })
+      body: JSON.stringify({ action: "check", data: { serial: serial, code: code, device: dev || "", ua: navigator.userAgent } })
     }).then(function (r) { return r.json(); }).then(function (res) {
       if (!res || !res.ok) {
         msg.style.display = "none";
         if (!quiet) say("الكود أو الرقم مش مظبوطين، أو الطلب لسه تحت المراجعة. راجع الرسالة اللي وصلك، أو كلّمنا على واتساب.", true);
         return;
       }
-      try { localStorage.setItem(KEY, JSON.stringify({ s: serial, c: code })); } catch (e) {}
+      try { localStorage.setItem(KEY, JSON.stringify({ s: serial, c: code, d: (res && res.device) || "" })); } catch (e) {}
       msg.style.display = "none";
       render(res);
     }).catch(function () {
@@ -92,6 +92,6 @@
 
   try {
     var saved = JSON.parse(localStorage.getItem(KEY) || "null");
-    if (saved && saved.s && saved.c) { sIn.value = saved.s; cIn.value = saved.c; run(saved.s, saved.c, true); }
+    if (saved && saved.s && saved.c) { sIn.value = saved.s; cIn.value = saved.c; run(saved.s, saved.c, true, saved.d || ""); }
   } catch (e) {}
 })();
