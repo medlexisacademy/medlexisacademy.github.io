@@ -573,15 +573,26 @@
     localStorage.removeItem(TOKEN_KEY); token = ""; location.reload();
   });
 
-  /* استرجاع الجلسة لو موجودة */
-  try { try { sessionStorage.removeItem("mdx-stu"); localStorage.removeItem("mdx-stu"); } catch (e) {} } catch (e) {}
-  var savedStu = sessionStorage.getItem("mdx-stu");
-  if (savedStu) {
+  /* استرجاع الجلسة: لو الطالب دخل قبل كده، الصفحة بتفتح على حسابه من غير ما يكتب حاجة */
+  var savedStu = null;
+  try { savedStu = (window.MDX_SESSION && window.MDX_SESSION.get) ? window.MDX_SESSION.get() : null; } catch (e) { savedStu = null; }
+  if (!savedStu) {
+    try { savedStu = JSON.parse(sessionStorage.getItem("mdx-stu") || "null"); } catch (e) { savedStu = null; }
+  }
+  if (savedStu && savedStu.serial) {
     try {
-      var s0 = JSON.parse(savedStu);
-      post({ action: "myday", data: { serial: s0.serial, code: s0.code, device: devTok(), ua: devUa() } }).then(function (res) {
-        if (res && res.ok) { devSave(res.device); state.stu = s0; renderStudent(res); }
-        else if (res && res.error === "device") { try { sessionStorage.removeItem("mdx-stu"); localStorage.removeItem("mdx-stu"); } catch (e) {} say("stu-msg", "الكود ده مربوط بجهاز تاني — كل طالب بيدخل من جهاز واحد بس. كلّم الأكاديمية على واتساب عشان يفكّوا الربط.", true); }
+      var s0 = savedStu;
+      var dt0 = s0.d || devTok();
+      post({ action: "myday", data: { serial: s0.serial, code: s0.code || "", device: dt0, ua: devUa() } }).then(function (res) {
+        if (res && res.ok) {
+          devSave(res.device);
+          state.stu = s0;
+          try { if (window.MDX_SESSION) window.MDX_SESSION.set({ serial: s0.serial, code: s0.code || "", name: s0.name || res.name || "", d: res.device || dt0 }); } catch (e) {}
+          var f0 = document.getElementById("stu-form"); if (f0) { var c0 = f0.closest(".card") || f0; c0.hidden = true; c0.style.display = "none"; }
+          renderStudent(res);
+        } else if (res && res.error === "device") {
+          say("stu-msg", "الكود ده مربوط بجهاز تاني — كل طالب بيدخل من جهاز واحد بس. كلّم الأكاديمية على واتساب عشان يفكّوا الربط.", true);
+        }
       }).catch(function () {});
     } catch (e) {}
   } else if (token) {
