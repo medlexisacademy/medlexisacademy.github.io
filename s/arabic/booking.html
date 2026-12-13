@@ -183,20 +183,13 @@
       var lvlTxt = document.getElementById("b-level").value === "2" ? "الثاني" : "الأول";
       var modeTxt = document.getElementById("b-mode").value === "recorded" ? "محاضرات مسجلة" : "أونلاين (زوم مباشر)";
       var payTxt = document.getElementById("b-pay").value === "instapay" ? "إنستا" : "كاش";
-      var wtxt = "السلام عليكم، أنا " + nm + "
-" +
-        "الرقم التسلسلي: " + r.serial + "
-" +
-        "من كورس " + SUBJNAME + " – أكاديمية ميدليكسيس
-" +
-        "رقم تليفوني: " + ph + "
-" +
-        (em ? ("الإيميل: " + em + "
-") : "") +
-        "نوع الحضور: " + modeTxt + "
-" +
-        "طريقة الدفع: " + payTxt + "
-" +
+      var wtxt = "السلام عليكم، أنا " + nm + "\n" +
+        "الرقم التسلسلي: " + r.serial + "\n" +
+        "من كورس " + SUBJNAME + " – أكاديمية ميدليكسيس\n" +
+        "رقم تليفوني: " + ph + "\n" +
+        (em ? ("الإيميل: " + em + "\n") : "") +
+        "نوع الحضور: " + modeTxt + "\n" +
+        "طريقة الدفع: " + payTxt + "\n" +
         "وأنا عايز كود التفعيل.";
       var wa = document.getElementById("b-wa");
       if (wa) wa.href = "https://wa.me/201289499878?text=" + encodeURIComponent(wtxt);
