@@ -390,10 +390,9 @@
     if (cg) { sending(false); say(cg, true); return; }
     sending(true);
     var mm = money();
-    var sentAmt = (document.getElementById("b-sent").value || "").replace(/[^0-9]/g, "");
     api("register", { name: nm, phone: ph, email: em, mode: mode, payment: pay, subject: SUBJ, level: mm.level,
-      notes: "المادة: " + SUBJNAME + " | المحافظة: " + gov + " | المحوّل منه: " + from +
-        " | المطلوب: " + mm.now + " جنيه | المحوّل: " + (sentAmt || "—") + " جنيه | الشهادة: " + (mm.cert ? "مع الشهادة (+500)" : "بدون شهادة") }).then(function (r) {
+      notes: "المادة: " + SUBJNAME + " | المحافظة: " + gov +
+        " | المطلوب: " + mm.now + " جنيه | الشهادة: " + (mm.cert ? "مع الشهادة (+500)" : "بدون شهادة") }).then(function (r) {
       if (!r || !r.ok) {
         sending(false);
         var er0 = String((r && r.error) || "");
