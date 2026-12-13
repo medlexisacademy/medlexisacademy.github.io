@@ -244,6 +244,7 @@
       notes: "المادة: " + SUBJNAME + " | المحافظة: " + gov + " | المحوّل منه: " + from }).then(function (r) {
       if (!r || !r.ok) { sending(false); say("مش اتسجل: " + ((r && r.error) || ""), true); return null; }
       serial = r.serial;
+      if (r.repeat) { finish(true, r.name); return null; }
       return toB64(f).then(function (b64) {
         return api("proofup", { serial: serial, data: b64, mime: "image/jpeg", name: "transfer.jpg" });
       });
