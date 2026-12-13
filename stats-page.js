@@ -62,8 +62,8 @@
   function statBox(v, l) { return '<div class="sr-stat"><b>' + v + '</b><span>' + esc(l) + '</span></div>'; }
   function bar(l, n, total) {
     var pct = total ? Math.round(n * 100 / total) : 0;
-    return '<div style="margin-bottom:7px;"><div style="display:flex;justify-content:space-between;font-size:12px;"><span>' + esc(l) + '</span><b>' + num(n) + '</b></div>' +
-      '<div style="height:6px;background:#eef3f9;border-radius:99px;overflow:hidden;"><div style="height:100%;width:' + pct + '%;background:#1d6fd8;"></div></div></div>';
+    return '<div style="margin-bottom:5px;"><div style="display:flex;justify-content:space-between;font-size:10.5px;color:#12263a;"><span>' + esc(l) + '</span><b>' + num(n) + '</b></div>' +
+      '<div style="height:5px;background:#eef3f9;border-radius:99px;overflow:hidden;"><div style="height:100%;width:' + pct + '%;background:#1d6fd8;"></div></div></div>';
   }
 
   function render() {
@@ -94,11 +94,14 @@
 
     var html =
       '<div class="sr-card"><div class="sr-filters">' +
-        '<button type="button" class="sr-b on" data-r="7">٧ أيام</button>' +
-        '<button type="button" class="sr-b" data-r="30">٣٠ يوم</button>' +
-        '<button type="button" class="sr-b" data-r="0">الكل</button>' +
-        '<input type="date" class="sr-d" data-k="from"><input type="date" class="sr-d" data-k="to">' +
-        '<button type="button" class="sr-b" data-apply="1">تطبيق</button>' +
+        '<div class="sr-row">' +
+          '<button type="button" class="sr-b on" data-r="7">٧ أيام</button>' +
+          '<button type="button" class="sr-b" data-r="30">٣٠ يوم</button>' +
+          '<button type="button" class="sr-b" data-r="0">الكل</button>' +
+        '</div>' +
+        '<div class="sr-row"><span class="sr-lbl">من</span><input type="date" class="sr-d" data-k="from" aria-label="من تاريخ">' +
+          '<span class="sr-lbl">إلى</span><input type="date" class="sr-d" data-k="to" aria-label="إلى تاريخ">' +
+          '<button type="button" class="sr-b" data-apply="1">تطبيق</button></div>' +
       '</div><p class="sr-note">' + (haveDates() ? (STATS.from || STATS.to ? ("من " + STATS.from + " إلى " + STATS.to) : (STATS.range ? ("آخر " + STATS.range + " يوم") : "كل الفترات")) : "السيرفر مش بيرجّع تاريخ للتسجيلات، فالأرقام كلها من البداية.") + '</p></div>' +
       '<div class="sr-grid">' + statBox(num(total), "تسجيلات") + statBox(num(st.approved || 0), "مفعّل") + statBox(num((st.pending || 0) + (st.awaiting_proof || 0)), "تحت المراجعة") + statBox(num(proofs), "صور تحويل") + statBox(num(paid), "اتسجّل استلام المبلغ") + statBox(num(vStudents), "طلبة دخلوا") + '</div>' +
       '<div class="sr-card"><h4>المدن</h4>' + topOf(cities).slice(0, 8).map(function (k) { return bar(k, cities[k], total); }).join("") +
@@ -133,31 +136,54 @@
   function css() {
     var s = document.createElement("style");
     s.textContent =
-      '#sr-body .sr-card{background:#fff;border:1px solid #dbe6f2;border-radius:16px;padding:14px;margin-bottom:12px}' +
-      '#sr-body h4{font-size:12.5px;margin:14px 0 7px;color:#5b7591;font-weight:700}' +
+      '#sr-body .sr-card{background:#fff;border:1px solid #dbe6f2;border-radius:11px;padding:9px 10px;margin-bottom:8px}' +
+      '#sr-body h4{font-size:10.5px;margin:9px 0 4px;color:#5b7591;font-weight:700;letter-spacing:0}' +
       '#sr-body h4:first-child{margin-top:0}' +
-      '.sr-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:12px}' +
-      '@media(min-width:620px){.sr-grid{grid-template-columns:repeat(3,1fr)}}' +
-      '.sr-stat{background:#fff;border:1px solid #dbe6f2;border-radius:14px;padding:11px 8px;text-align:center}' +
-      '.sr-stat b{display:block;font-size:19px;color:#0d2f4f}.sr-stat span{font-size:11px;color:#5b7591}' +
-      '.sr-filters{display:flex;flex-wrap:wrap;gap:6px;align-items:center}' +
-      '.sr-b{background:#fff;border:1px solid #dbe6f2;border-radius:9px;padding:7px 11px;font-size:12.5px;font-weight:700;color:#0d2f4f;cursor:pointer}' +
+      '.sr-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-bottom:8px}' +
+      '@media(min-width:620px){.sr-grid{grid-template-columns:repeat(6,1fr)}}' +
+      '.sr-stat{background:#fff;border:1px solid #dbe6f2;border-radius:9px;padding:6px 3px;text-align:center}' +
+      '.sr-stat b{display:block;font-size:14px;line-height:1.3;color:#0d2f4f}.sr-stat span{font-size:8.5px;line-height:1.35;color:#5b7591;display:block}' +
+      '.sr-filters{display:flex;flex-wrap:wrap;gap:4px;align-items:center}' +
+      '.sr-b{background:#fff;border:1px solid #dbe6f2;border-radius:7px;padding:4px 8px;font-size:11px;font-weight:700;color:#0d2f4f;cursor:pointer}' +
       '.sr-b.on{background:#1d6fd8;border-color:#1d6fd8;color:#fff}' +
-      '.sr-d{width:auto;padding:6px;border:1px solid #dbe6f2;border-radius:9px;font-size:12px}' +
-      '.sr-note{font-size:11.5px;color:#7f96ad;margin:8px 0 0;line-height:1.8}' +
-      '.sr-line{display:flex;justify-content:space-between;font-size:12.5px;padding:5px 0;border-bottom:1px solid #eef3f9;color:#12263a}' +
-      '#sr-login{background:#fff;border:1px solid #dbe6f2;border-radius:16px;padding:18px;text-align:center}';
+      '.sr-d{width:auto;padding:3px 4px;border:1px solid #dbe6f2;border-radius:7px;font-size:10.5px}' +
+      '.sr-note{font-size:9.5px;color:#8aa0b6;margin:5px 0 0;line-height:1.7}' +
+      '.sr-line{display:flex;justify-content:space-between;font-size:10.5px;padding:3px 0;border-bottom:1px solid #eef3f9;color:#12263a}' +
+      '#sr-login{background:#fff;border:1px solid #dbe6f2;border-radius:16px;padding:22px 16px;text-align:center}' +
+      '#sr-login .lg-ico{width:54px;height:54px;margin:0 auto 12px;border-radius:16px;background:#eaf2fd;display:grid;place-items:center;color:#1d5fd0}' +
+      '#sr-login .lg-ico svg{width:26px;height:26px}' +
+      '#sr-login h4{margin:0 0 6px;color:#0d2f4f;font-size:16px}' +
+      '#sr-login p{margin:0 0 14px;color:#5b7591;font-size:12.5px;line-height:1.9}' +
+      '#sr-login .btn{margin:0}' +
+      '#sr-login .lg-what{margin:16px 0 0;padding-top:14px;border-top:1px solid #eef3f9;font-size:12px;color:#5b7591;text-align:right}' +
+      '#sr-login .lg-what b{display:block;margin-bottom:6px;color:#0d2f4f;font-size:12.5px}' +
+      '#sr-login .lg-what span{display:block;padding:3px 0}' +
+      '.sr-row{display:flex;gap:4px;align-items:center;flex-wrap:wrap;width:100%}' +
+      '.sr-row+.sr-row{margin-top:5px}' +
+      '.sr-row .sr-lbl{font-size:10px;color:#8aa0b6;font-weight:700}' +
+      '@media(max-width:760px){.pg{padding-left:40px!important;padding-top:6px!important}.subhead h1{font-size:1.35rem}.subhead .muted{font-size:.78rem;line-height:1.7}}' +
+      '@media(max-width:360px){.sr-stat b{font-size:13px}.sr-stat span{font-size:8px}}';
     document.head.appendChild(s);
   }
   function needLogin() {
     var b = document.getElementById("sr-body");
     if (!b) return;
-    b.innerHTML = '<div id="sr-login"><h4 style="margin:0 0 8px;color:#0d2f4f;font-size:15px;">الصفحة دي للأدمن</h4>' +
-      '<p class="sr-note">سجّل دخول الأدمن الأول، وبعدها الأرقام كلها هتظهر هنا.</p>' +
-      '<p style="margin:14px 0 0;"><a class="btn" href="/admin.html">تسجيل دخول الأدمن</a></p></div>';
+    b.innerHTML = '<div id="sr-login">' +
+      '<div class="lg-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div>' +
+      '<h4>الإحصائيات للأدمن</h4>' +
+      '<p>الصفحة دي محمية. سجّل دخول الأدمن وهتلاقي كل الأرقام هنا: التسجيلات، المدفوعات، الكورسات، المدن، ودخول الطلبة — كلها من داخل الموقع.</p>' +
+      '<div data-gauth-host id="lg-google"></div>' +
+      '<p class="sr-note" style="margin:10px 0 0;">أو <a href="/admin.html">تسجيل الدخول بالتوكن</a></p>' +
+      '<div class="lg-what"><b>اللي هتلاقيه بعد الدخول</b>' +
+        '<span>• إجمالي التسجيلات والمفعّل وتحت المراجعة</span>' +
+        '<span>• صور التحويل والمبالغ اللي اتسجل استلامها</span>' +
+        '<span>• التوزيع حسب الكورس وطريقة الدفع وأونلاين/مسجّل</span>' +
+        '<span>• المدن والدول والأعمار ودخول الطلبة ووقتهم</span>' +
+      '</div></div>';
   }
   function boot() {
     css();
+    if (window.MDX_GAUTH) { var g = document.getElementById("lg-google"); if (g) window.MDX_GAUTH.mount(g); }
     if (!token) { needLogin(); return; }
     call("list").then(function (res) {
       if (!res || !res.ok) { needLogin(); return; }
