@@ -71,7 +71,7 @@
     }
 
     function refresh() {
-      post({ action: "hwlist", data: { serial: c.serial, code: c.code, device: c.device } })
+      return post({ action: "hwlist", data: { serial: c.serial, code: c.code, device: c.device } })
         .then(function (res) {
           if (!res || !res.ok) return;
           if (!res.can_upload) { say("رفعت واجبك النهاردة، تقدر ترفع تاني بكرة.", false); send.disabled = true; }
@@ -95,9 +95,9 @@
               if (res && res.error === "big") { say("الملف كبير. أقصى حجم ٦ ميجا.", true); return; }
               say("الرفع ما تمش. جرّب تاني بعد لحظة.", true); send.disabled = false; return;
             }
-            say("تم رفع واجبك النهاردة.", false);
             inp.value = "";
-            refresh();
+            say("تم رفع واجبك النهاردة.", false);
+            refresh().then(function () { say("تم رفع واجبك النهاردة.", false); });
           }).catch(function () { say("النت مش واصل دلوقتي. جرّب تاني.", true); send.disabled = false; });
       };
       rd.onerror = function () { say("مش قادر أقرا الملف.", true); send.disabled = false; };
