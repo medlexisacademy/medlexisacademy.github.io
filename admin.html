@@ -143,9 +143,14 @@
       <div class="stat"><b id="s-pay">0</b><span>إنستاباي</span></div>
     </div>
     <div class="card" style="display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;">
-      <span class="muted">كل البيانات من نفس الشيت</span>
-      <a class="btn" id="sheet" href="#" target="_blank" rel="noopener">افتح الشيت</a><a class="btn" href="my.html">حسابي والحضور</a>
+      <span class="muted">الطلبات — كل سطر طلب واحد من الشيت</span>
+      <span style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+        <button class="btn ok" type="button" id="refresh-btn">تحديث الطلبات</button>
+        <a class="btn" id="sheet" href="#" target="_blank" rel="noopener">افتح الشيت</a>
+        <a class="btn" href="my.html">حسابي والحضور</a>
+      </span>
     </div>
+    <p class="muted" id="refreshed-at" style="margin:-4px 0 10px;font-size:11.5px;">آخر تحديث: —</p>
 
     <div class="card" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
       <b style="width:100%;margin:0 0 4px;">المتابعة</b>
@@ -752,11 +757,14 @@
       document.getElementById("s-l2").textContent = s.level2 || 0;
       document.getElementById("s-pay").textContent = s.instapay || 0;
       document.getElementById("sheet").href = res.sheet || "#";
+      var ra = document.getElementById("refreshed-at");
+      if (ra) ra.textContent = "آخر تحديث: " + new Date().toLocaleTimeString("ar-EG", { hour: "2-digit", minute: "2-digit", second: "2-digit" }) + " · بيتحدث لوحده كل ٣٠ ثانية";
       window.mdxStatsRail(true);
       renderList();
       renderStats();
       call("visits").then(function (v) { VISITS = (v && v.stats) || {}; renderList(); renderStats(); }).catch(function () {});
       call("devices").then(function (dv) { DEVICES = (dv && dv.devices) || {}; REFUSALS = (dv && dv.refusals) || {}; renderList(); renderStats(); }).catch(function () {});
+      scheduleRefresh();
       if (res.role === "owner") {
         document.getElementById("owner-box").hidden = false;
         document.getElementById("owner-users").hidden = false;
@@ -772,8 +780,16 @@
           }).join("");
         });
       }
-    }).catch(function () { err.textContent = "النت مش واصل. جرّب تحديث الصفحة."; });
+    }).catch(function () { err.textContent = "النت مش واصل. جرّب تحديث الصفحة."; scheduleRefresh(); });
   }
+
+  var REFRESH_T = null;
+  function scheduleRefresh() {
+    if (REFRESH_T) clearTimeout(REFRESH_T);
+    REFRESH_T = setTimeout(function () { try { load(); } catch (e) {} }, 30000);
+  }
+  var rb = document.getElementById("refresh-btn");
+  if (rb) rb.addEventListener("click", function () { rb.disabled = true; load(); setTimeout(function () { rb.disabled = false; }, 1500); });
 
   var pending = null;
 
