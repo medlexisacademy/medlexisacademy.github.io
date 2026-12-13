@@ -124,7 +124,7 @@
     }
     try {
       var saved = JSON.parse(localStorage.getItem(KEY) || "null");
-      if (saved && saved.s && saved.c) { sIn.value = saved.s; cIn.value = saved.c; if (saved.n && nIn) nIn.value = saved.n; open(saved.s, saved.c, saved.d || "", true, saved.n || ""); }
+      if (saved && saved.s && saved.c) { sIn.value = saved.s; cIn.value = saved.c; if (saved.n && nIn) nIn.value = saved.n; }
     } catch (e) {}
   }
 
