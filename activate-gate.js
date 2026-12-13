@@ -20,8 +20,8 @@
   var nf = document.createElement("form");
   nf.id = "activate-form";
   nf.innerHTML =
-    '<div class="field"><label for="ag-name">اسمك</label>' +
-    '<input id="ag-name" type="text" autocomplete="name" placeholder="اكتب اسمك زي ما تحب يظهر للمدرّس"></div>' +
+    '<div class="field"><label for="ag-name">اسمك بالإنجليزي</label>' +
+    '<input id="ag-name" type="text" dir="ltr" autocomplete="given-name" placeholder="Ali"></div>' +
     '<div class="field"><label for="ag-serial">الرقم التسلسلي</label>' +
     '<input id="ag-serial" type="text" dir="ltr" autocomplete="off" placeholder="TRANS-01" required></div>' +
     '<div class="field"><label for="ag-code">كود التفعيل</label>' +
@@ -76,7 +76,7 @@
     hideIntro(true);
     out.hidden = false;
     var vids = res.videos || [];
-    out.innerHTML = '<h3 style="margin:6px 0 8px;">أهلاً ' + esc(typed || res.name) + '</h3>' +
+    out.innerHTML = '<h3 style="margin:6px 0 8px;">أهلاً ' + esc((function (w) { w = String(w || "").trim().split(/\s+/)[0].replace(/[^A-Za-z'’-]/g, ""); return w ? w.charAt(0).toUpperCase() + w.slice(1) : (typed || res.name || ""); })(typed)) + '</h3>' +
       '<p class="form-note">حسابك مفعل الآن.</p>' +
       '<p class="form-note">يمكنك مشاهدة المحاضرة بكل سهولة.</p>' +
       (vids.length ? vids.map(player).join("") : '') +

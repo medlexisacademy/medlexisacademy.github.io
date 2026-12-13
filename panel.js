@@ -81,7 +81,9 @@
     e.preventDefault();
     var serial = (stuForm.querySelector('[name="serial"]').value || "").trim().toUpperCase();
     var code = (stuForm.querySelector('[name="code"]').value || "").trim().toUpperCase();
-    if (!serial || !code) { say("stu-msg", "اكتب الرقم التسلسلي والكود.", true); return; }
+    var nameIn = (stuForm.querySelector('[name="name"]') || {}).value || "";
+    nameIn = nameIn.trim().split(/\s+/)[0] || "";
+    if (!serial || !code || !nameIn) { say("stu-msg", "اكتب اسمك بالإنجليزي والرقم التسلسلي والكود.", true); return; }
     say("stu-msg", "بنجهّز محاضراتك...");
     post({ action: "myday", data: { serial: serial, code: code, device: devTok(), ua: devUa() } })
       .then(function (res) {
@@ -93,9 +95,10 @@
         }
         hide("stu-msg");
         devSave(res.device);
-        state.stu = { serial: serial, code: code };
+        state.stu = { serial: serial, code: code, name: nameIn };
         localStorage.setItem("mdx-stu", JSON.stringify(state.stu));
-        if (window.MDX_SESSION) window.MDX_SESSION.set({ serial: serial, code: code, name: res.name || "" });
+        if (window.MDX_SESSION) window.MDX_SESSION.set({ serial: serial, code: code, name: nameIn });
+        res.name = nameIn;
         renderStudent(res);
       })
       .catch(function () { say("stu-msg", "النت مش واصل. جرّب تاني.", true); });

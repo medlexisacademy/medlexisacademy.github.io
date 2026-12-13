@@ -76,15 +76,17 @@
 
 <main class="my-wrap">
   <h1 style="font-size:22px;margin:6px 0 4px;">حسابي</h1>
-  <p class="muted" style="margin:0 0 16px;">دخول الطالب بالرقم التسلسلي والكود. من هنا حضورك وجدولك ومحاضراتك.</p>
+  <p class="muted" style="margin:0 0 16px;">دخول الطالب بالرقم التسلسلي والكود والاسم. من هنا حضورك وجدولك ومحاضراتك.</p>
 
   <!-- الدخول -->
   <section id="entry">
     <div class="my-grid">
       <div class="card">
         <h3>دخول الطالب</h3>
-        <p class="muted" style="margin:0 0 4px;">الرقم التسلسلي والكود اللي وصلك بعد تفعيل حسابك.</p>
+        <p class="muted" style="margin:0 0 4px;">الرقم التسلسلي والكود واسمك.</p>
         <form id="stu-form">
+          <label for="s-name">اسمك بالإنجليزي</label>
+          <input id="s-name" name="name" dir="ltr" placeholder="Ali" autocomplete="given-name" required>
           <label for="s-serial">الرقم التسلسلي</label>
           <input id="s-serial" name="serial" dir="ltr" placeholder="MDX-0001" autocomplete="off" required>
           <label for="s-code">الكود</label>
@@ -97,7 +99,6 @@
   </section>
 
   <!-- الطالب -->
-  <section id="stu" hidden>
   <section id="stu" hidden>
     <div class="card">
       <div class="row">
@@ -145,9 +146,9 @@
 <script src="config.js?v=27"></script>
 <script src="track.js?v=1"></script>
 <script src="subjects.js?v=1"></script>
-<script src="panel.js?v=6"></script>
+<script src="panel.js?v=7"></script>
 <script src="float.js?v=32"></script>
-<script src="session.js?v=3"></script>
+<script src="session.js?v=4"></script>
 <script src="social.js?v=2"></script>
 <script src="paybanner.js?v=4"></script>
 <script src="/salawat.js?v=9" defer></script>

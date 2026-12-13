@@ -26,6 +26,8 @@
     box.innerHTML =
       '<p class="muted" id="oc-note" style="margin:0 0 10px;">اكتب رقم طلبك والكود اللي وصل لك على واتساب، والكورس هيفتح هنا على طول.</p>' +
 
+      '<div class="field"><label for="oc-name">اسمك بالإنجليزي</label>' +
+      '<input id="oc-name" type="text" dir="ltr" autocomplete="given-name" placeholder="Ali"></div>' +
       '<div class="field"><label for="oc-serial">رقم الطلب</label>' +
       '<input id="oc-serial" type="text" dir="ltr" autocomplete="off" placeholder="TRANS-01"></div>' +
       '<div class="field"><label for="oc-code">كود التفعيل</label>' +
@@ -35,7 +37,7 @@
       '<div id="oc-out" hidden></div>';
     done.parentNode.insertBefore(box, done.nextSibling);
 
-    var sIn = box.querySelector("#oc-serial"), cIn = box.querySelector("#oc-code");
+    var sIn = box.querySelector("#oc-serial"), cIn = box.querySelector("#oc-code"), nIn = box.querySelector("#oc-name");
     var msg = box.querySelector("#oc-msg"), out = box.querySelector("#oc-out");
 
     var opened = false;
@@ -46,7 +48,13 @@
       else { msg.className = "status"; msg.style.background = ""; msg.style.color = ""; msg.style.border = ""; }
     }
     function markDone() {}
-    function render(res, ser) {
+    function firstLatin(n) {
+      var w = String(n || "").trim().split(/\s+/)[0] || "";
+      w = w.replace(/[^A-Za-z'’-]/g, "");
+      if (!w) return "";
+      return w.charAt(0).toUpperCase() + w.slice(1);
+    }
+    function render(res, ser, nm) {
       opened = true;
       if (String(res.status || "") !== "approved") {
         msg.style.display = "none";
@@ -69,7 +77,7 @@
       out.innerHTML = "";
       out.hidden = false;
       out.insertAdjacentHTML("beforeend",
-        '<h3 style="margin:4px 0 6px;font-size:16px;color:#0d2f4f;">أهلاً ' + esc(res.name || "") + '</h3>' +
+        '<h3 style="margin:4px 0 6px;font-size:16px;color:#0d2f4f;">أهلاً ' + esc(firstLatin(nm) || nm || res.name || "") + '</h3>' +
         '<p style="margin:0 0 8px;font-weight:800;color:#0d2f4f;">تم دخول بوابة الكورس بنجاح</p>' +
         '<p class="muted" style="margin:0 0 6px;">رقمك التسلسلي: <b dir="ltr">' + esc(ser) + '</b></p>' +
         '<p class="muted" style="margin:0 0 4px;">احفظ الكود ده عشان هتدخل بيه كل مرة.</p>' +
@@ -84,7 +92,7 @@
         box.querySelectorAll(".field, #oc-go").forEach(function (x) { x.hidden = false; });
       });
     }
-    function open(serial, code, dev, quiet) {
+    function open(serial, code, dev, quiet, nm) {
       if (!quiet) say("بنجهّز الكورس...");
       return fetch(API, {
         method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" },
@@ -95,16 +103,17 @@
           if (!quiet) say("الرقم أو الكود مش مظبوطين، أو الطلب لسه تحت المراجعة. راجع رسالتك أو كلّمنا على واتساب.", true);
           return;
         }
-        try { localStorage.setItem(KEY, JSON.stringify({ s: serial, c: code, d: res.device || "" })); } catch (e) {}
+        try { localStorage.setItem(KEY, JSON.stringify({ s: serial, c: code, d: res.device || "", n: nm || "" })); } catch (e) {}
         try { if (res.gov) localStorage.setItem("mx_gov", String(res.gov)); } catch (e) {}
         msg.style.display = "none";
-        render(res, serial);
+        render(res, serial, nm);
       }).catch(function () { msg.style.display = "none"; if (!quiet) say("النت مش واصل. جرّب تاني.", true); });
     }
     box.querySelector("#oc-go").addEventListener("click", function () {
       var s = (sIn.value || "").trim().toUpperCase(), c = (cIn.value || "").trim().toUpperCase();
-      if (!s || !c) { say("اكتب رقم الطلب والكود.", true); return; }
-      open(s, c, "", false);
+      var nm = (nIn.value || "").trim().split(/\s+/)[0] || "";
+      if (!nm || !s || !c) { say("اكتب اسمك بالإنجليزي ورقم الطلب والكود.", true); return; }
+      open(s, c, "", false, nm);
     });
     // serial auto-fill after a fresh submit
     var ser = document.getElementById("b-serial");
@@ -115,7 +124,7 @@
     }
     try {
       var saved = JSON.parse(localStorage.getItem(KEY) || "null");
-      if (saved && saved.s && saved.c) { sIn.value = saved.s; cIn.value = saved.c; open(saved.s, saved.c, saved.d || "", true); }
+      if (saved && saved.s && saved.c) { sIn.value = saved.s; cIn.value = saved.c; if (saved.n && nIn) nIn.value = saved.n; open(saved.s, saved.c, saved.d || "", true, saved.n || ""); }
     } catch (e) {}
   }
 
