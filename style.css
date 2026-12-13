@@ -1306,3 +1306,10 @@ footer .wrap .foot-iconwrap{align-self:flex-end!important;margin-right:0!importa
 .ts-book b{color:#ff9a9a;font-weight:900;}
 .ts-login{margin:0;font-size:12px;font-weight:800;color:#1d5fd0!important;text-decoration:none;padding:6px 2px;white-space:nowrap;}
 .live-stats .st{flex:1 1 0!important;min-width:0!important;}
+
+/* ===== v154: أخطاء الفورم صغيرة وحمرا تحت الحقل ونفس السطر فوق الزرار ===== */
+.f-err{display:none;margin:5px 0 0;color:#c62828;font-weight:800;font-size:12px;line-height:1.6;}
+.f-err.on{display:block;}
+.send-err{display:none;margin:0 0 8px;color:#c62828;font-weight:800;font-size:12px;line-height:1.6;}
+.send-err.on{display:block;}
+.field-bad{border-color:#e02424!important;box-shadow:0 0 0 2px rgba(224,36,36,.13)!important;}

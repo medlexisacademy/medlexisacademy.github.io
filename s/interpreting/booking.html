@@ -56,12 +56,16 @@
     <h2>1) بيانات الطلب</h2>
     <label for="b-name">الاسم</label>
     <input type="text" id="b-name" placeholder="الاسم بالكامل">
+    <p class="f-err" id="e-name"></p>
     <label for="b-phone">رقم الموبايل (واتساب)</label>
     <input type="tel" id="b-phone" inputmode="tel" dir="ltr" placeholder="01xxxxxxxxx">
+    <p class="f-err" id="e-phone"></p>
     <label for="b-email">الإيميل</label>
     <input type="email" id="b-email" dir="ltr" placeholder="name@gmail.com">
+    <p class="f-err" id="e-email"></p>
     <label for="b-gov">المحافظة</label>
-    <select id="b-gov"><option value="">اختار المحافظة</option><option value="القاهرة">القاهرة</option><option value="الجيزة">الجيزة</option><option value="الإسكندرية">الإسكندرية</option><option value="القليوبية">القليوبية</option><option value="الشرقية">الشرقية</option><option value="الدقهلية">الدقهلية</option><option value="الغربية">الغربية</option><option value="المنوفية">المنوفية</option><option value="البحيرة">البحيرة</option><option value="كفر الشيخ">كفر الشيخ</option><option value="دمياط">دمياط</option><option value="بورسعيد">بورسعيد</option><option value="الإسماعيلية">الإسماعيلية</option><option value="السويس">السويس</option><option value="شمال سيناء">شمال سيناء</option><option value="جنوب سيناء">جنوب سيناء</option><option value="الفيوم">الفيوم</option><option value="بني سويف">بني سويف</option><option value="المنيا">المنيا</option><option value="أسيوط">أسيوط</option><option value="سوهاج">سوهاج</option><option value="قنا">قنا</option><option value="الأقصر">الأقصر</option><option value="أسوان">أسوان</option><option value="البحر الأحمر">البحر الأحمر</option><option value="الوادي الجديد">الوادي الجديد</option><option value="مطروح">مطروح</option></select>
+    <select id="b-gov">
+    <p class="f-err" id="e-gov"></p><option value="">اختار المحافظة</option><option value="القاهرة">القاهرة</option><option value="الجيزة">الجيزة</option><option value="الإسكندرية">الإسكندرية</option><option value="القليوبية">القليوبية</option><option value="الشرقية">الشرقية</option><option value="الدقهلية">الدقهلية</option><option value="الغربية">الغربية</option><option value="المنوفية">المنوفية</option><option value="البحيرة">البحيرة</option><option value="كفر الشيخ">كفر الشيخ</option><option value="دمياط">دمياط</option><option value="بورسعيد">بورسعيد</option><option value="الإسماعيلية">الإسماعيلية</option><option value="السويس">السويس</option><option value="شمال سيناء">شمال سيناء</option><option value="جنوب سيناء">جنوب سيناء</option><option value="الفيوم">الفيوم</option><option value="بني سويف">بني سويف</option><option value="المنيا">المنيا</option><option value="أسيوط">أسيوط</option><option value="سوهاج">سوهاج</option><option value="قنا">قنا</option><option value="الأقصر">الأقصر</option><option value="أسوان">أسوان</option><option value="البحر الأحمر">البحر الأحمر</option><option value="الوادي الجديد">الوادي الجديد</option><option value="مطروح">مطروح</option></select>
     <label for="b-mode">نوع الحضور</label>
     <select id="b-mode"><option value="online">أونلاين (زوم مباشر)</option><option value="recorded">محاضرات مسجلة</option></select>
     <label for="b-pay">هتحوّل على</label>
@@ -74,6 +78,7 @@
     <h2>2) حوّل المبلغ</h2>
     <label for="b-from" id="b-from-lbl">رقم الكاش اللي حوّلت منه</label>
     <input type="tel" id="b-from" inputmode="tel" dir="ltr" placeholder="01xxxxxxxxx">
+    <p class="f-err" id="e-from"></p>
     <p class="muted" style="margin:6px 0 12px;">اكتب الرقم اللي هتحوّل منه بالظبط، عشان الإدارة تقدر تطابق التحويل.</p>
     <p class="muted" style="margin:0 0 10px;">اضغط على زرار التحويل عشان الرقم يتنسخ، حوّل المبلغ، وبعدها ارجع كمّل الخطوة اللي تحت.</p>
     <div class="num"><div><b>01289499878</b><span class="muted">فودافون كاش</span></div>
@@ -95,6 +100,7 @@
     <h2>4) ابعت بياناتي</h2>
     <p id="b-req2" style="margin:0 0 10px;font-weight:800;color:#c62828;">لا يتم الطلب إلا بعد صورة المبلغ المطلوب.</p>
     <p class="muted" style="margin:0 0 10px;" id="b-send-note">الزرار بيظهر بعد ما ترفع صورة التحويل. دوس عليه عشان طلبك يوصل للإدارة وتستلم كود التفعيل.</p>
+    <p class="send-err" id="b-send-err"></p>
     <button class="btn ok wide" id="b-send" type="button"><span class="bi"><span>ابعت بياناتي</span></span></button>
   </div>
 
@@ -158,6 +164,19 @@
       body: JSON.stringify({ action: action, data: data || {} }) }).then(function (r) { return r.json(); });
   }
   var msg = document.getElementById("b-msg");
+  function fieldErr(id, txt) {
+    var key = String(id).replace(/^b-/, "");
+    var inp = document.getElementById(id);
+    var e = document.getElementById("e-" + key);
+    if (e) { e.textContent = txt || ""; e.classList.toggle("on", !!txt); }
+    if (inp) inp.classList.toggle("field-bad", !!txt);
+    var se = document.getElementById("b-send-err");
+    if (se) { se.textContent = txt || ""; se.classList.toggle("on", !!txt); }
+    if (txt && inp) { try { inp.scrollIntoView({ block: "center" }); if (inp.focus) inp.focus(); } catch (e2) {} }
+  }
+  function clearErrs() {
+    ["b-name", "b-phone", "b-email", "b-gov", "b-from", "b-file"].forEach(function (k) { fieldErr(k, ""); });
+  }
   function say(m, bad) { msg.className = "status show" + (bad ? " error" : ""); msg.textContent = m; }
 
   /* نسخ الأرقام */
@@ -218,6 +237,7 @@
   }
 
   sendBtn.addEventListener("click", function () {
+    try { clearErrs(); } catch (e) {}
     try { sending(true, "جاري تحميل البيانات..."); } catch (e) {}
     say("جاري تحميل البيانات...");
     var nm = document.getElementById("b-name").value.trim();
@@ -227,14 +247,15 @@
     var mode = document.getElementById("b-mode").value;
     var pay = document.getElementById("b-pay").value;
     var f = (fileInput.files || [])[0];
-    if (nm.length < 3) { sending(false); say("اكتب الاسم بالكامل.", true); return; }
-    if (ph.replace(/\D/g, "").length < 10) { sending(false); say("اكتب رقم موبايل صح.", true); return; }
-    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) { sending(false); say("اكتب إيميل صحيح.", true); return; }
-    if (!gov) { sending(false); say("اختار المحافظة.", true); return; }
+    if (nm.length < 3) { sending(false); fieldErr("b-name", "انت مسجلتش اسمك"); return; }
+    if (ph.replace(/\D/g, "").length < 10) { sending(false); fieldErr("b-phone", "رقم تليفونك مش مظبوط"); return; }
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) { sending(false); fieldErr("b-email", "اكتب إيميل صح"); return; }
+    if (!gov) { sending(false); fieldErr("b-gov", "اختار المحافظة"); return; }
     var from = (document.getElementById("b-from").value || "").trim();
-    if (from.replace(/\D/g, "").length < 10) { sending(false); say(pay === "instapay" ? "اكتب رقم إنستا اللي حوّلت منه." : "اكتب رقم الكاش اللي حوّلت منه.", true); return; }
+    if (from.replace(/\D/g, "").length < 10) { sending(false); fieldErr("b-from", pay === "instapay" ? "اكتب رقم إنستا اللي حوّلت منه" : "اكتب رقم الكاش اللي حوّلت منه"); return; }
     if (!f) {
       sending(false);
+      fieldErr("b-file", "لازم صورة التحويل");
       var fe = document.getElementById("b-file-err");
       if (fe) { fe.hidden = false; fe.scrollIntoView({ block: "center" }); }
       say("لا يتم إرسال البيانات إلا بعد إرسال صورة التحويل", true);
