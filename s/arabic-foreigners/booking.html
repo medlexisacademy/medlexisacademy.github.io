@@ -95,12 +95,14 @@
   </div>
 
   <div class="card" id="b-done" hidden style="display:none">
-    <h2>تم إرسال بياناتك بنجاح</h2>
-    <p class="muted" style="margin:0 0 8px;">هنراجع صورة التحويل بعد تأكيد استلام المبلغ.</p>
-    <p class="muted" style="margin:0 0 8px;">هيوصلك كود على واتساب.</p>
-    <p class="muted" style="margin:0 0 8px;">الطلب ما بيتحولش للمراجعة غير بعد صورة التحويل.</p>
+    <h2 style="margin:0 0 8px;">أهلاً <b id="b-name-out"></b></h2>
+    <p style="margin:0 0 10px;font-weight:800;color:#0d2f4f;">تم إرسال بياناتك بنجاح</p>
+    <p class="muted" style="margin:0 0 4px;">احفظ الكود ده عشان هتدخل بيه كل مرة</p>
+    <p class="muted" style="margin:0 0 10px;">الكود ده بيشتغل مرة واحدة لفرد واحد فقط</p>
+    <p class="muted" style="margin:0 0 4px;">هنراجع صورة التحويل بعد تأكيد استلام المبلغ</p>
+    <p class="muted" style="margin:0 0 10px;">الطلب ما بيتحولش للمراجعة غير بعد صورة التحويل</p>
     <p class="muted" style="margin:0 0 12px;">رقم طلبك (وهو نفسه الرقم التسلسلي بتاعك): <b id="b-serial"></b></p>
-    <a class="btn ok wide" id="b-wa" href="https://wa.me/201289499878" target="_blank" rel="noopener">اضغط هنا عشان تاخد كود التفعيل</a>
+    <a class="btn ok wide" id="b-wa" href="https://wa.me/201289499878" target="_blank" rel="noopener">اضغط هنا عشان تاخد كود التفعيل على الواتساب</a>
   </div>
 
 </main>
@@ -268,6 +270,7 @@
       "وأنا عايز كود التفعيل.";
     document.getElementById("b-wa").href = "https://wa.me/201289499878?text=" + encodeURIComponent(wtxt);
     try { var cm = (location.pathname.match(/\/s\/([a-z0-9-]+)\//) || [])[1] || "course"; localStorage.removeItem("mdx-act-" + cm); } catch (e) {}
+    var nmEl=document.getElementById("b-name-out"); var nmSrc=document.getElementById("b-name"); if(nmEl&&nmSrc) nmEl.textContent=(nmSrc.value||"").trim().split(/\s+/)[0]||"";
     document.getElementById("b-done").hidden = false; document.getElementById("b-done").style.display = "";
     msg.className = "status"; msg.textContent = "";
     document.getElementById("b-done").scrollIntoView({ block: "start" });
