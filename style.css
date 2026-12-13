@@ -1329,3 +1329,8 @@ p.send-err.on{display:block!important;}
 h2.h2-read{display:flex;align-items:center;gap:6px;padding-bottom:9px;margin-bottom:11px;border-bottom:1px dashed #e2ecf7;}
 h2.h2-read .h2-arrow{font-size:15px;line-height:1;color:#1d5fd0;font-weight:900;display:inline-block;animation:h2nudge 2.6s ease-in-out infinite;}
 @keyframes h2nudge{0%,100%{transform:translateY(0);opacity:.85}50%{transform:translateY(4px);opacity:1}}
+
+/* ===== v158: «اشترك في الكورس» أخضر زي «احجز الآن» ===== */
+.lec-btn.lec-subscribe{background:#0f7a4d!important;border-color:#0f7a4d!important;color:#fff!important;}
+.lec-btn.lec-subscribe:hover{background:#0c6a42!important;border-color:#0c6a42!important;}
+.lec-btn.lec-subscribe small{color:rgba(255,255,255,.82)!important;}

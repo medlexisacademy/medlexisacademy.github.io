@@ -183,7 +183,7 @@
       if (signed) {
         last.innerHTML = last.getAttribute("data-orig-html");
       } else {
-        last.innerHTML = '<span>الأسعار والاشتراك في الكورس</span>';
+        last.innerHTML = '<svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true" style="width:14px;height:14px;vertical-align:-2px;margin-inline-end:4px;"><rect x="2.5" y="6" width="19" height="12" rx="3" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.9"/></svg><span>أسعار الكورس والاشتراك</span>';
       }
     }
     tabs.setAttribute("data-gate", signed ? "student" : "visitor");
@@ -198,10 +198,12 @@
         lec.setAttribute("data-orig-href", lec.getAttribute("href") || "");
       }
       if (signed) {
+        lec.classList.remove("lec-subscribe");
         if (lbl) lbl.textContent = lec.getAttribute("data-orig-txt");
         if (sub) sub.textContent = lec.getAttribute("data-orig-sub");
         lec.setAttribute("href", lec.getAttribute("data-orig-href"));
       } else {
+        lec.classList.add("lec-subscribe");
         if (lbl) lbl.textContent = "اشترك في الكورس";
         if (sub) sub.textContent = "Subscribe";
         lec.setAttribute("href", "booking.html");
