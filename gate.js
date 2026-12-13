@@ -3,6 +3,10 @@
   var API = window.MEDLEXIS_API || "";
   var form = document.getElementById("gate-form");
   if (!form || !API) return;
+  var mCourse = location.pathname.match(/\/s\/([a-z0-9-]+)\//);
+  var AKEY = "mdx-act-" + (mCourse ? mCourse[1] : "course");
+  function saved() { try { return JSON.parse(localStorage.getItem(AKEY) || "null"); } catch (e) { return null; } }
+  function devTok() { var v = saved(); return v && v.d ? v.d : ""; }
   var status = document.getElementById("gate-status");
   var out = document.getElementById("gate-result");
 
@@ -52,7 +56,7 @@
     fetch(API, {
       method: "POST",
       headers: { "Content-Type": "text/plain;charset=utf-8" },
-      body: JSON.stringify({ action: "check", data: { serial: serial, code: code } })
+      body: JSON.stringify({ action: "check", data: { serial: serial, code: code, device: devTok(), ua: navigator.userAgent } })
     }).then(function (r) { return r.json(); }).then(function (res) {
       if (!res || !res.ok) {
         if (res && res.error === "notfound") say("الرقم التسلسلي مش موجود. راجع الرقم اللي وصلك على واتساب.", true);
@@ -61,7 +65,20 @@
         return;
       }
       status.classList.remove("show");
+      try { var sv = saved() || {}; sv.d = res.device || sv.d || ""; sv.s = serial; sv.c = code; localStorage.setItem(AKEY, JSON.stringify(sv)); } catch (e) {}
       render(res);
     }).catch(function () { say("النت مش واصل دلوقتي. جرّب تاني بعد لحظة.", true); });
   });
+
+  /* الطالب اللي دخل قبل كده بيدخل على طول من غير ما يكتب تاني */
+  try {
+    var sv0 = saved();
+    if (sv0 && sv0.s && sv0.c) {
+      var si = form.querySelector('[name="serial"]');
+      var ci = form.querySelector('[name="code"]');
+      if (si && ci) { si.value = sv0.s; ci.value = sv0.c; }
+      say("بندخلك على حسابك...");
+      form.dispatchEvent(new Event("submit", { cancelable: true, bubbles: true }));
+    }
+  } catch (e) {}
 })();
