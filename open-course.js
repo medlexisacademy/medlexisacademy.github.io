@@ -56,6 +56,8 @@
     }
     function render(res, ser, nm) {
       opened = true;
+      var doneCard = document.getElementById("b-done");
+      if (doneCard) { doneCard.hidden = true; doneCard.style.display = "none"; }
       if (String(res.status || "") !== "approved") {
         msg.style.display = "none";
         box.querySelectorAll(".field, #oc-go").forEach(function (x) { x.hidden = true; x.style.display = "none"; });

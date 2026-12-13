@@ -269,6 +269,7 @@
       "طريقة الدفع: " + pay + "\n" +
       "وأنا عايز كود التفعيل.";
     document.getElementById("b-wa").href = "https://wa.me/201289499878?text=" + encodeURIComponent(wtxt);
+    try { var cm = (location.pathname.match(/\/s\/([a-z0-9-]+)\//) || [])[1] || "course"; localStorage.removeItem("mdx-act-" + cm); } catch (e) {}
     document.getElementById("b-done").hidden = false; document.getElementById("b-done").style.display = "";
     msg.className = "status"; msg.textContent = "";
     document.getElementById("b-done").scrollIntoView({ block: "start" });
@@ -306,6 +307,6 @@
 <script src="/salawat.js?v=9" defer></script>
 <script src="/prayer.js?v=7" defer></script>
 <script src="/live-chip.js?v=2" defer></script>
-<script src="/open-course.js?v=17" defer></script>
+<script src="/open-course.js?v=18" defer></script>
 </body>
 </html>
