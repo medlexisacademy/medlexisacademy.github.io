@@ -108,13 +108,17 @@
   var msg = document.getElementById("lg-msg");
   var out = document.getElementById("lg-out");
   function esc(s){ return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
-  function say(t, bad){ msg.className = "form-status show" + (bad ? " error" : ""); msg.textContent = t; }
+  function say(t, bad){ msg.className = "form-status show" + (bad ? " error" : ""); if (String(t).indexOf("<a ") >= 0) msg.innerHTML = t; else msg.textContent = t; }
   function ar(ts){ var d = new Date(ts); var days=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
     var h=d.getHours(), m=d.getMinutes(), ap=h<12?"ص":"م", hh=h%12; if(hh===0) hh=12;
     return days[d.getDay()]+" "+d.getDate()+"/"+(d.getMonth()+1)+" — "+hh+":"+(m<10?"0"+m:m)+" "+ap; }
   function post(action, data){
     return fetch(API, { method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"},
       body: JSON.stringify({ action: action, data: data || {} }) }).then(function(r){ return r.json(); });
+  }
+  function devLink(serial) {
+    var t = "السلام عليكم، محتاج تفكّوا ربط الجهاز عن رقم الطلب " + serial + " عشان أفتح المحاضرة من موبايلي الجديد.";
+    return 'الكود ده مربوط بجهاز تاني. <a class="btn btn-wa btn-sm" style="display:inline-block;margin-top:8px;" href="https://wa.me/201289499878?text=' + encodeURIComponent(t) + '" target="_blank" rel="noopener">اطلب فك الربط على واتساب</a>';
   }
   function showErr(t) {
     var gate = document.getElementById('livegate');
@@ -147,7 +151,7 @@
     post("myday", { serial: serial, code: code }).then(function(res){
       if (!res || !res.ok) {
         var er = (res && res.error) || "";
-        showErr(er === "used" ? "الكود ده اتستخدم قبل كده ومش بيشتغل تاني. اطلب كود جديد من الأكاديمية على واتساب." : er === "notfound" ? "الرقم التسلسلي مش موجود. راجع رقم طلبك." : er === "code" ? "الكود مش مظبوط مع الرقم." : er === "device" ? "الكود ده مربوط بجهاز تاني. كلّم الأكاديمية على واتساب." : "حصلت مشكلة، جرّب تاني.");
+        showErr(er === "used" ? "الكود ده اتستخدم قبل كده ومش بيشتغل تاني. اطلب كود جديد من الأكاديمية على واتساب." : er === "notfound" ? "الرقم التسلسلي مش موجود. راجع رقم طلبك." : er === "code" ? "الكود مش مظبوط مع الرقم." : er === "device" ? devLink(serial) : "حصلت مشكلة، جرّب تاني.");
         return;
       }
       msg.className = "form-status";

@@ -63,12 +63,16 @@
     var opened = false;
     function say(t, bad) {
       if (opened) return;
-      msg.style.display = "block"; msg.textContent = t;
+      msg.style.display = "block"; if (String(t).indexOf("<a ") >= 0) msg.innerHTML = t; else msg.textContent = t;
       if (bad) { msg.className = "status"; msg.style.background = "#fdecec"; msg.style.color = "#a11616"; msg.style.border = "1px solid #f3c9c9"; }
       else { msg.className = "status"; msg.style.background = ""; msg.style.color = ""; msg.style.border = ""; }
     }
     function markDone() {}
-    function firstLatin(n) {
+    function devLink(serial) {
+    var t = "السلام عليكم، محتاج تفكّوا ربط الجهاز عن رقم الطلب " + serial + " عشان أفتح المحاضرة من موبايلي الجديد.";
+    return 'الكود ده مربوط بجهاز تاني. <a class="btn btn-wa btn-sm" style="display:inline-block;margin-top:8px;" href="https://wa.me/201289499878?text=' + encodeURIComponent(t) + '" target="_blank" rel="noopener">اطلب فك الربط على واتساب</a>';
+  }
+  function firstLatin(n) {
       var w = String(n || "").trim().split(/\s+/)[0] || "";
       w = w.replace(/[^A-Za-z'’-]/g, "");
       if (!w) return "";
@@ -126,7 +130,7 @@
           if (!quiet) {
             var e0 = String(res.error || "");
             say(e0 === "used" ? "الكود ده اتستخدم قبل كده ومش بيشتغل تاني. اطلب كود جديد من الأكاديمية على واتساب." :
-                e0 === "device" ? "الكود ده مربوط بجهاز تاني. كلّم الأكاديمية على واتساب عشان يفكّوا الربط." :
+                e0 === "device" ? devLink(serial) :
                 e0 === "notfound" ? "رقم الطلب ده مش موجود. راجع رقم طلبك." :
                 e0 === "code" ? "الكود مش مظبوط مع رقم الطلب." :
                 "الرقم أو الكود مش مظبوطين. راجع رسالتك أو كلّمنا على واتساب.", true);
