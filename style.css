@@ -1261,3 +1261,9 @@ footer .wrap .foot-iconwrap{align-self:flex-end!important;margin-right:0!importa
   .brand-text .brand-en .bwrap>.bl:nth-child(14){animation-delay:44.667s;}
   .brand-text .brand-en .bwrap>.bl:nth-child(15){animation-delay:47.333s;}
 }
+
+/* brand names: solid, heavier weight, same size and colour */
+.brand-text strong{font-weight:800;}
+.brand-text strong .bwrap>.al{font-weight:800;}
+.brand-text .brand-en{font-weight:800;}
+.brand-text .brand-en .bwrap>.bl{font-weight:800;}
