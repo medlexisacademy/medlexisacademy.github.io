@@ -1,18 +1,19 @@
-htm  .brand-text .brand-en .bwrap>.bl:nth-child(1){animation-delay:0.000s;}
-  .brand-text .brand-en .bwrap>.bl:nth-child(2){animation-delay:0.667s;}
-  .brand-text .brand-en .bwrap>.bl:nth-child(3){animation-delay:1.334s;}
-  .brand-text .brand-en .bwrap>.bl:nth-child(4){animation-delay:2.001s;}
-  .brand-text .brand-en .bwrap>.bl:nth-child(5){animation-delay:2.668s;}
-  .brand-text .brand-en .bwrap>.bl:nth-child(6){animation-delay:3.335s;}
-  .brand-text .brand-en .bwrap>.bl:nth-child(7){animation-delay:4.002s;}
-  .brand-text .brand-en .bwrap>.bl:nth-child(8){animation-delay:4.669s;}
-  .brand-text .brand-en .bwrap>.bl:nth-child(10){animation-delay:5.336s;}
-  .brand-text .brand-en .bwrap>.bl:nth-child(11){animation-delay:6.003s;}
-  .brand-text .brand-en .bwrap>.bl:nth-child(12){animation-delay:6.670s;}
-  .brand-text .brand-en .bwrap>.bl:nth-child(13){animation-delay:7.337s;}
-  .brand-text .brand-en .bwrap>.bl:nth-child(14){animation-delay:8.004s;}
-  .brand-text .brand-en .bwrap>.bl:nth-child(15){animation-delay:8.671s;}
-  .brand-text .brand-en .bwrap>.bl:nth-child(16){animation-delay:9.338s;}
+htm  .brand-text .brand-en .bwrap>.bl:nth-child(1){animation-delay:0s;}
+  .brand-text .brand-en .bwrap>.bl:nth-child(2){animation-delay:1s;}
+  .brand-text .brand-en .bwrap>.bl:nth-child(3){animation-delay:2s;}
+  .brand-text .brand-en .bwrap>.bl:nth-child(4){animation-delay:3s;}
+  .brand-text .brand-en .bwrap>.bl:nth-child(5){animation-delay:4s;}
+  .brand-text .brand-en .bwrap>.bl:nth-child(6){animation-delay:5s;}
+  .brand-text .brand-en .bwrap>.bl:nth-child(7){animation-delay:6s;}
+  .brand-text .brand-en .bwrap>.bl:nth-child(8){animation-delay:7s;}
+  .brand-text .brand-en .bwrap>.bl:nth-child(10){animation-delay:8s;}
+  .brand-text .brand-en .bwrap>.bl:nth-child(11){animation-delay:9s;}
+  .brand-text .brand-en .bwrap>.bl:nth-child(12){animation-delay:10s;}
+  .brand-text .brand-en .bwrap>.bl:nth-child(13){animation-delay:11s;}
+  .brand-text .brand-en .bwrap>.bl:nth-child(14){animation-delay:12s;}
+  .brand-text .brand-en .bwrap>.bl:nth-child(15){animation-delay:13s;}
+  .brand-text .brand-en .bwrap>.bl:nth-child(16){animation-delay:14s;}
+  .brand-text .brand-en .bwrap>.bl:nth-child(1){animation-delay:0.000s;}
 l{overflow-x:hidden;}
 /* أكاديمية ميدليكسيس — Direction A: "أكاديمية عميقة" (deep navy + gold, premium) */
 
@@ -1183,12 +1184,13 @@ footer .wrap .foot-iconwrap{align-self:flex-end!important;margin-right:0!importa
   }
 
   /* English name: one letter at a time grows ~1.45x, hops, settles (M to y, left to right) */
-  .brand-text .brand-en .bwrap>.bl{animation:brandEnLetter 20s cubic-bezier(.45,0,.25,1) infinite;}
+  .brand-text .brand-en .bwrap>.bl{animation:brandEnLetter 25s cubic-bezier(.4,0,.2,1) infinite;}
   @keyframes brandEnLetter{
     0%{transform:none;color:var(--navy);}
-    0.9%{transform:translateY(-10px) scale(1.62);color:var(--accent);}
-    1.9%{transform:translateY(-7px) scale(1.5);color:var(--accent);}
-    3.1%{transform:none;color:var(--navy);}
+    1.2%{transform:translateY(-10px) scale(1.62);color:var(--accent);}
+    2.2%{transform:translateY(-8px) scale(1.56);color:var(--accent);}
+    3.1%{transform:translateY(-3px) scale(1.22);color:var(--accent);}
+    4%{transform:none;color:var(--navy);}
     100%{transform:none;color:var(--navy);}
   }  .brand-text .brand-en .bwrap>.bl:nth-child(1){animation-delay:10.000s;}
 
