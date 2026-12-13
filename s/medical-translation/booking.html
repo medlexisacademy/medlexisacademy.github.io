@@ -91,15 +91,15 @@
 
   <div class="card">
     <h2>4) ابعت بياناتي<span class="h-en">Send My Details</span></h2>
-    <p class="muted" style="margin:0 0 10px;" id="b-send-note">الزرار بيظهر بعد ما ترفع صورة التحويل.</p>
-    <button class="btn ok wide" id="b-send" type="button" hidden><span class="bi"><span>ابعت بياناتي</span><span class="bi-en">Send My Details</span></span></button>
+    <p class="muted" style="margin:0 0 10px;" id="b-send-note">الزرار بيظهر بعد ما ترفع صورة التحويل. دوس عليه عشان طلبك يوصل للإدارة وتستلم كود التفعيل.</p>
+    <button class="btn ok wide" id="b-send" type="button" hidden><span class="bi"><span>اضغط هنا لاستلام كود التفعيل من الإدارة</span><span class="bi-en">Get My Activation Code</span></span></button>
   </div>
 
   <div class="card" id="b-done" hidden>
     <h2>تم إرسال بياناتك<span class="h-en">Sent</span></h2>
     <p class="muted" style="margin:0 0 8px;">طلبك تحت المراجعة. هنراجع صورة التحويل، وبعد تأكيد استلام المبلغ هيوصلك الكود على واتساب.</p>
     <p class="muted" style="margin:0 0 10px;">رقم طلبك: <b id="b-serial"></b></p>
-    <a class="btn ok wide" id="b-wa" href="#" target="_blank" rel="noopener"><span class="bi"><span>ابعت بياناتك على واتساب كمان</span><span class="bi-en">Send on WhatsApp</span></span></a>
+    <a class="btn ok wide" id="b-wa" href="#" target="_blank" rel="noopener"><span class="bi"><span>كلّم الإدارة على واتساب</span><span class="bi-en">Message us on WhatsApp</span></span></a>
   </div>
 
 
@@ -190,7 +190,7 @@
       prev.innerHTML = '<img src="' + u + '" alt="" style="max-width:100%;border-radius:10px;">';
       prev.hidden = false;
       if (sendNote) sendNote.textContent = "الصورة اتحددت. دوس «ابعت بياناتي» وهنبعت كل حاجة للإدارة.";
-    } else { prev.hidden = true; if (sendNote) sendNote.textContent = "الزرار بيظهر بعد ما ترفع صورة التحويل."; }
+    } else { prev.hidden = true; if (sendNote) sendNote.textContent = "الزرار بيظهر بعد ما ترفع صورة التحويل. دوس عليه عشان طلبك يوصل للإدارة وتستلم كود التفعيل."; }
   });
 
   function toB64(f) {
