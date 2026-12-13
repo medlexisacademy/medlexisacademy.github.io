@@ -178,8 +178,8 @@
       subject: SUBJ, notes: "المادة: " + SUBJNAME }).then(function (r) {
       if (!r || !r.ok) { say("مش اتسجل: " + ((r && r.error) || ""), true); return; }
       serial = r.serial;
-      document.getElementById("b-serial").textContent = r.serial;
-      document.getElementById("b-pay-step").style.display = "block";
+      var se = document.getElementById("b-serial"); if (se) se.textContent = r.serial;
+      var ps = document.getElementById("b-pay-step"); if (ps) ps.style.display = "block";
       say("اتسجل. رقم طلبك " + r.serial + " — كمّل التحويل وارفع الصورة.");
       var lvlTxt = document.getElementById("b-level").value === "2" ? "الثاني" : "الأول";
       var modeTxt = document.getElementById("b-mode").value === "recorded" ? "محاضرات مسجلة" : "أونلاين (زوم مباشر)";
