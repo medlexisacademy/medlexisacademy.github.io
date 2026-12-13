@@ -7,7 +7,7 @@
 <meta name="description" content="لوحة كورس المحادثة اللايف: اكتب رقمك التسلسلي والكود، وهتلاقي ميعاد الحصة ولينك الزووم وقواعد الحضور.">
 <link rel="manifest" href="../../admin.webmanifest">
 <link rel="icon" href="../../icon-192.png">
-<link rel="stylesheet" href="../../style.css?v=149">
+<link rel="stylesheet" href="../../style.css?v=150">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-9GB6H92V43"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-9GB6H92V43");</script>
 </head>
@@ -37,6 +37,12 @@
     <p class="muted" style="margin:0;">الحصص المباشرة على الزوم.</p>
   </div>
 
+  <div class="live-stats">
+    <div class="st"><b id="lg-hours">—</b><span>عدد الساعات</span></div>
+    <div class="st"><b id="lg-present">—</b><span>الحضور</span></div>
+    <div class="st"><b id="lg-absent">—</b><span>الغياب</span></div>
+  </div>
+
   <div class="card" id="lg-who" hidden>
     <p class="muted" style="margin:0;">اسمك: <b id="lg-myname">—</b></p>
   </div>
@@ -49,10 +55,9 @@
   <div class="live-grid">
     <aside class="live-col">
       <div class="card" id="lg-body" hidden>
-        <h2>الجدول</h2>
+        <h2>الجدول والحضور والمتابعة</h2>
         <div id="lg-sched"></div>
-        <h2 style="margin-top:16px;">الحضور والمتابعة</h2>
-        <ul style="margin:0 0 8px;padding-inline-start:20px;line-height:1.9;">
+        <ul style="margin:10px 0 8px;padding-inline-start:20px;line-height:1.9;">
           <li>التسجيل بيفتح نص ساعة قبل ميعاد الزوم وبيقفل نص ساعة بعده.</li>
           <li>لو مسجلتش حضورك في الوقت ده، بيتسحب غيابك.</li>
           <li>ساعاتك وغيابك بيتحسبوا على الجدول اللي فوق.</li>
@@ -65,9 +70,23 @@
       <div class="zoom-screen">
         <div class="zs-bar">محاضرة الزوم</div>
         <div class="zs-body" id="lg-out">
-          <p class="muted" style="margin:0;color:#dbe9f8;">اكتب بياناتك تحت وهتلاقي باب الزوم هنا.</p>
+          <p class="muted" style="margin:0;color:#dbe9f8;">باب الزوم بيفتح هنا لما المحاضرة تبدأ.</p>
         </div>
       </div>
+    </section>
+
+    <aside class="live-col">
+      <div class="card">
+        <h2>ملفات المحاضرة</h2>
+        <div id="lg-files"><p class="muted" style="margin:0;">أول ما تنزل ملفات للمحاضرة هتلاقيها هنا.</p></div>
+        <p class="muted" style="margin:12px 0 0;">ارفع ملف واحد في اليوم — الرفع بيفتح مع أول محاضرة.</p>
+      </div>
+    </aside>
+  </div>
+
+  <button type="button" id="lg-open" class="lg-fab">دخول الحصة</button>
+  <div id="lg-panel" class="lg-panel" hidden>
+    <button type="button" id="lg-close" class="lg-panel-x" aria-label="إغلاق">×</button>
       <div class="card" id="livegate">
         <h2>دخول الحصة</h2>
         <p class="muted" style="margin:0 0 4px;">اسمك بالإنجليزي والرقم التسلسلي والكود اللي وصلك بعد التأكيد.</p>
@@ -82,14 +101,6 @@
         </form>
         <div class="form-status" id="lg-msg"></div>
       </div>
-    </section>
-
-    <aside class="live-col">
-      <div class="card">
-        <h2>ملفات المحاضرة</h2>
-        <div id="lg-files"><p class="muted" style="margin:0;">أول ما تنزل ملفات للمحاضرة هتلاقيها هنا.</p></div>
-      </div>
-    </aside>
   </div>
 </main>
 <footer>
@@ -215,9 +226,32 @@
       if (gate) gate.style.display = 'none';
       var body = document.getElementById('lg-body');
       if (body) body.hidden = false;
+      var fabEl = document.getElementById("lg-open"); if (fabEl) fabEl.style.display = "none";
+      var panEl = document.getElementById("lg-panel"); if (panEl) { panEl.hidden = true; panEl.style.display = "none"; }
+      try { var mk0 = location.pathname.match(/\/s\/([a-z0-9-]+)\//); localStorage.setItem("mdx-entered-" + (mk0 ? mk0[1] : ""), "1"); } catch (e) {}
+      try {
+        if (res.hours) { var hEl = document.getElementById("lg-hours"); if (hEl) hEl.textContent = (res.hours.done || 0) + " / " + (res.hours.total || 0); }
+        if (res.history) {
+          var pEl = document.getElementById("lg-present"); if (pEl) pEl.textContent = res.history.present || 0;
+          var aEl = document.getElementById("lg-absent"); if (aEl) aEl.textContent = res.history.absent || 0;
+        }
+      } catch (e) {}
+
       try { out.scrollIntoView({ block: 'start' }); } catch (e) {}
     }).catch(function(){ say("النت مش واصل. جرّب تاني.", true); });
   });
+
+  /* زر دخول الحصة: بيفتح الفورم، وبعد الدخول بيختفي خلاص على الجهاز ده */
+  (function () {
+    var fab = document.getElementById("lg-open"), pan = document.getElementById("lg-panel"), x = document.getElementById("lg-close");
+    if (!fab || !pan) return;
+    var mk = location.pathname.match(/\/s\/([a-z0-9-]+)\//);
+    var entered = false;
+    try { entered = localStorage.getItem("mdx-entered-" + (mk ? mk[1] : "")) === "1"; } catch (e) {}
+    if (entered) { fab.style.display = "none"; pan.hidden = true; return; }
+    fab.addEventListener("click", function () { pan.hidden = false; pan.style.display = ""; var i = pan.querySelector("input"); if (i) try { i.focus(); } catch (e) {} });
+    if (x) x.addEventListener("click", function () { pan.hidden = true; pan.style.display = "none"; });
+  })();
 })();
 </script>
 <script src="../../session.js?v=12"></script>
