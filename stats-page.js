@@ -178,8 +178,11 @@
         '<input id="sr-email" type="email" dir="ltr" inputmode="email" placeholder="name@gmail.com" autocomplete="username" style="width:100%;padding:11px 12px;border:1px solid #dbe6f2;border-radius:10px;font-family:inherit;font-size:14px;">' +
         '<label for="sr-phone" style="display:block;font-size:12px;font-weight:800;color:#0d2f4f;margin:10px 0 6px;">رقم الموبايل الأساسي</label>' +
         '<input id="sr-phone" type="tel" dir="ltr" inputmode="tel" placeholder="01xxxxxxxxx" autocomplete="tel" style="width:100%;padding:11px 12px;border:1px solid #dbe6f2;border-radius:10px;font-family:inherit;font-size:14px;">' +
-        '<label for="sr-phone2" style="display:block;font-size:12px;font-weight:800;color:#0d2f4f;margin:10px 0 6px;">الرقم الاحتياطي</label>' +
+        '<div id="sr-rec" hidden>' +
+        '<label for="sr-phone2" style="display:block;font-size:12px;font-weight:800;color:#0d2f4f;margin:10px 0 6px;">الرقم الاحتياطي (بعد ٣ محاولات)</label>' +
         '<input id="sr-phone2" type="tel" dir="ltr" inputmode="tel" placeholder="01xxxxxxxxx" style="width:100%;padding:11px 12px;border:1px solid #dbe6f2;border-radius:10px;font-family:inherit;font-size:14px;">' +
+        '<p class="sr-note" style="margin:6px 0 0;">جرّبت ٣ مرات. لو الرقم الأساسي مش معاك، اكتب الرقم الاحتياطي هنا.</p>' +
+        '</div>' +
         '<button type="button" id="sr-code-btn" class="sr-btn" style="margin:10px 0 0;width:100%;padding:12px;border:0;border-radius:10px;background:#1d5fd0;color:#fff;font-family:inherit;font-weight:800;font-size:14px;">ابعتلي كود على الإيميل</button>' +
         '<div id="sr-code-host"></div>' +
         '<p class="sr-note" id="sr-login-note" style="margin:10px 0 0;"></p>' +
@@ -202,13 +205,20 @@
       var em = (document.getElementById("sr-email").value || "").trim();
       var ph = (document.getElementById("sr-phone").value || "").trim();
       if (!em) { note.textContent = "اكتب إيميل الأكاديمية الأول."; return; }
-      var ph2 = (document.getElementById("sr-phone2").value || "").trim();
-      if (ph.replace(/\D/g, "").length < 10 || ph2.replace(/\D/g, "").length < 10) { note.textContent = "اكتب الرقمين: الأساسي والاحتياطي."; return; }
+      var ph2el = document.getElementById("sr-phone2");
+      var ph2 = ph2el ? (ph2el.value || "").trim() : "";
+      if (ph.replace(/\D/g, "").length < 10) { note.textContent = "اكتب رقم الموبايل الأساسي."; return; }
       btn.disabled = true; btn.textContent = "بنبعت الكود...";
       post({ action: "logincode", data: { email: em, phone: ph, phone2: ph2 } }).then(function (res) {
         btn.disabled = false; btn.textContent = "ابعتلي كود على الإيميل";
+        if (!res || res.ok !== true) { note.textContent = "النت مش واصل. جرّب تاني."; return; }
+        var lf = Number(localStorage.getItem("mdx-lf") || 0);
+        if (res.resent === true) { localStorage.setItem("mdx-lf", "0"); }
+        else {
+          lf++; localStorage.setItem("mdx-lf", String(lf));
+          if (lf >= 3) { var rw = document.getElementById("sr-rec"); if (rw) rw.hidden = false; }
+        }
         codeStep(em, note);
-        if (!res || res.ok !== true) note.textContent = "النت مش واصل. جرّب تاني.";
       }).catch(function () {
         btn.disabled = false; btn.textContent = "ابعتلي كود على الإيميل";
         note.textContent = "النت مش واصل. جرّب تاني.";
@@ -221,7 +231,7 @@
     if (!host) return;
     host.innerHTML = '<label for="sr-code" style="display:block;font-size:12px;font-weight:800;color:#0d2f4f;margin:14px 0 6px;">الكود اللي وصلك</label>' +
       '<input id="sr-code" inputmode="numeric" dir="ltr" maxlength="6" placeholder="000000" autocomplete="one-time-code" style="width:100%;padding:11px 12px;border:1px solid #dbe6f2;border-radius:10px;font-family:inherit;font-size:16px;letter-spacing:4px;text-align:center;">' +
-      '<button type="button" id="sr-verify" style="margin:10px 0 0;width:100%;padding:12px;border:0;border-radius:10px;background:#0f5257;color:#fff;font-family:inherit;font-weight:800;font-size:14px;">تأكيد الدخول</button>';
+      '<button type="button" id="sr-verify" style="margin:10px 0 0;width:100%;padding:12px;border:0;border-radius:10px;background:#1d6fd8;color:#fff;font-family:inherit;font-weight:800;font-size:14px;">تأكيد الدخول</button>';
     if (note) note.textContent = "لو الإيميل ده مسجل عندنا، الكود وصله دلوقتي.";
     document.getElementById("sr-verify").addEventListener("click", function () {
       var v = (document.getElementById("sr-code").value || "").replace(/[^0-9]/g, "");
