@@ -178,7 +178,7 @@
   document.querySelectorAll(".tabs a").forEach(function(a){ if(q) a.setAttribute("href", a.getAttribute("href") + q); });
 })();
 </script>
-<script src="../../prices.js?v=1"></script>
+<script src="../../prices.js?v=2"></script>
 <script src="../../booking-guard.js?v=2"></script>
 <script>
 (function(){
@@ -221,7 +221,7 @@
   }
   function recalc() {
     var m = money();
-    var t = document.getElementById("b-total"); if (t) t.textContent = m.now;
+    var t = document.getElementById("b-total"); if (t) t.textContent = m.soon ? "قريباً" : m.now;
     var w = document.getElementById("b-was"); if (w) w.textContent = m.was;
     var n = document.getElementById("b-now"); if (n) n.textContent = m.now;
     var sv = document.getElementById("b-saved"); if (sv) sv.textContent = m.saved;
@@ -237,10 +237,37 @@
     if (sendBtn2 && m.soon) sendBtn2.disabled = true;
     else if (sendBtn2) sendBtn2.disabled = false;
   }
+  function lockOptions() {
+    var lvSel = document.getElementById("b-level"), mdSel = document.getElementById("b-mode");
+    if (!lvSel || !mdSel) return;
+    var lv2 = (window.MDX_PRICE ? window.MDX_PRICE(SUBJ, "2", "online") : null);
+    var lv2b = (window.MDX_PRICE ? window.MDX_PRICE(SUBJ, "2", "recorded") : null);
+    var l2soon = !!(lv2 && lv2.soon) && !!(lv2b && lv2b.soon);
+    for (var i = 0; i < lvSel.options.length; i++) {
+      var op = lvSel.options[i];
+      if (op.value === "2") {
+        op.disabled = l2soon;
+        op.text = l2soon ? "المستوى الثاني — قريباً" : "المستوى الثاني — التفصيلي الكامل";
+      }
+    }
+    var cur = lvSel.value;
+    for (var j = 0; j < mdSel.options.length; j++) {
+      var om = mdSel.options[j];
+      if (om.value === "recorded") {
+        var pr = (window.MDX_PRICE ? window.MDX_PRICE(SUBJ, cur, "recorded") : null);
+        var soon = !!(pr && pr.soon);
+        om.disabled = soon;
+        om.text = soon ? "محاضرات مسجلة — قريباً" : "محاضرات مسجلة";
+      }
+    }
+    if (mdSel.options[mdSel.selectedIndex] && mdSel.options[mdSel.selectedIndex].disabled) mdSel.value = "online";
+    if (lvSel.options[lvSel.selectedIndex] && lvSel.options[lvSel.selectedIndex].disabled) lvSel.value = "1";
+  }
   ["b-level", "b-mode"].forEach(function (id) {
     var el = document.getElementById(id);
-    if (el) el.addEventListener("change", recalc);
+    if (el) el.addEventListener("change", function () { lockOptions(); recalc(); });
   });
+  lockOptions();
   var certEl = document.getElementById("b-cert");
   if (certEl) certEl.addEventListener("change", recalc);
   var sentEl = document.getElementById("b-sent");
