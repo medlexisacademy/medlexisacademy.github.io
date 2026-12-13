@@ -54,7 +54,7 @@
         var p = h.nextElementSibling;
         if (p && p.tagName === "P") p.style.display = d;
       }
-      if (t.indexOf("\u0627\u0644\u0643\u0648\u062f \u0628\u064a\u0634\u062a\u063a\u0644") > -1) {
+      if (t.indexOf("\u0627\u0644\u0643\u0648\u062f \u0628\u064a\u0634\u062a\u063a\u0644") > -1 || t.indexOf("\u0623\u0633\u0626\u0644\u0629 \u0639\u0646 \u0627\u0644\u062a\u0641\u0639\u064a\u0644") > -1) {
         var sec = h.closest("section");
         if (sec) sec.style.display = d;
       }
