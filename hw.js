@@ -57,6 +57,7 @@
     var list = document.getElementById("hw-list");
 
     function say(t, bad) {
+      msg.style.display = "block";
       msg.textContent = t;
       msg.style.color = bad ? "#b3261e" : "#0d2f4f";
     }
