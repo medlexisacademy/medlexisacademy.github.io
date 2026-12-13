@@ -98,7 +98,8 @@
   <div class="card" id="b-done" hidden>
     <h2>تم إرسال بياناتك<span class="h-en">Sent</span></h2>
     <p class="muted" style="margin:0 0 8px;">طلبك تحت المراجعة. هنراجع صورة التحويل، وبعد تأكيد استلام المبلغ هيوصلك الكود على واتساب.</p>
-    <p class="muted" style="margin:0 0 10px;">رقم طلبك: <b id="b-serial"></b></p>
+    <p class="muted" style="margin:0 0 10px;">رقم طلبك: <b id="b-serial"></b> — احفظه، هو اللي هتفتح بيه الكورس.</p>
+    <p class="muted" style="margin:0 0 10px;">لما يوصلك كود التفعيل، افتح <a id="b-act" href="activate.html"><b>صفحة التفعيل</b></a> واكتب رقم الطلب والكود، والكورس هيفتح على طول.</p>
     <a class="btn ok wide" id="b-wa" href="#" target="_blank" rel="noopener"><span class="bi"><span>كلّم الإدارة على واتساب</span><span class="bi-en">Message us on WhatsApp</span></span></a>
   </div>
 
@@ -285,6 +286,16 @@
     }
   }
   sel.addEventListener("change",sync); sync();
+  var cbs=document.querySelectorAll(".num button[data-copy]");
+  for(var j=0;j<cbs.length;j++){(function(b){
+    b.addEventListener("click",function(){
+      var t=b.textContent||"";
+      sel.value = t.indexOf("إنستا")>-1 ? "instapay" : "vodafone";
+      sel.dispatchEvent(new Event("change",{bubbles:true}));
+      var lbl=document.getElementById("b-from-lbl");
+      if(lbl) lbl.textContent = sel.value==="instapay" ? "رقم إنستا اللي حوّلت منه" : "رقم الكاش اللي حوّلت منه";
+    });
+  })(cbs[j]);}
 })();
 </script>
 <script src="/salawat.js?v=2" defer></script>
