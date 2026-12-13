@@ -44,10 +44,24 @@
   }
 
   function hideIntro(v) {
+    var d = v ? "none" : "";
     var hero = document.querySelector("main .hero");
-    if (hero) hero.style.display = v ? "none" : "";
-    var h2 = document.querySelector("main section > h2");
-    if (h2) { var sec = h2.closest("section"); if (sec && !sec.querySelector(".card")) sec.style.display = v ? "none" : ""; }
+    if (hero) hero.style.display = d;
+    Array.prototype.forEach.call(document.querySelectorAll("main h2"), function (h) {
+      var t = (h.textContent || "").trim();
+      if (t.indexOf("\u0628\u064a\u0627\u0646\u0627\u062a \u0627\u0644\u062a\u0641\u0639\u064a\u0644") > -1) {
+        h.style.display = d;
+        var p = h.nextElementSibling;
+        if (p && p.tagName === "P") p.style.display = d;
+      }
+      if (t.indexOf("\u0627\u0644\u0643\u0648\u062f \u0628\u064a\u0634\u062a\u063a\u0644") > -1) {
+        var sec = h.closest("section");
+        if (sec) sec.style.display = d;
+      }
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("#activate-form .form-note, #activate-form > p"), function (p) {
+      if ((p.textContent || "").indexOf("\u0627\u0644\u0643\u0648\u062f \u0628\u064a\u0641\u062a\u062d") > -1) p.style.display = d;
+    });
   }
 
   function hideFields(v) {
