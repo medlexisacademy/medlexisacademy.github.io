@@ -1241,3 +1241,8 @@ footer .wrap .foot-iconwrap{align-self:flex-end!important;margin-right:0!importa
 .course-tabs a.book-tab span{color:rgba(255,255,255,.9)}
 @keyframes mdxBookBlink{0%,55%{opacity:1}56%,100%{opacity:.25}}
 @media (prefers-reduced-motion: reduce){.course-tabs a.book-tab{animation:none}}
+
+/* الهيدر: الأكاديمية على اليمين، والحساب على الشمال */
+.head-top{justify-content:space-between!important}
+.head-top .brand{order:1}
+.head-top .float-account{order:2}

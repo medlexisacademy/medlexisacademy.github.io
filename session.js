@@ -118,7 +118,7 @@
     chip.setAttribute("aria-label", signed ? "حسابي" : "تسجيل الدخول");
     chip.setAttribute("title", signed ? "حسابي" : "تسجيل الدخول");
     if (!signed) {
-      chip.setAttribute("href", "/my.html");
+      chip.setAttribute("href", isAdmin() ? "/admin.html" : "/my.html");
       return;
     }
     chip.removeAttribute("href");
@@ -133,7 +133,7 @@
       menu.className = "mdx-menu";
       menu.id = "mdx-menu";
       menu.innerHTML =
-        '<a href="/my.html">حسابي</a>' +
+        '<a href="' + (isAdmin() ? "/admin.html" : "/my.html") + '">حسابي</a>' +
         (isAdmin() ? '<a href="/admin.html">الإدارة</a>' +
         '<a href="/admin.html">الإعدادات</a>' : '') +
         '<div class="sep"></div>' +
