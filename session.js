@@ -24,8 +24,15 @@
     get: read,
     set: function (o) {
       var v = JSON.stringify(o || {});
+      /* الكود مش بيتخزن على جهاز الطالب: بيفضل في جلسة التاب بس */
+      var vL = v;
       try {
-        localStorage.setItem(LK, v);
+        var oL = {};
+        Object.keys(o || {}).forEach(function (k) { if (k !== "code") oL[k] = o[k]; });
+        vL = JSON.stringify(oL);
+      } catch (e) { vL = "{}"; }
+      try {
+        localStorage.setItem(LK, vL);
         sessionStorage.setItem(LK, v);
         sessionStorage.setItem(KEY, v); sessionStorage.setItem(KEY2, v);
         if (COURSE) { sessionStorage.setItem(ck(), v); sessionStorage.setItem(ck2(), v); }
