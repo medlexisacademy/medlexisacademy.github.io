@@ -1271,13 +1271,11 @@ footer .wrap .foot-iconwrap{align-self:flex-end!important;margin-right:0!importa
 
 /* ===== v152: دخول الحصة جوه عمود الأيقونات الشمال، احجز الآن على اليمين، وملفات المحاضرة ===== */
 .float-actions{top:22vh!important;}
-.float-actions .fa-entry{display:inline-flex!important;align-items:center;gap:4px;width:auto!important;height:28px!important;
-  padding:0 7px 0 5px!important;border:1px solid #cfdcea!important;border-left:0!important;border-radius:0 9px 9px 0!important;
-  background:#fff!important;color:#0d2f4f!important;font-size:11px;font-weight:800;line-height:1;margin:6px 0 0!important;
-  box-shadow:0 4px 12px -8px rgba(13,47,79,.65);cursor:pointer;}
-.float-actions .fa-entry svg{width:13px;height:13px;flex:0 0 auto;}
-.float-actions .fa-entry span{white-space:nowrap;}
-.float-actions .fa-entry.on{background:#0d2f4f!important;color:#fff!important;border-color:#0d2f4f!important;}
+.float-actions .fa-entry{width:23px!important;height:28px!important;padding:0!important;border:1px solid #cfdcea!important;
+  border-radius:0 8px 8px 0!important;background:#eef3fa!important;color:#1d5fd0!important;display:flex;align-items:center;
+  justify-content:center;cursor:pointer;margin:6px 0 0!important;box-shadow:none!important;font-size:0;line-height:0;}
+.float-actions .fa-entry svg{width:14px;height:14px;transition:transform .18s ease;}
+.float-actions .fa-entry.on svg{transform:rotate(180deg);}
 .lg-panel{left:50%!important;right:auto!important;transform:translateX(-50%);bottom:14px!important;top:auto!important;
   z-index:120!important;width:min(380px,94vw)!important;max-height:82vh;overflow:auto;}
 .book-fab{position:fixed;right:0;top:22vh;z-index:81;display:inline-flex;align-items:center;gap:5px;background:#0f7a4d;color:#fff;

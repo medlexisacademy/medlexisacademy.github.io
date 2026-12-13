@@ -43,10 +43,10 @@
     entryBtn = document.createElement("button");
     entryBtn.type = "button";
     entryBtn.id = "fa-entry";
-    entryBtn.className = "fa fa-entry";
+    entryBtn.className = "fa fa-toggle fa-entry";
     entryBtn.setAttribute("aria-label", "دخول الحصة");
     entryBtn.title = "دخول الحصة";
-    entryBtn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3.5h4.5a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path d="M10 8.2 13.8 12 10 15.8M13.8 12H3.6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span>دخول الحصة</span>';
+    entryBtn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
     var stackEl = wrap.querySelector(".fa-stack");
     var helpEl = stackEl.querySelector(".fa-help");
     if (helpEl && helpEl.nextSibling) stackEl.insertBefore(entryBtn, helpEl.nextSibling);
