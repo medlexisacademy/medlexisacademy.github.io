@@ -334,7 +334,7 @@
         (st !== "approved" ? '<button class="btn ok" data-set="approved" data-s="' + esc(r.serial) + '"' + (proof ? '' : ' data-need="1"') + '>تم استلام المبلغ</button>' : '') +
         '<button class="btn no" data-note="' + esc(r.serial) + '">رفض / التحويل مش واضح</button>' +
         (st !== "pending" ? '<button class="btn" data-set="pending" data-s="' + esc(r.serial) + '">رجّع للمراجعة</button>' : '') +
-        '<a class="btn" href="' + wa + '" target="_blank" rel="noopener"><span class="bi"><span>واتساب</span><span class="bi-en">WhatsApp</span></span></a>' +
+        '<a class="btn" href="' + wa + '" target="_blank" rel="noopener"><span class="bi"><span>واتساب</span></span></a>' +
         (st !== "approved" ? '<button class="btn" data-link="' + esc(r.serial) + '">لينك تفعيل</button>' : '') +
         '<button class="btn" data-resetdev="' + esc(r.serial) + '">فك ربط الجهاز</button>' +
         '<button class="btn ok" data-newcode="' + esc(r.serial) + '">كود جديد</button>' +

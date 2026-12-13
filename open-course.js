@@ -31,7 +31,7 @@
       '<input id="oc-serial" type="text" dir="ltr" autocomplete="off" placeholder="TRANS-01"></div>' +
       '<div class="field"><label for="oc-code">كود التفعيل</label>' +
       '<input id="oc-code" type="text" dir="ltr" autocomplete="off" placeholder="XXXXXX"></div>' +
-      '<button class="btn ok wide" type="button" id="oc-go">افتح الكورس</button>' +
+      '<button class="btn ok wide" type="button" id="oc-go">دخول</button>' +
       '<div id="oc-msg" class="status" style="display:none;"></div>' +
       '<div id="oc-out" hidden></div>';
     done.parentNode.insertBefore(box, done.nextSibling);
@@ -55,26 +55,27 @@
       opened = true;
       msg.style.display = "none";
       markDone();
-      box.querySelectorAll(".field, #oc-go").forEach(function (x) { x.hidden = true; });
+      box.querySelectorAll(".field, #oc-go").forEach(function (x) { x.hidden = true; x.style.display = "none"; });
       var vids = res.videos || [];
       out.hidden = false;
       var rec = String(res.mode || "") === "recorded";
       var dest = rec ? "recorded.html" : "live.html";
       var note = document.getElementById("oc-note");
-      if (note) note.textContent = "تم دخول بوابة الكورس بنجاح.";
+      if (note) { note.textContent = ""; note.style.display = "none"; }
       out.innerHTML = "";
       out.hidden = false;
       out.insertAdjacentHTML("beforeend",
+        '<p style="margin:0 0 6px;font-weight:800;color:#0a8f4a;">تم دخول بوابة الكورس بنجاح.</p>' +
         '<h3 style="margin:4px 0 6px;font-size:15px;color:#0d2f4f;">أهلاً ' + esc((nIn && nIn.value || "").trim() || res.name) + '</h3>' +
         '<p class="muted" style="margin:0 0 4px;font-weight:800;color:#0d2f4f;">حسابك مفعل الآن</p>' +
         '<p class="muted" style="margin:0 0 12px;">يمكنك الآن مشاهدة المحاضرة بكل سهولة.</p>' +
-        '<a class="btn ok wide" href="' + dest + '"><span class="bi"><span>افتح الكورس</span><span class="bi-en">Open the Course</span></span></a>' +
+        '<a class="btn ok wide" href="' + dest + '">افتح الكورس</a>' +
         '<button class="btn wide" type="button" id="oc-back" style="margin-top:8px;">خروج</button>');
       var b = out.querySelector("#oc-back");
       if (b) b.addEventListener("click", function () {
         try { localStorage.removeItem(KEY); } catch (e) {}
         out.hidden = true;
-        if (note) note.textContent = "اكتب رقم طلبك والكود اللي وصل لك على واتساب، والكورس هيفتح هنا على طول.";
+        if (note) { note.style.display = ""; note.textContent = "اكتب رقم طلبك والكود اللي وصل لك على واتساب، والكورس هيفتح هنا على طول."; }
         box.querySelectorAll(".field, #oc-go").forEach(function (x) { x.hidden = false; });
       });
     }
