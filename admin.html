@@ -770,7 +770,7 @@
       });
   });
 
-  document.getElementById("out").addEventListener("click", function () { signedOut(); location.reload(); });
+  document.getElementById("out").addEventListener("click", function () { signedOut(); window.scrollTo(0, 0); });
 
   /* المحاضرات بتتخزن في نفس الحقل النصي القديم: كل درس في سطر.
      الشكل اللي بيتكتب في اللوحة:  ID | العنوان | ملف=لينك ; ملف2=لينك
