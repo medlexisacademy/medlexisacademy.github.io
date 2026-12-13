@@ -49,7 +49,7 @@
     build();
     box.innerHTML = '<span class="d1">' + it.t + '</span><span class="d2">' + it.m + '</span><span class="d3">' + it.s + '</span>';
     box.classList.add("on");
-    tHide = setTimeout(function () { box.classList.remove("on"); }, 3000);
+    tHide = setTimeout(function () { box.classList.remove("on"); }, 5000);
     tShow = setTimeout(show, 50000);
   }
 
