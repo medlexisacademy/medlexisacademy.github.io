@@ -1226,3 +1226,8 @@ footer .wrap .foot-iconwrap{align-self:flex-end!important;margin-right:0!importa
 .zoom-screen .zs-body .btn{margin-top:6px}
 .live-stage{display:flex;flex-direction:column;gap:14px}
 @media(max-width:860px){.live-grid{grid-template-columns:1fr}.live-stage{order:-1}.zoom-screen .zs-body{aspect-ratio:16/10}}
+
+/* تاب اللايف: إطار أصفر وكلمة لايف بالأحمر — التاب ده بس */
+.course-tabs a.live-tab{border:2px solid #f2c200;border-radius:10px}
+.course-tabs a.live-tab .lt-ar,.course-tabs a.live-tab .lt-en{color:#c62828;font-weight:800}
+.course-tabs a.live-tab.on{background:var(--navy)}
