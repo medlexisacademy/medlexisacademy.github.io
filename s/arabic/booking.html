@@ -74,14 +74,10 @@
       <h2>ابعت بياناتك على واتساب</h2>
       <p class="muted" style="margin:0 0 10px;">الرسالة جاهزة وفيها كل بياناتك ورقم طلبك. بعد ما تبعت الرسالة، ابعت صورة التحويل في نفس المحادثة.</p>
       <a class="btn ok wide" id="b-wa" href="#" target="_blank" rel="noopener"><span class="bi"><span>ابعت بياناتك على واتساب</span><span class="bi-en">Send Your Details on WhatsApp</span></span></a>
-      <a class="btn wide btn-outline" id="b-wa2" href="#" target="_blank" rel="noopener" style="margin-top:8px;"><span class="bi"><span>ابعت الكود لوحده (عشان تنسخه بضغطة)</span><span class="bi-en">Send the Code Alone</span></span></a>
-      <p class="muted" style="margin:8px 0 0;font-size:12px;">الزرار التاني بيبعت رسالة تانية صغيرة فيها الرقم التسلسلي والكود بس بين علامتين ` ` — دوسة طويلة على الرسالة بتنسخهم على طول.</p>
     </div>
     <div class="card">
       <h2>كود التفعيل</h2>
-      <p class="muted" style="margin:0 0 10px;">رقمك التسلسلي: <b id="b-serial2" dir="ltr">—</b></p>
-      <a class="btn ok wide" id="b-wa3" href="#" target="_blank" rel="noopener"><span class="bi"><span>استلام الكود من الإدارة</span><span class="bi-en">Get the Code from the Academy</span></span></a>
-      <p class="muted" style="margin:8px 0 0;font-size:12px;">بيفتحلك واتساب الأكاديمية برسالة فيها اسمك ورقمك — إنت بس بتدوس إرسال، والإدارة بترد عليك بالكود.</p>
+      <p class="muted" style="margin:8px 0 0;font-size:12px;">الكود والرقم التسلسلي مش بيظهروا هنا خالص. بعد تأكيد استلام المبلغ هيوصلك الكود على واتساب.</p>
       <p class="form-note" style="margin-top:10px;">مهم: صورة التحويل بتتبعت في نفس المحادثة — الرسالة لوحدها مش بتفعّل الحساب.</p>
     </div>
     <div class="card">
@@ -196,8 +192,7 @@
         "المستوى: " + lvlTxt + "\n" +
         "نوع الحضور: " + modeTxt + "\n" +
         "طريقة الدفع: " + payTxt + "\n" +
-        "الرقم التسلسلي: " + r.serial + "\n" +
-        "الكود: " + r.code;
+        "حالة الطلب: تحت المراجعة";
       var wa = document.getElementById("b-wa");
       if (wa) wa.href = "https://wa.me/201289499878?text=" + encodeURIComponent(wtxt);
       var wa2 = document.getElementById("b-wa2");
