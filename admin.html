@@ -215,6 +215,9 @@
     var r = ev && ev.reason ? (ev.reason.message || ev.reason) : "unknown";
     showFatal(String(r));
   });
+  /* الشريط الجانبي اتشال من الصفحة دي — نخلي النداءات آمنة عشان ما تكسرش اللوحة */
+  window.mdxStatsRail = window.mdxStatsRail || function () {};
+  window.mdxStatsOpen = window.mdxStatsOpen || function () {};
   var KEY = "mdx-admin-token";
   var token = localStorage.getItem(KEY) || "";
   var hm = (location.hash || "").match(/t=([^&]+)/);
