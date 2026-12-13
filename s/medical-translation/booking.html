@@ -7,7 +7,7 @@
 <meta name="description" content="الترجمة الطبية والمصطلحات في المجال الصحي.">
 <link rel="manifest" href="../../admin.webmanifest">
 <link rel="icon" href="../../icon-192.png">
-<link rel="stylesheet" href="../../style.css?v=156">
+<link rel="stylesheet" href="../../style.css?v=157">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-9GB6H92V43"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-9GB6H92V43");</script>
 <style></style>
@@ -83,7 +83,7 @@
 
     <label style="display:flex;align-items:center;gap:8px;margin:14px 0 0;font-weight:800;">
       <input type="checkbox" id="b-cert" style="width:auto;margin:0;">
-      <span>عايز الشهادة المعتمدة (+<span id="b-cert">—</span> جنيه)</span>
+      <span>شهادة معتمدة + <span id="b-cert-fee">—</span> جنيه</span>
     </label>
 
     <label for="b-pay" style="margin-top:14px;">هتحوّل على</label>
@@ -245,7 +245,7 @@
     var n = document.getElementById("b-now"); if (n) n.textContent = m.now;
     var sv = document.getElementById("b-saved"); if (sv) sv.textContent = m.saved;
     var ra = document.getElementById("b-req-amt"); if (ra) ra.textContent = m.now;
-    var ce = document.getElementById("b-cert"); if (ce) ce.textContent = (window.MDX_PRICES && window.MDX_PRICES.cert) || "";
+    var ce = document.getElementById("b-cert-fee"); if (ce) ce.textContent = (window.MDX_PRICES && window.MDX_PRICES.cert) || "";
     var sent = document.getElementById("b-sent");
     if (sent && !sent.dataset.touched) sent.value = m.now;
     var soonBox = document.getElementById("b-soon");

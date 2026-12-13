@@ -1324,3 +1324,8 @@ p.send-err.on{display:block!important;}
 /* ===== v156: «رجوع» في صف لوحده فوق المحتوى، بيمشي مع الصفحة ومش بيركب على الكروت ===== */
 .mdx-back-row{display:block!important;width:100%!important;box-sizing:border-box;padding:10px 12px 4px;position:relative;z-index:1;}
 .mdx-back-row .mdx-back{margin:0!important;}
+
+/* ===== v157: «قبل ما تختار الكورس، اقرأ ده» بسهم صغير وفاصل خفيف تحته ===== */
+h2.h2-read{display:flex;align-items:center;gap:6px;padding-bottom:9px;margin-bottom:11px;border-bottom:1px dashed #e2ecf7;}
+h2.h2-read .h2-arrow{font-size:15px;line-height:1;color:#1d5fd0;font-weight:900;display:inline-block;animation:h2nudge 2.6s ease-in-out infinite;}
+@keyframes h2nudge{0%,100%{transform:translateY(0);opacity:.85}50%{transform:translateY(4px);opacity:1}}
