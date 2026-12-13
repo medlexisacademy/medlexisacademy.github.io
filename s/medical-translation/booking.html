@@ -122,7 +122,7 @@
     <h2>4) ابعت بياناتي</h2>
     <p id="b-req2" style="margin:0 0 10px;font-weight:800;color:#c62828;">لا يتم الطلب إلا بعد صورة المبلغ المطلوب.</p>
     <p class="muted" style="margin:0 0 10px;" id="b-send-note">الزرار بيظهر بعد ما ترفع صورة التحويل. دوس عليه عشان طلبك يوصل للإدارة وتستلم كود التفعيل.</p>
-    <button class="btn ok wide" id="b-send" type="button" hidden><span class="bi"><span>ابعت بياناتي</span></span></button>
+    <button class="btn ok wide" id="b-send" type="button"><span class="bi"><span>ابعت بياناتي</span></span></button>
   </div>
 
   <div class="card" id="b-done" hidden style="display:none">
@@ -317,6 +317,8 @@
   }
 
   sendBtn.addEventListener("click", function () {
+    try { sending(true, "جاري تحميل البيانات..."); } catch (e) {}
+    say("جاري تحميل البيانات...");
     var nm = document.getElementById("b-name").value.trim();
     var ph = document.getElementById("b-phone").value.trim();
     var em = document.getElementById("b-email").value.trim();
@@ -324,27 +326,28 @@
     var mode = document.getElementById("b-mode").value;
     var pay = document.getElementById("b-pay").value;
     var f = (fileInput.files || [])[0];
-    if (nm.length < 3) { say("اكتب الاسم بالكامل.", true); return; }
-    if (ph.replace(/\D/g, "").length < 10) { say("اكتب رقم موبايل صح.", true); return; }
-    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) { say("اكتب إيميل صحيح.", true); return; }
-    if (!gov) { say("اختار المحافظة.", true); return; }
+    if (nm.length < 3) { sending(false); say("اكتب الاسم بالكامل.", true); return; }
+    if (ph.replace(/\D/g, "").length < 10) { sending(false); say("اكتب رقم موبايل صح.", true); return; }
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) { sending(false); say("اكتب إيميل صحيح.", true); return; }
+    if (!gov) { sending(false); say("اختار المحافظة.", true); return; }
     var from = (document.getElementById("b-from").value || "").trim();
-    if (from.replace(/\D/g, "").length < 10) { say(pay === "instapay" ? "اكتب رقم إنستا اللي حوّلت منه." : "اكتب رقم الكاش اللي حوّلت منه.", true); return; }
+    if (from.replace(/\D/g, "").length < 10) { sending(false); say(pay === "instapay" ? "اكتب رقم إنستا اللي حوّلت منه." : "اكتب رقم الكاش اللي حوّلت منه.", true); return; }
     if (!f) {
+      sending(false);
       var fe = document.getElementById("b-file-err");
       if (fe) { fe.hidden = false; fe.scrollIntoView({ block: "center" }); }
       say("لا يتم إرسال البيانات إلا بعد إرسال صورة التحويل", true);
       return;
     }
     try { localStorage.setItem("mx_gov", gov); } catch (e) {}
-    function sending(on) {
+    function sending(on, txt) {
       sendBtn.disabled = !!on;
       var sp = sendBtn.querySelector(".bi span") || sendBtn;
-      sp.textContent = on ? "جاري إرسال البيانات..." : "ابعت بياناتي";
+      sp.textContent = on ? (txt || "جاري إرسال البيانات...") : "ابعت بياناتي";
     }
-    if (money().soon) { say("المسجّل في المستوى الأول لسه مش متاح للحجز — قريباً. اختار أونلاين دلوقتي، أو استنى لما نفتحه.", true); return; }
+    if (money().soon) { sending(false); say("المسجّل في المستوى الأول لسه مش متاح للحجز — قريباً. اختار أونلاين دلوقتي، أو استنى لما نفتحه.", true); return; }
     var cg = window.MdxGuard ? window.MdxGuard.check(ph, SUBJ) : "";
-    if (cg) { say(cg, true); return; }
+    if (cg) { sending(false); say(cg, true); return; }
     sending(true);
     say("جاري إرسال البيانات...");
     var mm = money();
