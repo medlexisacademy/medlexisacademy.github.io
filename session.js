@@ -176,6 +176,26 @@
       links[i].style.display = signed ? "" : "none";
     }
     tabs.setAttribute("data-gate", signed ? "student" : "visitor");
+    /* الزائر: آخر زرار في الصفحة بيبقى دعوة للاشتراك بدل «نبذة عن المحاضر» */
+    var lec = document.querySelector(".lec-btn");
+    if (lec) {
+      var lbl = lec.querySelector("span > span") || lec.querySelector("span");
+      var sub = lec.querySelector("small");
+      if (!lec.getAttribute("data-orig-txt")) {
+        lec.setAttribute("data-orig-txt", lbl ? lbl.textContent : "");
+        lec.setAttribute("data-orig-sub", sub ? sub.textContent : "");
+        lec.setAttribute("data-orig-href", lec.getAttribute("href") || "");
+      }
+      if (signed) {
+        if (lbl) lbl.textContent = lec.getAttribute("data-orig-txt");
+        if (sub) sub.textContent = lec.getAttribute("data-orig-sub");
+        lec.setAttribute("href", lec.getAttribute("data-orig-href"));
+      } else {
+        if (lbl) lbl.textContent = "اشترك في الكورس";
+        if (sub) sub.textContent = "Subscribe";
+        lec.setAttribute("href", "booking.html");
+      }
+    }
   }
   apply();
   setTimeout(apply, 900);
