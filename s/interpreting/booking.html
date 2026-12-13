@@ -57,8 +57,8 @@
     <input type="text" id="b-name" placeholder="الاسم بالكامل">
     <label for="b-phone">رقم الموبايل (واتساب)</label>
     <input type="tel" id="b-phone" inputmode="tel" dir="ltr" placeholder="01xxxxxxxxx">
-    <label for="b-email">الإيميل (اختياري)</label>
-    <input type="email" id="b-email" dir="ltr" placeholder="name@gmail.com">
+    <label for="b-email">الإيميل</label>
+    <input type="email" id="b-email" dir="ltr" placeholder="name@gmail.com" required>
     <input type="hidden" id="b-level" value="1">
     <select id="b-mode" hidden><option value="online" selected>أونلاين (زوم مباشر)</option></select>
     <p class="muted" style="margin:10px 0 0;">نوع الحضور: <b>أونلاين (زوم مباشر)</b></p>
@@ -169,6 +169,7 @@
     var nm = document.getElementById("b-name").value.trim();
     var ph = document.getElementById("b-phone").value.trim();
     var em = document.getElementById("b-email").value.trim();
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) { say("اكتب إيميل صحيح — الإيميل أساسي عشان الأكاديمية تتواصل معاك.", true); return; }
     if (nm.length < 3) { say("اكتب الاسم.", true); return; }
     if (ph.replace(/\D/g, "").length < 10) { say("اكتب رقم موبايل صح.", true); return; }
     say("بنسجل الطلب...");
