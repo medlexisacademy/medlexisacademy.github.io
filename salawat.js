@@ -50,7 +50,7 @@
     box.innerHTML = '<span class="d1">' + it.t + '</span><span class="d2">' + it.m + '</span><span class="d3">' + it.s + '</span>';
     box.classList.add("on");
     tHide = setTimeout(function () { box.classList.remove("on"); }, 3000);
-    tShow = setTimeout(show, 65000);
+    tShow = setTimeout(show, 50000);
   }
 
   function start() { tShow = setTimeout(show, 12000); }
