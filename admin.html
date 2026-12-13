@@ -66,7 +66,7 @@
   <div>
     <strong>لوحة ميدليكسيس</strong>
     <div class="who" id="who">—</div>
-    <div class="who" id="ver" style="background:#1d6fd8;color:#fff;display:inline-block;padding:2px 8px;border-radius:99px;font-weight:700;margin-top:4px;">نسخة v11</div>
+    <div class="who" id="ver" style="background:#1d6fd8;color:#fff;display:inline-block;padding:2px 8px;border-radius:99px;font-weight:700;margin-top:4px;">نسخة v12</div>
   </div>
   <button id="out" hidden style="background:transparent;color:#fff;border-color:#2f5678;">خروج</button>
 </header>
@@ -85,7 +85,7 @@
           <input type="checkbox" id="l-remember" name="remember" value="1" style="width:auto;" checked> تذكر هذا الجهاز (30 يوم)
         </label>
         <p class="muted" style="margin-top:10px;">هنبعت كود من 6 أرقام على إيميل الأكاديمية.</p>
-        <p class="muted" id="stamp" style="margin-top:6px;font-size:11px;color:#7f96ad;">نسخة v11</p>
+        <p class="muted" id="stamp" style="margin-top:6px;font-size:11px;color:#7f96ad;">نسخة v12</p>
       </form>
 
     </div>
@@ -102,7 +102,7 @@
     </div>
     <div class="card" style="display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;">
       <span class="muted">كل البيانات من نفس الشيت</span>
-      <a class="btn" id="sheet" href="#" target="_blank" rel="noopener">افتح الشيت</a><a class="btn" href="my.html">حسابي والحضور</a><button class="btn ok" id="stats-btn" type="button">الإحصائيات</button>
+      <a class="btn" id="sheet" href="#" target="_blank" rel="noopener">افتح الشيت</a><a class="btn" href="my.html">حسابي والحضور</a>
     </div>
 
     <div id="stats-box" hidden>
@@ -179,7 +179,7 @@
     var e = document.getElementById("err");
     if (e) { e.textContent = "خطأ في الصفحة: " + msg; }
     var st = document.getElementById("stamp");
-    if (st) { st.textContent = "نسخة v11 · خطأ"; }
+    if (st) { st.textContent = "نسخة v12 · خطأ"; }
   }
   window.onerror = function (m, src, line, col) { showFatal(String(m) + " @" + (line || 0)); };
   window.addEventListener("unhandledrejection", function (ev) {
@@ -533,6 +533,13 @@
       note.textContent = "الفلتر: كل الفترات.";
     }
   }
+  window.mdxStatsOpen = function (open) {
+    var box = document.getElementById("stats-box");
+    if (!box) return false;
+    box.hidden = (open === false);
+    if (!box.hidden) renderStats();
+    return !box.hidden;
+  };
   function wireStats() {
     var btn = document.getElementById("stats-btn"), box = document.getElementById("stats-box");
     if (!btn || !box) return;
