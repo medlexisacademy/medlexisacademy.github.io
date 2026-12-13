@@ -87,7 +87,7 @@
   <div>
     <strong>لوحة ميدليكسيس</strong>
     <div class="who" id="who">—</div>
-    <div class="who" id="ver" style="background:#1d6fd8;color:#fff;display:inline-block;padding:2px 8px;border-radius:99px;font-weight:700;margin-top:4px;">نسخة v13</div>
+    <div class="who" id="ver" style="background:#1d6fd8;color:#fff;display:inline-block;padding:2px 8px;border-radius:99px;font-weight:700;margin-top:4px;">نسخة v14</div>
   </div>
   <button id="out" hidden style="background:transparent;color:#fff;border-color:#2f5678;">خروج</button>
 </header>
@@ -108,7 +108,7 @@
           <input type="checkbox" id="l-remember" name="remember" value="1" style="width:auto;" checked> تذكر هذا الجهاز (30 يوم)
         </label>
         <p class="muted" style="margin-top:10px;">هنبعت كود من 6 أرقام على إيميل الأكاديمية.</p>
-        <p class="muted" id="stamp" style="margin-top:6px;font-size:11px;color:#7f96ad;">نسخة v13</p>
+        <p class="muted" id="stamp" style="margin-top:6px;font-size:11px;color:#7f96ad;">نسخة v14</p>
       </form>
 
     </div>
@@ -208,7 +208,7 @@
     var e = document.getElementById("err");
     if (e) { e.textContent = "خطأ في الصفحة: " + msg; }
     var st = document.getElementById("stamp");
-    if (st) { st.textContent = "نسخة v13 · خطأ"; }
+    if (st) { st.textContent = "نسخة v14 · خطأ"; }
   }
   window.onerror = function (m, src, line, col) { showFatal(String(m) + " @" + (line || 0)); };
   window.addEventListener("unhandledrejection", function (ev) {
@@ -581,8 +581,8 @@
     if (rail) rail.addEventListener("click", function () { window.mdxStatsOpen(true); });
     var close = document.getElementById("sd-close");
     if (close) close.addEventListener("click", function () { window.mdxStatsOpen(false); });
-    var btn = null;
-    if (!box) return;
+    var btn = document.getElementById("stats-rail");
+    if (!box || !btn) return;
     btn.addEventListener("click", function () {
       box.hidden = !box.hidden;
       btn.textContent = box.hidden ? "الإحصائيات" : "إخفاء الإحصائيات";
@@ -856,7 +856,7 @@
     });
   });
 
-  wireStats();
+  try { wireStats(); } catch (e) { if (window.console) console.warn("wireStats", e); }
   if (token && token !== "null" && token !== "undefined") {
     load();
     /* لو التحميل فشل أو التوكن بايظ: ما نسيبهاش شاشة فاضية */
