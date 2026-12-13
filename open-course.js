@@ -128,6 +128,7 @@
       var s = (sIn.value || "").trim().toUpperCase(), c = (cIn.value || "").trim().toUpperCase();
       var nm = (nIn.value || "").trim().split(/\s+/)[0] || "";
       if (!nm || !s || !c) { say("اكتب اسمك بالإنجليزي ورقم الطلب والكود.", true); return; }
+      if (/[\u0600-\u06FF]/.test(nm)) { say("اكتب اسمك بحروف إنجليزية، زي Ali.", true); return; }
       open(s, c, "", false, nm);
     });
     // the code box appears only after the student has sent his data

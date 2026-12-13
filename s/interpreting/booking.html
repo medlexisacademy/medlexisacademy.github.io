@@ -98,7 +98,7 @@
 
   <div class="card" id="b-done" hidden style="display:none">
     <h2 style="margin:0 0 8px;">أهلاً <b id="b-name-out"></b></h2>
-    <p style="margin:0 0 10px;font-weight:800;color:#0d2f4f;">تم إرسال بياناتك بنجاح</p>
+    <p data-head style="margin:0 0 10px;font-weight:800;color:#0d2f4f;">تم إرسال بياناتك بنجاح</p>
     <p class="muted" style="margin:0 0 4px;">احفظ الكود ده عشان هتدخل بيه كل مرة</p>
     <p class="muted" style="margin:0 0 10px;">الكود ده بيشتغل مرة واحدة لفرد واحد فقط</p>
     <p class="muted" style="margin:0 0 4px;">هنراجع صورة التحويل بعد تأكيد استلام المبلغ</p>
@@ -251,14 +251,14 @@
       if (p === null) return;
       sending(false);
       if (!p || !p.ok) {
-        if (p && p.error === "already") { finish(); return; }
+        if (p && p.error === "already") { finish(false, r && r.name); return; }
         say("الصورة مش اتبعتت (" + ((p && p.error) || "") + "). جرّب تاني.", true); return;
       }
-      finish();
+      finish(!!(r && r.repeat), r && r.name);
     }).catch(function () { sending(false); say("النت مش واصل. جرّب تاني.", true); });
   });
 
-  function finish() {
+  function finish(isRepeat, respName) {
     document.getElementById("b-serial").textContent = serial;
     var nm = document.getElementById("b-name").value.trim();
     var ph = document.getElementById("b-phone").value.trim();
@@ -277,7 +277,10 @@
       "وأنا عايز كود التفعيل.";
     document.getElementById("b-wa").href = "https://wa.me/201289499878?text=" + encodeURIComponent(wtxt);
     try { var cm = (location.pathname.match(/\/s\/([a-z0-9-]+)\//) || [])[1] || "course"; localStorage.removeItem("mdx-act-" + cm); } catch (e) {}
-    var nmEl=document.getElementById("b-name-out"); var nmSrc=document.getElementById("b-name"); if(nmEl&&nmSrc) nmEl.textContent=(nmSrc.value||"").trim().split(/\s+/)[0]||"";
+    var nmEl=document.getElementById("b-name-out"); var nmSrc=document.getElementById("b-name");
+    if (nmEl) nmEl.textContent = ((respName || (nmSrc && nmSrc.value) || "").trim().split(/\s+/)[0]) || "";
+    var head = document.querySelector("#b-done p[data-head]");
+    if (head) head.textContent = isRepeat ? "طلبك ده موجود عندنا بالفعل — مش محتاج تبعت تاني" : "تم إرسال بياناتك بنجاح";
     document.getElementById("b-done").hidden = false; document.getElementById("b-done").style.display = "";
     msg.className = "status"; msg.textContent = "";
     document.getElementById("b-done").scrollIntoView({ block: "start" });
@@ -315,6 +318,6 @@
 <script src="/salawat.js?v=9" defer></script>
 <script src="/prayer.js?v=7" defer></script>
 <script src="/live-chip.js?v=2" defer></script>
-<script src="/open-course.js?v=25" defer></script>
+<script src="/open-course.js?v=26" defer></script>
 </body>
 </html>
