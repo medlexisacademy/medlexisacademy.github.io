@@ -177,6 +177,7 @@
   document.querySelectorAll(".tabs a").forEach(function(a){ if(q) a.setAttribute("href", a.getAttribute("href") + q); });
 })();
 </script>
+<script src="../../prices.js?v=1"></script>
 <script src="../../booking-guard.js?v=2"></script>
 <script>
 (function(){
@@ -204,20 +205,17 @@
     });
   });
 
-  /* الأسعار من جدول الموقع نفسه */
-  var PRICES = {
-    "1|online": { now: 1500, was: 3000 },
-    "1|recorded": { now: 1000, was: 2000 },
-    "2|online": { now: 3000, was: 4000 },
-    "2|recorded": { now: 2000, was: 4000 }
-  };
-  var CERT = 500;
+  /* الأسعار بتتقرا من جدول واحد في الموقع: prices.js */
+  function priceOf(lv, md) {
+    var p = (window.MDX_PRICE ? window.MDX_PRICE(SUBJ, lv, md) : null);
+    return p || { was: 0, now: 0, cert: 500 };
+  }
   function money() {
     var lv = document.getElementById("b-level").value;
     var md = document.getElementById("b-mode").value;
-    var p = PRICES[lv + "|" + md] || PRICES["1|online"];
+    var p = priceOf(lv, md);
     var cert = document.getElementById("b-cert").checked;
-    var add = cert ? CERT : 0;
+    var add = cert ? p.cert : 0;
     return { now: p.now + add, was: p.was + add, saved: (p.was - p.now), cert: cert, level: lv, mode: md };
   }
   function recalc() {
