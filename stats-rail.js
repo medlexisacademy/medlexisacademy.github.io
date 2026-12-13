@@ -1,4 +1,4 @@
-/* أكاديمية ميدليكسيس — شريط الإحصائيات على اليمين (توأم الشريط الشمال)، للأدمن فقط.
+/* أكاديمية ميدليكسيس — زر الإحصائيات أول الشريط الشمال (فوق أيقونات الدعم)، للأدمن فقط.
    مفيش أي أرقام ولا زرار بيظهروا لغير الأدمن: البداية بفحص التوكن مع السيرفر. */
 (function () {
   var API = window.MEDLEXIS_API || "https://script.google.com/macros/s/AKfycbxrle0Rpx9pDVc9OVGadc9gTUtUUG8aC8xdd3AOErvmN3Cib_4huSmyPnnU2Amr-Ptc/exec";
@@ -133,8 +133,8 @@
   function css() {
     var s = document.createElement("style");
     s.textContent =
-      '#stats-rail-r{position:fixed;right:0;top:40vh;z-index:65;width:40px;height:46px;border-radius:12px 0 0 12px;background:#fff;border:1px solid #dbe6f2;border-right:0;box-shadow:0 6px 18px -8px rgba(13,47,79,.45);color:#1d6fd8;display:grid;place-items:center;cursor:pointer;padding:0}' +
-      '#stats-rail-r svg{width:20px;height:20px}' +
+      '#stats-btn-l{position:fixed;left:0;top:max(178px,calc(28vh - 46px));z-index:82;width:32px;height:32px;border-radius:0 9px 9px 0;background:#eef3fa;border:1px solid #cfdcea;border-left:0;box-shadow:0 4px 12px -8px rgba(13,47,79,.5);color:#1d5fd0;display:grid;place-items:center;cursor:pointer;padding:0}' +
+      '#stats-btn-l svg{width:18px;height:18px}' +
       '#stats-drawer{position:fixed;top:0;right:0;bottom:0;width:min(94vw,430px);background:#f4f7fb;box-shadow:-10px 0 30px -12px rgba(13,47,79,.45);z-index:70;overflow-y:auto;padding:0 12px 80px;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif}' +
       '#stats-drawer[hidden]{display:none}' +
       '#stats-drawer .sr-head{position:sticky;top:0;background:#f4f7fb;padding:12px 0;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #dbe6f2;margin:0 -12px 10px;padding-inline:12px;z-index:2}' +
@@ -157,15 +157,16 @@
 
   function build() {
     css();
-    var rail = document.createElement("button");
-    rail.type = "button"; rail.id = "stats-rail-r"; rail.title = "الإحصائيات"; rail.setAttribute("aria-label", "الإحصائيات");
-    rail.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>';
+    var btn = document.createElement("button");
+    btn.type = "button"; btn.id = "stats-btn-l"; btn.title = "الإحصائيات"; btn.setAttribute("aria-label", "الإحصائيات");
+    btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>';
     var drawer = document.createElement("div");
     drawer.id = "stats-drawer"; drawer.hidden = true;
     drawer.innerHTML = '<div class="sr-head"><b>الإحصائيات</b><button type="button" id="sr-close" aria-label="إغلاق">×</button></div><div id="sr-body"></div>';
-    document.body.appendChild(rail); document.body.appendChild(drawer);
-    rail.addEventListener("click", function () { drawer.hidden = false; render(); drawer.scrollTop = 0; });
+    document.body.appendChild(btn); document.body.appendChild(drawer);
+    btn.addEventListener("click", function () { drawer.hidden = false; render(); drawer.scrollTop = 0; });
     drawer.querySelector("#sr-close").addEventListener("click", function () { drawer.hidden = true; });
+    window.mdxStatsBtn = btn;
   }
 
   call("list").then(function (res) {
