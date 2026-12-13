@@ -1171,9 +1171,10 @@ footer .wrap .foot-iconwrap{align-self:flex-end!important;margin-right:0!importa
   .brand-text .brand-en .bwrap>.bl{animation:brandEnLetter 25s cubic-bezier(.4,0,.2,1) infinite;}
   @keyframes brandEnLetter{
     0%{transform:none;color:var(--navy);}
-    0.5%{transform:translateY(-6px) scale(1.45);color:var(--accent);}
-    1.3%{transform:translateY(-4px) scale(1.4);color:var(--accent);}
-    2.3%{transform:none;color:var(--navy);}
+    1%{transform:translateY(-5px) scale(1.28);color:var(--accent);}
+    1.9%{transform:translateY(-4px) scale(1.24);color:var(--accent);}
+    2.6%{transform:translateY(-1px) scale(1.08);color:var(--accent);}
+    3.2%{transform:none;color:var(--navy);}
     100%{transform:none;color:var(--navy);}
   }  .brand-text .brand-en .bwrap>.bl:nth-child(1){animation-delay:10.000s;}
 
