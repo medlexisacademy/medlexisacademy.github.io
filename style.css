@@ -1236,11 +1236,16 @@ footer .wrap .foot-iconwrap{align-self:flex-end!important;margin-right:0!importa
 .mdx-back{display:inline-flex;align-items:center;gap:6px;margin:0 0 10px;padding:6px 12px;border-radius:999px;border:1px solid #dbe6f3;background:#fff;color:#0d2f4f;font-weight:800;font-size:13px;text-decoration:none;box-shadow:0 2px 6px rgba(13,47,79,.06)}
 .mdx-back:hover{background:#eef4fb}
 
-/* تاب الحجز: أخضر وبينوّر ويطفي */
-.course-tabs a.book-tab{background:#0f9d58;color:#fff;border-radius:10px;animation:mdxBookBlink 2s steps(1,end) infinite}
+/* تاب الحجز: أخضر، «احجز» بالأحمر، أكبر شوية وطالع فوق، وخط بيلف حواليه كل ١٠ ثواني */
+.course-tabs a.book-tab{background:#0f9d58;color:#fff;border-radius:12px;position:relative;z-index:1;
+  transform:translateY(-2px);padding:9px 14px;font-size:1.06em;overflow:visible}
+.course-tabs a.book-tab .bt-red{color:#c62828;font-weight:900}
 .course-tabs a.book-tab span{color:rgba(255,255,255,.9)}
-@keyframes mdxBookBlink{0%,55%{opacity:1}56%,100%{opacity:.25}}
-@media (prefers-reduced-motion: reduce){.course-tabs a.book-tab{animation:none}}
+.course-tabs a.book-tab .ring{position:absolute;inset:-3px;border-radius:15px;z-index:-1;
+  background:conic-gradient(transparent 0 84%,#ffffff 91%,transparent 100%);
+  animation:mdxRingSpin 10s linear infinite}
+@keyframes mdxRingSpin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion: reduce){.course-tabs a.book-tab .ring{animation:none}}
 
 /* الهيدر: الأكاديمية على اليمين، والحساب على الشمال */
 .head-top{justify-content:space-between!important}
