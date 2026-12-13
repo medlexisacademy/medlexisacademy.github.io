@@ -36,6 +36,38 @@
     '</div>';
   document.body.appendChild(wrap);
 
+  /* زر «دخول الحصة» في نفس العمود، تحت أيقونة الدعم الفني — بيفتح ويقفل بإيده */
+  var panel = document.getElementById("lg-panel");
+  var entryBtn = null;
+  if (panel) {
+    entryBtn = document.createElement("button");
+    entryBtn.type = "button";
+    entryBtn.id = "fa-entry";
+    entryBtn.className = "fa fa-entry";
+    entryBtn.setAttribute("aria-label", "دخول الحصة");
+    entryBtn.title = "دخول الحصة";
+    entryBtn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3.5h4.5a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path d="M10 8.2 13.8 12 10 15.8M13.8 12H3.6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span>دخول الحصة</span>';
+    var stackEl = wrap.querySelector(".fa-stack");
+    var helpEl = stackEl.querySelector(".fa-help");
+    if (helpEl && helpEl.nextSibling) stackEl.insertBefore(entryBtn, helpEl.nextSibling);
+    else if (helpEl) stackEl.appendChild(entryBtn);
+    else stackEl.insertBefore(entryBtn, stackEl.firstChild);
+    entryBtn.addEventListener("click", function () {
+      try { stopEntryPeek(); } catch (e) {}
+      var open = panel.hidden;
+      panel.hidden = !open;
+      panel.style.display = open ? "" : "none";
+      entryBtn.classList.toggle("on", open);
+      if (open) {
+        manual = true;
+        clearTimeout(timer);
+        setHidden(false);
+        var inp = panel.querySelector("input");
+        if (inp) setTimeout(function () { try { inp.focus(); } catch (e) {} }, 80);
+      }
+    });
+  }
+
   var VISIBLE_MS = 12000, HIDDEN_MS = 60000, timer = null;
   function setHidden(v) {
     wrap.classList.toggle("collapsed", v);
@@ -69,4 +101,31 @@
   window.addEventListener("storage", gate);
   setHidden(false);
   cycle();
+
+  /* الزر بيعرّف بنفسه مرة واحدة: يظهر ٥ ثواني، يختفي، يظهر، يختفي — ٣ مرات وبعدها بيفضل مخفي
+     لحد ما يدوس عليه، ولو داس عليه بطل العرض التلقائي خالص. */
+  var peekT = [];
+  function stopEntryPeek() {
+    for (var pi = 0; pi < peekT.length; pi++) clearTimeout(peekT[pi]);
+    peekT.length = 0;
+  }
+  function peekShow() {
+    if (!entryBtn || entryBtn.getAttribute("data-off") === "1") return;
+    entryBtn.style.display = "";
+    manual = true;
+    clearTimeout(timer);
+    setHidden(false);
+  }
+  function peekHide() { if (entryBtn) entryBtn.style.display = "none"; }
+  if (entryBtn) {
+    peekT.push(setTimeout(peekHide, 5000));
+    peekT.push(setTimeout(peekShow, 10000));
+    peekT.push(setTimeout(peekHide, 15000));
+    peekT.push(setTimeout(peekShow, 20000));
+    peekT.push(setTimeout(function () { peekHide(); manual = false; cycle(); }, 25000));
+    wrap.querySelector(".fa-toggle").addEventListener("click", function () {
+      stopEntryPeek();
+      if (!wrap.classList.contains("collapsed") && entryBtn.getAttribute("data-off") !== "1") entryBtn.style.display = "";
+    });
+  }
 })();
