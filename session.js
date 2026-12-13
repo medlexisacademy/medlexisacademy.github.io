@@ -172,8 +172,19 @@
     var signed = false;
     try { signed = !!(window.MDX_SESSION && window.MDX_SESSION.signedIn && window.MDX_SESSION.signedIn()); } catch (e) {}
     var links = tabs.querySelectorAll("a");
+    var last = links.length ? links[links.length - 1] : null;
     for (var i = 2; i < links.length; i++) {
-      links[i].style.display = signed ? "" : "none";
+      var isLast = (links[i] === last);
+      /* الزائر: تالت تاب هو «الأسعار والاشتراك في الكورس»، والباقي مخفي */
+      links[i].style.display = (signed || isLast) ? "" : "none";
+    }
+    if (last) {
+      if (!last.getAttribute("data-orig-html")) last.setAttribute("data-orig-html", last.innerHTML);
+      if (signed) {
+        last.innerHTML = last.getAttribute("data-orig-html");
+      } else {
+        last.innerHTML = '<span>الأسعار والاشتراك في الكورس</span>';
+      }
     }
     tabs.setAttribute("data-gate", signed ? "student" : "visitor");
     /* الزائر: آخر زرار في الصفحة بيبقى دعوة للاشتراك بدل «نبذة عن المحاضر» */
