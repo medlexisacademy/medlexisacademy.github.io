@@ -29,10 +29,10 @@
       '<div class="field"><label for="oc-name">اسمك بالإنجليزي</label>' +
       '<input id="oc-name" type="text" dir="ltr" autocomplete="given-name" placeholder="Ali"></div>' +
       '<div class="field"><label for="oc-serial">رقم طلبك (وهو نفسه الرقم التسلسلي بتاعك)</label>' +
-      '<input id="oc-serial" type="text" dir="ltr" autocomplete="off" placeholder="TRANS-01"></div>' +
+      '<input id="oc-serial" type="text" dir="ltr" autocomplete="off" placeholder="TRANS-01" readonly style="background:#eef4fb;font-weight:800;"></div>' +
       '<div class="field"><label for="oc-code">كود التفعيل</label>' +
       '<input id="oc-code" type="text" dir="ltr" autocomplete="off" placeholder="XXXXXX"></div>' +
-      '<button class="btn ok wide" type="button" id="oc-go">دخول</button>' +
+      '<button class="btn ok wide" type="button" id="oc-go">الدخول إلى المحاضرة</button>' +
       '<div id="oc-msg" class="status" style="display:none;"></div>' +
       '<div id="oc-out" hidden></div>';
     done.parentNode.insertBefore(box, done.nextSibling);
