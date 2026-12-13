@@ -64,7 +64,7 @@
     var rec = String(res.mode || "") === "recorded";
     var dest = "/s/" + course + "/" + (rec ? "recorded.html" : "live.html");
     try { localStorage.setItem("mdx-act-" + course, JSON.stringify({ s: serial, d: res.device || "", n: nm || "" })); } catch (e) {}
-    try { if (window.MDX_SESSION && window.MDX_SESSION.set) window.MDX_SESSION.set({ serial: serial, code: "", name: nm || "" }); } catch (e) {}
+    try { if (window.MDX_SESSION && window.MDX_SESSION.set) window.MDX_SESSION.set({ serial: serial, code: "", name: nm || "", d: res.device || "" }); } catch (e) {}
     say("الكود اشتغل. بنفتح كورس " + (NAMES[course] || "") + "...");
     location.href = dest;
   }

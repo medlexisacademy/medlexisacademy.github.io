@@ -148,7 +148,16 @@
     if (wc) { showErr(wc); return; }
     try { if (window.MDX_SESSION) window.MDX_SESSION.set({ serial: serial, code: code, name: nm }); } catch (e) {}
     say("بنجهّز حصتك...");
-    post("myday", { serial: serial, code: code }).then(function(res){
+    var dtok = "";
+    try { var ss = window.MDX_SESSION && window.MDX_SESSION.get ? window.MDX_SESSION.get() : null; if (ss && ss.d) dtok = ss.d; } catch (e) {}
+    if (!dtok) {
+      try {
+        var mmk = location.pathname.match(/\/s\/([a-z0-9-]+)\//);
+        var oo = JSON.parse(localStorage.getItem("mdx-act-" + (mmk ? mmk[1] : "")) || "null");
+        if (oo && oo.d) dtok = oo.d;
+      } catch (e) {}
+    }
+    post("myday", { serial: serial, code: code, device: dtok }).then(function(res){
       if (!res || !res.ok) {
         var er = (res && res.error) || "";
         showErr(er === "used" ? "الكود ده اتستخدم قبل كده ومش بيشتغل تاني. اطلب كود جديد من الأكاديمية على واتساب." : er === "notfound" ? "الرقم التسلسلي مش موجود. راجع رقم طلبك." : er === "code" ? "الكود مش مظبوط مع الرقم." : er === "device" ? devLink(serial) : "حصلت مشكلة، جرّب تاني.");
