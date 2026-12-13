@@ -7,8 +7,8 @@ window.MDX_PRICES = {
   courses: {
     /* الترجمة الطبية */
     "medical-translation": {
-      "1|online":   { was: 3000, now: 1500 },   /* المستوى الأول — أونلاين */
-      "1|recorded": { was: 2000, now: 1000 },   /* المستوى الأول — مسجّل */
+      "1|online":   { was: 3000, now: 2000 },              /* المستوى الأول — أونلاين */
+      "1|recorded": { was: 3000, now: 1000, soon: true },  /* المستوى الأول — مسجّل: قريباً، مش متاح للحجز */
       "2|online":   { was: 4000, now: 3000 },   /* المستوى الثاني — أونلاين */
       "2|recorded": { was: 4000, now: 2000 }    /* المستوى الثاني — مسجّل */
     }
@@ -25,6 +25,6 @@ window.MDX_PRICE = function (course, level, mode) {
     if (!c) return null;
     var p = c[String(level) + "|" + String(mode)];
     if (!p) return null;
-    return { was: Number(p.was || 0), now: Number(p.now || 0), cert: Number(window.MDX_PRICES.cert || 0) };
+    return { was: Number(p.was || 0), now: Number(p.now || 0), cert: Number(window.MDX_PRICES.cert || 0), soon: !!p.soon };
   } catch (e) { return null; }
 };

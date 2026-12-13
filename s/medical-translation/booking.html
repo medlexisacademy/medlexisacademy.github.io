@@ -67,6 +67,7 @@
         السعر الحالي: <b id="b-now">1500</b> جنيه ·
         <span style="color:#0d2f4f;font-weight:800;">وفّرت <span id="b-saved">500</span> جنيه</span>
       </p>
+      <p id="b-soon" hidden style="margin:8px 0 0;font-weight:800;color:#c62828;font-size:13px;"></p>
     </div>
 
     <label for="b-level">المستوى</label>
@@ -216,7 +217,7 @@
     var p = priceOf(lv, md);
     var cert = document.getElementById("b-cert").checked;
     var add = cert ? p.cert : 0;
-    return { now: p.now + add, was: p.was + add, saved: (p.was - p.now), cert: cert, level: lv, mode: md };
+    return { now: p.now + add, was: p.was + add, saved: (p.was - p.now), cert: cert, level: lv, mode: md, soon: !!p.soon };
   }
   function recalc() {
     var m = money();
@@ -227,6 +228,14 @@
     var ra = document.getElementById("b-req-amt"); if (ra) ra.textContent = m.now;
     var sent = document.getElementById("b-sent");
     if (sent && !sent.dataset.touched) sent.value = m.now;
+    var soonBox = document.getElementById("b-soon");
+    if (soonBox) {
+      soonBox.hidden = !m.soon;
+      soonBox.textContent = m.soon ? "المسجّل في المستوى الأول لسه مش متاح للحجز — قريباً. اختار أونلاين دلوقتي، أو استنى لما نفتحه." : "";
+    }
+    var sendBtn2 = document.getElementById("b-send");
+    if (sendBtn2 && m.soon) sendBtn2.disabled = true;
+    else if (sendBtn2) sendBtn2.disabled = false;
   }
   ["b-level", "b-mode"].forEach(function (id) {
     var el = document.getElementById(id);
@@ -306,6 +315,7 @@
       var sp = sendBtn.querySelector(".bi span") || sendBtn;
       sp.textContent = on ? "جاري إرسال البيانات..." : "ابعت بياناتي";
     }
+    if (money().soon) { say("المسجّل في المستوى الأول لسه مش متاح للحجز — قريباً. اختار أونلاين دلوقتي، أو استنى لما نفتحه.", true); return; }
     var cg = window.MdxGuard ? window.MdxGuard.check(ph, SUBJ) : "";
     if (cg) { say(cg, true); return; }
     sending(true);
