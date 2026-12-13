@@ -107,7 +107,14 @@
       }).then(function (r) { return r.json(); }).then(function (res) {
         if (!res || !res.ok) {
           msg.style.display = "none";
-          if (!quiet) say("الرقم أو الكود مش مظبوطين، أو الطلب لسه تحت المراجعة. راجع رسالتك أو كلّمنا على واتساب.", true);
+          if (!quiet) {
+            var e0 = String(res.error || "");
+            say(e0 === "used" ? "الكود ده اتستخدم قبل كده ومش بيشتغل تاني. اطلب كود جديد من الأكاديمية على واتساب." :
+                e0 === "device" ? "الكود ده مربوط بجهاز تاني. كلّم الأكاديمية على واتساب عشان يفكّوا الربط." :
+                e0 === "notfound" ? "رقم الطلب ده مش موجود. راجع رقم طلبك." :
+                e0 === "code" ? "الكود مش مظبوط مع رقم الطلب." :
+                "الرقم أو الكود مش مظبوطين. راجع رسالتك أو كلّمنا على واتساب.", true);
+          }
           return;
         }
         try { localStorage.setItem(KEY, JSON.stringify({ s: serial, d: res.device || "", n: nm || "" })); } catch (e) {}
