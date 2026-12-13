@@ -152,6 +152,16 @@
     try { var ss = window.MDX_SESSION && window.MDX_SESSION.get ? window.MDX_SESSION.get() : null; if (ss && ss.d) dtok = ss.d; } catch (e) {}
     if (!dtok) {
       try {
+        var mmc = location.pathname.match(/\/s\/([a-z0-9-]+)\//);
+        var keys = ["mdx_stu", "mdx-stu", "mdx_stu:" + (mmc ? mmc[1] : ""), "mdx-stu:" + (mmc ? mmc[1] : "")];
+        for (var ki = 0; ki < keys.length && !dtok; ki++) {
+          var sv = JSON.parse(sessionStorage.getItem(keys[ki]) || "null");
+          if (sv && sv.d) dtok = sv.d;
+        }
+      } catch (e) {}
+    }
+    if (!dtok) {
+      try {
         var mmk = location.pathname.match(/\/s\/([a-z0-9-]+)\//);
         var oo = JSON.parse(localStorage.getItem("mdx-act-" + (mmk ? mmk[1] : "")) || "null");
         if (oo && oo.d) dtok = oo.d;
