@@ -610,7 +610,6 @@
   function signedOut() {
     localStorage.removeItem(KEY); token = "";
     gate.hidden = false; panel.hidden = true;
-    window.mdxStatsRail(false); window.mdxStatsOpen(false);
     document.getElementById("out").hidden = true;
     who.textContent = "—";
   }
