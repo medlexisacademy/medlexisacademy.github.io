@@ -84,6 +84,21 @@
     clearTimeout(timer);
     setHidden(!wrap.classList.contains("collapsed"));
   });
+  /* «ادخل الآن» بيفتح صفحة الدخول بالكود اللي عندنا أصلاً — ولو داخل بالفعل يبقى «حسابي» */
+  function loginLabel() {
+    var a = document.querySelector("[data-login-link]");
+    if (!a) return;
+    var signed = false, nm = "";
+    try { if (window.MDX_SESSION && window.MDX_SESSION.signedIn) signed = window.MDX_SESSION.signedIn();
+      var s = window.MDX_SESSION && window.MDX_SESSION.get ? window.MDX_SESSION.get() : null;
+      if (s && s.name) nm = String(s.name).split(/\s+/)[0];
+    } catch (e) {}
+    a.textContent = signed ? (nm || "حسابي") : "ادخل الآن";
+  }
+  loginLabel();
+  window.addEventListener("storage", loginLabel);
+  setTimeout(loginLabel, 1200);
+
   function gate() {
     var signed = false;
     try {
