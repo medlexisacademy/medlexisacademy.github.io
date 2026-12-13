@@ -21,9 +21,10 @@
     if (!done || document.getElementById("oc-box")) return;
     var box = document.createElement("div");
     box.id = "oc-box";
-    box.style.cssText = "margin-top:14px;padding-top:12px;border-top:1px dashed #dbe6f2;";
+    box.className = "card";
+    box.style.cssText = "margin-top:14px;";
     box.innerHTML =
-      '<p style="margin:0 0 8px;font-weight:800;color:#0d2f4f;font-size:13.5px;">عندك كود التفعيل؟ اكتبه هنا وهتفتح الكورس على طول.</p>' +
+      '<h2 style="font-size:15px;">داخل عندك بالفعل؟<span class="h-en">Already Registered?</span></h2><p class="muted" style="margin:0 0 10px;">اكتب رقم طلبك والكود اللي وصلك على واتساب، والكورس هيفتح هنا على طول.</p>' +
       '<div class="field"><label for="oc-serial">رقم الطلب</label>' +
       '<input id="oc-serial" type="text" dir="ltr" autocomplete="off" placeholder="TRANS-01"></div>' +
       '<div class="field"><label for="oc-code">كود التفعيل</label>' +
@@ -31,7 +32,7 @@
       '<button class="btn ok wide" type="button" id="oc-go">افتح الكورس</button>' +
       '<div id="oc-msg" class="status" style="display:none;"></div>' +
       '<div id="oc-out" hidden></div>';
-    done.appendChild(box);
+    done.parentNode.insertBefore(box, done.nextSibling);
 
     var sIn = box.querySelector("#oc-serial"), cIn = box.querySelector("#oc-code");
     var msg = box.querySelector("#oc-msg"), out = box.querySelector("#oc-out");
