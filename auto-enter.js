@@ -49,13 +49,14 @@
         if (old && old.s && old.c) saved = { serial: old.s, code: old.c, name: old.n || "" };
       } catch (e) {}
     }
-    if (!saved || !saved.serial || !saved.code) return;
+    if (!saved || !saved.serial) return;
+    if (!saved.code && !saved.d) return;
     var g = hideGate();
     if (!g) return;
     var ci = g.form.querySelector('input[name="code"]');
     if (!ci) return;
     g.form.querySelector('input[name="serial"]').value = saved.serial;
-    ci.value = saved.code;
+    ci.value = saved.code || "";
     var ev;
     try { ev = new Event("submit", { cancelable: true, bubbles: true }); } catch (e) { ev = document.createEvent("Event"); ev.initEvent("submit", true, true); }
     g.form.dispatchEvent(ev);
