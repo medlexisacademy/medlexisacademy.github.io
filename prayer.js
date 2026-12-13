@@ -135,7 +135,7 @@
     setTimeout(function () { box.classList.remove("on"); }, 7000);
   }
 
-  var LADDER = [[20, "اقتربت صلاة "], [15, "باقي على الصلاة ربع ساعة"], [10, "باقي ١٠ دقايق"], [5, "باقي ٥ دقايق"]];
+  var LADDER = [[15, "اقتربت صلاة "]];
 
   function tick() {
     var now = new Date();
@@ -147,12 +147,12 @@
       var ms = utcMsFor(t[k], now);
       var diff = Math.floor((ms - now.getTime()) / 60000);
       var day = now.toISOString().slice(0, 10) + k;
-      if (diff >= 0 && diff < 21) {
+      if (diff >= 0 && diff < 16) {
         for (var j = 0; j < LADDER.length; j++) {
           if (diff === LADDER[j][0]) {
             var key = day + ":" + LADDER[j][0];
             if (!shown[key]) { shown[key] = 1; last = key;
-              var txt = LADDER[j][0] === 20 ? LADDER[j][1] + NAMES[k] : LADDER[j][1];
+              var txt = LADDER[j][0] === 15 ? LADDER[j][1] + NAMES[k] : LADDER[j][1];
               say(txt); }
             break;
           }
