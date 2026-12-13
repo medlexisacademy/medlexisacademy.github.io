@@ -158,8 +158,16 @@
   var API = window.MEDLEXIS_API || "";
   var SUBJ = "kids-english", SUBJNAME = "تأسيس إنجليزي", serial = "";
   function api(action, data) {
-    return fetch(API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" },
-      body: JSON.stringify({ action: action, data: data || {} }) }).then(function (r) { return r.json(); });
+    var ctl = null, timer = null, opts = { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({ action: action, data: data || {} }) };
+    try { ctl = new AbortController(); opts.signal = ctl.signal; timer = setTimeout(function(){ try{ctl.abort();}catch(e){} }, 25000); } catch (e) {}
+    return fetch(API, opts).then(function (r) {
+      if (timer) clearTimeout(timer);
+      return r.json();
+    }).catch(function (e) {
+      if (timer) clearTimeout(timer);
+      throw e;
+    });
   }
   var msg = document.getElementById("b-msg");
   function fieldErr(id, txt) {
@@ -237,7 +245,6 @@
   sendBtn.addEventListener("click", function () {
     try { clearErrs(); } catch (e) {}
     try { sending(true, "جاري تحميل البيانات..."); } catch (e) {}
-    say("جاري تحميل البيانات...");
     var nm = document.getElementById("b-name").value.trim();
     var ph = document.getElementById("b-phone").value.trim();
     var em = document.getElementById("b-email").value.trim();
@@ -268,7 +275,6 @@
     var cg = window.MdxGuard ? window.MdxGuard.check(ph, SUBJ) : "";
     if (cg) { sending(false); say(cg, true); return; }
     sending(true);
-    say("جاري إرسال البيانات...");
     api("register", { name: nm, phone: ph, email: em, mode: mode, payment: pay, subject: SUBJ,
       notes: "المادة: " + SUBJNAME + " | المحافظة: " + gov + " | المحوّل منه: " + from }).then(function (r) {
       if (!r || !r.ok) {
@@ -302,7 +308,7 @@
         say("الصورة مش اتبعتت (" + ((p && p.error) || "") + "). جرّب تاني.", true); return;
       }
       finish(!!(r && r.repeat), r && r.name);
-    }).catch(function () { sending(false); say("النت مش واصل. جرّب تاني.", true); });
+    }).catch(function () { sending(false); say("النت بطيء أو مش واصل. لو الطلب اترسل هيظهرلك رقمه — استنى لحظة ودوس تاني لو ما ظهرش.", true); });
   });
 
   function finish(isRepeat, respName) {
