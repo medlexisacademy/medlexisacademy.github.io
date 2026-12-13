@@ -4,19 +4,20 @@
   var COURSE = (window.MDX_COURSE || "").trim();
   function ck() { return COURSE ? (KEY + ":" + COURSE) : KEY; }
   function ck2() { return COURSE ? (KEY2 + ":" + COURSE) : KEY2; }
+  var LK = "mdx_sess_v1";   /* مفتاح واحد لكل الصفحات، وبيفضل بعد ما يقفل التاب */
   function read() {
     try {
-      if (COURSE) {
-        var c = JSON.parse(sessionStorage.getItem(ck()) || "null");
-        if (c && c.serial) return c;
-        var c2 = JSON.parse(sessionStorage.getItem(ck2()) || "null");
-        if (c2 && c2.serial) return c2;
-        return null;
-      }
-      var a = JSON.parse(sessionStorage.getItem(KEY) || "null");
+      var a = JSON.parse(localStorage.getItem(LK) || "null");
       if (a && a.serial) return a;
-      var b = JSON.parse(sessionStorage.getItem(KEY2) || "null");
-      return (b && b.serial) ? b : null;
+      var s1 = JSON.parse(sessionStorage.getItem(LK) || "null");
+      if (s1 && s1.serial) return s1;
+      var old = null;
+      var cands = [ck(), ck2(), KEY, KEY2];
+      for (var i = 0; i < cands.length && !old; i++) {
+        var v = JSON.parse(sessionStorage.getItem(cands[i]) || "null");
+        if (v && v.serial) old = v;
+      }
+      return old;
     } catch (e) { return null; }
   }
   window.MDX_SESSION = {
@@ -24,22 +25,28 @@
     set: function (o) {
       var v = JSON.stringify(o || {});
       try {
+        localStorage.setItem(LK, v);
+        sessionStorage.setItem(LK, v);
         sessionStorage.setItem(KEY, v); sessionStorage.setItem(KEY2, v);
         if (COURSE) { sessionStorage.setItem(ck(), v); sessionStorage.setItem(ck2(), v); }
-        localStorage.removeItem(KEY); localStorage.removeItem(KEY2);
-        if (COURSE) { localStorage.removeItem(ck()); localStorage.removeItem(ck2()); }
       } catch (e) {}
       paint();
     },
     course: function () { return COURSE; },
     clear: function () {
       try {
+        localStorage.removeItem(LK); sessionStorage.removeItem(LK);
         sessionStorage.removeItem(KEY); sessionStorage.removeItem(KEY2);
         localStorage.removeItem(KEY); localStorage.removeItem(KEY2);
-        if (COURSE) { sessionStorage.removeItem(ck()); sessionStorage.removeItem(ck2()); localStorage.removeItem(ck()); localStorage.removeItem(ck2()); }
+        if (COURSE) {
+          sessionStorage.removeItem(ck()); sessionStorage.removeItem(ck2());
+          localStorage.removeItem(ck()); localStorage.removeItem(ck2());
+        }
       } catch (e) {}
+      paint();
     },
-    signedIn: function () { var s = read(); return !!(s && s.serial && s.code); },
+    key: function () { return LK; },
+    signedIn: function () { var s = read(); return !!(s && s.serial && (s.code || s.d)); },
     latin: latinName
   };
 
