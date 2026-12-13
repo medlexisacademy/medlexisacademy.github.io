@@ -1122,11 +1122,13 @@ footer .wrap .foot-iconwrap{align-self:flex-end!important;margin-right:0!importa
 /* lecturer avatar placeholder (no photo yet) */
 .lec-page .cv-avatar.ph{border:3px dashed #b9c9dc;background:#fff;font-size:.7rem;font-weight:700;color:#5b7396;text-align:center;line-height:1.35;padding:6px}
 
-/* ===== header motion: nav 40s pass, logo lap 40s, names 50s (Arabic 10s, English 40s) ===== */
+/* ===== header motion: nav chip line (40s pass) + English name letters only ===== */
 .brand-text .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;}
-.brand-text .bwrap{display:inline-block;position:relative;font-size:inherit;letter-spacing:inherit;color:inherit;}
-.brand-text .bwrap>span{font-size:inherit;letter-spacing:inherit;line-height:inherit;}
-.brand-text .brand-en .bwrap{direction:ltr;unicode-bidi:isolate;white-space:nowrap;}
+.brand-text .brand-en .bwrap{display:inline-block;direction:ltr;unicode-bidi:isolate;white-space:nowrap;
+  font-size:inherit;font-weight:inherit;letter-spacing:inherit;color:inherit;line-height:inherit;}
+.brand-text .brand-en .bwrap>.bl{display:inline-block;font-size:inherit;font-weight:inherit;
+  letter-spacing:inherit;color:var(--navy);line-height:inherit;}
+.brand-text .brand-en .bwrap>.bl.sp{width:.34em;}
 
 @media (prefers-reduced-motion:no-preference){
   @property --navAng{syntax:"<angle>";inherits:false;initial-value:0deg;}
@@ -1165,64 +1167,14 @@ footer .wrap .foot-iconwrap{align-self:flex-end!important;margin-right:0!importa
     100%{--navAng:360deg;opacity:0;}
   }
 
-  /* brand: slow lap around the M mark */
-  .brand-mark{position:relative;}
-  .brand-mark::after{
-    content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;pointer-events:none;
-    background:conic-gradient(from var(--navAng) at 50% 50%,
-      rgba(255,255,255,0) 0deg,rgba(255,255,255,0) 262deg,
-      rgba(255,255,255,1) 330deg,rgba(255,255,255,0) 352deg);
-    -webkit-mask:linear-gradient(#000,#000) content-box,linear-gradient(#000,#000);
-    -webkit-mask-composite:xor;
-    mask:linear-gradient(#000,#000) content-box,linear-gradient(#000,#000);
-    mask-composite:exclude;
-    opacity:0;animation:brandLap 100s cubic-bezier(.45,0,.25,1) infinite;
-  }
-  @keyframes brandLap{
-    0%{--navAng:0deg;opacity:0;}
-    1.2%{opacity:1;}
-    38%{opacity:1;}
-    40%{--navAng:360deg;opacity:0;}
-    100%{--navAng:360deg;opacity:0;}
-  }
-
-  /* Arabic name: one smooth white shine sweeps across the whole word, right to left */
-  .brand-text strong .bwrap{
-    background-image:linear-gradient(100deg,var(--navy) 0%,var(--navy) 38%,#ffffff 50%,var(--navy) 62%,var(--navy) 100%);
-    background-size:300% 100%;background-repeat:no-repeat;background-position:0% 0;
-    -webkit-background-clip:text;background-clip:text;
-    -webkit-text-fill-color:transparent;color:transparent;
-    animation:brandSweepAr 100s cubic-bezier(.45,0,.25,1) infinite;
-  }
-  @keyframes brandSweepAr{
-    0%{background-position:100% 0;}
-    10%{background-position:0% 0;}
-    100%{background-position:0% 0;}
-  }
-
-  /* English letters: each one grows about 1.45x, hops, and settles */
-  .brand-text .brand-en .bwrap>.bl{display:inline-block;animation:brandEnLetter 100s cubic-bezier(.45,0,.25,1) infinite;}
-  .brand-text .brand-en .bwrap>.bl.sp{width:.34em;}
+  /* English name: one letter at a time grows ~1.45x, hops, settles (M to y, left to right) */
+  .brand-text .brand-en .bwrap>.bl{animation:brandEnLetter 100s cubic-bezier(.45,0,.25,1) infinite;}
   @keyframes brandEnLetter{
     0%{transform:none;color:var(--navy);}
     0.55%{transform:translateY(-6px) scale(1.45);color:var(--accent);}
     1.5%{transform:translateY(-4px) scale(1.4);color:var(--accent);}
     2.6%{transform:none;color:var(--navy);}
     100%{transform:none;color:var(--navy);}
-  }
-
-  /* the light line riding along each name */
-  .brand-text .brand-en .bwrap::after{
-    content:"";position:absolute;bottom:-2px;width:24%;height:2px;border-radius:2px;opacity:0;
-    background:linear-gradient(90deg,rgba(29,95,208,0),rgba(29,95,208,.85),rgba(29,95,208,0));
-  }
-  .brand-text .brand-en .bwrap::after{left:0;animation:brandLineEn 100s cubic-bezier(.45,0,.25,1) infinite;}
-  @keyframes brandLineEn{
-    0%{left:76%;opacity:0;}
-    11%{opacity:1;}
-    48%{opacity:1;}
-    50%{left:0;opacity:0;}
-    100%{left:0;opacity:0;}
   }
   .brand-text .brand-en .bwrap>.bl:nth-child(1){animation-delay:10.000s;}
   .brand-text .brand-en .bwrap>.bl:nth-child(2){animation-delay:12.667s;}
@@ -1240,9 +1192,3 @@ footer .wrap .foot-iconwrap{align-self:flex-end!important;margin-right:0!importa
   .brand-text .brand-en .bwrap>.bl:nth-child(14){animation-delay:44.667s;}
   .brand-text .brand-en .bwrap>.bl:nth-child(15){animation-delay:47.333s;}
 }
-
-/* brand names: solid, heavier weight, same size and colour */
-.brand-text strong{font-weight:800;}
-.brand-text strong .bwrap>.al{font-weight:800;}
-.brand-text .brand-en{font-weight:800;}
-.brand-text .brand-en .bwrap>.bl{font-weight:800;}
