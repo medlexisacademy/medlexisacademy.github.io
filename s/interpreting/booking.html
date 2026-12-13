@@ -86,6 +86,7 @@
     <h2>3) ارفع صورة التحويل<span class="h-en">Upload the Transfer Receipt</span></h2>
     <p class="muted" style="margin:0 0 8px;">بعد ما تحوّل، صوّر التحويل وارفعه هنا. من غير الصورة الطلب مش بيتحسب.</p>
     <input id="b-file" type="file" accept="image/*">
+    <p id="b-file-err" hidden style="margin:8px 0 0;color:#c62828;font-weight:800;font-size:12.5px;">لا يتم إرسال البيانات إلا بعد إرسال صورة التحويل</p>
     <div id="b-prev" hidden style="margin-top:10px;"></div>
   </div>
 
@@ -188,6 +189,7 @@
       var u = URL.createObjectURL(f);
       prev.innerHTML = '<img src="' + u + '" alt="" style="max-width:100%;border-radius:10px;">';
       prev.hidden = false;
+      var fe2 = document.getElementById("b-file-err"); if (fe2) fe2.hidden = true;
       if (sendNote) sendNote.textContent = "الصورة اتحددت. دوس «ابعت بياناتي» وهنبعت كل حاجة للإدارة.";
     } else { prev.hidden = true; if (sendNote) sendNote.textContent = "الزرار بيظهر بعد ما ترفع صورة التحويل. دوس عليه عشان طلبك يوصل للإدارة وتستلم كود التفعيل."; }
   });
@@ -223,7 +225,12 @@
     if (!gov) { say("اختار المحافظة.", true); return; }
     var from = (document.getElementById("b-from").value || "").trim();
     if (from.replace(/\D/g, "").length < 10) { say(pay === "instapay" ? "اكتب رقم إنستا اللي حوّلت منه." : "اكتب رقم الكاش اللي حوّلت منه.", true); return; }
-    if (!f) { say("ارفع صورة التحويل الأول.", true); return; }
+    if (!f) {
+      var fe = document.getElementById("b-file-err");
+      if (fe) { fe.hidden = false; fe.scrollIntoView({ block: "center" }); }
+      say("لا يتم إرسال البيانات إلا بعد إرسال صورة التحويل", true);
+      return;
+    }
     sendBtn.disabled = true;
     say("بنبعت بياناتك...");
     api("register", { name: nm, phone: ph, email: em, mode: mode, payment: pay, subject: SUBJ,
