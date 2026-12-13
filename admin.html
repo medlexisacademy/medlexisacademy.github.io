@@ -66,7 +66,7 @@
   <div>
     <strong>لوحة ميدليكسيس</strong>
     <div class="who" id="who">—</div>
-    <div class="who" id="ver" style="background:#1d6fd8;color:#fff;display:inline-block;padding:2px 8px;border-radius:99px;font-weight:700;margin-top:4px;">نسخة v10</div>
+    <div class="who" id="ver" style="background:#1d6fd8;color:#fff;display:inline-block;padding:2px 8px;border-radius:99px;font-weight:700;margin-top:4px;">نسخة v11</div>
   </div>
   <button id="out" hidden style="background:transparent;color:#fff;border-color:#2f5678;">خروج</button>
 </header>
@@ -85,7 +85,7 @@
           <input type="checkbox" id="l-remember" name="remember" value="1" style="width:auto;" checked> تذكر هذا الجهاز (30 يوم)
         </label>
         <p class="muted" style="margin-top:10px;">هنبعت كود من 6 أرقام على إيميل الأكاديمية.</p>
-        <p class="muted" id="stamp" style="margin-top:6px;font-size:11px;color:#7f96ad;">نسخة v10</p>
+        <p class="muted" id="stamp" style="margin-top:6px;font-size:11px;color:#7f96ad;">نسخة v11</p>
       </form>
 
     </div>
@@ -121,6 +121,8 @@
       </div>
       <div class="stats" id="st-totals"></div>
       <div class="card"><h3 style="font-size:14px;margin:0 0 8px;">التوزيع</h3><div id="st-break"></div></div>
+      <div class="card"><h3 style="font-size:14px;margin:0 0 8px;">المدن</h3><div id="st-cities"></div></div>
+      <div class="card"><h3 style="font-size:14px;margin:0 0 8px;">الأعمار والنوع</h3><div id="st-demo"></div></div>
       <div class="card"><h3 style="font-size:14px;margin:0 0 8px;">الدخول والوقت</h3><div id="st-visits"></div></div>
       <div class="card"><h3 style="font-size:14px;margin:0 0 8px;">إثباتات الدفع</h3><div id="st-proofs"></div></div>
       <div class="card"><h3 style="font-size:14px;margin:0 0 8px;">Google Analytics 4</h3><div id="st-ga"></div></div>
@@ -177,7 +179,7 @@
     var e = document.getElementById("err");
     if (e) { e.textContent = "خطأ في الصفحة: " + msg; }
     var st = document.getElementById("stamp");
-    if (st) { st.textContent = "نسخة v10 · خطأ"; }
+    if (st) { st.textContent = "نسخة v11 · خطأ"; }
   }
   window.onerror = function (m, src, line, col) { showFatal(String(m) + " @" + (line || 0)); };
   window.addEventListener("unhandledrejection", function (ev) {
@@ -432,6 +434,59 @@
       '<h4 style="font-size:12px;margin:10px 0 4px;color:#5b7591;">المستوى</h4>' +
       Object.keys(levels).sort().map(function (k) { return bar("المستوى " + (k === "2" ? "الثاني" : "الأول"), levels[k], total); }).join("");
     document.getElementById("st-break").innerHTML = html;
+
+
+    function ageOf(r) {
+      var a = parseInt(r.age, 10);
+      if (!isNaN(a) && a > 0 && a < 120) return a;
+      var b = r.birthdate || r.birth || r.dob || r.birthday || "";
+      if (b) {
+        var d = new Date(b);
+        if (!isNaN(d.getTime())) {
+          var y = Math.floor((Date.now() - d.getTime()) / 31557600000);
+          if (y > 0 && y < 120) return y;
+        }
+        var yr = parseInt(String(b).slice(0, 4), 10);
+        if (yr > 1900 && yr < new Date().getFullYear()) return new Date().getFullYear() - yr;
+      }
+      return null;
+    }
+    function ageBucket(a) {
+      if (a === null) return "غير معروف";
+      if (a < 18) return "تحت 18";
+      if (a < 25) return "18 – 24";
+      if (a < 35) return "25 – 34";
+      if (a < 45) return "35 – 44";
+      return "45 وأكثر";
+    }
+    function genderOf(r) {
+      var g = String(r.gender || r.sex || "").toLowerCase().trim();
+      if (g === "male" || g === "m" || g === "ذكر") return "ذكر";
+      if (g === "female" || g === "f" || g === "أنثى" || g === "انثى") return "أنثى";
+      return "غير معروف";
+    }
+    var cities = {}, countries = {}, ages = {}, genders = {};
+    rows.forEach(function (r) {
+      var c = String(r.city || r.town || "").trim() || "غير معروف";
+      var co = String(r.country || r.country_name || "").trim() || "غير معروف";
+      cities[c] = (cities[c] || 0) + 1;
+      countries[co] = (countries[co] || 0) + 1;
+      var b = ageBucket(ageOf(r));
+      ages[b] = (ages[b] || 0) + 1;
+      var g = genderOf(r);
+      genders[g] = (genders[g] || 0) + 1;
+    });
+    var topOf = function (o) { return Object.keys(o).sort(function (a, b) { return o[b] - o[a]; }); };
+    document.getElementById("st-cities").innerHTML =
+      topOf(cities).slice(0, 8).map(function (k) { return bar(k, cities[k], total); }).join("") +
+      '<h4 style="font-size:12px;margin:10px 0 4px;color:#5b7591;">الدول</h4>' +
+      topOf(countries).map(function (k) { return bar(k, countries[k], total); }).join("") +
+      '<p class="muted style-note" style="margin:8px 0 0;font-size:11px;">المدينة/الدولة بتتسجّل من موقع الشبكة وقت التسجيل. التسجيلات القديمة بتظهر «غير معروف» لحد ما تتسجل من جديد.</p>';
+    document.getElementById("st-demo").innerHTML =
+      topOf(ages).map(function (k) { return bar(k, ages[k], total); }).join("") +
+      '<h4 style="font-size:12px;margin:10px 0 4px;color:#5b7591;">النوع</h4>' +
+      topOf(genders).map(function (k) { return bar(k, genders[k], total); }).join("") +
+      '<p class="muted" style="margin:8px 0 0;font-size:11px;">السن والنوع مش بيتسجلوا في الفورم دلوقتي، فبيظهروا «غير معروف» لحد ما نضيفهم في التسجيل.</p>';
 
     var names = {};
     rows.forEach(function (r) { names[String(r.serial || "").toUpperCase()] = r.name || ""; });
