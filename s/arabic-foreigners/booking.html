@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>الترجمة الطبية — حجز مكانك | أكاديمية ميدليكسيس</title>
-<meta name="description" content="الترجمة الطبية والمصطلحات في المجال الصحي.">
+<title>تأهيل الأعاجم — حجز مكانك | أكاديمية ميدليكسيس</title>
+<meta name="description" content="تأهيل الأعاجم — احجز مكانك في أكاديمية ميدليكسيس.">
 <link rel="manifest" href="../../admin.webmanifest">
 <link rel="icon" href="../../icon-192.png">
 <link rel="stylesheet" href="../../style.css?v=158">
@@ -36,14 +36,14 @@
 <main class="pg">
   <p class="muted" style="margin:0 0 10px;"><a href="course.html">← رجوع لصفحة الكورس</a></p>
   <div class="subhead">
-    <h1>الترجمة الطبية</h1>
+    <h1>تأهيل الأعاجم</h1>
   <div class="tabs"><a href="details.html">صفحة الكورس</a><a href="booking.html" class="on">احجز مكانك</a><a href="../../my.html">حسابي</a></div>
     <p class="muted" style="margin:0;">حجز مكانك</p>
   </div>
   
 
   <div class="card">
-    <h2>حجز مكانك — الترجمة الطبية</h2>
+    <h2>حجز مكانك — تأهيل الأعاجم</h2>
     <ol style="margin:0 0 6px;">
       <li>اكتب بياناتك واختار المحافظة ونوع الحضور.</li>
       <li>حوّل المبلغ على فودافون كاش أو إنستاباي (زرار النسخ جوه الصفحة).</li>
@@ -102,7 +102,7 @@
       <button class="btn" type="button" data-copy-pay="instapay">تحويل إنستا · نسخ</button></div>
 
     <p class="f-err" id="e-gov"></p>
-    <p class="muted" style="margin:10px 0 0;">المادة: <b>الترجمة الطبية</b></p>
+    <p class="muted" style="margin:10px 0 0;">المادة: <b>تأهيل الأعاجم</b></p>
     <div class="status" id="b-msg"></div>
     <p class="send-err" id="b-send-err"></p>
     <button class="btn ok wide" id="b-send" type="button"><span class="bi"><span>ابعت بياناتي</span></span></button>
@@ -149,7 +149,7 @@
   <div class="wrap">
     <div class="foot-brand"><strong>أكاديمية ميدليكسيس</strong><span class="brand-en">Medlexis Academy</span></div>
     <ul class="foot-links foot-courses">
-      <li><a href="/s/medical-translation/course.html">كورس الترجمة الطبية</a></li>
+      <li><a href="/s/arabic-foreigners/details.html">كورس تأهيل الأعاجم</a></li>
       <li><a href="/s/interpreting/details.html">كورس الترجمة الفورية</a></li>
       <li><a href="/s/kids-english/index.html">تأسيس إنجليزي</a></li>
       <li><a href="/s/conversation/index.html">كورس المحادثة</a></li>
@@ -188,7 +188,7 @@
 <script>
 (function(){
   var API = window.MEDLEXIS_API || "";
-  var SUBJ = "medical-translation", SUBJNAME = "الترجمة الطبية", serial = "";
+  var SUBJ = "arabic-foreigners", SUBJNAME = "تأهيل الأعاجم", serial = "";
   function api(action, data) {
     var ctl = null, timer = null, opts = { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" },
       body: JSON.stringify({ action: action, data: data || {} }) };
@@ -248,7 +248,7 @@
   /* الأسعار بتتقرا من جدول واحد في الموقع: prices.js */
   function priceOf(lv, md) {
     var p = (window.MDX_PRICE ? window.MDX_PRICE(SUBJ, lv, md) : null);
-    return p || { was: 0, now: 0, cert: 500, nop: true };
+    return p || { was: 0, now: 0, cert: 500 };
   }
   function money() {
     var lv = document.getElementById("b-level").value;
@@ -256,7 +256,7 @@
     var p = priceOf(lv, md);
     var cert = document.getElementById("b-cert").checked;
     var add = cert ? p.cert : 0;
-    return { now: p.now + add, was: p.was + add, saved: (p.was - p.now), cert: cert, level: lv, mode: md, soon: !!p.soon, nop: !!p.nop };
+    return { now: p.now + add, was: p.was + add, saved: (p.was - p.now), cert: cert, level: lv, mode: md, soon: !!p.soon };
   }
   function p0now() { var p = priceOf(document.getElementById("b-level").value, document.getElementById("b-mode").value); return p.now; }
   function certFee() { return (window.MDX_PRICES && window.MDX_PRICES.cert) || 0; }
