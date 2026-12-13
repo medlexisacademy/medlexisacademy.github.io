@@ -176,6 +176,8 @@
       '<div style="margin:12px 0 0;text-align:right;">' +
         '<label for="sr-email" style="display:block;font-size:12px;font-weight:800;color:#0d2f4f;margin:0 0 6px;">إيميل الأكاديمية</label>' +
         '<input id="sr-email" type="email" dir="ltr" inputmode="email" placeholder="name@gmail.com" autocomplete="username" style="width:100%;padding:11px 12px;border:1px solid #dbe6f2;border-radius:10px;font-family:inherit;font-size:14px;">' +
+        '<label for="sr-phone" style="display:block;font-size:12px;font-weight:800;color:#0d2f4f;margin:10px 0 6px;">رقم الموبايل المسجل</label>' +
+        '<input id="sr-phone" type="tel" dir="ltr" inputmode="tel" placeholder="01xxxxxxxxx" autocomplete="tel" style="width:100%;padding:11px 12px;border:1px solid #dbe6f2;border-radius:10px;font-family:inherit;font-size:14px;">' +
         '<button type="button" id="sr-code-btn" class="sr-btn" style="margin:10px 0 0;width:100%;padding:12px;border:0;border-radius:10px;background:#1d5fd0;color:#fff;font-family:inherit;font-weight:800;font-size:14px;">ابعتلي كود على الإيميل</button>' +
         '<div id="sr-code-host"></div>' +
         '<p class="sr-note" id="sr-login-note" style="margin:10px 0 0;"></p>' +
@@ -196,9 +198,11 @@
     if (!btn) return;
     btn.addEventListener("click", function () {
       var em = (document.getElementById("sr-email").value || "").trim();
+      var ph = (document.getElementById("sr-phone").value || "").trim();
       if (!em) { note.textContent = "اكتب إيميل الأكاديمية الأول."; return; }
+      if (ph.replace(/\D/g, "").length < 10) { note.textContent = "اكتب رقم الموبايل المسجل."; return; }
       btn.disabled = true; btn.textContent = "بنبعت الكود...";
-      post({ action: "logincode", data: { email: em } }).then(function (res) {
+      post({ action: "logincode", data: { email: em, phone: ph } }).then(function (res) {
         btn.disabled = false; btn.textContent = "ابعتلي كود على الإيميل";
         codeStep(em, note);
         if (!res || res.ok !== true) note.textContent = "النت مش واصل. جرّب تاني.";

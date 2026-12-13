@@ -91,7 +91,7 @@
   <div>
     <strong>لوحة ميدليكسيس</strong>
     <div class="who" id="who">—</div>
-    <div class="who" id="ver" style="background:#1d6fd8;color:#fff;display:inline-block;padding:2px 8px;border-radius:99px;font-weight:700;margin-top:4px;">نسخة v16</div>
+    <div class="who" id="ver" style="background:#1d6fd8;color:#fff;display:inline-block;padding:2px 8px;border-radius:99px;font-weight:700;margin-top:4px;">نسخة v17</div>
   </div>
   <button id="out" hidden style="background:transparent;color:#fff;border-color:#2f5678;">خروج</button>
 </header>
@@ -105,9 +105,11 @@
         <input type="hidden" name="form" value="login">
         <label for="l-email">إيميل الأكاديمية</label>
         <input id="l-email" name="email" type="email" dir="ltr" autocomplete="username" inputmode="email" placeholder="name@gmail.com" required>
+        <label for="l-phone">رقم الموبايل المسجل</label>
+        <input id="l-phone" name="phone" type="tel" dir="ltr" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx">
         <div class="acts" style="margin-top:12px;"><button class="btn ok wide" type="button" id="l-code-btn">ابعتلي كود على الإيميل</button></div>
-        <p class="muted" style="margin-top:10px;">هنبعت كود من 6 أرقام على إيميل الأكاديمية. مفيش كلمة مرور.</p>
-        <p class="muted" id="stamp" style="margin-top:6px;font-size:11px;color:#7f96ad;">نسخة v16</p>
+        <p class="muted" style="margin-top:10px;">الكود بيوصل على إيميل الأكاديمية بس. مفيش كود على الموبايل ولا واتساب.</p>
+        <p class="muted" id="stamp" style="margin-top:6px;font-size:11px;color:#7f96ad;">نسخة v17</p>
       </form>
 
     </div>
@@ -207,7 +209,7 @@
     var e = document.getElementById("err");
     if (e) { e.textContent = "خطأ في الصفحة: " + msg; }
     var st = document.getElementById("stamp");
-    if (st) { st.textContent = "نسخة v16 · خطأ"; }
+    if (st) { st.textContent = "نسخة v17 · خطأ"; }
   }
   window.onerror = function (m, src, line, col) { showFatal(String(m) + " @" + (line || 0)); };
   window.addEventListener("unhandledrejection", function (ev) {
@@ -752,10 +754,12 @@
   function sendCode() {
     err.textContent = "";
     var em = document.getElementById("l-email").value.trim();
+    var ph = (document.getElementById("l-phone").value || "").trim();
     var btn = document.getElementById("l-code-btn");
     if (!em) { err.textContent = "اكتب إيميل الأكاديمية الأول."; return; }
+    if (ph.replace(/\D/g, "").length < 10) { err.textContent = "اكتب رقم الموبايل المسجل."; return; }
     btn.disabled = true; btn.textContent = "بنبعت الكود...";
-    post({ action: "logincode", data: { email: em } })
+    post({ action: "logincode", data: { email: em, phone: ph } })
       .then(function (res) {
         btn.disabled = false; btn.textContent = "ابعتلي كود على الإيميل";
         pending = { email: em, remember: true };
