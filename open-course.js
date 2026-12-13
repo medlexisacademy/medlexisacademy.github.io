@@ -60,7 +60,10 @@
       var note = document.getElementById("oc-note");
       if (note) note.textContent = "تم دخول بوابة الكورس بنجاح.";
       out.hidden = false;
-      out.innerHTML = '<a class="btn ok wide" href="' + dest + '"><span class="bi"><span>افتح الكورس</span><span class="bi-en">Open the Course</span></span></a>' +
+      out.innerHTML = '<h3 style="margin:4px 0 6px;font-size:15px;color:#0d2f4f;">أهلاً ' + esc(res.name) + '</h3>' +
+        '<p class="muted" style="margin:0 0 4px;font-weight:800;color:#0d2f4f;">حسابك مفعل الآن</p>' +
+        '<p class="muted" style="margin:0 0 12px;">يمكنك الآن مشاهدة المحاضرة بكل سهولة.</p>' +
+        '<a class="btn ok wide" href="' + dest + '"><span class="bi"><span>افتح الكورس</span><span class="bi-en">Open the Course</span></span></a>' +
         '<button class="btn wide" type="button" id="oc-back" style="margin-top:8px;">خروج</button>';
       var b = out.querySelector("#oc-back");
       if (b) b.addEventListener("click", function () {
