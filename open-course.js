@@ -32,7 +32,21 @@
       'referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div></div>';
   }
 
+  function hasOrdered() {
+    try {
+      if (localStorage.getItem("mdx-ordered-" + course)) return true;
+      if (localStorage.getItem("mdx-ordered")) return true;
+    } catch (e) {}
+    return false;
+  }
   function build() {
+    /* الزائر: مفيش خانة كود ولا شاشة تفعيل على صفحة الحجز خالص.
+       الشاشة بتظهر بس للي بعت طلب فعلاً على الجهاز ده. */
+    if (!hasOrdered()) {
+      var old = document.getElementById("oc-box");
+      if (old && old.parentNode) old.parentNode.removeChild(old);
+      return;
+    }
     var done = document.getElementById("b-done");
     if (!done || document.getElementById("oc-box")) return;
     var box = document.createElement("div");
