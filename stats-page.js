@@ -102,7 +102,7 @@
         '<div class="sr-row"><span class="sr-lbl">من</span><input type="date" class="sr-d" data-k="from" aria-label="من تاريخ">' +
           '<span class="sr-lbl">إلى</span><input type="date" class="sr-d" data-k="to" aria-label="إلى تاريخ">' +
           '<button type="button" class="sr-b" data-apply="1">تطبيق</button></div>' +
-      '</div><p class="sr-note">' + (haveDates() ? (STATS.from || STATS.to ? ("من " + STATS.from + " إلى " + STATS.to) : (STATS.range ? ("آخر " + STATS.range + " يوم") : "كل الفترات")) : "السيرفر مش بيرجّع تاريخ للتسجيلات، فالأرقام كلها من البداية.") + '</p></div>' +
+      '</div><p class="sr-note">' + (haveDates() ? (STATS.from || STATS.to ? ("من " + STATS.from + " إلى " + STATS.to) : (STATS.range ? ("آخر " + STATS.range + " يوم") : "كل الفترات")) : "الأرقام كلها من أول ما بدأ التسجيل.") + '</p></div>' +
       '<div class="sr-grid">' + statBox(num(total), "تسجيلات") + statBox(num(st.approved || 0), "مفعّل") + statBox(num((st.pending || 0) + (st.awaiting_proof || 0)), "تحت المراجعة") + statBox(num(proofs), "صور تحويل") + statBox(num(paid), "اتسجّل استلام المبلغ") + statBox(num(vStudents), "طلبة دخلوا") + '</div>' +
       '<div class="sr-card"><h4>المدن</h4>' + topOf(cities).slice(0, 8).map(function (k) { return bar(k, cities[k], total); }).join("") +
         '<h4>الدول</h4>' + topOf(countries).map(function (k) { return bar(k, countries[k], total); }).join("") +
@@ -115,7 +115,7 @@
         '<h4>أونلاين / مسجّل</h4>' + topOf(by("mode")).map(function (k) { return bar(modeLabel(k), by("mode")[k], total); }).join("") + '</div>' +
       '<div class="sr-card"><h4>الدخول والوقت</h4>' + statBox(num(vCount), "مرات الدخول") + statBox(Math.floor(vMin / 60) + " س " + (vMin % 60) + " د", "إجمالي الوقت") +
         (vList.length ? vList.slice(0, 5).map(function (x) { return '<div class="sr-line"><span>' + esc(x.name) + '</span><b>' + Math.floor(x.minutes / 60) + ' س ' + (x.minutes % 60) + ' د · ' + num(x.count) + '</b></div>'; }).join("") : '<p class="sr-note">مفيش سجل دخول لسه.</p>') + '</div>' +
-      '<div class="sr-card"><h4>Google Analytics 4</h4><p class="sr-note">أرقام GA مش مقروءة من هنا — محتاجة حساب جوجل بتاع الأكاديمية (Property: G-9GB6H92V43). البلوك ده فاضي بالمقصود لحد ما يتم ربط الوصول.</p></div>';
+      '<div class="sr-card"><h4>زيارات الموقع</h4><p class="sr-note">أرقام الزيارات هتظهر هنا أول ما تتوصل.</p></div>';
 
     document.getElementById("sr-body").innerHTML = html;
     document.getElementById("sr-body").querySelectorAll("[data-r]").forEach(function (b) {
@@ -173,7 +173,7 @@
       '<h4>الإحصائيات للأدمن</h4>' +
       '<p>الصفحة دي محمية. سجّل دخول الأدمن وهتلاقي كل الأرقام هنا: التسجيلات، المدفوعات، الكورسات، المدن، ودخول الطلبة — كلها من داخل الموقع.</p>' +
       '<div data-gauth-host id="lg-google"></div>' +
-      '<p class="sr-note" style="margin:10px 0 0;">أو <a href="/admin.html">تسجيل الدخول بالتوكن</a></p>' +
+      '<p class="sr-note" style="margin:10px 0 0;">أو <a href="/admin.html">الدخول من صفحة الأدمن</a></p>' +
       '<div class="lg-what"><b>اللي هتلاقيه بعد الدخول</b>' +
         '<span>• إجمالي التسجيلات والمفعّل وتحت المراجعة</span>' +
         '<span>• صور التحويل والمبالغ اللي اتسجل استلامها</span>' +
