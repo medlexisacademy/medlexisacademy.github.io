@@ -50,6 +50,10 @@
     } catch (e) {}
     return false;
   }
+  if (panel && !hasEntryRight()) {
+    /* الزائر: شاشة التفعيل مش موجودة في الصفحة خالص */
+    if (panel.parentNode) panel.parentNode.removeChild(panel);
+  }
   if (panel && hasEntryRight()) {
     entryBtn = document.createElement("button");
     entryBtn.type = "button";
@@ -61,6 +65,21 @@
     var stackEl = wrap.querySelector(".fa-stack");
     var helpEl = stackEl.querySelector(".fa-help");
     stackEl.appendChild(entryBtn);
+    try {
+      var signedNow = !!(window.MDX_SESSION && window.MDX_SESSION.signedIn && window.MDX_SESSION.signedIn());
+      if (!signedNow) {
+        var mk2 = (location.pathname.match(/\/s\/([a-z0-9-]+)\//) || [])[1] || "";
+        var ord = "";
+        try { ord = localStorage.getItem("mdx-ordered-" + mk2) || localStorage.getItem("mdx-ordered") || ""; } catch (e) {}
+        panel.hidden = false; panel.style.display = "";
+        if (ord) {
+          var si = panel.querySelector('[name="serial"]');
+          if (si) { si.value = ord; }
+          var ci = panel.querySelector('[name="code"]');
+          if (ci) setTimeout(function () { try { ci.focus(); } catch (e) {} }, 200);
+        }
+      }
+    } catch (e) {}
     entryBtn.addEventListener("click", function () {
       try { stopEntryPeek(); } catch (e) {}
       var open = panel.hidden;
