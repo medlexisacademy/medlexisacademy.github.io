@@ -134,7 +134,8 @@
 
   <div class="card" id="b-done" hidden style="display:none">
     <h2 style="margin:0 0 8px;">أهلاً <b id="b-name-out"></b></h2>
-    <p data-head style="margin:0 0 6px;font-weight:800;color:#0d2f4f;">تم إرسال بياناتك بنجاح</p>
+    <p data-head style="margin:0 0 6px;font-weight:900;color:#0d2f4f;">تم إرسال طلبك بنجاح</p>
+    <p style="margin:0 0 10px;font-weight:800;color:#0f7a4d;">الكود هيوصلك على الواتساب، والكورس هيفتح معاك هنا على طول.</p>
     <p class="muted" style="margin:0 0 4px;">جاري إرسال الصورة والمتابعة مع الإدارة</p>
     <p class="muted" style="margin:0 0 10px;">انتظر قليلاً، سيتم الرد عليك في أسرع وقت</p>
     <p class="muted" style="margin:0 0 10px;">الكود بيوصلك على واتساب بعد ما نراجع التحويل ونأكد استلام المبلغ.</p>
@@ -450,7 +451,7 @@
     if (nmEl) nmEl.textContent = ((respName || (nmSrc && nmSrc.value) || "").trim().split(/\s+/)[0]) || "";
     try { localStorage.setItem("mdx_me", JSON.stringify({ n: ((respName || nm || "").trim().split(/\s+/)[0]) || "", s: serial, p: ph })); } catch (e) {}
     var head = document.querySelector("#b-done p[data-head]");
-    if (head) head.textContent = isRepeat ? "طلبك ده موجود عندنا بالفعل — مش محتاج تبعت تاني" : "تم إرسال بياناتك بنجاح";
+    if (head) head.textContent = isRepeat ? "طلبك ده موجود عندنا بالفعل — مش محتاج تبعت تاني" : "تم إرسال طلبك بنجاح";
     document.getElementById("b-done").hidden = false; document.getElementById("b-done").style.display = "";
     msg.className = "status"; msg.textContent = "";
     document.getElementById("b-done").scrollIntoView({ block: "start" });

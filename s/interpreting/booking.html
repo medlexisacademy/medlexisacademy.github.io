@@ -333,7 +333,7 @@
     if (nmEl) nmEl.textContent = ((respName || (nmSrc && nmSrc.value) || "").trim().split(/\s+/)[0]) || "";
     try { localStorage.setItem("mdx_me", JSON.stringify({ n: ((respName || nm || "").trim().split(/\s+/)[0]) || "", s: serial, p: ph })); } catch (e) {}
     var head = document.querySelector("#b-done p[data-head]");
-    if (head) head.textContent = isRepeat ? "طلبك ده موجود عندنا بالفعل — مش محتاج تبعت تاني" : "تم إرسال بياناتك بنجاح";
+    if (head) head.textContent = isRepeat ? "طلبك ده موجود عندنا بالفعل — مش محتاج تبعت تاني" : "تم إرسال طلبك بنجاح";
     document.getElementById("b-done").hidden = false; document.getElementById("b-done").style.display = "";
     msg.className = "status"; msg.textContent = "";
     document.getElementById("b-done").scrollIntoView({ block: "start" });
