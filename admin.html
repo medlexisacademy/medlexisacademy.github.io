@@ -327,13 +327,16 @@
         ? '<div class="proof"><a href="' + esc(full) + '" target="_blank" rel="noopener"><img src="' + esc(proof) + '" alt="صورة التحويل"></a>' +
           '<div style="font-size:12px;color:#41586e;line-height:1.7;">صورة التحويل<br>' + (r.paid_at ? 'اتسجّل استلام المبلغ ✔' : 'مستنية المراجعة') + '</div></div>'
         : '<div class="proof"><div class="nop">مفيش صورة تحويل على الطلب — اطلبها منه على واتساب قبل ما تفعّل</div></div>';
+      var codeLine = String(r.code || '').trim()
+        ? '<div class="codebox" data-codeline="' + esc(r.serial) + '"><b>كود التفعيل:</b> <b dir="ltr" data-codeval="' + esc(r.serial) + '">' + esc(r.code) + '</b>' +
+          '<button class="btn" type="button" data-codecopy="' + esc(r.code) + '">نسخ</button>' +
+          '<button class="btn ok" type="button" data-wacode="' + esc(r.serial) + '">ابعت الكود على واتسابي</button></div>'
+        : '<div class="codebox off"><b>كود التفعيل:</b> لسه مفيش كود — بيتصدر أول ما تدوس «تم استلام المبلغ».</div>';
       return '<div class="row' + (proof ? ' has-proof' : '') + '">' +
+        codeLine +
         '<div class="top"><span class="name">' + esc(r.name) + '</span><span class="ser" dir="ltr">' + esc(r.serial) + '</span></div>' +
         '<div class="meta">' + badge(st) + ' · <b>' + esc(courseName(r.subject)) + '</b> · المستوى ' + (String(r.level) === "2" ? "الثاني" : "الأول") + ' · ' + modeLabel(String(r.mode)) +
         '<br>' + esc(r.phone) + (r.email ? ' · ' + esc(r.email) : '') + '<br>الدفع: ' + payLabel(String(r.payment)) +
-        (String(r.code || '').trim()
-          ? '<div class="codebox"><b>كود التفعيل بتاع الطالب:</b> <b dir="ltr" style="font-size:16px;letter-spacing:1px;">' + esc(r.code) + '</b> <button class="btn" type="button" data-codecopy="' + esc(r.code) + '">انسخ الكود</button></div>'
-          : '<div class="codebox off"><b>كود التفعيل:</b> لسه مفيش كود — بيتصدر أول ما تدوس «تم استلام المبلغ» فوق.</div>') +
         '<br><span class="visits">' + fmtVisit(String(r.serial || '').toUpperCase()) + '</span>' +
         '<br><span class="devline">' + fmtDevice(String(r.serial || '').toUpperCase()) + '</span></div>' +
         proofHtml +
@@ -440,6 +443,20 @@
         try { document.execCommand("copy"); b.textContent = "اتنسخ"; } catch (e) { b.textContent = "اختار وانسخ"; }
         inp.setAttribute("readonly", "readonly");
         setTimeout(function () { b.textContent = "انسخ"; }, 2500);
+      });
+    });
+    box.querySelectorAll("[data-wacode]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var serial = b.getAttribute("data-wacode");
+        var el = box.querySelector('[data-codeval="' + serial + '"]');
+        var code = el ? el.textContent.trim() : "";
+        if (!code) { alert("مفيش كود على الطلب ده لسه."); return; }
+        var r0 = (state.rows || []).filter(function (x) { return String(x.serial) === String(serial); })[0] || {};
+        var txt = "كود التفعيل لطلب رقم " + serial + "\n" +
+          "الاسم: " + (r0.name || "") + "\n" +
+          "الكود: " + code + "\n" +
+          "افتح صفحة الكورس، اكتب اسمك بالإنجليزي ورقم الطلب والكود، والكورس هيفتح معاك.";
+        window.open("https://wa.me/201289499878?text=" + encodeURIComponent(txt), "_blank", "noopener");
       });
     });
     box.querySelectorAll("[data-codecopy]").forEach(function (b) {
