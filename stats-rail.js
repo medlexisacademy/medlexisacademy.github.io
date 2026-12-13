@@ -161,12 +161,8 @@
     var btn = document.createElement("button");
     btn.type = "button"; btn.id = "stats-btn-r"; btn.title = "الإحصائيات"; btn.setAttribute("aria-label", "الإحصائيات");
     btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>';
-    var drawer = document.createElement("div");
-    drawer.id = "stats-drawer"; drawer.hidden = true;
-    drawer.innerHTML = '<div class="sr-head"><b>الإحصائيات</b><button type="button" id="sr-close" aria-label="إغلاق">×</button></div><div id="sr-body"></div>';
-    document.body.appendChild(btn); document.body.appendChild(drawer);
-    btn.addEventListener("click", function () { drawer.hidden = false; render(); drawer.scrollTop = 0; });
-    drawer.querySelector("#sr-close").addEventListener("click", function () { drawer.hidden = true; });
+    document.body.appendChild(btn);
+    btn.addEventListener("click", function () { window.location.href = "/stats.html"; });
     function anchor() {
       var links = document.querySelectorAll(".nav a, nav a");
       var home = null;
