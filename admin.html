@@ -11,6 +11,16 @@
 <link rel="manifest" href="admin.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
 <style>
+  #tr-chev{position:absolute;left:0;top:196px;z-index:84;width:23px;height:28px;padding:0;border:1px solid #cfdcea;border-left:0;border-radius:0 8px 8px 0;background:#eef3fa;color:#1d5fd0;display:flex;align-items:center;justify-content:center;cursor:pointer;}
+  #tr-chev svg{width:14px;height:14px;transition:transform .18s ease;}
+  #tr-chev[aria-expanded="true"]{background:#1d5fd0;color:#fff;border-color:#1d5fd0;}
+  #tr-chev[aria-expanded="true"] svg{transform:rotate(180deg);}
+  #tr-menu{position:absolute;left:4px;top:230px;z-index:84;background:#fff;border:1px solid #dbe6f2;border-radius:11px;box-shadow:0 12px 26px -16px rgba(13,47,79,.6);overflow:hidden;}
+  #tr-menu[hidden]{display:none;}
+  #tr-menu a{display:flex;align-items:center;gap:8px;padding:10px 14px;color:#0d2f4f;font-weight:800;font-size:.86rem;text-decoration:none;white-space:nowrap;}
+  #tr-menu svg{width:16px;height:16px;color:#1d5fd0;}
+  #list.tr-only .row:not(.has-proof){display:none;}
+
   .codebox{margin:8px 0 0;padding:8px 10px;border:1px dashed #9cc0ee;border-radius:10px;background:#eef4fd;font-size:13px;color:#0d2f4f;display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
   .codebox b{font-family:monospace;font-size:15px;letter-spacing:1px;}
   .codebox.off{background:#f6f8fb;border-color:#dbe6f2;color:#7b8fa6;}
@@ -91,7 +101,7 @@
   <div>
     <strong>لوحة ميدليكسيس</strong>
     <div class="who" id="who">—</div>
-    <div class="who" id="ver" style="background:#1d6fd8;color:#fff;display:inline-block;padding:2px 8px;border-radius:99px;font-weight:700;margin-top:4px;">نسخة v17</div>
+    <div class="who" id="ver" style="background:#1d6fd8;color:#fff;display:inline-block;padding:2px 8px;border-radius:99px;font-weight:700;margin-top:4px;">نسخة v18</div>
   </div>
   <button id="out" hidden style="background:transparent;color:#fff;border-color:#2f5678;">خروج</button>
 </header>
@@ -109,7 +119,7 @@
         <input id="l-phone" name="phone" type="tel" dir="ltr" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx">
         <div class="acts" style="margin-top:12px;"><button class="btn ok wide" type="button" id="l-code-btn">ابعتلي كود على الإيميل</button></div>
         <p class="muted" style="margin-top:10px;">الكود بيوصل على إيميل الأكاديمية بس. مفيش كود على الموبايل ولا واتساب.</p>
-        <p class="muted" id="stamp" style="margin-top:6px;font-size:11px;color:#7f96ad;">نسخة v17</p>
+        <p class="muted" id="stamp" style="margin-top:6px;font-size:11px;color:#7f96ad;">نسخة v18</p>
       </form>
 
     </div>
@@ -152,6 +162,10 @@
       <div class="card"><h3 style="font-size:14px;margin:0 0 8px;">إثباتات الدفع</h3><div id="st-proofs"></div></div>
       <div class="card"><h3 style="font-size:14px;margin:0 0 8px;">Google Analytics 4</h3><div id="st-ga"></div></div>
     </div>
+    <button type="button" id="tr-chev" aria-expanded="false" aria-label="لوحة التحويل">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <div id="tr-menu" hidden><a href="#" id="tr-open"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h10M4 17h7"/></svg><span>لوحة التحويل</span></a></div>
     <div id="list"></div>
     <div class="card" id="owner-box" hidden>
       <h2>إعدادات المالك</h2>
@@ -209,7 +223,7 @@
     var e = document.getElementById("err");
     if (e) { e.textContent = "خطأ في الصفحة: " + msg; }
     var st = document.getElementById("stamp");
-    if (st) { st.textContent = "نسخة v17 · خطأ"; }
+    if (st) { st.textContent = "نسخة v18 · خطأ"; }
   }
   window.onerror = function (m, src, line, col) { showFatal(String(m) + " @" + (line || 0)); };
   window.addEventListener("unhandledrejection", function (ev) {
@@ -301,7 +315,7 @@
         ? '<div class="proof"><a href="' + esc(full) + '" target="_blank" rel="noopener"><img src="' + esc(proof) + '" alt="صورة التحويل"></a>' +
           '<div style="font-size:12px;color:#41586e;line-height:1.7;">صورة التحويل<br>' + (r.paid_at ? 'اتسجّل استلام المبلغ ✔' : 'مستنية المراجعة') + '</div></div>'
         : '<div class="proof"><div class="nop">مفيش صورة تحويل على الطلب — اطلبها منه على واتساب قبل ما تفعّل</div></div>';
-      return '<div class="row">' +
+      return '<div class="row' + (proof ? ' has-proof' : '') + '">' +
         '<div class="top"><span class="name">' + esc(r.name) + '</span><span class="ser" dir="ltr">' + esc(r.serial) + '</span></div>' +
         '<div class="meta">' + badge(st) + ' · <b>' + esc(courseName(r.subject)) + '</b> · المستوى ' + (String(r.level) === "2" ? "الثاني" : "الأول") + ' · ' + modeLabel(String(r.mode)) +
         '<br>' + esc(r.phone) + (r.email ? ' · ' + esc(r.email) : '') + '<br>الدفع: ' + payLabel(String(r.payment)) +
@@ -860,6 +874,28 @@
   });
 
   try { wireStats(); } catch (e) { if (window.console) console.warn("wireStats", e); }
+  try {
+    var trc = document.getElementById("tr-chev"), trm = document.getElementById("tr-menu"), trList = document.getElementById("list");
+    if (trc && trm) {
+      trc.addEventListener("click", function (e) {
+        e.stopPropagation();
+        var open = trc.getAttribute("aria-expanded") === "true";
+        trc.setAttribute("aria-expanded", String(!open));
+        trm.hidden = open;
+      });
+      document.addEventListener("click", function (e) {
+        if (!trm.hidden && !trm.contains(e.target) && e.target !== trc) { trm.hidden = true; trc.setAttribute("aria-expanded", "false"); }
+      });
+      var trOpen = document.getElementById("tr-open");
+      if (trOpen) trOpen.addEventListener("click", function (e) {
+        e.preventDefault();
+        trm.hidden = true; trc.setAttribute("aria-expanded", "false");
+        var on = trList.classList.toggle("tr-only");
+        trOpen.querySelector("span").textContent = on ? "كل الطلبات" : "لوحة التحويل";
+        window.scrollTo(0, 0);
+      });
+    }
+  } catch (e) {}
   if (token && token !== "null" && token !== "undefined") {
     load();
     /* لو التحميل فشل أو التوكن بايظ: ما نسيبهاش شاشة فاضية */
