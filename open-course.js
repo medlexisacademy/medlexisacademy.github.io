@@ -31,13 +31,17 @@
       '<div class="field"><label for="oc-serial">رقم طلبك (وهو نفسه الرقم التسلسلي بتاعك)</label>' +
       '<input id="oc-serial" type="text" dir="ltr" autocomplete="off" placeholder="TRANS-01" readonly style="background:#eef4fb;font-weight:800;"></div>' +
       '<div class="field"><label for="oc-code">كود التفعيل</label>' +
-      '<input id="oc-code" type="text" dir="ltr" autocomplete="off" placeholder="XXXXXX"></div>' +
+      '<input id="oc-code" type="text" dir="ltr" autocomplete="new-password" name="mdx-otp-code" data-lpignore="true" data-1p-ignore autocapitalize="characters" placeholder="XXXXXX"></div>' +
       '<button class="btn ok wide" type="button" id="oc-go">الدخول إلى المحاضرة</button>' +
       '<div id="oc-msg" class="status" style="display:none;"></div>' +
       '<div id="oc-out" hidden></div>';
     done.parentNode.insertBefore(box, done.nextSibling);
 
     var sIn = box.querySelector("#oc-serial"), cIn = box.querySelector("#oc-code"), nIn = box.querySelector("#oc-name");
+    cIn.value = "";
+    window.addEventListener("pageshow", function () { cIn.value = ""; });
+    window.addEventListener("load", function () { cIn.value = ""; });
+    document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible") cIn.value = ""; });
     var msg = box.querySelector("#oc-msg"), out = box.querySelector("#oc-out");
 
     var opened = false;
@@ -122,6 +126,11 @@
       function sync() {
         var show = done && !done.hidden && getComputedStyle(done).display !== "none";
         box.style.display = show ? "" : "none";
+        if (show) {
+          var serEl = document.getElementById("b-serial");
+          if (serEl && serEl.textContent.trim()) sIn.value = serEl.textContent.trim();
+          cIn.value = "";
+        }
       }
       try {
         new MutationObserver(sync).observe(done, { attributes: true, attributeFilter: ["hidden", "style"] });
