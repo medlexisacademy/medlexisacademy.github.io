@@ -14,10 +14,10 @@
     st.textContent = "#salawat{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:60;max-width:min(92vw,340px);" +
       "background:#fff;border:1px solid #cfdcea;border-radius:14px;box-shadow:0 10px 26px -16px rgba(13,47,79,.55);" +
       "padding:10px 12px 10px 8px;display:flex;align-items:center;gap:8px;font-family:system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;" +
-      "font-size:12.5px;color:#0d2f4f;opacity:0;transition:opacity .45s ease, transform .45s ease;transform:translateX(-50%) translateY(8px);pointer-events:auto}" +
+      "font-size:12.5px;color:#0d2f4f;opacity:0;transition:opacity .45s ease, transform .45s ease;transform:translateX(-50%) translateY(8px);pointer-events:none}" +
       "#salawat.on{opacity:1;transform:translateX(-50%) translateY(0)}" +
       "#salawat b{font-weight:800;color:#1d5fd0;font-size:12.5px}" +
-      "#salawat-x{background:transparent;border:0;color:#7f96ad;font-size:16px;line-height:1;cursor:pointer;padding:2px 6px}" +
+      "#salawat-x{pointer-events:auto;background:transparent;border:0;color:#7f96ad;font-size:16px;line-height:1;cursor:pointer;padding:2px 6px}" +
       "@media print{#salawat{display:none}}";
     document.head.appendChild(st);
     box = document.createElement("div");
