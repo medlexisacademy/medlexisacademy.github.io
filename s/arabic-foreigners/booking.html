@@ -248,7 +248,7 @@
   /* الأسعار بتتقرا من جدول واحد في الموقع: prices.js */
   function priceOf(lv, md) {
     var p = (window.MDX_PRICE ? window.MDX_PRICE(SUBJ, lv, md) : null);
-    return p || { was: 0, now: 0, cert: 500 };
+    return p || { was: 0, now: 0, cert: 500, nop: true };
   }
   function money() {
     var lv = document.getElementById("b-level").value;
@@ -256,7 +256,7 @@
     var p = priceOf(lv, md);
     var cert = document.getElementById("b-cert").checked;
     var add = cert ? p.cert : 0;
-    return { now: p.now + add, was: p.was + add, saved: (p.was - p.now), cert: cert, level: lv, mode: md, soon: !!p.soon };
+    return { now: p.now + add, was: p.was + add, saved: (p.was - p.now), cert: cert, level: lv, mode: md, soon: !!p.soon, nop: !!p.nop };
   }
   function p0now() { var p = priceOf(document.getElementById("b-level").value, document.getElementById("b-mode").value); return p.now; }
   function certFee() { return (window.MDX_PRICES && window.MDX_PRICES.cert) || 0; }
@@ -278,6 +278,7 @@
     var sent = document.getElementById("b-sent");
     if (sent && !sent.dataset.touched) sent.value = m.now;
     var soonBox = document.getElementById("b-soon");
+    if (m.nop) { if (t) t.textContent = "—"; if (n) n.textContent = "—"; if (w) w.textContent = ""; if (sv) sv.textContent = ""; if (ra) ra.textContent = "—"; if (sm) { sm.hidden = true; sm.textContent = ""; } if (soonBox) { soonBox.hidden = false; soonBox.textContent = "سعر الكورس ده لسه مش متحدد — كلّمنا على واتساب ونقولك السعر قبل ما تحجز."; } var sb0 = document.getElementById("b-send"); if (sb0) sb0.disabled = true; return; }
     if (soonBox) {
       soonBox.hidden = !m.soon;
       soonBox.textContent = m.soon ? "المسجّل في المستوى الأول لسه مش متاح للحجز — قريباً. اختار أونلاين دلوقتي، أو استنى لما نفتحه." : "";
