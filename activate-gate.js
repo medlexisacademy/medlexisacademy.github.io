@@ -1,0 +1,97 @@
+/* تفعيل الكود: الرقم التسلسلي + الكود يفتحوا محتوى الكورس على طول */
+(function () {
+  var API = "https://script.google.com/macros/s/AKfycbxrle0Rpx9pDVc9OVGadc9gTUtUUG8aC8xdd3AOErvmN3Cib_4huSmyPnnU2Amr-Ptc/exec";
+  var old = document.getElementById("activate-form");
+  if (!old) return;
+  var course = (old.querySelector('[name="course"]') || {}).value || "course";
+  var KEY = "mdx-act-" + course;
+
+  function esc(s) {
+    return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+  function player(v) {
+    return '<div class="player-wrap"><div class="player-title">' + esc(v.title || "محاضرة") + '</div>' +
+      '<div class="player"><iframe src="https://www.youtube-nocookie.com/embed/' + encodeURIComponent(v.id) +
+      '?rel=0&modestbranding=1&playsinline=1" title="' + esc(v.title || "محاضرة") + '" loading="lazy" ' +
+      'allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" ' +
+      'referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div></div>';
+  }
+
+  var nf = document.createElement("form");
+  nf.id = "activate-form";
+  nf.innerHTML =
+    '<div class="field"><label for="ag-serial">الرقم التسلسلي</label>' +
+    '<input id="ag-serial" type="text" dir="ltr" autocomplete="off" placeholder="TRANS-01" required></div>' +
+    '<div class="field"><label for="ag-code">كود التفعيل</label>' +
+    '<input id="ag-code" type="text" dir="ltr" autocomplete="off" placeholder="XXXXXX" required></div>' +
+    '<button class="btn btn-book" type="submit">فعّل الكود</button>' +
+    '<div id="ag-msg" class="form-status" style="display:none"></div>' +
+    '<div id="ag-out" hidden></div>' +
+    '<p class="form-note" style="margin-top:12px;">الكود بيفتح محتوى الكورس على طول. لو الكود مش مظبوط أو الطلب لسه تحت المراجعة، كلّمنا من الأزرار اللي تحت.</p>' +
+    '<a class="btn btn-wa btn-sm" href="https://wa.me/201289499878" target="_blank" rel="noopener">كلّمنا على واتساب</a> ' +
+    '<a class="btn btn-outline btn-sm" href="mailto:medlexisacademy@gmail.com">إيميل الأكاديمية</a>';
+  old.parentNode.replaceChild(nf, old);
+
+  var msg = nf.querySelector("#ag-msg");
+  var out = nf.querySelector("#ag-out");
+  var sIn = nf.querySelector("#ag-serial");
+  var cIn = nf.querySelector("#ag-code");
+
+  function say(t, bad) {
+    msg.style.display = "block";
+    msg.textContent = t;
+    msg.classList.toggle("error", !!bad);
+  }
+
+  function render(res) {
+    nf.querySelectorAll(".field, button[type=submit]").forEach(function (x) { x.hidden = true; });
+    out.hidden = false;
+    var vids = res.videos || [];
+    out.innerHTML = '<h3 style="margin:6px 0 8px;">أهلاً ' + esc(res.name) + '</h3>' +
+      (vids.length
+        ? '<p class="form-note">محاضراتك جاهزة تحت، وبتتفرج عليها هنا جوه الصفحة.</p>' + vids.map(player).join("")
+        : '<p class="form-note">حسابك مفعّل، والمحاضرات لسه بتترفع. كلّمنا على واتساب لو استنيت كتير.</p>') +
+      '<button class="btn btn-outline btn-sm" type="button" id="ag-back">خروج</button>';
+    var b = out.querySelector("#ag-back");
+    if (b) b.addEventListener("click", function () {
+      try { localStorage.removeItem(KEY); } catch (e) {}
+      out.hidden = true;
+      nf.querySelectorAll(".field, button[type=submit]").forEach(function (x) { x.hidden = false; });
+      msg.style.display = "none";
+    });
+  }
+
+  function run(serial, code, quiet) {
+    if (!quiet) say("بنجهّز محتوى الكورس...");
+    return fetch(API, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({ action: "check", data: { serial: serial, code: code } })
+    }).then(function (r) { return r.json(); }).then(function (res) {
+      if (!res || !res.ok) {
+        msg.style.display = "none";
+        if (!quiet) say("الكود أو الرقم مش مظبوطين، أو الطلب لسه تحت المراجعة. راجع الرسالة اللي وصلك، أو كلّمنا على واتساب.", true);
+        return;
+      }
+      try { localStorage.setItem(KEY, JSON.stringify({ s: serial, c: code })); } catch (e) {}
+      msg.style.display = "none";
+      render(res);
+    }).catch(function () {
+      msg.style.display = "none";
+      if (!quiet) say("النت مش واصل دلوقتي. جرّب تاني بعد لحظة.", true);
+    });
+  }
+
+  nf.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var s = (sIn.value || "").trim().toUpperCase();
+    var c = (cIn.value || "").trim().toUpperCase();
+    if (!s || !c) { say("اكتب الرقم التسلسلي والكود.", true); return; }
+    run(s, c, false);
+  });
+
+  try {
+    var saved = JSON.parse(localStorage.getItem(KEY) || "null");
+    if (saved && saved.s && saved.c) { sIn.value = saved.s; cIn.value = saved.c; run(saved.s, saved.c, true); }
+  } catch (e) {}
+})();
