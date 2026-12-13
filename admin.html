@@ -87,7 +87,7 @@
   <div>
     <strong>لوحة ميدليكسيس</strong>
     <div class="who" id="who">—</div>
-    <div class="who" id="ver" style="background:#1d6fd8;color:#fff;display:inline-block;padding:2px 8px;border-radius:99px;font-weight:700;margin-top:4px;">نسخة v14</div>
+    <div class="who" id="ver" style="background:#1d6fd8;color:#fff;display:inline-block;padding:2px 8px;border-radius:99px;font-weight:700;margin-top:4px;">نسخة v15</div>
   </div>
   <button id="out" hidden style="background:transparent;color:#fff;border-color:#2f5678;">خروج</button>
 </header>
@@ -96,19 +96,14 @@
     <div class="card">
       <h2>دخول اللوحة</h2>
       <div data-gauth-host style="margin:0 0 14px;"></div>
-      <p class="muted" style="margin:0 0 14px;font-size:11.5px;text-align:center;">أو بالتوكن/كلمة المرور تحت</p>
+      <p class="muted" style="margin:0 0 14px;font-size:11.5px;text-align:center;">دخول بكود على الإيميل</p>
       <form id="login-form" method="post" action="https://script.google.com/macros/s/AKfycbwfcAPlKzG-hyg3UQXrNwH7D6DIOJCcT9n32KSo6SQONB43uShinmMA1tL53KbV7N48/exec" target="_top">
         <input type="hidden" name="form" value="login">
-        <label for="l-email">الإيميل</label>
-        <input id="l-email" name="email" type="email" dir="ltr" autocomplete="username" required>
-        <label for="l-pass">كلمة المرور</label>
-        <input id="l-pass" name="password" type="password" dir="ltr" autocomplete="current-password" required>
-        <div class="acts" style="margin-top:12px;"><button class="btn ok wide" type="submit">دخول</button></div>
-        <label style="display:flex;gap:8px;align-items:center;margin-top:12px;font-size:13px;color:#12263a;">
-          <input type="checkbox" id="l-remember" name="remember" value="1" style="width:auto;" checked> تذكر هذا الجهاز (30 يوم)
-        </label>
-        <p class="muted" style="margin-top:10px;">هنبعت كود من 6 أرقام على إيميل الأكاديمية.</p>
-        <p class="muted" id="stamp" style="margin-top:6px;font-size:11px;color:#7f96ad;">نسخة v14</p>
+        <label for="l-email">إيميل الأكاديمية</label>
+        <input id="l-email" name="email" type="email" dir="ltr" autocomplete="username" inputmode="email" placeholder="name@gmail.com" required>
+        <div class="acts" style="margin-top:12px;"><button class="btn ok wide" type="button" id="l-code-btn">ابعتلي كود على الإيميل</button></div>
+        <p class="muted" style="margin-top:10px;">هنبعت كود من 6 أرقام على إيميل الأكاديمية. مفيش كلمة مرور.</p>
+        <p class="muted" id="stamp" style="margin-top:6px;font-size:11px;color:#7f96ad;">نسخة v15</p>
       </form>
 
     </div>
@@ -208,7 +203,7 @@
     var e = document.getElementById("err");
     if (e) { e.textContent = "خطأ في الصفحة: " + msg; }
     var st = document.getElementById("stamp");
-    if (st) { st.textContent = "نسخة v14 · خطأ"; }
+    if (st) { st.textContent = "نسخة v15 · خطأ"; }
   }
   window.onerror = function (m, src, line, col) { showFatal(String(m) + " @" + (line || 0)); };
   window.addEventListener("unhandledrejection", function (ev) {
@@ -722,14 +717,13 @@
         btn.disabled = false; btn.textContent = "تأكيد الدخول";
         if (!res || res.ok !== true) {
           var e2 = (res && res.error) || "";
-          note.textContent = e2 === "expired" ? "الكود خلص. ارجع اكتب كلمة المرور تاني." :
-            e2 === "many" ? "محاولات كتير غلط. ارجع اكتب كلمة المرور تاني." :
+          note.textContent = e2 === "expired" ? "الكود خلص. دوس «ابعتلي كود» تاني." :
+            e2 === "many" ? "محاولات كتير غلط. دوس «ابعتلي كود» تاني." :
             e2 === "code" ? "الكود مش مظبوط. راجع الإيميل واكتبه تاني." :
             "حصلت مشكلة (" + (e2 || "خطأ") + "). جرّب تاني.";
           return;
         }
         token = res.token; localStorage.setItem(KEY, token);
-        document.getElementById("l-pass").value = "";
         load();
       })
       .catch(function () {
@@ -738,39 +732,29 @@
       });
   }
 
-  document.getElementById("login-form").addEventListener("submit", function (e) {
-    e.preventDefault();
+  document.getElementById("login-form").addEventListener("submit", function (e) { e.preventDefault(); sendCode(); });
+
+  function sendCode() {
     err.textContent = "";
     var em = document.getElementById("l-email").value.trim();
-    var pw = document.getElementById("l-pass").value;
-    var rem = document.getElementById("l-remember");
-    var btn = e.target.querySelector("button");
-    if (!em || !pw) { err.textContent = "اكتب الإيميل وكلمة المرور."; return; }
-    btn.disabled = true; btn.textContent = "بندخل...";
-    post({ action: "login", data: { email: em, password: pw } })
+    var btn = document.getElementById("l-code-btn");
+    if (!em) { err.textContent = "اكتب إيميل الأكاديمية الأول."; return; }
+    btn.disabled = true; btn.textContent = "بنبعت الكود...";
+    post({ action: "logincode", data: { email: em } })
       .then(function (res) {
-        btn.disabled = false; btn.textContent = "دخول";
-        if (!res || res.ok !== true) {
-          var e2 = (res && res.error) || "";
-          err.textContent = e2 === "locked" ? "محاولات كتير غلط. الحساب مقفول 15 دقيقة." :
-            e2 === "mail" ? "مقدرناش نبعت الكود على الإيميل. جرّب تاني بعد لحظة." :
-            e2 === "bad" ? "الإيميل أو كلمة المرور مش مظبوطين. راجع إن الإيميل مكتوب صح حرف بحرف (مثلاً gmail.com مش gmaul.com)." :
-            "مش عارفين ندخل دلوقتي (" + (e2 || "خطأ") + "). جرّب تاني.";
-          return;
-        }
-        if (res.token) { token = res.token; localStorage.setItem(KEY, token); load(); return; }
-        pending = { email: em, remember: rem ? rem.checked : true };
+        btn.disabled = false; btn.textContent = "ابعتلي كود على الإيميل";
+        pending = { email: em, remember: true };
         showCodeStep(em);
-        if (res.step !== "code") {
-          var n = document.getElementById("code-note");
-          if (n) n.textContent = "الخادم مارجّعش تأكيد إن الكود اتبعت. جرّب تكتب الكود اللي وصلك، أو ارجع اكتب كلمة المرور تاني.";
-        }
+        var n = document.getElementById("code-note");
+        if (n) n.textContent = "لو الإيميل ده مسجل عندنا، الكود وصله دلوقتي.";
+        if (!res || res.ok !== true) err.textContent = "النت مش واصل. جرّب تاني.";
       })
       .catch(function () {
-        btn.disabled = false; btn.textContent = "دخول";
+        btn.disabled = false; btn.textContent = "ابعتلي كود على الإيميل";
         err.textContent = "النت مش واصل للخادم. اتأكد من الإنترنت وجرّب تاني.";
       });
-  });
+  }
+  document.getElementById("l-code-btn").addEventListener("click", sendCode);
 
   document.getElementById("out").addEventListener("click", function () { signedOut(); window.scrollTo(0, 0); });
 

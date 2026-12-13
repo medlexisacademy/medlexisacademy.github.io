@@ -173,6 +173,13 @@
       '<h4>الإحصائيات للأدمن</h4>' +
       '<p>الصفحة دي محمية. سجّل دخول الأدمن وهتلاقي كل الأرقام هنا: التسجيلات، المدفوعات، الكورسات، المدن، ودخول الطلبة — كلها من داخل الموقع.</p>' +
       '<div data-gauth-host id="lg-google"></div>' +
+      '<div style="margin:12px 0 0;text-align:right;">' +
+        '<label for="sr-email" style="display:block;font-size:12px;font-weight:800;color:#0d2f4f;margin:0 0 6px;">إيميل الأكاديمية</label>' +
+        '<input id="sr-email" type="email" dir="ltr" inputmode="email" placeholder="name@gmail.com" autocomplete="username" style="width:100%;padding:11px 12px;border:1px solid #dbe6f2;border-radius:10px;font-family:inherit;font-size:14px;">' +
+        '<button type="button" id="sr-code-btn" class="sr-btn" style="margin:10px 0 0;width:100%;padding:12px;border:0;border-radius:10px;background:#1d5fd0;color:#fff;font-family:inherit;font-weight:800;font-size:14px;">ابعتلي كود على الإيميل</button>' +
+        '<div id="sr-code-host"></div>' +
+        '<p class="sr-note" id="sr-login-note" style="margin:10px 0 0;"></p>' +
+      '</div>' +
       '<p class="sr-note" style="margin:10px 0 0;">أو <a href="/admin.html">الدخول من صفحة الأدمن</a></p>' +
       '<div class="lg-what"><b>اللي هتلاقيه بعد الدخول</b>' +
         '<span>• إجمالي التسجيلات والمفعّل وتحت المراجعة</span>' +
@@ -180,6 +187,46 @@
         '<span>• التوزيع حسب الكورس وطريقة الدفع وأونلاين/مسجّل</span>' +
         '<span>• المدن والدول والأعمار ودخول الطلبة ووقتهم</span>' +
       '</div></div>';
+    wireLogin();
+  }
+
+  function wireLogin() {
+    var btn = document.getElementById("sr-code-btn");
+    var note = document.getElementById("sr-login-note");
+    if (!btn) return;
+    btn.addEventListener("click", function () {
+      var em = (document.getElementById("sr-email").value || "").trim();
+      if (!em) { note.textContent = "اكتب إيميل الأكاديمية الأول."; return; }
+      btn.disabled = true; btn.textContent = "بنبعت الكود...";
+      post({ action: "logincode", data: { email: em } }).then(function (res) {
+        btn.disabled = false; btn.textContent = "ابعتلي كود على الإيميل";
+        codeStep(em, note);
+        if (!res || res.ok !== true) note.textContent = "النت مش واصل. جرّب تاني.";
+      }).catch(function () {
+        btn.disabled = false; btn.textContent = "ابعتلي كود على الإيميل";
+        note.textContent = "النت مش واصل. جرّب تاني.";
+      });
+    });
+  }
+
+  function codeStep(email, note) {
+    var host = document.getElementById("sr-code-host");
+    if (!host) return;
+    host.innerHTML = '<label for="sr-code" style="display:block;font-size:12px;font-weight:800;color:#0d2f4f;margin:14px 0 6px;">الكود اللي وصلك</label>' +
+      '<input id="sr-code" inputmode="numeric" dir="ltr" maxlength="6" placeholder="000000" autocomplete="one-time-code" style="width:100%;padding:11px 12px;border:1px solid #dbe6f2;border-radius:10px;font-family:inherit;font-size:16px;letter-spacing:4px;text-align:center;">' +
+      '<button type="button" id="sr-verify" style="margin:10px 0 0;width:100%;padding:12px;border:0;border-radius:10px;background:#0f5257;color:#fff;font-family:inherit;font-weight:800;font-size:14px;">تأكيد الدخول</button>';
+    if (note) note.textContent = "لو الإيميل ده مسجل عندنا، الكود وصله دلوقتي.";
+    document.getElementById("sr-verify").addEventListener("click", function () {
+      var v = (document.getElementById("sr-code").value || "").replace(/[^0-9]/g, "");
+      var n = document.getElementById("sr-login-note");
+      if (v.length !== 6) { n.textContent = "اكتب الكود كامل — 6 أرقام."; return; }
+      post({ action: "verify", data: { email: email, code: v, remember: true } }).then(function (res) {
+        if (!res || res.ok !== true || !res.token) { n.textContent = "الكود مش مظبوط أو خلص. جرّب تاني."; return; }
+        try { localStorage.setItem(KEY, res.token); } catch (e) {}
+        n.textContent = "تم الدخول، بنفتح الأرقام...";
+        setTimeout(function () { location.reload(); }, 400);
+      }).catch(function () { n.textContent = "النت مش واصل. جرّب تاني."; });
+    });
   }
   function boot() {
     css();
