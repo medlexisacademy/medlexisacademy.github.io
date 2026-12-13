@@ -1130,8 +1130,8 @@ footer .wrap .foot-iconwrap{align-self:flex-end!important;margin-right:0!importa
   .nav.course-row>a.nav-course::after{
     content:"";position:absolute;inset:-1.6px;border-radius:inherit;padding:1.6px;pointer-events:none;
     background:conic-gradient(from var(--navAng) at 50% 50%,
-      rgba(255,255,255,0) 0deg,rgba(255,255,255,0) 252deg,
-      rgba(255,255,255,1) 330deg,rgba(255,255,255,0) 360deg);
+      rgba(255,255,255,0) 0deg,rgba(255,255,255,0) 262deg,
+      rgba(255,255,255,1) 330deg,rgba(255,255,255,0) 352deg);
     -webkit-mask:linear-gradient(#000,#000) content-box,linear-gradient(#000,#000);
     -webkit-mask-composite:xor;
     mask:linear-gradient(#000,#000) content-box,linear-gradient(#000,#000);
@@ -1158,4 +1158,64 @@ footer .wrap .foot-iconwrap{align-self:flex-end!important;margin-right:0!importa
     9.4%{--navAng:360deg;opacity:0;}
     100%{--navAng:360deg;opacity:0;}
   }
+}
+
+/* brand block: lap around the M mark, then a shimmer travelling over the two names (15s pass, 15s rest) */
+.brand-text .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;}
+.brand-text .bwrap{display:inline-block;}
+.brand-text .brand-en .bwrap{direction:ltr;unicode-bidi:isolate;white-space:nowrap;}
+@media (prefers-reduced-motion:no-preference){
+  @property --navAng{syntax:"<angle>";inherits:false;initial-value:0deg;}
+  .brand-mark{position:relative;}
+  .brand-mark::after{
+    content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;pointer-events:none;
+    background:conic-gradient(from var(--navAng) at 50% 50%,
+      rgba(255,255,255,0) 0deg,rgba(255,255,255,0) 262deg,
+      rgba(255,255,255,1) 330deg,rgba(255,255,255,0) 352deg);
+    -webkit-mask:linear-gradient(#000,#000) content-box,linear-gradient(#000,#000);
+    -webkit-mask-composite:xor;
+    mask:linear-gradient(#000,#000) content-box,linear-gradient(#000,#000);
+    mask-composite:exclude;
+    opacity:0;animation:brandLap 30s cubic-bezier(.45,0,.25,1) infinite;
+  }
+  .brand-text strong .bwrap>.bw{display:inline-block;animation:brandWord 30s cubic-bezier(.45,0,.25,1) infinite;}
+  .brand-text .brand-en .bwrap>.bl{display:inline-block;animation:brandLetter 30s cubic-bezier(.45,0,.25,1) infinite;}
+  .brand-text .brand-en .bwrap>.bl.sp{width:.34em;}
+  @keyframes brandLap{
+    0%{--navAng:0deg;opacity:0;}
+    1%{opacity:1;}
+    4.6%{opacity:1;}
+    6%{--navAng:360deg;opacity:0;}
+    100%{--navAng:360deg;opacity:0;}
+  }
+  @keyframes brandWord{
+    0%{transform:none;color:var(--navy);}
+    1.5%{transform:scale(1.08);color:var(--accent);}
+    5%{transform:scale(1.055);color:var(--accent);}
+    7.3%{transform:none;color:var(--navy);}
+    100%{transform:none;color:var(--navy);}
+  }
+  @keyframes brandLetter{
+    0%{transform:none;color:var(--navy);}
+    0.6%{transform:scale(1.08);color:var(--accent);}
+    2.4%{transform:none;color:var(--navy);}
+    100%{transform:none;color:var(--navy);}
+  }
+  .brand-text strong .bwrap>.bw:nth-child(1){animation-delay:1.8s;}
+  .brand-text strong .bwrap>.bw:nth-child(2){animation-delay:4.0s;}
+  .brand-text .brand-en .bwrap>.bl:nth-child(1){animation-delay:6.200s;}
+  .brand-text .brand-en .bwrap>.bl:nth-child(2){animation-delay:6.787s;}
+  .brand-text .brand-en .bwrap>.bl:nth-child(3){animation-delay:7.373s;}
+  .brand-text .brand-en .bwrap>.bl:nth-child(4){animation-delay:7.960s;}
+  .brand-text .brand-en .bwrap>.bl:nth-child(5){animation-delay:8.547s;}
+  .brand-text .brand-en .bwrap>.bl:nth-child(6){animation-delay:9.133s;}
+  .brand-text .brand-en .bwrap>.bl:nth-child(7){animation-delay:9.720s;}
+  .brand-text .brand-en .bwrap>.bl:nth-child(8){animation-delay:10.307s;}
+  .brand-text .brand-en .bwrap>.bl:nth-child(9){animation-delay:10.893s;}
+  .brand-text .brand-en .bwrap>.bl:nth-child(10){animation-delay:11.480s;}
+  .brand-text .brand-en .bwrap>.bl:nth-child(11){animation-delay:12.067s;}
+  .brand-text .brand-en .bwrap>.bl:nth-child(12){animation-delay:12.653s;}
+  .brand-text .brand-en .bwrap>.bl:nth-child(13){animation-delay:13.240s;}
+  .brand-text .brand-en .bwrap>.bl:nth-child(14){animation-delay:13.827s;}
+  .brand-text .brand-en .bwrap>.bl:nth-child(15){animation-delay:14.413s;}
 }
