@@ -40,45 +40,31 @@
     <section class="hero">
       <span class="tag">كود الاشتراك</span>
       <h1>تفعيل الكود</h1>
-      <p>بعد ما تحوّل وتراجع معانا، بيوصلك كود تفعيل على واتساب. اكتبه هنا مع بياناتك، وهنفعّله ونبعتلك رابط الزووم أو المحاضرات المسجلة.</p>
+      <p>بعد ما تحوّل وتراجع معانا، بيوصلك كود تفعيل على واتساب. اكتب اسمك بالإنجليزي ورقم طلبك والكود، والكورس بيفتح على طول.</p>
     </section>
 
     <section>
       <h2>بيانات التفعيل</h2>
       <div class="card">
-        <form id="activate-form" data-mailto data-subject="تفعيل كود — أكاديمية ميدليكسيس">
+        <div id="act-box">
           <div class="field">
-            <label for="a-name">الاسم بالكامل</label>
-            <input id="a-name" name="name" type="text" data-label="الاسم" autocomplete="name" required>
+            <label for="a-name">اسمك بالإنجليزي</label>
+            <input id="a-name" type="text" dir="ltr" autocomplete="given-name" placeholder="Ali">
           </div>
           <div class="field">
-            <label for="a-phone">رقم الموبايل</label>
-            <input id="a-phone" name="phone" type="tel" data-label="رقم الموبايل" inputmode="tel" autocomplete="tel" required>
+            <label for="a-serial">رقم طلبك (وهو نفسه الرقم التسلسلي بتاعك)</label>
+            <input id="a-serial" type="text" dir="ltr" autocomplete="off" autocapitalize="characters" placeholder="TRANS-01">
           </div>
           <div class="field">
             <label for="a-code">كود التفعيل</label>
-            <input id="a-code" name="code" type="text" data-label="كود التفعيل" required>
+            <input id="a-code" type="text" dir="ltr" autocomplete="new-password" name="mdx-otp-code" data-lpignore="true" data-1p-ignore autocapitalize="characters" placeholder="XXXXXX">
           </div>
-          <div class="field">
-            <label for="a-level">المستوى</label>
-            <select id="a-level" name="level" data-label="المستوى">
-              <option value="1">المستوى الأول — 20 ساعة</option>
-              <option value="2">المستوى الثاني — التفصيلي الكامل</option>
-            </select>
-          </div>
-          <div class="hp-field" aria-hidden="true">
-            <label for="hp-website">Website</label>
-            <input id="hp-website" name="website" type="text" tabindex="-1" autocomplete="off">
-          </div>
-          <div class="field">
-            <label for="human">تأكيد إنك مش روبوت: كام ٣ + ٤؟</label>
-            <input id="human" name="human" type="text" inputmode="numeric" data-check="7" required>
-          </div>
-          <button class="btn btn-book" type="submit">فعّل الكود</button>
-          <p class="form-note" style="margin-top:10px;">الطلب بيتبعت على إيميل الأكاديمية medlexisacademy@gmail.com. لو مافتحش عندك برنامج الإيميل، ابعت نفس البيانات على واتساب.</p>
-          <div class="form-status">تم تجهيز طلب التفعيل في برنامج الإيميل. لو الرسالة مافتحتش، ابعت البيانات على واتساب على 01289499878.</div>
+          <button class="btn ok wide" type="button" id="a-go">فعّل الكود وافتح الكورس</button>
+          <div id="a-msg" class="status" style="display:none;"></div>
+          <div id="a-out" hidden></div>
+          <p class="form-note" style="margin-top:10px;">كود التفعيل بيشتغل مرة واحدة لفرد واحد. لو الكود مش راضي يشتغل، كلّمنا على واتساب 01289499878.</p>
           <a class="btn btn-wa btn-sm" href="https://wa.me/201289499878" target="_blank" rel="noopener" style="margin-top:10px;">أو ابعت على واتساب</a>
-        </form>
+        </div>
       </div>
     </section>
 
@@ -88,8 +74,8 @@
         <ol class="steps">
           <li>بتحوّل المبلغ وتعمل الحجز.</li>
           <li>بعد مراجعة التحويل بيوصلك كود تفعيل على واتساب.</li>
-          <li>بتكتب الكود هنا مع اسمك ورقمك والمستوى.</li>
-          <li>بنفعّل الكود ونبعتلك رابط الزووم (أونلاين) أو روابط المحاضرات المسجلة.</li>
+          <li>بتكتب اسمك بالإنجليزي ورقم طلبك والكود هنا.</li>
+          <li>الكود بيفتح الكورس على طول — زووم مباشر أو محاضرات مسجلة حسب طلبك.</li>
         </ol>
       </div>
     </section>
@@ -152,5 +138,6 @@
 <script src="/salawat.js?v=9" defer></script>
 <script src="/prayer.js?v=7" defer></script>
 <script src="/live-chip.js?v=2" defer></script>
+<script src="activate-now.js?v=1"></script>
 </body>
 </html>

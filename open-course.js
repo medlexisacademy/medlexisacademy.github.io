@@ -136,15 +136,19 @@
       var waClicked = false;
       var waBtn = document.getElementById("b-wa");
       if (waBtn) waBtn.addEventListener("click", function () { waClicked = true; setTimeout(sync, 60); });
+      var savedMe = null;
+      try { savedMe = JSON.parse(localStorage.getItem("mdx_me") || "null"); } catch (e) {}
       function sync() {
         var doneVisible = done && !done.hidden && getComputedStyle(done).display !== "none";
-        var show = doneVisible && waClicked;
+        var show = (doneVisible && waClicked) || (!doneVisible && !!(savedMe && savedMe.s));
         box.style.display = show ? "" : "none";
         if (show) {
           var serEl = document.getElementById("b-serial");
           if (serEl && serEl.textContent.trim()) sIn.value = serEl.textContent.trim();
+          if (!sIn.value && savedMe && savedMe.s) sIn.value = String(savedMe.s).toUpperCase();
           var nmEl = document.getElementById("b-name");
           if (nmEl && nmEl.value && nIn && !nIn.value) nIn.value = nmEl.value.trim();
+          if (nIn && !nIn.value && savedMe && savedMe.n) nIn.value = savedMe.n;
           cIn.value = "";
         }
       }
