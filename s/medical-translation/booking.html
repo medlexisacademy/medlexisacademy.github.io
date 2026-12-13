@@ -58,28 +58,54 @@
     <input type="text" id="b-name" placeholder="الاسم بالكامل">
     <label for="b-phone">رقم الموبايل (واتساب)</label>
     <input type="tel" id="b-phone" inputmode="tel" dir="ltr" placeholder="01xxxxxxxxx">
+
+    <div id="b-money" style="margin:14px 0 4px;padding:12px 14px;border:1px solid #dbe6f3;border-radius:12px;background:#f6faff;">
+      <p class="muted" style="margin:0 0 6px;">المبلغ المطلوب</p>
+      <p style="margin:0;font-weight:900;font-size:22px;color:#0d2f4f;"><span id="b-total">1500</span> جنيه</p>
+      <p class="muted" style="margin:6px 0 0;font-size:13px;">
+        السعر قبل الخصم: <s id="b-was">2000</s> جنيه ·
+        السعر الحالي: <b id="b-now">1500</b> جنيه ·
+        <span style="color:#0a7a35;font-weight:800;">وفّرت <span id="b-saved">500</span> جنيه</span>
+      </p>
+    </div>
+
+    <label for="b-level">المستوى</label>
+    <select id="b-level">
+      <option value="1">المستوى الأول</option>
+      <option value="2">المستوى الثاني — التفصيلي الكامل</option>
+    </select>
+
+    <label for="b-mode">نوع الحضور</label>
+    <select id="b-mode"><option value="online">أونلاين (زوم مباشر)</option><option value="recorded">محاضرات مسجلة</option></select>
+
+    <label style="display:flex;align-items:center;gap:8px;margin:14px 0 0;font-weight:800;">
+      <input type="checkbox" id="b-cert" style="width:auto;margin:0;">
+      <span>عايز الشهادة المعتمدة (+500 جنيه)</span>
+    </label>
+
+    <label for="b-pay" style="margin-top:14px;">هتحوّل على</label>
+    <select id="b-pay"><option value="vodafone">فودافون كاش</option><option value="instapay">إنستاباي</option></select>
+    <div class="num" style="margin-top:10px;"><div><b>01289499878</b><span class="muted">فودافون كاش</span></div>
+      <button class="btn" type="button" data-copy="01289499878">تحويل فودافون كاش · نسخ</button></div>
+    <div class="num"><div><b>01211616982</b><span class="muted">إنستاباي (رقم الموبايل)</span></div>
+      <button class="btn" type="button" data-copy="01211616982">تحويل إنستا · نسخ</button></div>
+
     <label for="b-email">الإيميل</label>
     <input type="email" id="b-email" dir="ltr" placeholder="name@gmail.com">
     <label for="b-gov">المحافظة</label>
     <select id="b-gov"><option value="">اختار المحافظة</option><option value="القاهرة">القاهرة</option><option value="الجيزة">الجيزة</option><option value="الإسكندرية">الإسكندرية</option><option value="القليوبية">القليوبية</option><option value="الشرقية">الشرقية</option><option value="الدقهلية">الدقهلية</option><option value="الغربية">الغربية</option><option value="المنوفية">المنوفية</option><option value="البحيرة">البحيرة</option><option value="كفر الشيخ">كفر الشيخ</option><option value="دمياط">دمياط</option><option value="بورسعيد">بورسعيد</option><option value="الإسماعيلية">الإسماعيلية</option><option value="السويس">السويس</option><option value="شمال سيناء">شمال سيناء</option><option value="جنوب سيناء">جنوب سيناء</option><option value="الفيوم">الفيوم</option><option value="بني سويف">بني سويف</option><option value="المنيا">المنيا</option><option value="أسيوط">أسيوط</option><option value="سوهاج">سوهاج</option><option value="قنا">قنا</option><option value="الأقصر">الأقصر</option><option value="أسوان">أسوان</option><option value="البحر الأحمر">البحر الأحمر</option><option value="الوادي الجديد">الوادي الجديد</option><option value="مطروح">مطروح</option></select>
-    <label for="b-mode">نوع الحضور</label>
-    <select id="b-mode"><option value="online">أونلاين (زوم مباشر)</option><option value="recorded">محاضرات مسجلة</option></select>
-    <label for="b-pay">هتحوّل على</label>
-    <select id="b-pay"><option value="vodafone">فودافون كاش</option><option value="instapay">إنستاباي</option></select>
     <p class="muted" style="margin:10px 0 0;">المادة: <b>الترجمة الطبية</b></p>
     <div class="status" id="b-msg"></div>
   </div>
 
   <div class="card">
-    <h2>2) حوّل المبلغ</h2>
-    <label for="b-from" id="b-from-lbl">رقم الكاش اللي حوّلت منه</label>
+    <h2>2) التحويل</h2>
+    <label for="b-from" id="b-from-lbl">الرقم اللي حوّلت منه</label>
     <input type="tel" id="b-from" inputmode="tel" dir="ltr" placeholder="01xxxxxxxxx">
-    <p class="muted" style="margin:6px 0 12px;">اكتب الرقم اللي هتحوّل منه بالظبط، عشان الإدارة تقدر تطابق التحويل.</p>
-    <p class="muted" style="margin:0 0 10px;">اضغط على زرار التحويل عشان الرقم يتنسخ، حوّل المبلغ، وبعدها ارجع كمّل الخطوة اللي تحت.</p>
-    <div class="num"><div><b>01289499878</b><span class="muted">فودافون كاش</span></div>
-      <button class="btn" type="button" data-copy="01289499878">تحويل فودافون كاش · نسخ</button></div>
-    <div class="num"><div><b>01211616982</b><span class="muted">إنستاباي (رقم الموبايل)</span></div>
-      <button class="btn" type="button" data-copy="01211616982">تحويل إنستا · نسخ</button></div>
+    <p class="muted" style="margin:6px 0 12px;">اكتب الرقم اللي حوّلت منه بالظبط، عشان الإدارة تقدر تطابق التحويل.</p>
+    <label for="b-sent">المبلغ اللي حوّلت</label>
+    <input type="tel" id="b-sent" inputmode="numeric" dir="ltr" placeholder="1500">
+    <p class="muted" style="margin:6px 0 0;">المطلوب: <b id="b-req-amt">1500</b> جنيه</p>
   </div>
 
   <div class="card">
@@ -175,6 +201,42 @@
     });
   });
 
+  /* الأسعار من جدول الموقع نفسه */
+  var PRICES = {
+    "1|online": { now: 1500, was: 2000 },
+    "1|recorded": { now: 1000, was: 2000 },
+    "2|online": { now: 3000, was: 4000 },
+    "2|recorded": { now: 2000, was: 4000 }
+  };
+  var CERT = 500;
+  function money() {
+    var lv = document.getElementById("b-level").value;
+    var md = document.getElementById("b-mode").value;
+    var p = PRICES[lv + "|" + md] || PRICES["1|online"];
+    var cert = document.getElementById("b-cert").checked;
+    var add = cert ? CERT : 0;
+    return { now: p.now + add, was: p.was + add, saved: (p.was - p.now), cert: cert, level: lv, mode: md };
+  }
+  function recalc() {
+    var m = money();
+    var t = document.getElementById("b-total"); if (t) t.textContent = m.now;
+    var w = document.getElementById("b-was"); if (w) w.textContent = m.was;
+    var n = document.getElementById("b-now"); if (n) n.textContent = m.now;
+    var sv = document.getElementById("b-saved"); if (sv) sv.textContent = m.saved;
+    var ra = document.getElementById("b-req-amt"); if (ra) ra.textContent = m.now;
+    var sent = document.getElementById("b-sent");
+    if (sent && !sent.dataset.touched) sent.value = m.now;
+  }
+  ["b-level", "b-mode"].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) el.addEventListener("change", recalc);
+  });
+  var certEl = document.getElementById("b-cert");
+  if (certEl) certEl.addEventListener("change", recalc);
+  var sentEl = document.getElementById("b-sent");
+  if (sentEl) sentEl.addEventListener("input", function () { sentEl.dataset.touched = "1"; });
+  recalc();
+
   var paySel = document.getElementById("b-pay");
   var fromLbl = document.getElementById("b-from-lbl");
   function syncFromLabel() {
@@ -247,8 +309,11 @@
     if (cg) { say(cg, true); return; }
     sending(true);
     say("جاري إرسال البيانات...");
-    api("register", { name: nm, phone: ph, email: em, mode: mode, payment: pay, subject: SUBJ,
-      notes: "المادة: " + SUBJNAME + " | المحافظة: " + gov + " | المحوّل منه: " + from }).then(function (r) {
+    var mm = money();
+    var sentAmt = (document.getElementById("b-sent").value || "").replace(/[^0-9]/g, "");
+    api("register", { name: nm, phone: ph, email: em, mode: mode, payment: pay, subject: SUBJ, level: mm.level,
+      notes: "المادة: " + SUBJNAME + " | المحافظة: " + gov + " | المحوّل منه: " + from +
+        " | المطلوب: " + mm.now + " جنيه | المحوّل: " + (sentAmt || "—") + " جنيه | الشهادة: " + (mm.cert ? "مع الشهادة (+500)" : "بدون شهادة") }).then(function (r) {
       if (!r || !r.ok) {
         sending(false);
         var er0 = String((r && r.error) || "");
@@ -302,6 +367,9 @@
       "المحافظة: " + gov + "\n" +
       "نوع الحضور: " + mode + "\n" +
       "طريقة الدفع: " + pay + "\n" +
+      "المطلوب: " + money().now + " جنيه\n" +
+      "حوّلت: " + ((document.getElementById("b-sent").value || "").replace(/[^0-9]/g, "") || "—") + " جنيه\n" +
+      "الشهادة المعتمدة: " + (money().cert ? "مع الشهادة (+500)" : "بدون") + "\n" +
       "وأنا عايز كود التفعيل.";
     document.getElementById("b-wa").href = "https://wa.me/201289499878?text=" + encodeURIComponent(wtxt);
     try { var cm = (location.pathname.match(/\/s\/([a-z0-9-]+)\//) || [])[1] || "course"; localStorage.removeItem("mdx-act-" + cm); } catch (e) {}
