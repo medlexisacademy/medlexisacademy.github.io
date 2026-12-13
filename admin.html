@@ -11,6 +11,10 @@
 <link rel="manifest" href="admin.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
 <style>
+  .codebox{margin:8px 0 0;padding:8px 10px;border:1px dashed #9cc0ee;border-radius:10px;background:#eef4fd;font-size:13px;color:#0d2f4f;display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+  .codebox b{font-family:monospace;font-size:15px;letter-spacing:1px;}
+  .codebox.off{background:#f6f8fb;border-color:#dbe6f2;color:#7b8fa6;}
+  .codebox .btn{padding:6px 10px;font-size:12px;}
   :root { --navy:#0d2f4f; --blue:#1d6fd8; --line:#dbe6f2; --bg:#f4f7fb; }
   * { box-sizing:border-box; }
   body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif; background:var(--bg); color:#12263a; }
@@ -87,7 +91,7 @@
   <div>
     <strong>لوحة ميدليكسيس</strong>
     <div class="who" id="who">—</div>
-    <div class="who" id="ver" style="background:#1d6fd8;color:#fff;display:inline-block;padding:2px 8px;border-radius:99px;font-weight:700;margin-top:4px;">نسخة v15</div>
+    <div class="who" id="ver" style="background:#1d6fd8;color:#fff;display:inline-block;padding:2px 8px;border-radius:99px;font-weight:700;margin-top:4px;">نسخة v16</div>
   </div>
   <button id="out" hidden style="background:transparent;color:#fff;border-color:#2f5678;">خروج</button>
 </header>
@@ -103,7 +107,7 @@
         <input id="l-email" name="email" type="email" dir="ltr" autocomplete="username" inputmode="email" placeholder="name@gmail.com" required>
         <div class="acts" style="margin-top:12px;"><button class="btn ok wide" type="button" id="l-code-btn">ابعتلي كود على الإيميل</button></div>
         <p class="muted" style="margin-top:10px;">هنبعت كود من 6 أرقام على إيميل الأكاديمية. مفيش كلمة مرور.</p>
-        <p class="muted" id="stamp" style="margin-top:6px;font-size:11px;color:#7f96ad;">نسخة v15</p>
+        <p class="muted" id="stamp" style="margin-top:6px;font-size:11px;color:#7f96ad;">نسخة v16</p>
       </form>
 
     </div>
@@ -203,7 +207,7 @@
     var e = document.getElementById("err");
     if (e) { e.textContent = "خطأ في الصفحة: " + msg; }
     var st = document.getElementById("stamp");
-    if (st) { st.textContent = "نسخة v15 · خطأ"; }
+    if (st) { st.textContent = "نسخة v16 · خطأ"; }
   }
   window.onerror = function (m, src, line, col) { showFatal(String(m) + " @" + (line || 0)); };
   window.addEventListener("unhandledrejection", function (ev) {
@@ -299,7 +303,9 @@
         '<div class="top"><span class="name">' + esc(r.name) + '</span><span class="ser" dir="ltr">' + esc(r.serial) + '</span></div>' +
         '<div class="meta">' + badge(st) + ' · <b>' + esc(courseName(r.subject)) + '</b> · المستوى ' + (String(r.level) === "2" ? "الثاني" : "الأول") + ' · ' + modeLabel(String(r.mode)) +
         '<br>' + esc(r.phone) + (r.email ? ' · ' + esc(r.email) : '') + '<br>الدفع: ' + payLabel(String(r.payment)) +
-        ' · الكود: <span dir="ltr">' + esc(r.code) + '</span>' +
+        (String(r.code || '').trim()
+          ? '<div class="codebox">كود التفعيل: <b dir="ltr">' + esc(r.code) + '</b><button class="btn" type="button" data-codecopy="' + esc(r.code) + '">انسخ الكود</button></div>'
+          : '<div class="codebox off">الكود بيتصدر أول ما تدوس «تم استلام المبلغ»</div>') +
         '<br><span class="visits">' + fmtVisit(String(r.serial || '').toUpperCase()) + '</span>' +
         '<br><span class="devline">' + fmtDevice(String(r.serial || '').toUpperCase()) + '</span></div>' +
         proofHtml +
@@ -378,6 +384,15 @@
         try { document.execCommand("copy"); b.textContent = "اتنسخ"; } catch (e) { b.textContent = "اختار وانسخ"; }
         inp.setAttribute("readonly", "readonly");
         setTimeout(function () { b.textContent = "انسخ"; }, 2500);
+      });
+    });
+    box.querySelectorAll("[data-codecopy]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var v = b.getAttribute("data-codecopy") || "";
+        var old = b.textContent;
+        function done() { b.textContent = "اتنسخ ✓"; setTimeout(function () { b.textContent = old; }, 1500); }
+        function fb() { var ta = document.createElement("textarea"); ta.value = v; document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); done(); } catch (e) {} document.body.removeChild(ta); }
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(v).then(done).catch(fb); else fb();
       });
     });
     box.querySelectorAll("[data-note]").forEach(function (b) {
