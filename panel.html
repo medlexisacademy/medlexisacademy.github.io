@@ -50,6 +50,10 @@
   h2 { font-size:15px; margin:0 0 8px; }
   .muted { font-size:12px; color:#5b7591; line-height:1.7; }
   .err { color:#992018; font-size:13px; }
+  /* صفحة لوحة/بانل: الفوتر بتاع الموقع مش هنا */
+  footer{display:none !important;}
+  .float-account,.float-actions,#mdx-icons,#mdx-float{display:none !important;}
+  img,svg{max-width:100%;}
 </style>
 </head>
 <body>
@@ -437,7 +441,6 @@
   if ("serviceWorker" in navigator && location.search.indexOf("nosw=1") === -1) { navigator.serviceWorker.register("sw.js").catch(function () {}); }
 })();
 </script>
-<script src="float.js?v=29"></script>
 <script src="session.js?v=3"></script>
 <script src="social.js?v=2"></script>
 <script src="paybanner.js?v=4"></script>
@@ -469,6 +472,5 @@
     <p class="foot-note">© <span data-year>2026</span> أكاديمية ميدليكسيس. جميع الحقوق محفوظة.</p>
   </div>
 </footer>
-<script src="/stats-rail.js?v=4" defer></script>
 </body>
 </html>
