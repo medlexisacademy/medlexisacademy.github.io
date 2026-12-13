@@ -53,6 +53,15 @@
     }
     function render(res) {
       opened = true;
+      if (String(res.status || "") !== "approved") {
+        msg.style.display = "none";
+        box.querySelectorAll(".field, #oc-go").forEach(function (x) { x.hidden = true; x.style.display = "none"; });
+        var nt = document.getElementById("oc-note");
+        if (nt) { nt.textContent = ""; nt.style.display = "none"; }
+        out.hidden = false;
+        out.innerHTML = '<p style="margin:0;font-weight:800;color:#b3261e;">حسابك مقفول لحد ما الكود يوصلك.</p>';
+        return;
+      }
       msg.style.display = "none";
       markDone();
       box.querySelectorAll(".field, #oc-go").forEach(function (x) { x.hidden = true; x.style.display = "none"; });

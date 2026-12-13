@@ -41,10 +41,7 @@
       if (back) back.addEventListener("click", function () { out.hidden = true; form.hidden = false; form.reset(); });
       if (window.mdxEvent) window.mdxEvent("event", "view_lectures", { level: res.level });
     } else {
-      out.innerHTML = '<h3>جاري المراجعة</h3><p>بياناتك وصلت وحسابك لسه تحت المراجعة. أول ما نأكد التحويل هتقدر تشوف محاضراتك هنا.</p>' +
-        '<a class="btn btn-wa btn-sm" href="https://wa.me/201289499878?text=' +
-        encodeURIComponent("أنا " + (res.name || "") + " — رقمي التسلسلي في الأكاديمية، عايز أتابع حالة المراجعة.") +
-        '" target="_blank" rel="noopener">تابع على واتساب</a>';
+      out.innerHTML = '<p style="margin:0;font-weight:800;color:#b3261e;">حسابك مقفول لحد ما الكود يوصلك.</p>';
     }
   }
   form.addEventListener("submit", function (e) {
