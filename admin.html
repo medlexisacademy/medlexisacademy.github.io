@@ -101,7 +101,7 @@
     <strong>لوحة ميدليكسيس</strong>
     <div style="font-size:11px;color:#bcd3ea;margin-top:2px;">اللهم صل على محمد</div>
     <div class="who" id="who">—</div>
-    <div class="who" id="ver" style="background:#1d6fd8;color:#fff;display:inline-block;padding:2px 8px;border-radius:99px;font-weight:700;margin-top:4px;">نسخة v24</div>
+    <div class="who" id="ver" style="background:#1d6fd8;color:#fff;display:inline-block;padding:2px 8px;border-radius:99px;font-weight:700;margin-top:4px;">نسخة v25</div>
   </div>
   <div style="display:flex;gap:6px;">
     <button id="out" hidden style="background:transparent;color:#fff;border-color:#2f5678;white-space:nowrap;font-size:11.5px;padding:6px 10px;">خروج</button>
@@ -127,7 +127,7 @@
         </div>
         <div class="acts" style="margin-top:12px;"><button class="btn ok wide" type="button" id="l-code-btn">ابعتلي كود على الإيميل</button></div>
         <p class="muted" style="margin-top:10px;">الكود بيوصل على إيميل الأكاديمية بس. مفيش كود على الموبايل ولا واتساب.</p>
-        <p class="muted" id="stamp" style="margin-top:6px;font-size:11px;color:#7f96ad;">نسخة v24</p>
+        <p class="muted" id="stamp" style="margin-top:6px;font-size:11px;color:#7f96ad;">نسخة v25</p>
       </form>
 
     </div>
@@ -231,7 +231,7 @@
     var e = document.getElementById("err");
     if (e) { e.textContent = "خطأ في الصفحة: " + msg; }
     var st = document.getElementById("stamp");
-    if (st) { st.textContent = "نسخة v24 · خطأ"; }
+    if (st) { st.textContent = "نسخة v25 · خطأ"; }
   }
   window.onerror = function (m, src, line, col) { showFatal(String(m) + " @" + (line || 0)); };
   window.addEventListener("unhandledrejection", function (ev) {
@@ -333,7 +333,7 @@
         '<br><span class="visits">' + fmtVisit(String(r.serial || '').toUpperCase()) + '</span>' +
         '<br><span class="devline">' + fmtDevice(String(r.serial || '').toUpperCase()) + '</span></div>' +
         proofHtml +
-        '<div class="pays">اتحوّل على: فودافون كاش <b dir="ltr">01289499878</b> · إنستاباي <b dir="ltr">01211616982</b>' +
+        '<div class="pays">اتحوّل على: ' + (String(r.pay || '').toLowerCase().indexOf('insta') > -1 ? 'إنستاباي <b dir="ltr">01211616982</b>' : 'فودافون كاش <b dir="ltr">01289499878</b>') +
         (r.notes ? '<br>ملاحظات: ' + esc(r.notes) : '') + '</div>' +
         '<div class="acts">' +
         (st !== "approved" ? '<button class="btn ok" data-set="approved" data-s="' + esc(r.serial) + '"' + (proof ? '' : ' data-need="1"') + '>تم استلام المبلغ</button>' : '') +

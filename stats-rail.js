@@ -133,7 +133,7 @@
   function css() {
     var s = document.createElement("style");
     s.textContent =
-      '#stats-btn-r{position:fixed;right:10px;top:180px;z-index:82;width:34px;height:34px;border-radius:10px;background:#fff;border:1px solid #cfdcea;box-shadow:0 6px 16px -9px rgba(13,47,79,.55);color:#1d5fd0;display:grid;place-items:center;cursor:pointer;padding:0}' +
+      '#stats-btn-r{position:fixed;left:10px;top:180px;z-index:82;width:34px;height:34px;border-radius:10px;background:#fff;border:1px solid #cfdcea;box-shadow:0 6px 16px -9px rgba(13,47,79,.55);color:#1d5fd0;display:grid;place-items:center;cursor:pointer;padding:0}' +
       '#stats-btn-r svg{width:19px;height:19px}' +
       '#stats-drawer{position:fixed;top:0;right:0;bottom:0;width:min(100vw,430px);background:#f4f7fb;opacity:1;isolation:isolate;box-shadow:-10px 0 30px -12px rgba(13,47,79,.45);z-index:90;overflow-y:auto;padding:0 12px 80px;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif}' +
       '#stats-drawer .sr-card,#stats-drawer .sr-stat,#stats-drawer .sr-head{background:#fff}' +
