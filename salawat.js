@@ -1,15 +1,18 @@
 /* أذكار قصيرة — تحت شمال، ٥ ثواني، وبترجع كل تلات دقايق */
 (function () {
+  /* سطر المصدر: يتشغّل بكلمة واحدة — خليه false وهو مش بيظهر */
+  var SHOW_SOURCE = false;
+
   var ITEMS = [
-    { t: "سبحان الله وبحمده" },
-    { t: "لا حول ولا قوة إلا بالله" },
-    { t: "سبحان الله العظيم" },
-    { t: "الحمد لله" },
-    { t: "أستغفر الله" },
-    { t: "لا إله إلا الله" },
-    { t: "الله أكبر" },
-    { t: "اللهم صل على سيدنا محمد" },
-    { t: "سبحان الله والحمد لله ولا إله إلا الله والله أكبر" }
+    { t: "سبحان الله وبحمده", s: "البخاري ٦٤٠٥ · مسلم ٢٦٩٤" },
+    { t: "لا حول ولا قوة إلا بالله", s: "البخاري ٦٣٨٤" },
+    { t: "سبحان الله العظيم", s: "البخاري ٦٦٨٢" },
+    { t: "الحمد لله", s: "مسلم ٢٢٣" },
+    { t: "أستغفر الله", s: "البخاري ٦٣٠٧" },
+    { t: "لا إله إلا الله", s: "الترمذي ٣٣٨٣" },
+    { t: "الله أكبر", s: "مسلم ٢٦٩٥" },
+    { t: "اللهم صل على سيدنا محمد", s: "مسلم ٤٠٨" },
+    { t: "سبحان الله والحمد لله ولا إله إلا الله والله أكبر", s: "مسلم ٢٦٩٥" }
   ];
   var KEY = "mdx-dhikr-i";
   var box = null, tShow = null, tHide = null;
@@ -47,7 +50,7 @@
     if (ae && /^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName)) { tShow = setTimeout(show, 30000); return; }
     var it = ITEMS[nextIndex()];
     build();
-    box.innerHTML = '<span class="d1">' + it.t + '</span>';
+    box.innerHTML = '<span class="d1">' + it.t + '</span>' + (SHOW_SOURCE && it.s ? '<span class="d3">' + it.s + '</span>' : '');
     box.classList.add("on");
     tHide = setTimeout(function () { box.classList.remove("on"); }, 5000);
     tShow = setTimeout(show, 180000);
