@@ -41,7 +41,13 @@
       msg.style.display = "block"; msg.textContent = t;
       msg.className = "status" + (bad ? " err" : "");
     }
+    function markDone() {
+      var st = document.getElementById("b-state");
+      if (!st) return;
+      st.innerHTML = 'طلبك تم بنجاح <span aria-hidden="true" style="display:inline-block;width:13px;height:13px;margin-inline-start:6px;vertical-align:-2px;color:#0a8f4a;font-weight:900;line-height:13px;text-align:center;">✓</span>';
+    }
     function render(res) {
+      markDone();
       box.querySelectorAll(".field, #oc-go").forEach(function (x) { x.hidden = true; });
       var vids = res.videos || [];
       out.hidden = false;
