@@ -201,7 +201,16 @@
     if (!state.rows.length) { box.innerHTML = '<div class="card muted">مفيش طلاب لسه.</div>'; return; }
     box.innerHTML = state.rows.map(function (r) {
       var st = String(r.status || "pending");
-      var wa = "https://wa.me/2" + esc(String(r.phone).replace(/^0/, ""));
+      var govM = String(r.notes || "").match(/المحافظة:\s*([^\n|]+)/);
+      var gov = govM ? govM[1].trim() : "";
+      var hasCode = String(r.code || "").trim();
+      var waTxt = "أهلاً " + (r.name || "") + "،\n" +
+        "تم استلام مبلغ كورس " + courseName(r.subject) + " — المستوى " + (String(r.level) === "2" ? "الثاني" : "الأول") + " — " + modeLabel(String(r.mode)) + ".\n" +
+        "بياناتك: تليفون " + (r.phone || "") + (r.email ? " · إيميل " + r.email : "") + (gov ? " · محافظة " + gov : "") + "\n" +
+        "رقم طلبك: " + (r.serial || "") + "\n" +
+        (hasCode ? "كود التفعيل بتاعك: " + hasCode + "\n" : "") +
+        "افتح صفحة الكورس، اكتب اسمك بالإنجليزي ورقم الطلب والكود، والكورس هيفتح معاك.";
+      var wa = "https://wa.me/2" + esc(String(r.phone).replace(/^0/, "")) + "?text=" + encodeURIComponent(waTxt);
       var proof = String(r.proof || "");
       var proofId = (proof.match(/id=([A-Za-z0-9_-]+)/) || [])[1] || "";
       var full = proofId ? "https://drive.google.com/file/d/" + proofId + "/view" : "";
@@ -218,7 +227,9 @@
         '<div class="pays">اتحوّل على: فودافون كاش <b dir="ltr">01289499878</b> · إنستاباي <b dir="ltr">01211616982</b>' +
         (r.notes ? '<br>ملاحظات: ' + esc(r.notes) : '') + '</div>' +
         '<div class="acts">' +
-        (st !== "approved" ? '<button class="btn ok" data-set="approved" data-s="' + esc(r.serial) + '"' + (proof ? '' : ' data-need="1"') + '>تم استلام المبلغ</button>' : '') +
+        (st !== "approved" || !hasCode
+          ? '<button class="btn ok" data-set="approved" data-s="' + esc(r.serial) + '"' + (proof ? '' : ' data-need="1"') + (st === "approved" ? ' data-reissue="1"' : '') + '>تم استلام المبلغ</button>'
+          : '') +
         '<button class="btn no" data-note="' + esc(r.serial) + '">رفض / التحويل مش واضح</button>' +
         (st !== "pending" ? '<button class="btn" data-set="pending" data-s="' + esc(r.serial) + '">رجّع للمراجعة</button>' : '') +
         '<a class="btn" href="' + wa + '" target="_blank" rel="noopener"><span class="bi"><span>واتساب</span></span></a>' +
@@ -232,6 +243,17 @@
     box.querySelectorAll("[data-set]").forEach(function (b) {
       b.addEventListener("click", function () {
         if (b.getAttribute("data-need") === "1" && !window.confirm("الطلب ده من غير صورة تحويل. تحوّله لمفعّل برضه؟")) { return; }
+        if (b.getAttribute("data-reissue") === "1") {
+          if (!window.confirm("الطلب مفعّل بس لسه مفيش كود. نصدر الكود دلوقتي؟")) return;
+          b.disabled = true; b.textContent = "بيتصدر...";
+          call("reissue", { serial: b.getAttribute("data-s") }).then(function (res) {
+            b.disabled = false; b.textContent = "تم استلام المبلغ";
+            if (!res || !res.ok) { alert("مش اتعمل: " + ((res && res.error) || "")); return; }
+            alert("الكود للطلب " + res.serial + ": " + res.code + "\nابعته للطالب على واتساب.");
+            load();
+          }).catch(function () { b.disabled = false; b.textContent = "تم استلام المبلغ"; });
+          return;
+        }
         b.disabled = true;
         call("set", { serial: b.getAttribute("data-s"), status: b.getAttribute("data-set") })
           .then(function () { load(); }).catch(function () { b.disabled = false; });
