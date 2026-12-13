@@ -25,6 +25,8 @@
     box.style.cssText = "margin-top:14px;";
     box.innerHTML =
       '<h2 style="font-size:15px;">داخل عندك بالفعل؟<span class="h-en">Already Registered?</span></h2><p class="muted" id="oc-note" style="margin:0 0 10px;">اكتب رقم طلبك والكود اللي وصل لك على واتساب، والكورس هيفتح هنا على طول.</p>' +
+      '<div class="field"><label for="oc-name">اسمك</label>' +
+      '<input id="oc-name" type="text" autocomplete="name" placeholder="اكتب اسمك زي ما تحب يظهر للمدرّس"></div>' +
       '<div class="field"><label for="oc-serial">رقم الطلب</label>' +
       '<input id="oc-serial" type="text" dir="ltr" autocomplete="off" placeholder="TRANS-01"></div>' +
       '<div class="field"><label for="oc-code">كود التفعيل</label>' +
@@ -34,7 +36,7 @@
       '<div id="oc-out" hidden></div>';
     done.parentNode.insertBefore(box, done.nextSibling);
 
-    var sIn = box.querySelector("#oc-serial"), cIn = box.querySelector("#oc-code");
+    var sIn = box.querySelector("#oc-serial"), cIn = box.querySelector("#oc-code"), nIn = box.querySelector("#oc-name");
     var msg = box.querySelector("#oc-msg"), out = box.querySelector("#oc-out");
 
     var opened = false;
@@ -63,7 +65,7 @@
       out.innerHTML = "";
       out.hidden = false;
       out.insertAdjacentHTML("beforeend",
-        '<h3 style="margin:4px 0 6px;font-size:15px;color:#0d2f4f;">أهلاً ' + esc(res.name) + '</h3>' +
+        '<h3 style="margin:4px 0 6px;font-size:15px;color:#0d2f4f;">أهلاً ' + esc((nIn && nIn.value || "").trim() || res.name) + '</h3>' +
         '<p class="muted" style="margin:0 0 4px;font-weight:800;color:#0d2f4f;">حسابك مفعل الآن</p>' +
         '<p class="muted" style="margin:0 0 12px;">يمكنك الآن مشاهدة المحاضرة بكل سهولة.</p>' +
         '<a class="btn ok wide" href="' + dest + '"><span class="bi"><span>افتح الكورس</span><span class="bi-en">Open the Course</span></span></a>' +
@@ -106,7 +108,7 @@
     }
     try {
       var saved = JSON.parse(localStorage.getItem(KEY) || "null");
-      if (saved && saved.s && saved.c) { sIn.value = saved.s; cIn.value = saved.c; open(saved.s, saved.c, saved.d || "", true); }
+      if (saved && saved.s && saved.c) { sIn.value = saved.s; cIn.value = saved.c; if (nIn && saved.n) nIn.value = saved.n; open(saved.s, saved.c, saved.d || "", true); }
     } catch (e) {}
   }
 
