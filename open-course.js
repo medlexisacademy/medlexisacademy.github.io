@@ -37,7 +37,9 @@
     var sIn = box.querySelector("#oc-serial"), cIn = box.querySelector("#oc-code");
     var msg = box.querySelector("#oc-msg"), out = box.querySelector("#oc-out");
 
+    var opened = false;
     function say(t, bad) {
+      if (opened) return;
       msg.style.display = "block"; msg.textContent = t;
       msg.className = "status" + (bad ? " err" : "");
     }
@@ -47,15 +49,20 @@
       st.innerHTML = 'طلبك تم بنجاح <span aria-hidden="true" style="display:inline-block;width:13px;height:13px;margin-inline-start:6px;vertical-align:-2px;color:#0a8f4a;font-weight:900;line-height:13px;text-align:center;">✓</span>';
     }
     function render(res) {
+      opened = true;
+      msg.style.display = "none";
       markDone();
       box.querySelectorAll(".field, #oc-go").forEach(function (x) { x.hidden = true; });
       var vids = res.videos || [];
       out.hidden = false;
+      var rec = String(res.mode || "") === "recorded";
+      var dest = rec ? "recorded.html" : "live.html";
+      var destTxt = rec ? "ادخل المحاضرات المسجلة" : "ادخل البث المباشر";
       out.innerHTML = '<h3 style="margin:6px 0 8px;font-size:15px;">أهلاً ' + esc(res.name) + '</h3>' +
-        (vids.length
-          ? '<p class="muted">محاضراتك جاهزة تحت.</p>' + vids.map(player).join("")
-          : '<p class="muted">حسابك مفعّل، والمحاضرات لسه بتترفع. كلّمنا على واتساب لو استنيت كتير.</p>') +
-        '<button class="btn wide" type="button" id="oc-back">خروج</button>';
+        '<p class="muted">حسابك مفعّل. ' + (rec ? 'ده كورس مسجل، ومحاضراتك محفوظة لك.' : 'ده كورس مباشر، والبث بيتفتح في صفحته.') + '</p>' +
+        '<a class="btn ok wide" href="' + dest + '"><span class="bi"><span>' + destTxt + '</span></span></a>' +
+        (vids.length ? vids.map(player).join("") : '') +
+        '<button class="btn wide" type="button" id="oc-back" style="margin-top:8px;">خروج</button>';
       var b = out.querySelector("#oc-back");
       if (b) b.addEventListener("click", function () {
         try { localStorage.removeItem(KEY); } catch (e) {}
