@@ -65,7 +65,8 @@
         return;
       }
       status.classList.remove("show");
-      try { var sv = saved() || {}; sv.d = res.device || sv.d || ""; sv.s = serial; sv.c = code; localStorage.setItem(AKEY, JSON.stringify(sv)); } catch (e) {}
+      try { var sv = saved() || {}; sv.d = res.device || sv.d || ""; sv.s = serial; sv.c = code; if (res.gov) sv.gov = String(res.gov); localStorage.setItem(AKEY, JSON.stringify(sv)); } catch (e) {}
+      try { if (res.gov) localStorage.setItem("mx_gov", String(res.gov)); } catch (e) {}
       render(res);
     }).catch(function () { say("النت مش واصل دلوقتي. جرّب تاني بعد لحظة.", true); });
   });

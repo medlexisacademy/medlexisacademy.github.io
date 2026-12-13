@@ -90,6 +90,7 @@
           return;
         }
         try { localStorage.setItem(KEY, JSON.stringify({ s: serial, c: code, d: res.device || "" })); } catch (e) {}
+        try { if (res.gov) localStorage.setItem("mx_gov", String(res.gov)); } catch (e) {}
         msg.style.display = "none";
         render(res);
       }).catch(function () { msg.style.display = "none"; if (!quiet) say("النت مش واصل. جرّب تاني.", true); });

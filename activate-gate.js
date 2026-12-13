@@ -74,6 +74,7 @@
         return;
       }
       try { localStorage.setItem(KEY, JSON.stringify({ s: serial, c: code, d: (res && res.device) || "" })); } catch (e) {}
+      try { if (res && res.gov) localStorage.setItem("mx_gov", String(res.gov)); } catch (e) {}
       msg.style.display = "none";
       render(res);
     }).catch(function () {

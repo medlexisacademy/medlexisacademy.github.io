@@ -167,8 +167,12 @@
 
   function fromGov() {
     var g = "";
-    try { g = localStorage.getItem("mx_gov") || ""; } catch (e) { return null; }
-    g = g.trim();
+    try {
+      var sv = (window.MDX_SESSION && window.MDX_SESSION.get) ? window.MDX_SESSION.get() : null;
+      if (sv && sv.gov) g = String(sv.gov);
+    } catch (e) {}
+    if (!g) { try { g = localStorage.getItem("mx_gov") || ""; } catch (e) { g = ""; } }
+    g = String(g).trim();
     if (!g || !GOVS[g]) return null;
     return { n: g, lat: GOVS[g][0], lon: GOVS[g][1], m: "eg" };
   }
