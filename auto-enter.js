@@ -42,21 +42,27 @@
 
   function go() {
     var saved = null;
-    try { saved = JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) { saved = null; }
-    if (!saved || !saved.s || !saved.c) return;
+    try { saved = window.MDX_SESSION && window.MDX_SESSION.get ? window.MDX_SESSION.get() : null; } catch (e) { saved = null; }
+    if (!saved || !saved.serial || !saved.code) {
+      try {
+        var old = JSON.parse(localStorage.getItem(KEY) || "null");
+        if (old && old.s && old.c) saved = { serial: old.s, code: old.c, name: old.n || "" };
+      } catch (e) {}
+    }
+    if (!saved || !saved.serial || !saved.code) return;
     var g = hideGate();
     if (!g) return;
     var ci = g.form.querySelector('input[name="code"]');
     if (!ci) return;
-    g.form.querySelector('input[name="serial"]').value = saved.s;
-    ci.value = saved.c;
+    g.form.querySelector('input[name="serial"]').value = saved.serial;
+    ci.value = saved.code;
     var ev;
     try { ev = new Event("submit", { cancelable: true, bubbles: true }); } catch (e) { ev = document.createEvent("Event"); ev.initEvent("submit", true, true); }
     g.form.dispatchEvent(ev);
     var who = document.getElementById("lg-who");
     var mn = document.getElementById("lg-myname");
     if (who && mn) {
-      mn.textContent = (saved.n || "") || "";
+      mn.textContent = (saved.name || "") || "";
       who.hidden = false;
     }
     setTimeout(pdfPanel, 1500);

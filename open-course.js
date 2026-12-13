@@ -90,6 +90,7 @@
         '<p class="muted" style="margin:0 0 12px;">الكود ده بيشتغل مرة واحدة لفرد واحد.</p>' +
         '<a class="btn ok wide" href="' + dest + '">افتح الكورس</a>' +
         '<button class="btn wide" type="button" id="oc-back" style="margin-top:8px;">خروج</button>');
+      try { location.href = dest; return; } catch (e) {}
       var b = out.querySelector("#oc-back");
       if (b) b.addEventListener("click", function () {
         try { localStorage.removeItem(KEY); } catch (e) {}
