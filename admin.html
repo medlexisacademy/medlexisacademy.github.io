@@ -100,11 +100,11 @@
   <div>
     <strong>لوحة ميدليكسيس</strong>
     <div class="who" id="who">—</div>
-    <div class="who" id="ver" style="background:#1d6fd8;color:#fff;display:inline-block;padding:2px 8px;border-radius:99px;font-weight:700;margin-top:4px;">نسخة v21</div>
+    <div class="who" id="ver" style="background:#1d6fd8;color:#fff;display:inline-block;padding:2px 8px;border-radius:99px;font-weight:700;margin-top:4px;">نسخة v22</div>
   </div>
   <div style="display:flex;gap:6px;">
-    <button id="out" hidden style="background:transparent;color:#fff;border-color:#2f5678;">خروج</button>
-    <button id="outall" hidden style="background:transparent;color:#fff;border-color:#2f5678;font-size:11.5px;">اخرج من كل الأجهزة</button>
+    <button id="out" hidden style="background:transparent;color:#fff;border-color:#2f5678;white-space:nowrap;font-size:11.5px;padding:6px 10px;">خروج</button>
+    <button id="outall" hidden style="background:transparent;color:#fff;border-color:#2f5678;font-size:10.5px;padding:6px 8px;white-space:nowrap;">اقفل الأجهزة التانية</button>
   </div>
 </header>
 <main>
@@ -123,7 +123,7 @@
         <input id="l-phone2" name="phone2" type="tel" dir="ltr" inputmode="tel" placeholder="01xxxxxxxxx">
         <div class="acts" style="margin-top:12px;"><button class="btn ok wide" type="button" id="l-code-btn">ابعتلي كود على الإيميل</button></div>
         <p class="muted" style="margin-top:10px;">الكود بيوصل على إيميل الأكاديمية بس. مفيش كود على الموبايل ولا واتساب.</p>
-        <p class="muted" id="stamp" style="margin-top:6px;font-size:11px;color:#7f96ad;">نسخة v21</p>
+        <p class="muted" id="stamp" style="margin-top:6px;font-size:11px;color:#7f96ad;">نسخة v22</p>
       </form>
 
     </div>
@@ -227,7 +227,7 @@
     var e = document.getElementById("err");
     if (e) { e.textContent = "خطأ في الصفحة: " + msg; }
     var st = document.getElementById("stamp");
-    if (st) { st.textContent = "نسخة v21 · خطأ"; }
+    if (st) { st.textContent = "نسخة v22 · خطأ"; }
   }
   window.onerror = function (m, src, line, col) { showFatal(String(m) + " @" + (line || 0)); };
   window.addEventListener("unhandledrejection", function (ev) {
