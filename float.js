@@ -36,23 +36,6 @@
     '</div>';
   document.body.appendChild(wrap);
 
-  /* زرار ثابت على اليمين فوق: يفتح ويقفل شريط الأيقونات */
-  var rt = document.createElement("button");
-  rt.type = "button"; rt.id = "rail-toggle";
-  rt.setAttribute("aria-label", "إظهار أو إخفاء الأزرار الجانبية");
-  rt.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
-  var rcss = document.createElement("style");
-  rcss.textContent = '#rail-toggle{position:fixed;right:8px;top:178px;z-index:83;width:38px;height:38px;border-radius:11px;background:#fff;border:1.5px solid #cfdcea;color:#1d5fd0;display:grid;place-items:center;box-shadow:0 8px 18px -12px rgba(13,47,79,.6);padding:0;cursor:pointer}#rail-toggle svg{width:20px;height:20px}#rail-toggle[aria-expanded="true"]{background:#1d5fd0;color:#fff;border-color:#1d5fd0}';
-  document.head.appendChild(rcss);
-  document.body.appendChild(rt);
-  rt.addEventListener("click", function () {
-    var open = rt.getAttribute("aria-expanded") === "true";
-    wrap.classList.toggle("collapsed", open);
-    rt.setAttribute("aria-expanded", String(!open));
-    clearTimeout(timer);
-    manual = true;
-  });
-
   var VISIBLE_MS = 12000, HIDDEN_MS = 60000, timer = null;
   function setHidden(v) {
     wrap.classList.toggle("collapsed", v);
