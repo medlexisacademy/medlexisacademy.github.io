@@ -7,7 +7,7 @@
 <meta name="description" content="لوحة الترجمة الفورية اللايف: اكتب رقمك التسلسلي والكود، وهتلاقي ميعاد الحصة ولينك الزووم وقواعد الحضور.">
 <link rel="manifest" href="../../admin.webmanifest">
 <link rel="icon" href="../../icon-192.png">
-<link rel="stylesheet" href="../../style.css?v=150">
+<link rel="stylesheet" href="../../style.css?v=151">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-9GB6H92V43"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-9GB6H92V43");</script>
 </head>
@@ -38,9 +38,9 @@
   </div>
 
   <div class="live-stats">
-    <div class="st"><b id="lg-hours">—</b><span>عدد الساعات</span></div>
-    <div class="st"><b id="lg-present">—</b><span>الحضور</span></div>
-    <div class="st"><b id="lg-absent">—</b><span>الغياب</span></div>
+    <button class="st" type="button" data-jump="lg-hours-box"><b id="lg-hours">—</b><span>عدد الساعات</span></button>
+    <button class="st" type="button" data-jump="lg-att-box"><b id="lg-present">—</b><span>الحضور</span></button>
+    <button class="st" type="button" data-jump="lg-att-box"><b id="lg-absent">—</b><span>الغياب</span></button>
   </div>
 
   <div class="card" id="lg-who" hidden>
@@ -54,6 +54,7 @@
 
   <div class="live-grid">
     <aside class="live-col">
+      <button class="lg-toggle" type="button" data-target="lg-body" aria-expanded="false">مواعيد المحاضرة</button>
       <div class="card" id="lg-body" hidden>
         <h2>الجدول والحضور والمتابعة</h2>
         <div id="lg-sched"></div>
@@ -76,7 +77,8 @@
     </section>
 
     <aside class="live-col">
-      <div class="card">
+      <button class="lg-toggle" type="button" data-target="lg-files-box" aria-expanded="false">ملفات المحاضرة</button>
+      <div class="card" id="lg-files-box" hidden>
         <h2>ملفات المحاضرة</h2>
         <div id="lg-files"><p class="muted" style="margin:0;">أول ما تنزل ملفات للمحاضرة هتلاقيها هنا.</p></div>
         <p class="muted" style="margin:12px 0 0;">ارفع ملف واحد في اليوم — الرفع بيفتح مع أول محاضرة.</p>
