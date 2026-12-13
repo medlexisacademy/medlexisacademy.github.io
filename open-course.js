@@ -86,8 +86,8 @@
         '<h3 style="margin:4px 0 6px;font-size:16px;color:#0d2f4f;">أهلاً ' + esc(firstLatin(nm) || nm || res.name || "") + '</h3>' +
         '<p style="margin:0 0 8px;font-weight:800;color:#0d2f4f;">تم دخول بوابة الكورس بنجاح</p>' +
         '<p class="muted" style="margin:0 0 6px;">رقمك التسلسلي (وهو نفسه رقم طلبك): <b dir="ltr">' + esc(ser) + '</b></p>' +
-        '<p class="muted" style="margin:0 0 4px;">احفظ الكود ده عشان هتدخل بيه كل مرة.</p>' +
-        '<p class="muted" style="margin:0 0 12px;">الكود ده بيشتغل مرة واحدة لفرد واحد.</p>' +
+        '<p class="muted" style="margin:0 0 4px;">احفظ رقم الطلب أو الرقم التسلسلي عشان هتدخل بيه كل مرة.</p>' +
+        '<p class="muted" style="margin:0 0 12px;">كود التفعيل بيشتغل مرة واحدة لفرد واحد.</p>' +
         '<a class="btn ok wide" href="' + dest + '">افتح الكورس</a>' +
         '<button class="btn wide" type="button" id="oc-back" style="margin-top:8px;">خروج</button>');
       try { location.href = dest; return; } catch (e) {}

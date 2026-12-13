@@ -101,11 +101,11 @@
   <div class="card" id="b-done" hidden style="display:none">
     <h2 style="margin:0 0 8px;">أهلاً <b id="b-name-out"></b></h2>
     <p data-head style="margin:0 0 10px;font-weight:800;color:#0d2f4f;">تم إرسال بياناتك بنجاح</p>
-    <p class="muted" style="margin:0 0 4px;">احفظ الكود ده عشان هتدخل بيه كل مرة</p>
-    <p class="muted" style="margin:0 0 10px;">الكود ده بيشتغل مرة واحدة لفرد واحد فقط</p>
+    <p class="muted" style="margin:0 0 4px;">احفظ رقم الطلب أو الرقم التسلسلي عشان هتدخل بيه كل مرة</p>
+    <p class="muted" style="margin:0 0 10px;">كود التفعيل بيشتغل مرة واحدة لفرد واحد</p>
+    <p class="muted" style="margin:0 0 12px;">رقم طلبك (وهو نفسه الرقم التسلسلي بتاعك): <b id="b-serial"></b></p>
     <p class="muted" style="margin:0 0 4px;">هنراجع صورة التحويل بعد تأكيد استلام المبلغ</p>
     <p class="muted" style="margin:0 0 10px;">الطلب ما بيتحولش للمراجعة غير بعد صورة التحويل</p>
-    <p class="muted" style="margin:0 0 12px;">رقم طلبك (وهو نفسه الرقم التسلسلي بتاعك): <b id="b-serial"></b></p>
     <a class="btn ok wide" id="b-wa" href="https://wa.me/201289499878" target="_blank" rel="noopener noreferrer">اضغط هنا عشان تاخد كود التفعيل على الواتساب</a>
   </div>
 
@@ -274,7 +274,7 @@
     var mode = document.getElementById("b-mode").value === "recorded" ? "محاضرات مسجلة" : "أونلاين (زوم مباشر)";
     var pay = document.getElementById("b-pay").value === "instapay" ? "إنستا" : "فودافون كاش";
     var wtxt = "السلام عليكم، أنا " + nm + "\n" +
-      "الرقم التسلسلي: " + serial + "\n" +
+      "رقم الطلب (الرقم التسلسلي): " + serial + "\n" +
       "من كورس " + SUBJNAME + " – أكاديمية ميدليكسيس\n" +
       "رقم تليفوني: " + ph + "\n" +
       (em ? ("الإيميل: " + em + "\n") : "") +
