@@ -66,7 +66,7 @@
   <div>
     <strong>لوحة ميدليكسيس</strong>
     <div class="who" id="who">—</div>
-    <div class="who" id="ver" style="background:#1d6fd8;color:#fff;display:inline-block;padding:2px 8px;border-radius:99px;font-weight:700;margin-top:4px;">نسخة v9</div>
+    <div class="who" id="ver" style="background:#1d6fd8;color:#fff;display:inline-block;padding:2px 8px;border-radius:99px;font-weight:700;margin-top:4px;">نسخة v10</div>
   </div>
   <button id="out" hidden style="background:transparent;color:#fff;border-color:#2f5678;">خروج</button>
 </header>
@@ -85,7 +85,7 @@
           <input type="checkbox" id="l-remember" name="remember" value="1" style="width:auto;" checked> تذكر هذا الجهاز (30 يوم)
         </label>
         <p class="muted" style="margin-top:10px;">هنبعت كود من 6 أرقام على إيميل الأكاديمية.</p>
-        <p class="muted" id="stamp" style="margin-top:6px;font-size:11px;color:#7f96ad;">نسخة v9</p>
+        <p class="muted" id="stamp" style="margin-top:6px;font-size:11px;color:#7f96ad;">نسخة v10</p>
       </form>
 
     </div>
@@ -100,9 +100,30 @@
       <div class="stat"><b id="s-l2">0</b><span>مستوى ثاني</span></div>
       <div class="stat"><b id="s-pay">0</b><span>إنستاباي</span></div>
     </div>
-    <div class="card" style="display:flex;gap:8px;align-items:center;justify-content:space-between;">
+    <div class="card" style="display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;">
       <span class="muted">كل البيانات من نفس الشيت</span>
-      <a class="btn" id="sheet" href="#" target="_blank" rel="noopener">افتح الشيت</a><a class="btn" href="my.html">حسابي والحضور</a>
+      <a class="btn" id="sheet" href="#" target="_blank" rel="noopener">افتح الشيت</a><a class="btn" href="my.html">حسابي والحضور</a><button class="btn ok" id="stats-btn" type="button">الإحصائيات</button>
+    </div>
+
+    <div id="stats-box" hidden>
+      <div class="card">
+        <h2 style="font-size:15px;margin:0 0 10px;">الإحصائيات</h2>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end;">
+          <button class="btn seg on" type="button" data-range="7">آخر ٧ أيام</button>
+          <button class="btn seg" type="button" data-range="30">آخر ٣٠ يوم</button>
+          <button class="btn seg" type="button" data-range="0">الكل</button>
+          <label style="font-size:12px;margin:0;">من <input type="date" id="st-from" style="width:auto;"></label>
+          <label style="font-size:12px;margin:0;">إلى <input type="date" id="st-to" style="width:auto;"></label>
+          <button class="btn" type="button" id="st-apply">تطبيق التاريخ</button>
+          <button class="btn" type="button" id="st-reset">مسح</button>
+        </div>
+        <p class="muted" id="st-note" style="font-size:11px;margin:8px 0 0;"></p>
+      </div>
+      <div class="stats" id="st-totals"></div>
+      <div class="card"><h3 style="font-size:14px;margin:0 0 8px;">التوزيع</h3><div id="st-break"></div></div>
+      <div class="card"><h3 style="font-size:14px;margin:0 0 8px;">الدخول والوقت</h3><div id="st-visits"></div></div>
+      <div class="card"><h3 style="font-size:14px;margin:0 0 8px;">إثباتات الدفع</h3><div id="st-proofs"></div></div>
+      <div class="card"><h3 style="font-size:14px;margin:0 0 8px;">Google Analytics 4</h3><div id="st-ga"></div></div>
     </div>
     <div id="list"></div>
     <div class="card" id="owner-box" hidden>
@@ -156,7 +177,7 @@
     var e = document.getElementById("err");
     if (e) { e.textContent = "خطأ في الصفحة: " + msg; }
     var st = document.getElementById("stamp");
-    if (st) { st.textContent = "نسخة v9 · خطأ"; }
+    if (st) { st.textContent = "نسخة v10 · خطأ"; }
   }
   window.onerror = function (m, src, line, col) { showFatal(String(m) + " @" + (line || 0)); };
   window.addEventListener("unhandledrejection", function (ev) {
@@ -350,6 +371,143 @@
     });
   }
 
+
+  /* ===== الإحصائيات: كل الأرقام بتتحسب هنا بعد الدخول بس ===== */
+  var STATS = { range: 7, from: "", to: "" };
+  function rowDate(r) {
+    var v = r.at || r.created || r.created_at || r.date || r.ts || r.time || r.paid_at || "";
+    if (!v) return null;
+    var d = new Date(v);
+    return isNaN(d.getTime()) ? null : d;
+  }
+  function rowsHaveDates() {
+    for (var i = 0; i < state.rows.length; i++) { if (rowDate(state.rows[i])) return true; }
+    return false;
+  }
+  function inRange(r) {
+    var d = rowDate(r);
+    if (STATS.from || STATS.to) {
+      if (!d) return false;
+      if (STATS.from && d < new Date(STATS.from + "T00:00:00")) return false;
+      if (STATS.to && d > new Date(STATS.to + "T23:59:59")) return false;
+      return true;
+    }
+    if (!STATS.range) return true;
+    if (!rowsHaveDates()) return true;
+    if (!d) return false;
+    return d >= new Date(Date.now() - STATS.range * 86400000);
+  }
+  function num(n) { return Number(n || 0).toLocaleString("en-US"); }
+  function statBox(v, label) { return '<div class="stat"><b>' + num(v) + '</b><span>' + esc(label) + '</span></div>'; }
+  function bar(label, n, total) {
+    var pct = total ? Math.round(n * 100 / total) : 0;
+    return '<div style="margin-bottom:6px;"><div style="display:flex;justify-content:space-between;font-size:12px;">' +
+      '<span>' + esc(label) + '</span><b>' + num(n) + '</b></div>' +
+      '<div style="height:6px;background:#eef3f9;border-radius:99px;overflow:hidden;"><div style="height:100%;width:' + pct + '%;background:#1d6fd8;"></div></div></div>';
+  }
+  function renderStats() {
+    var box = document.getElementById("stats-box");
+    if (!box || box.hidden) return;
+    var rows = state.rows.filter(inRange);
+    var total = rows.length;
+    var by = function (k) { var o = {}; rows.forEach(function (r) { var v = String(r[k] || "—"); o[v] = (o[v] || 0) + 1; }); return o; };
+    var st = by("status");
+    var proofs = rows.filter(function (r) { return String(r.proof || ""); }).length;
+    var paid = rows.filter(function (r) { return String(r.paid_at || ""); }).length;
+
+    document.getElementById("st-totals").innerHTML =
+      statBox(total, "تسجيلات") + statBox(st.approved || 0, "مفعّل") +
+      statBox((st.pending || 0) + (st.awaiting_proof || 0), "تحت المراجعة") +
+      statBox(st.rejected || 0, "مرفوض") + statBox(proofs, "صور تحويل") +
+      statBox(paid, "اتسجّل استلام المبلغ");
+
+    var courses = by("subject"), pays = by("payment"), modes = by("mode"), levels = by("level");
+    var top = function (o) { return Object.keys(o).sort(function (a, b) { return o[b] - o[a]; }); };
+    var html = '<h4 style="font-size:12px;margin:8px 0 4px;color:#5b7591;">حسب الكورس</h4>' +
+      top(courses).slice(0, 8).map(function (k) { return bar(courseName(k), courses[k], total); }).join("") +
+      '<h4 style="font-size:12px;margin:10px 0 4px;color:#5b7591;">حسب طريقة الدفع</h4>' +
+      top(pays).map(function (k) { return bar(payLabel(k), pays[k], total); }).join("") +
+      '<h4 style="font-size:12px;margin:10px 0 4px;color:#5b7591;">أونلاين / مسجّل</h4>' +
+      top(modes).map(function (k) { return bar(modeLabel(k), modes[k], total); }).join("") +
+      '<h4 style="font-size:12px;margin:10px 0 4px;color:#5b7591;">المستوى</h4>' +
+      Object.keys(levels).sort().map(function (k) { return bar("المستوى " + (k === "2" ? "الثاني" : "الأول"), levels[k], total); }).join("");
+    document.getElementById("st-break").innerHTML = html;
+
+    var names = {};
+    rows.forEach(function (r) { names[String(r.serial || "").toUpperCase()] = r.name || ""; });
+    var vCount = 0, vMin = 0, vStudents = 0, vLast = "", vList = [];
+    Object.keys(VISITS || {}).forEach(function (k) {
+      var v = VISITS[k] || {};
+      if (!v.count) return;
+      vStudents++; vCount += Number(v.count || 0); vMin += Number(v.minutes || 0);
+      if (v.last && v.last > vLast) vLast = v.last;
+      vList.push({ k: k, name: names[k] || "", count: Number(v.count || 0), minutes: Number(v.minutes || 0) });
+    });
+    vList.sort(function (a, b) { return b.minutes - a.minutes; });
+    var hh = Math.floor(vMin / 60), mm = vMin % 60;
+    document.getElementById("st-visits").innerHTML =
+      '<div class="stats" style="grid-template-columns:repeat(2,1fr);">' +
+      statBox(vStudents, "طلبة دخلوا") + statBox(vCount, "مرات الدخول") +
+      statBox(hh + " س " + mm + " د", "إجمالي الوقت") +
+      statBox(vLast ? new Date(vLast).toLocaleDateString("ar-EG") : "—", "آخر دخول") + '</div>' +
+      (vList.length ? '<h4 style="font-size:12px;margin:8px 0 4px;color:#5b7591;">أكتر ٥ طلبة بالوقت</h4>' +
+        vList.slice(0, 5).map(function (x) {
+          return '<div style="display:flex;justify-content:space-between;font-size:12px;padding:4px 0;border-bottom:1px solid #eef3f9;">' +
+            '<span>' + esc(x.name || x.k) + '</span><b>' + Math.floor(x.minutes / 60) + ' س ' + (x.minutes % 60) + ' د · ' + num(x.count) + ' دخول</b></div>';
+        }).join("") : '<p class="muted" style="margin:0;font-size:12px;">مفيش سجل دخول لسه.</p>');
+
+    var noProof = rows.filter(function (r) { return !String(r.proof || ""); }).length;
+    document.getElementById("st-proofs").innerHTML =
+      '<div class="stats" style="grid-template-columns:repeat(2,1fr);">' +
+      statBox(proofs, "صورة تحويل مرفوعة") + statBox(noProof, "طلب من غير صورة") + '</div>' +
+      '<p class="muted" style="margin:8px 0 0;font-size:12px;">الصور نفسها بتتشاف من كارت كل طالب تحت.</p>';
+
+    document.getElementById("st-ga").innerHTML =
+      '<p style="margin:0;font-size:12px;line-height:1.8;">أرقام Google Analytics مش مقروءة من هنا — محتاجة حساب جوجل بتاع الأكاديمية.' +
+      '<br>الـ Property: <b dir="ltr">G-9GB6H92V43</b> · تفتحه من <a href="https://analytics.google.com/" target="_blank" rel="noopener">analytics.google.com</a>.' +
+      '<br>لما يتم ربط الوصول، البلوك ده بيتحول لأرقام الزوار والمصادر.</p>';
+
+    var note = document.getElementById("st-note");
+    if (!rowsHaveDates()) {
+      note.textContent = "السيرفر مش بيرجّع تاريخ للتسجيلات، فالأرقام كلها من أول ما بدأ التسجيل (فلتر التاريخ مش بيأثر).";
+    } else if (STATS.from || STATS.to) {
+      note.textContent = "الفلتر: من " + STATS.from + " إلى " + STATS.to + ".";
+    } else if (STATS.range) {
+      note.textContent = "الفلتر: آخر " + STATS.range + " يوم.";
+    } else {
+      note.textContent = "الفلتر: كل الفترات.";
+    }
+  }
+  function wireStats() {
+    var btn = document.getElementById("stats-btn"), box = document.getElementById("stats-box");
+    if (!btn || !box) return;
+    btn.addEventListener("click", function () {
+      box.hidden = !box.hidden;
+      btn.textContent = box.hidden ? "الإحصائيات" : "إخفاء الإحصائيات";
+      if (!box.hidden) renderStats();
+    });
+    box.querySelectorAll("[data-range]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        box.querySelectorAll("[data-range]").forEach(function (x) { x.classList.remove("on"); });
+        b.classList.add("on");
+        STATS.range = Number(b.getAttribute("data-range"));
+        STATS.from = ""; STATS.to = "";
+        document.getElementById("st-from").value = ""; document.getElementById("st-to").value = "";
+        renderStats();
+      });
+    });
+    document.getElementById("st-apply").addEventListener("click", function () {
+      STATS.from = document.getElementById("st-from").value || "";
+      STATS.to = document.getElementById("st-to").value || "";
+      renderStats();
+    });
+    document.getElementById("st-reset").addEventListener("click", function () {
+      STATS.from = ""; STATS.to = "";
+      document.getElementById("st-from").value = ""; document.getElementById("st-to").value = "";
+      renderStats();
+    });
+  }
+
   function signedOut() {
     localStorage.removeItem(KEY); token = "";
     gate.hidden = false; panel.hidden = true;
@@ -402,8 +560,9 @@
       document.getElementById("s-pay").textContent = s.instapay || 0;
       document.getElementById("sheet").href = res.sheet || "#";
       renderList();
-      call("visits").then(function (v) { VISITS = (v && v.stats) || {}; renderList(); }).catch(function () {});
-      call("devices").then(function (dv) { DEVICES = (dv && dv.devices) || {}; REFUSALS = (dv && dv.refusals) || {}; renderList(); }).catch(function () {});
+      renderStats();
+      call("visits").then(function (v) { VISITS = (v && v.stats) || {}; renderList(); renderStats(); }).catch(function () {});
+      call("devices").then(function (dv) { DEVICES = (dv && dv.devices) || {}; REFUSALS = (dv && dv.refusals) || {}; renderList(); renderStats(); }).catch(function () {});
       if (res.role === "owner") {
         document.getElementById("owner-box").hidden = false;
         document.getElementById("owner-users").hidden = false;
@@ -594,6 +753,7 @@
     });
   });
 
+  wireStats();
   if (token) { load(); } else { gate.hidden = false; }
   if ("serviceWorker" in navigator && location.search.indexOf("nosw=1") === -1) { navigator.serviceWorker.register("sw.js").catch(function () {}); }
 })();
