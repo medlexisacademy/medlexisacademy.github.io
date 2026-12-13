@@ -1121,3 +1121,21 @@ footer .wrap .foot-iconwrap{align-self:flex-end!important;margin-right:0!importa
 
 /* lecturer avatar placeholder (no photo yet) */
 .lec-page .cv-avatar.ph{border:3px dashed #b9c9dc;background:#fff;font-size:.7rem;font-weight:700;color:#5b7396;text-align:center;line-height:1.35;padding:6px}
+
+/* header nav: travelling highlight across the six course chips (10s wave, 10s rest) */
+@media (prefers-reduced-motion:no-preference){
+  .nav.course-row>a.nav-course{position:relative;animation:navChipWave 20s cubic-bezier(.45,0,.25,1) infinite;}
+  .nav.course-row>a.nav-course:nth-of-type(1){animation-delay:0s;}
+  .nav.course-row>a.nav-course:nth-of-type(2){animation-delay:1.6s;}
+  .nav.course-row>a.nav-course:nth-of-type(3){animation-delay:3.2s;}
+  .nav.course-row>a.nav-course:nth-of-type(4){animation-delay:4.8s;}
+  .nav.course-row>a.nav-course:nth-of-type(5){animation-delay:6.4s;}
+  .nav.course-row>a.nav-course:nth-of-type(6){animation-delay:8s;}
+  @keyframes navChipWave{
+    0%{transform:none;box-shadow:0 3px 10px rgba(29,95,208,.22);}
+    2.5%{transform:translateY(-2px) scale(1.065);box-shadow:0 10px 20px -8px rgba(29,95,208,.55),0 0 0 2px rgba(29,95,208,.16);}
+    6%{transform:translateY(-1px) scale(1.03);box-shadow:0 6px 14px -8px rgba(29,95,208,.4);}
+    9%{transform:none;box-shadow:0 3px 10px rgba(29,95,208,.22);}
+    100%{transform:none;box-shadow:0 3px 10px rgba(29,95,208,.22);}
+  }
+}
