@@ -13,6 +13,13 @@
     '<a class="pb-here" href="' + base + 'payment.html">هنا</a>' +
     '، موقع الأكاديمية، أو من الأرقام الموجودة في موقع الأكاديمية فقط.</span></div>';
   var f = document.querySelector("footer");
-  if (f && f.parentNode) f.parentNode.insertBefore(box, f);
+  var tgt = null;
+  if (/\/booking\.html$/.test(location.pathname)) {
+    var fromEl = document.getElementById("b-from");
+    var card = fromEl && fromEl.closest ? fromEl.closest(".card") : null;
+    if (card && card.parentNode) tgt = card;
+  }
+  if (tgt) tgt.parentNode.insertBefore(box, tgt);
+  else if (f && f.parentNode) f.parentNode.insertBefore(box, f);
   else document.body.appendChild(box);
 })();

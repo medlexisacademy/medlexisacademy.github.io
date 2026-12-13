@@ -45,7 +45,7 @@
     <ol style="margin:0 0 6px;">
       <li>اكتب بياناتك واختار المحافظة ونوع الحضور.</li>
       <li>حوّل المبلغ على فودافون كاش أو إنستاباي (زرار النسخ جوه الصفحة).</li>
-      <li>ارفع صورة التحويل، وبعدها دوس «اضغط هنا لاستلام كود التفعيل من الإدارة».</li>
+      <li>ارفع صورة التحويل، وبعدها دوس «ابعت بياناتي».</li>
       <li>بعد المراجعة بيوصلك التفعيل والكود، وتلاقيه في «حسابي».</li>
     </ol>
   </div>
@@ -88,9 +88,9 @@
   </div>
 
   <div class="card">
-    <h2>4) استلم كود التفعيل<span class="h-en">Get My Activation Code</span></h2>
+    <h2>4) ابعت بياناتي<span class="h-en">Send My Details</span></h2>
     <p class="muted" style="margin:0 0 10px;" id="b-send-note">الزرار بيظهر بعد ما ترفع صورة التحويل. دوس عليه عشان طلبك يوصل للإدارة وتستلم كود التفعيل.</p>
-    <button class="btn ok wide" id="b-send" type="button" hidden><span class="bi"><span>اضغط هنا لاستلام كود التفعيل من الإدارة</span><span class="bi-en">Get My Activation Code</span></span></button>
+    <button class="btn ok wide" id="b-send" type="button" hidden><span class="bi"><span>ابعت بياناتي</span><span class="bi-en">Send My Details</span></span></button>
   </div>
 
   <div class="card" id="b-done" hidden>
@@ -187,7 +187,7 @@
       var u = URL.createObjectURL(f);
       prev.innerHTML = '<img src="' + u + '" alt="" style="max-width:100%;border-radius:10px;">';
       prev.hidden = false;
-      if (sendNote) sendNote.textContent = "الصورة اتحددت. دوس «اضغط هنا لاستلام كود التفعيل من الإدارة» وهنبعت كل حاجة للإدارة.";
+      if (sendNote) sendNote.textContent = "الصورة اتحددت. دوس «ابعت بياناتي» وهنبعت كل حاجة للإدارة.";
     } else { prev.hidden = true; if (sendNote) sendNote.textContent = "الزرار بيظهر بعد ما ترفع صورة التحويل. دوس عليه عشان طلبك يوصل للإدارة وتستلم كود التفعيل."; }
   });
 
