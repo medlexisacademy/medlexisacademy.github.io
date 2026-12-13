@@ -177,7 +177,6 @@
     try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) { tz = ""; }
     city = fromGov();
     if (!city) city = CITIES[tz];
-    if (location.search.indexOf("ptest=1") > -1) { city = CITIES["Africa/Cairo"]; setTimeout(function () { say("باقي ١٠ دقايق"); }, 1200); return; }
     if (!city) return;
     tick();
     setInterval(tick, 30000);
