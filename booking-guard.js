@@ -18,11 +18,15 @@
   window.MdxGuard = {
     minutes: COOLDOWN_MIN,
 
-    /* بيرجّع رسالة لو الرقم لسه في وقت الانتظار، وفاضي لو مسموح */
-    check: function (phone) {
+    /* بيرجّع رسالة لو الرقم بعت طلب لكورس تاني قبل وقت الانتظار. نفس الكورس سايبه للسيرفر
+       عشان الطالب يسمع «طلبك موجود بالفعل» مش رسالة انتظار */
+    check: function (phone, course) {
       var k = pk(phone);
       if (k.length < 10) return "";
-      var t = all()[k];
+      var rec = all()[k];
+      if (!rec) return "";
+      if (course && rec.c && String(rec.c) === String(course)) return "";
+      var t = Number(rec.t || rec) || 0;
       if (!t) return "";
       var until = t + COOLDOWN_MIN * 60000;
       if (until <= Date.now()) return "";
@@ -31,13 +35,16 @@
         " دقيقة قبل ما تقدر تبعت طلب جديد. تقدر تبعت تاني بعد " + fmt(until) + ".";
     },
 
-    mark: function (phone) {
+    mark: function (phone, course) {
       var k = pk(phone);
       if (k.length < 10) return;
       var o = all();
-      o[k] = Date.now();
+      o[k] = { t: Date.now(), c: String(course || "") };
       var cut = Date.now() - 7 * 24 * 3600 * 1000;
-      Object.keys(o).forEach(function (x) { if (!o[x] || o[x] < cut) delete o[x]; });
+      Object.keys(o).forEach(function (x) {
+        var tt = Number((o[x] && o[x].t) || o[x]) || 0;
+        if (!tt || tt < cut) delete o[x];
+      });
       save(o);
     }
   };

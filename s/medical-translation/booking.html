@@ -243,7 +243,7 @@
       var sp = sendBtn.querySelector(".bi span") || sendBtn;
       sp.textContent = on ? "جاري إرسال البيانات..." : "ابعت بياناتي";
     }
-    var cg = window.MdxGuard ? window.MdxGuard.check(ph) : "";
+    var cg = window.MdxGuard ? window.MdxGuard.check(ph, SUBJ) : "";
     if (cg) { say(cg, true); return; }
     sending(true);
     say("جاري إرسال البيانات...");
@@ -286,7 +286,7 @@
   function finish(isRepeat, respName) {
     var rq2 = document.getElementById("b-req2"); if (rq2) rq2.hidden = true;
     var rq1b = document.getElementById("b-req1"); if (rq1b) rq1b.hidden = true;
-    if (!isRepeat && window.MdxGuard) window.MdxGuard.mark(document.getElementById("b-phone").value);
+    if (!isRepeat && window.MdxGuard) window.MdxGuard.mark(document.getElementById("b-phone").value, SUBJ);
     document.getElementById("b-serial").textContent = serial;
     var nm = document.getElementById("b-name").value.trim();
     var ph = document.getElementById("b-phone").value.trim();
