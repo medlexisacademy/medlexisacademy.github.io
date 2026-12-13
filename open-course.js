@@ -28,7 +28,7 @@
 
       '<div class="field"><label for="oc-name">اسمك بالإنجليزي</label>' +
       '<input id="oc-name" type="text" dir="ltr" autocomplete="given-name" placeholder="Ali"></div>' +
-      '<div class="field"><label for="oc-serial">رقم الطلب</label>' +
+      '<div class="field"><label for="oc-serial">رقم طلبك (وهو نفسه الرقم التسلسلي بتاعك)</label>' +
       '<input id="oc-serial" type="text" dir="ltr" autocomplete="off" placeholder="TRANS-01"></div>' +
       '<div class="field"><label for="oc-code">كود التفعيل</label>' +
       '<input id="oc-code" type="text" dir="ltr" autocomplete="off" placeholder="XXXXXX"></div>' +
@@ -79,7 +79,7 @@
       out.insertAdjacentHTML("beforeend",
         '<h3 style="margin:4px 0 6px;font-size:16px;color:#0d2f4f;">أهلاً ' + esc(firstLatin(nm) || nm || res.name || "") + '</h3>' +
         '<p style="margin:0 0 8px;font-weight:800;color:#0d2f4f;">تم دخول بوابة الكورس بنجاح</p>' +
-        '<p class="muted" style="margin:0 0 6px;">رقمك التسلسلي: <b dir="ltr">' + esc(ser) + '</b></p>' +
+        '<p class="muted" style="margin:0 0 6px;">رقمك التسلسلي (وهو نفسه رقم طلبك): <b dir="ltr">' + esc(ser) + '</b></p>' +
         '<p class="muted" style="margin:0 0 4px;">احفظ الكود ده عشان هتدخل بيه كل مرة.</p>' +
         '<p class="muted" style="margin:0 0 12px;">الكود ده بيشتغل مرة واحدة لفرد واحد.</p>' +
         '<a class="btn ok wide" href="' + dest + '">افتح الكورس</a>' +
