@@ -46,7 +46,7 @@
       else { msg.className = "status"; msg.style.background = ""; msg.style.color = ""; msg.style.border = ""; }
     }
     function markDone() {}
-    function render(res) {
+    function render(res, ser) {
       opened = true;
       if (String(res.status || "") !== "approved") {
         msg.style.display = "none";
@@ -69,9 +69,11 @@
       out.innerHTML = "";
       out.hidden = false;
       out.insertAdjacentHTML("beforeend",
-        '<p style="margin:0 0 6px;font-weight:800;color:#0a8f4a;">تم دخول بوابة الكورس بنجاح</p>' +
-        '<h3 style="margin:4px 0 8px;font-size:16px;color:#0d2f4f;">أهلاً ' + esc(res.name || "") + '</h3>' +
-        '<p class="muted" style="margin:0 0 12px;">حسابك الآن مفعل، يمكنك الآن مشاهدة الكورس بسهولة</p>' +
+        '<h3 style="margin:4px 0 6px;font-size:16px;color:#0d2f4f;">أهلاً ' + esc(res.name || "") + '</h3>' +
+        '<p style="margin:0 0 8px;font-weight:800;color:#0d2f4f;">تم دخول بوابة الكورس بنجاح</p>' +
+        '<p class="muted" style="margin:0 0 6px;">رقمك التسلسلي: <b dir="ltr">' + esc(ser) + '</b></p>' +
+        '<p class="muted" style="margin:0 0 4px;">احفظ الكود ده عشان هتدخل بيه كل مرة.</p>' +
+        '<p class="muted" style="margin:0 0 12px;">الكود ده بيشتغل مرة واحدة لفرد واحد.</p>' +
         '<a class="btn ok wide" href="' + dest + '">افتح الكورس</a>' +
         '<button class="btn wide" type="button" id="oc-back" style="margin-top:8px;">خروج</button>');
       var b = out.querySelector("#oc-back");
@@ -96,7 +98,7 @@
         try { localStorage.setItem(KEY, JSON.stringify({ s: serial, c: code, d: res.device || "" })); } catch (e) {}
         try { if (res.gov) localStorage.setItem("mx_gov", String(res.gov)); } catch (e) {}
         msg.style.display = "none";
-        render(res);
+        render(res, serial);
       }).catch(function () { msg.style.display = "none"; if (!quiet) say("النت مش واصل. جرّب تاني.", true); });
     }
     box.querySelector("#oc-go").addEventListener("click", function () {
