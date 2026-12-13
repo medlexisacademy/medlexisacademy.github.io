@@ -44,7 +44,7 @@
   <div class="card">
     <h2>حجز مكانك — الترجمة الطبية<span class="h-en">Booking & Payment</span></h2>
     <ol style="margin:0 0 6px;">
-      <li>اكتب بياناتك واختار المستوى ونوع الحضور.</li>
+      <li>اكتب بياناتك واختار نوع الحضور.</li>
       <li>حوّل المبلغ على فودافون كاش أو إنستاباي.</li>
       <li>ارفع صورة التحويل (من غيرها الطلب مش بيتحسب).</li>
       <li>بعد المراجعة بيوصلك التفعيل والكود، وتلاقيه في «حسابي».</li>
@@ -59,13 +59,12 @@
     <input type="tel" id="b-phone" inputmode="tel" dir="ltr" placeholder="01xxxxxxxxx">
     <label for="b-email">الإيميل (اختياري)</label>
     <input type="email" id="b-email" dir="ltr" placeholder="name@gmail.com">
-    <label for="b-level">المستوى</label>
-    <select id="b-level"><option value="1">المستوى الأول</option><option value="2">المستوى الثاني</option></select>
+    <input type="hidden" id="b-level" value="1">
     <label for="b-mode">نوع الحضور</label>
     <select id="b-mode"><option value="online">أونلاين (زوم مباشر)</option><option value="recorded">محاضرات مسجلة</option></select>
     <label for="b-pay">هتحوّل على</label>
     <select id="b-pay"><option value="vodafone">فودافون كاش</option><option value="instapay">إنستاباي</option></select>
-    <p class="muted" style="margin:10px 0 0;">المادة: <b>الترجمة الطبية</b> — السعر بيتحدد من الأكاديمية حسب المستوى، والأرقام تحت للتحويل.</p>
+    <p class="muted" style="margin:10px 0 0;">المادة: <b>الترجمة الطبية</b> — السعر بيتحدد من الأكاديمية، والأرقام تحت للتحويل.</p>
     <div style="margin-top:12px;"><button class="btn ok wide" id="b-send" type="button"><span class="bi"><span>سجّل الطلب</span><span class="bi-en">Submit Order</span></span></button></div>
     <div class="status" id="b-msg"></div>
   </div>
