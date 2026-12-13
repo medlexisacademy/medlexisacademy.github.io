@@ -24,7 +24,7 @@
     box.className = "card";
     box.style.cssText = "margin-top:14px;";
     box.innerHTML =
-      '<h2 style="font-size:15px;">داخل عندك بالفعل؟<span class="h-en">Already Registered?</span></h2><p class="muted" style="margin:0 0 10px;">اكتب رقم طلبك والكود اللي وصلك على واتساب، والكورس هيفتح هنا على طول.</p>' +
+      '<h2 style="font-size:15px;">داخل عندك بالفعل؟<span class="h-en">Already Registered?</span></h2><p class="muted" id="oc-note" style="margin:0 0 10px;">اكتب رقم طلبك والكود اللي وصل لك على واتساب، والكورس هيفتح هنا على طول.</p>' +
       '<div class="field"><label for="oc-serial">رقم الطلب</label>' +
       '<input id="oc-serial" type="text" dir="ltr" autocomplete="off" placeholder="TRANS-01"></div>' +
       '<div class="field"><label for="oc-code">كود التفعيل</label>' +
@@ -57,11 +57,10 @@
       out.hidden = false;
       var rec = String(res.mode || "") === "recorded";
       var dest = rec ? "recorded.html" : "live.html";
-      var destTxt = rec ? "ادخل المحاضرات المسجلة" : "ادخل البث المباشر";
-      out.innerHTML = '<h3 style="margin:6px 0 8px;font-size:15px;">أهلاً ' + esc(res.name) + '</h3>' +
-        '<p class="muted">حسابك مفعّل. ' + (rec ? 'ده كورس مسجل، ومحاضراتك محفوظة لك.' : 'ده كورس مباشر، والبث بيتفتح في صفحته.') + '</p>' +
-        '<a class="btn ok wide" href="' + dest + '"><span class="bi"><span>' + destTxt + '</span></span></a>' +
-        (vids.length ? vids.map(player).join("") : '') +
+      var note = document.getElementById("oc-note");
+      if (note) note.textContent = "تم دخول بوابة الكورس بنجاح.";
+      out.hidden = false;
+      out.innerHTML = '<a class="btn ok wide" href="' + dest + '"><span class="bi"><span>افتح الكورس</span><span class="bi-en">Open the Course</span></span></a>' +
         '<button class="btn wide" type="button" id="oc-back" style="margin-top:8px;">خروج</button>';
       var b = out.querySelector("#oc-back");
       if (b) b.addEventListener("click", function () {
