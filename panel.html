@@ -224,7 +224,7 @@
         '<br>' + esc(r.phone) + (r.email ? ' · ' + esc(r.email) : '') + '<br>الدفع: ' + payLabel(String(r.payment)) +
         ' · الكود: <span dir="ltr">' + esc(r.code) + '</span></div>' +
         proofHtml +
-        '<div class="pays">اتحوّل على: فودافون كاش <b dir="ltr">01289499878</b> · إنستاباي <b dir="ltr">01211616982</b>' +
+        '<div class="pays">اتحوّل على: فودافون كاش <b dir="ltr">' + ((window.MDX_PAY || {}).vodafone || '') + '</b> · إنستاباي <b dir="ltr">' + ((window.MDX_PAY || {}).instapay || '') + '</b>' +
         (r.notes ? '<br>ملاحظات: ' + esc(r.notes) : '') + '</div>' +
         '<div class="acts">' +
         (st !== "approved" || !hasCode
@@ -495,5 +495,6 @@
   </div>
 </footer>
 <script src="/back.js?v=2" defer></script>
+<script src="/pay.js?v=1" defer></script>
 </body>
 </html>

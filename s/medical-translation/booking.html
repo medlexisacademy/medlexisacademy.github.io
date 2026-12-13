@@ -63,11 +63,11 @@
 
     <div id="b-money" style="margin:14px 0 4px;padding:12px 14px;border:1px solid #dbe6f3;border-radius:12px;background:#f6faff;">
       <p class="muted" style="margin:0 0 6px;">المبلغ المطلوب</p>
-      <p style="margin:0;font-weight:900;font-size:22px;color:#0d2f4f;"><span id="b-total">1500</span> جنيه</p>
+      <p style="margin:0;font-weight:900;font-size:22px;color:#0d2f4f;"><span id="b-total">—</span> جنيه</p>
       <p class="muted" style="margin:6px 0 0;font-size:13px;">
-        السعر قبل الخصم: <s id="b-was">2000</s> جنيه ·
-        السعر الحالي: <b id="b-now">1500</b> جنيه ·
-        <span style="color:#0d2f4f;font-weight:800;">وفّرت <span id="b-saved">500</span> جنيه</span>
+        السعر قبل الخصم: <s id="b-was">—</s> جنيه ·
+        السعر الحالي: <b id="b-now">—</b> جنيه ·
+        <span style="color:#0d2f4f;font-weight:800;">وفّرت <span id="b-saved">—</span> جنيه</span>
       </p>
       <p id="b-soon" hidden style="margin:8px 0 0;font-weight:800;color:#c62828;font-size:13px;"></p>
     </div>
@@ -83,15 +83,15 @@
 
     <label style="display:flex;align-items:center;gap:8px;margin:14px 0 0;font-weight:800;">
       <input type="checkbox" id="b-cert" style="width:auto;margin:0;">
-      <span>عايز الشهادة المعتمدة (+500 جنيه)</span>
+      <span>عايز الشهادة المعتمدة (+<span id="b-cert">—</span> جنيه)</span>
     </label>
 
     <label for="b-pay" style="margin-top:14px;">هتحوّل على</label>
     <select id="b-pay"><option value="vodafone">فودافون كاش</option><option value="instapay">إنستاباي</option></select>
-    <div class="num" style="margin-top:10px;"><div><b>01289499878</b><span class="muted">فودافون كاش</span></div>
-      <button class="btn" type="button" data-copy="01289499878">تحويل فودافون كاش · نسخ</button></div>
-    <div class="num"><div><b>01211616982</b><span class="muted">إنستاباي (رقم الموبايل)</span></div>
-      <button class="btn" type="button" data-copy="01211616982">تحويل إنستا · نسخ</button></div>
+    <div class="num" style="margin-top:10px;"><div><b data-pay="vodafone"></b><span class="muted">فودافون كاش</span></div>
+      <button class="btn" type="button" data-copy-pay="vodafone">تحويل فودافون كاش · نسخ</button></div>
+    <div class="num"><div><b data-pay="instapay"></b><span class="muted">إنستاباي (رقم الموبايل)</span></div>
+      <button class="btn" type="button" data-copy-pay="instapay">تحويل إنستا · نسخ</button></div>
 
     <label for="b-email">الإيميل</label>
     <input type="email" id="b-email" dir="ltr" placeholder="name@gmail.com">
@@ -110,8 +110,8 @@
     <p class="f-err" id="e-from"></p>
     <p class="muted" style="margin:6px 0 12px;">اكتب الرقم اللي حوّلت منه بالظبط، عشان الإدارة تقدر تطابق التحويل.</p>
     <label for="b-sent">المبلغ اللي حوّلت</label>
-    <input type="tel" id="b-sent" inputmode="numeric" dir="ltr" placeholder="1500">
-    <p class="muted" style="margin:6px 0 0;">المطلوب: <b id="b-req-amt">1500</b> جنيه</p>
+    <input type="tel" id="b-sent" inputmode="numeric" dir="ltr" placeholder="">
+    <p class="muted" style="margin:6px 0 0;">المطلوب: <b id="b-req-amt">—</b> جنيه</p>
   </div>
 
   <div class="card">
@@ -245,6 +245,7 @@
     var n = document.getElementById("b-now"); if (n) n.textContent = m.now;
     var sv = document.getElementById("b-saved"); if (sv) sv.textContent = m.saved;
     var ra = document.getElementById("b-req-amt"); if (ra) ra.textContent = m.now;
+    var ce = document.getElementById("b-cert"); if (ce) ce.textContent = m.cert;
     var sent = document.getElementById("b-sent");
     if (sent && !sent.dataset.touched) sent.value = m.now;
     var soonBox = document.getElementById("b-soon");
@@ -479,5 +480,6 @@
 <script src="/live-chip.js?v=3" defer></script>
 <script src="/open-course.js?v=30" defer></script>
 <script src="/back.js?v=2" defer></script>
+<script src="/pay.js?v=1" defer></script>
 </body>
 </html>

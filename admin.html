@@ -346,7 +346,7 @@
         '<br><span class="visits">' + fmtVisit(String(r.serial || '').toUpperCase()) + '</span>' +
         '<br><span class="devline">' + fmtDevice(String(r.serial || '').toUpperCase()) + '</span></div>' +
         proofHtml +
-        '<div class="pays">اتحوّل على: ' + (String(r.pay || '').toLowerCase().indexOf('insta') > -1 ? 'إنستاباي <b dir="ltr">01211616982</b>' : 'فودافون كاش <b dir="ltr">01289499878</b>') +
+        '<div class="pays">اتحوّل على: ' + (String(r.pay || '').toLowerCase().indexOf('insta') > -1 ? 'إنستاباي <b dir="ltr">' + ((window.MDX_PAY || {}).instapay || '') + '</b>' : 'فودافون كاش <b dir="ltr">' + ((window.MDX_PAY || {}).vodafone || '') + '</b>') +
         (r.notes ? '<br>ملاحظات: ' + esc(r.notes) : '') + '</div>' +
         '<div class="acts">' +
         (st !== "approved" || !hasCode
@@ -1018,5 +1018,6 @@
 </footer>
 <script src="/gauth.js?v=2"></script>
 <script src="/back.js?v=2" defer></script>
+<script src="/pay.js?v=1" defer></script>
 </body>
 </html>

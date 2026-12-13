@@ -199,13 +199,13 @@
             <div class="pay-numbers">
               <div class="pay-number">
                 <span class="ph-label">إنستاباي</span>
-                <strong dir="ltr">01211616982</strong>
-                <button type="button" class="copy-btn" data-copy="01211616982" data-label="انسخ">انسخ</button>
+                <strong dir="ltr" data-pay="instapay"></strong>
+                <button type="button" class="copy-btn" data-copy-pay="instapay" data-label="انسخ">انسخ</button>
               </div>
               <div class="pay-number">
                 <span class="ph-label">فودافون كاش</span>
-                <strong dir="ltr">01289499878</strong>
-                <button type="button" class="copy-btn" data-copy="01289499878" data-label="انسخ">انسخ</button>
+                <strong dir="ltr" data-pay="vodafone"></strong>
+                <button type="button" class="copy-btn" data-copy-pay="vodafone" data-label="انسخ">انسخ</button>
               </div>
             </div>
             <div id="proof-upload" class="card" style="margin-top:14px;background:#f7fbff;">
@@ -310,9 +310,9 @@
   var PRICES = { "1": { online: 1500, recorded: 1000, was: 2000, name: "المستوى الأول" },
                  "2": { online: 3000, recorded: 2000, was: 4000, name: "المستوى الثاني — التفصيلي الكامل" } };
   var ROUTES = [
-    { key: "whatsapp", title: "واتساب", num: "01289499878", wa: true },
-    { key: "vodafone", title: "فودافون كاش", num: "01289499878" },
-    { key: "instapay", title: "إنستاباي", num: "01211616982" }
+    { key: "whatsapp", title: "واتساب", num: (window.MDX_PAY || {}).whatsapp || "", wa: true },
+    { key: "vodafone", title: "فودافون كاش", num: (window.MDX_PAY || {}).vodafone || "" },
+    { key: "instapay", title: "إنستاباي", num: (window.MDX_PAY || {}).instapay || "" }
   ];
   var state = { level: "", mode: "online", route: "" };
   var payStep = document.getElementById("pay-step");
@@ -401,5 +401,6 @@
 <script src="/prayer.js?v=7" defer></script>
 <script src="/live-chip.js?v=3" defer></script>
 <script src="/back.js?v=2" defer></script>
+<script src="/pay.js?v=1" defer></script>
 </body>
 </html>
