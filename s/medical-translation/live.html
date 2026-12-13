@@ -38,16 +38,6 @@
   </div>
 
   <div class="card">
-    <h2>إزاي تدخل اللايف</h2>
-    <ol style="margin:0;padding-inline-start:20px;line-height:1.9;">
-      <li>لو لسه ما حجزتش: سجّل بياناتك واختار المستوى من <a href="booking.html">احجز مكانك</a>، واختار «أونلاين (زوم مباشر)».</li>
-      <li>حوّل المبلغ وارفع صورة التحويل من نفس الصفحة — من غير الصورة الطلب مش بيتحسب.</li>
-      <li>بعد ما نأكد التحويل هيوصلك رقم تسلسلي وكود على واتساب.</li>
-      <li>اكتب الرقم التسلسلي والكود تحت، وهتلاقي ميعاد الحصة ولينك الزووم.</li>
-    </ol>
-  </div>
-
-  <div class="card">
     <h2>قواعد الحضور والغياب<span class="h-en">Attendance Rules</span></h2>
     <ul style="margin:0;padding-inline-start:20px;line-height:1.9;">
       <li>التسجيل بيفتح نص ساعة قبل ميعاد الزوم وبيقفل نص ساعة بعده، وبعد كده الزوم بيتقفل.</li>
@@ -58,6 +48,12 @@
   <div class="card">
     <h2>اسمك جوه الزوم<span class="h-en">Your Zoom Name</span></h2>
     <p class="muted" style="margin:0;">اكتب اسمك في الزوم بالظبط كده: <b id="lg-zname" dir="ltr">الرقم التسلسلي + الكود</b> — كده المدرّس يعرف إنك طالب حقيقي.</p>
+  </div>
+
+  <div class="card">
+    <h2>يتم احتساب دخولك<span class="h-en">Your Attendance Counts</span></h2>
+    <p class="muted" style="margin:0 0 10px;">جدول محاضرات الكورس كله. حضورك بيتحسب على المحاضرات دي.</p>
+    <div id="lg-sched"><p class="muted">بيتم تحميل الجدول…</p></div>
   </div>
 
   <div class="card" id="livegate">
@@ -165,5 +161,6 @@
 <script src="../../paybanner.js?v=4"></script>
 <script src="/salawat.js?v=2" defer></script>
 <script src="/auto-enter.js?v=3" defer></script>
+<script src="/sched-block.js?v=1" defer></script>
 </body>
 </html>
