@@ -231,6 +231,7 @@
       say("لا يتم إرسال البيانات إلا بعد إرسال صورة التحويل", true);
       return;
     }
+    try { localStorage.setItem("mx_gov", gov); } catch (e) {}
     sendBtn.disabled = true;
     say("بنبعت بياناتك...");
     api("register", { name: nm, phone: ph, email: em, mode: mode, payment: pay, subject: SUBJ,

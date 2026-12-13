@@ -30,6 +30,17 @@
     "America/Toronto": { n: "تورونتو", lat: 43.6532, lon: -79.3832, m: "isna" },
     "America/Los_Angeles": { n: "لوس أنجلوس", lat: 34.0522, lon: -118.2437, m: "isna" }
   };
+  var GOVS = {
+    "القاهرة": [30.0444, 31.2357], "الجيزة": [30.0131, 31.2089], "الإسكندرية": [31.2001, 29.9187],
+    "القليوبية": [30.4667, 31.1833], "الشرقية": [30.5877, 31.5020], "الدقهلية": [31.0409, 31.3785],
+    "الغربية": [30.7865, 31.0004], "المنوفية": [30.5503, 31.0106], "البحيرة": [31.0341, 30.4682],
+    "كفر الشيخ": [31.1107, 30.9388], "دمياط": [31.4165, 31.8133], "بورسعيد": [31.2653, 32.3019],
+    "الإسماعيلية": [30.5965, 32.2715], "السويس": [29.9668, 32.5498], "شمال سيناء": [31.1316, 33.7983],
+    "جنوب سيناء": [28.2410, 33.6222], "بني سويف": [29.0661, 31.0994], "الفيوم": [29.3084, 30.8428],
+    "المنيا": [28.0871, 30.7618], "أسيوط": [27.1809, 31.1837], "سوهاج": [26.5591, 31.6957],
+    "قنا": [26.1551, 32.7160], "الأقصر": [25.6872, 32.6396], "أسوان": [24.0889, 32.8998],
+    "البحر الأحمر": [27.2579, 33.8116], "الوادي الجديد": [25.4514, 30.5464], "مطروح": [31.3543, 27.2373]
+  };
   var PARAMS = {
     eg: { fajr: 19.5, isha: 17.5 },
     umm: { fajr: 18.5, isha: 90 },
@@ -106,7 +117,6 @@
       "opacity:0;transform:translateY(8px);transition:opacity .4s ease, transform .4s ease}" +
       "#mdx-prayer.on{opacity:1;transform:translateY(0)}" +
       "#mdx-prayer .p1{display:block;font-size:12.5px;font-weight:800;color:#b3261e;line-height:1.7}" +
-      "#mdx-prayer .p2{display:block;font-size:10px;color:#8a5a5a;margin-top:3px}" +
       "@media print{#mdx-prayer{display:none}}";
     document.head.appendChild(st);
     var b = document.createElement("div");
@@ -118,9 +128,9 @@
 
   var tz, city, box, shown = {}, last = "";
 
-  function say(txt, sub) {
+  function say(txt) {
     if (!box) box = build();
-    box.innerHTML = '<span class="p1">' + txt + '</span>' + (sub ? '<span class="p2">' + sub + '</span>' : '');
+    box.innerHTML = '<span class="p1">' + txt + '</span>';
     box.classList.add("on");
     setTimeout(function () { box.classList.remove("on"); }, 7000);
   }
@@ -143,21 +153,30 @@
             var key = day + ":" + LADDER[j][0];
             if (!shown[key]) { shown[key] = 1; last = key;
               var txt = LADDER[j][0] === 20 ? LADDER[j][1] + NAMES[k] : LADDER[j][1];
-              say(txt, city.n + " · " + NAMES[k]); }
+              say(txt); }
             break;
           }
         }
       }
       if (diff <= 0 && diff > -3) {
         var key2 = day + ":adhan";
-        if (!shown[key2]) { shown[key2] = 1; last = key2; say("أذّنت صلاة " + NAMES[k], city.n); }
+        if (!shown[key2]) { shown[key2] = 1; last = key2; say("أذّنت صلاة " + NAMES[k]); }
       }
     }
   }
 
+  function fromGov() {
+    var g = "";
+    try { g = localStorage.getItem("mx_gov") || ""; } catch (e) { return null; }
+    g = g.trim();
+    if (!g || !GOVS[g]) return null;
+    return { n: g, lat: GOVS[g][0], lon: GOVS[g][1], m: "eg" };
+  }
+
   function start() {
     try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) { tz = ""; }
-    city = CITIES[tz];
+    city = fromGov();
+    if (!city) city = CITIES[tz];
     if (!city) return;
     tick();
     setInterval(tick, 30000);
