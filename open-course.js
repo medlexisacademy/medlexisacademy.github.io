@@ -178,7 +178,7 @@
       function sync() {
         var doneVisible = done && !done.hidden && getComputedStyle(done).display !== "none";
         var savedOther = !!(savedMe && savedMe.s && wrongCourse(savedMe.s));
-        var show = (doneVisible && waClicked) || (!doneVisible && !!(savedMe && savedMe.s) && !savedOther);
+        var show = doneVisible && waClicked;
         box.style.display = show ? "" : "none";
         if (show) {
           var serEl = document.getElementById("b-serial");
@@ -219,6 +219,8 @@
     } catch (e) {}
   }
 
+  window.MdxOcBuild = build;
+  document.addEventListener("mdx-order-placed", build);
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", build);
   else build();
 })();
