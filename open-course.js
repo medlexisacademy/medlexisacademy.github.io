@@ -3,6 +3,22 @@
   var API = "https://script.google.com/macros/s/AKfycbxrle0Rpx9pDVc9OVGadc9gTUtUUG8aC8xdd3AOErvmN3Cib_4huSmyPnnU2Amr-Ptc/exec";
   var m = location.pathname.match(/\/s\/([a-z0-9-]+)\//);
   var course = m ? m[1] : "course";
+
+  /* كود التفعيل لكورس واحد بس: أول حروف رقم الطلب بتقول الكورس */
+  var PFX = { "medical-translation": "TRANS", interpreting: "INT", "kids-english": "KIDS", conversation: "CONV", "arabic-foreigners": "AJM" };
+  var CNAME = { "medical-translation": "الترجمة الطبية", interpreting: "الترجمة الفورية", "kids-english": "تأسيس إنجليزي", conversation: "كورس المحادثة", "arabic-foreigners": "تأهيل الأعاجم" };
+  var COURSE_OF = { TRANS: "medical-translation", INT: "interpreting", KIDS: "kids-english", CONV: "conversation", AJM: "arabic-foreigners" };
+  var wantPfx = PFX[course] || "";
+  function otherCourse(serial) {
+    var p = String(serial || "").trim().toUpperCase().split("-")[0];
+    return COURSE_OF[p] || "";
+  }
+  function wrongCourse(serial) {
+    var oc = otherCourse(serial);
+    if (!wantPfx) return "";
+    if (!oc || oc === course) return "";
+    return "الكود اللي معاك بتاع كورس " + (CNAME[oc] || "") + ". كل كورس له كود لوحده، والكورس ده محتاج كود خاص بيه — تقدر تتفرج على صفحة الكورس عادي، وللدخول للمحاضرات اطلب كود للكورس ده من الأكاديمية على واتساب.";
+  }
   var KEY = "mdx-act-" + course;
 
   function esc(s) {
@@ -129,6 +145,8 @@
       var nm = (nIn.value || "").trim().split(/\s+/)[0] || "";
       if (!nm || !s || !c) { say("اكتب اسمك بالإنجليزي ورقم الطلب والكود.", true); return; }
       if (/[\u0600-\u06FF]/.test(nm)) { say("اكتب اسمك بحروف إنجليزية، زي Ali.", true); return; }
+      var wc = wrongCourse(s);
+      if (wc) { say(wc, true); return; }
       open(s, c, "", false, nm);
     });
     // the code box appears only after the student has sent his data
@@ -140,7 +158,8 @@
       try { savedMe = JSON.parse(localStorage.getItem("mdx_me") || "null"); } catch (e) {}
       function sync() {
         var doneVisible = done && !done.hidden && getComputedStyle(done).display !== "none";
-        var show = (doneVisible && waClicked) || (!doneVisible && !!(savedMe && savedMe.s));
+        var savedOther = !!(savedMe && savedMe.s && wrongCourse(savedMe.s));
+        var show = (doneVisible && waClicked) || (!doneVisible && !!(savedMe && savedMe.s) && !savedOther);
         box.style.display = show ? "" : "none";
         if (show) {
           var serEl = document.getElementById("b-serial");
@@ -150,6 +169,14 @@
           if (nmEl && nmEl.value && nIn && !nIn.value) nIn.value = nmEl.value.trim();
           if (nIn && !nIn.value && savedMe && savedMe.n) nIn.value = savedMe.n;
           cIn.value = "";
+        }
+        if (savedOther && !doneVisible) {
+          var noteEl = document.getElementById("oc-note");
+          if (noteEl && !noteEl.dataset.other) {
+            noteEl.dataset.other = "1";
+            noteEl.style.display = "";
+            noteEl.textContent = wrongCourse(savedMe.s);
+          }
         }
       }
       try {
