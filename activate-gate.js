@@ -43,20 +43,24 @@
     msg.classList.toggle("error", !!bad);
   }
 
+  function hideFields(v) {
+    nf.querySelectorAll(".field, button[type=submit]").forEach(function (x) { x.hidden = v; x.style.display = v ? "none" : ""; });
+  }
+
   function render(res) {
-    nf.querySelectorAll(".field, button[type=submit]").forEach(function (x) { x.hidden = true; });
+    hideFields(true);
     out.hidden = false;
     var vids = res.videos || [];
     out.innerHTML = '<h3 style="margin:6px 0 8px;">أهلاً ' + esc(res.name) + '</h3>' +
-      (vids.length
-        ? '<p class="form-note">محاضراتك جاهزة تحت، وبتتفرج عليها هنا جوه الصفحة.</p>' + vids.map(player).join("")
-        : '<p class="form-note">حسابك مفعّل، والمحاضرات لسه بتترفع. كلّمنا على واتساب لو استنيت كتير.</p>') +
+      '<p class="form-note">حسابك مفعل الآن.</p>' +
+      '<p class="form-note">يمكنك مشاهدة المحاضرة بكل سهولة.</p>' +
+      (vids.length ? vids.map(player).join("") : '') +
       '<button class="btn btn-outline btn-sm" type="button" id="ag-back">خروج</button>';
     var b = out.querySelector("#ag-back");
     if (b) b.addEventListener("click", function () {
       try { localStorage.removeItem(KEY); } catch (e) {}
       out.hidden = true;
-      nf.querySelectorAll(".field, button[type=submit]").forEach(function (x) { x.hidden = false; });
+      hideFields(false);
       msg.style.display = "none";
     });
   }
