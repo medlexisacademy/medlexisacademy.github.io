@@ -53,8 +53,6 @@
     var ev;
     try { ev = new Event("submit", { cancelable: true, bubbles: true }); } catch (e) { ev = document.createEvent("Event"); ev.initEvent("submit", true, true); }
     g.form.dispatchEvent(ev);
-    var zn = document.getElementById("lg-zname");
-    if (zn) zn.textContent = saved.s + " " + saved.c;
     var who = document.getElementById("lg-who");
     var mn = document.getElementById("lg-myname");
     if (who && mn) {
