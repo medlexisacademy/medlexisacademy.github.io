@@ -37,6 +37,18 @@
   .pays { margin-top:8px; font-size:12px; color:#41586e; background:#f4f8fd; border:1px solid #dde8f5; border-radius:10px; padding:8px 10px; line-height:1.7; }
   .pays b { font-family:ui-monospace,monospace; }
   .notebox { display:none; margin-top:8px; gap:8px; }
+  /* شريط الإحصائيات على اليمين — مخفي افتراضيًا */
+  #stats-rail { position:fixed; right:0; top:40vh; z-index:65; width:42px; height:48px; border-radius:12px 0 0 12px;
+    background:#fff; border:1px solid var(--line); border-right:0; box-shadow:0 6px 18px -8px rgba(13,47,79,.45);
+    color:#1d6fd8; display:grid; place-items:center; cursor:pointer; padding:0; }
+  #stats-rail svg { width:22px; height:22px; }
+  #stats-box { position:fixed; top:0; right:0; bottom:0; width:min(94vw,430px); background:var(--bg);
+    box-shadow:-10px 0 30px -12px rgba(13,47,79,.45); z-index:70; overflow-y:auto; padding:12px 12px 80px; }
+  #stats-box .sd-head { position:sticky; top:-12px; margin:-12px -12px 10px; padding:12px; background:var(--bg);
+    display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid var(--line); z-index:2; }
+  #stats-box .sd-head b { font-size:15px; }
+  #sd-close { background:#fff; border:1px solid var(--line); border-radius:10px; width:34px; height:34px; font-size:18px; line-height:1; color:#12263a; cursor:pointer; }
+
   .notebox.on { display:flex; flex-wrap:wrap; }
   .linkbox { display:none; margin-top:8px; gap:8px; flex-wrap:wrap; }
   .linkbox.on { display:flex; }
@@ -66,7 +78,7 @@
   <div>
     <strong>لوحة ميدليكسيس</strong>
     <div class="who" id="who">—</div>
-    <div class="who" id="ver" style="background:#1d6fd8;color:#fff;display:inline-block;padding:2px 8px;border-radius:99px;font-weight:700;margin-top:4px;">نسخة v12</div>
+    <div class="who" id="ver" style="background:#1d6fd8;color:#fff;display:inline-block;padding:2px 8px;border-radius:99px;font-weight:700;margin-top:4px;">نسخة v13</div>
   </div>
   <button id="out" hidden style="background:transparent;color:#fff;border-color:#2f5678;">خروج</button>
 </header>
@@ -85,7 +97,7 @@
           <input type="checkbox" id="l-remember" name="remember" value="1" style="width:auto;" checked> تذكر هذا الجهاز (30 يوم)
         </label>
         <p class="muted" style="margin-top:10px;">هنبعت كود من 6 أرقام على إيميل الأكاديمية.</p>
-        <p class="muted" id="stamp" style="margin-top:6px;font-size:11px;color:#7f96ad;">نسخة v12</p>
+        <p class="muted" id="stamp" style="margin-top:6px;font-size:11px;color:#7f96ad;">نسخة v13</p>
       </form>
 
     </div>
@@ -106,8 +118,9 @@
     </div>
 
     <div id="stats-box" hidden>
+      <div class="sd-head"><b>الإحصائيات</b><button type="button" id="sd-close" aria-label="إغلاق">×</button></div>
       <div class="card">
-        <h2 style="font-size:15px;margin:0 0 10px;">الإحصائيات</h2>
+        <h2 style="font-size:15px;margin:0 0 10px;">الفترة</h2>
         <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end;">
           <button class="btn seg on" type="button" data-range="7">آخر ٧ أيام</button>
           <button class="btn seg" type="button" data-range="30">آخر ٣٠ يوم</button>
@@ -170,6 +183,11 @@
       <p class="muted" id="pw-note" style="margin-top:8px;"></p>
     </div>
   <p class="err" id="err"></p>
+  <button type="button" id="stats-rail" hidden aria-label="الإحصائيات" title="الإحصائيات">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>
+    </svg>
+  </button>
 </main>
 <script src="config.js?v=27"></script>
 <script>
@@ -179,7 +197,7 @@
     var e = document.getElementById("err");
     if (e) { e.textContent = "خطأ في الصفحة: " + msg; }
     var st = document.getElementById("stamp");
-    if (st) { st.textContent = "نسخة v12 · خطأ"; }
+    if (st) { st.textContent = "نسخة v13 · خطأ"; }
   }
   window.onerror = function (m, src, line, col) { showFatal(String(m) + " @" + (line || 0)); };
   window.addEventListener("unhandledrejection", function (ev) {
@@ -537,12 +555,20 @@
     var box = document.getElementById("stats-box");
     if (!box) return false;
     box.hidden = (open === false);
-    if (!box.hidden) renderStats();
+    if (!box.hidden) { renderStats(); try { box.scrollTop = 0; } catch (e) {} }
     return !box.hidden;
   };
+  window.mdxStatsRail = function (show) {
+    var rail = document.getElementById("stats-rail");
+    if (rail) rail.hidden = (show === false);
+  };
   function wireStats() {
-    var btn = document.getElementById("stats-btn"), box = document.getElementById("stats-box");
-    if (!btn || !box) return;
+    var rail = document.getElementById("stats-rail"), box = document.getElementById("stats-box");
+    if (rail) rail.addEventListener("click", function () { window.mdxStatsOpen(true); });
+    var close = document.getElementById("sd-close");
+    if (close) close.addEventListener("click", function () { window.mdxStatsOpen(false); });
+    var btn = null;
+    if (!box) return;
     btn.addEventListener("click", function () {
       box.hidden = !box.hidden;
       btn.textContent = box.hidden ? "الإحصائيات" : "إخفاء الإحصائيات";
@@ -573,6 +599,7 @@
   function signedOut() {
     localStorage.removeItem(KEY); token = "";
     gate.hidden = false; panel.hidden = true;
+    window.mdxStatsRail(false); window.mdxStatsOpen(false);
     document.getElementById("out").hidden = true;
     who.textContent = "—";
   }
@@ -621,6 +648,7 @@
       document.getElementById("s-l2").textContent = s.level2 || 0;
       document.getElementById("s-pay").textContent = s.instapay || 0;
       document.getElementById("sheet").href = res.sheet || "#";
+      window.mdxStatsRail(true);
       renderList();
       renderStats();
       call("visits").then(function (v) { VISITS = (v && v.stats) || {}; renderList(); renderStats(); }).catch(function () {});
@@ -852,5 +880,6 @@
     <p class="foot-note">© <span data-year>2026</span> أكاديمية ميدليكسيس. جميع الحقوق محفوظة.</p>
   </div>
 </footer>
+<script src="/stats-rail.js?v=1" defer></script>
 </body>
 </html>
