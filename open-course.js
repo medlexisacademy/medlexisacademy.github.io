@@ -123,12 +123,18 @@
     });
     // the code box appears only after the student has sent his data
     (function () {
+      var waClicked = false;
+      var waBtn = document.getElementById("b-wa");
+      if (waBtn) waBtn.addEventListener("click", function () { waClicked = true; setTimeout(sync, 60); });
       function sync() {
-        var show = done && !done.hidden && getComputedStyle(done).display !== "none";
+        var doneVisible = done && !done.hidden && getComputedStyle(done).display !== "none";
+        var show = doneVisible && waClicked;
         box.style.display = show ? "" : "none";
         if (show) {
           var serEl = document.getElementById("b-serial");
           if (serEl && serEl.textContent.trim()) sIn.value = serEl.textContent.trim();
+          var nmEl = document.getElementById("b-name");
+          if (nmEl && nmEl.value && nIn && !nIn.value) nIn.value = nmEl.value.trim();
           cIn.value = "";
         }
       }
