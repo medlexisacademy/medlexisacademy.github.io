@@ -82,7 +82,7 @@
     var serial = (stuForm.querySelector('[name="serial"]').value || "").trim().toUpperCase();
     var code = (stuForm.querySelector('[name="code"]').value || "").trim().toUpperCase();
     var nameIn = (stuForm.querySelector('[name="name"]') || {}).value || "";
-    nameIn = nameIn.trim().split(/\s+/)[0] || "";
+    nameIn = nameIn.trim().split(/\s+/).slice(0, 2).join(" ");
     if (!serial || !code || !nameIn) { say("stu-msg", "اكتب اسمك بالإنجليزي والرقم التسلسلي والكود.", true); return; }
     say("stu-msg", "بنجهّز محاضراتك...");
     post({ action: "myday", data: { serial: serial, code: code, device: devTok(), ua: devUa() } })
@@ -146,7 +146,7 @@
     vBoot();
     $("entry").hidden = true;
     $("stu").hidden = false;
-    $("stu-name").textContent = "أهلاً " + (res.name || "");
+    $("stu-name").textContent = "أهلاً بيك " + (res.name || "");
     var h = res.history || {};
     $("stu-hist").innerHTML = '<span>حضر <b>' + (h.present || 0) + '</b></span><span>متأخر <b>' + (h.late || 0) + '</b></span><span>غاب <b>' + (h.absent || 0) + '</b></span>';
     var hh = res.hours || {};
