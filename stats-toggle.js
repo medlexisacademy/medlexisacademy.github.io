@@ -12,7 +12,7 @@
 
   var css = document.createElement("style");
   css.textContent =
-    '#stats-chev{position:absolute;left:0;top:196px;z-index:84;width:23px;height:28px;padding:0;border:1px solid #cfdcea;border-left:0;border-radius:0 8px 8px 0;background:#eef3fa;color:#1d5fd0;display:flex;align-items:center;justify-content:center;cursor:pointer}' +
+    '#stats-chev{position:absolute;left:0;top:150px;z-index:84;width:23px;height:28px;padding:0;border:1px solid #cfdcea;border-left:0;border-radius:0 8px 8px 0;background:#eef3fa;color:#1d5fd0;display:flex;align-items:center;justify-content:center;cursor:pointer}' +
     '#stats-chev svg{width:14px;height:14px;transition:transform .18s ease}' +
     '#stats-chev[aria-expanded="true"]{background:#1d5fd0;color:#fff;border-color:#1d5fd0}' +
     '#stats-chev[aria-expanded="true"] svg{transform:rotate(180deg)}' +
