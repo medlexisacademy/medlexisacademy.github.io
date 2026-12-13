@@ -162,3 +162,23 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", paint);
   else paint();
 })();
+
+/* الزائر اللي لسه ما فعّلش كود بيشوف تابين بس: «نبذة عن المحاضر» و«تفاصيل الكورس».
+   باقي التابات (الجدول، اللايف، احجز الآن...) بتظهر بعد ما الكود يتفعّل. */
+(function () {
+  function apply() {
+    var tabs = document.querySelector(".course-tabs");
+    if (!tabs) return;
+    var signed = false;
+    try { signed = !!(window.MDX_SESSION && window.MDX_SESSION.signedIn && window.MDX_SESSION.signedIn()); } catch (e) {}
+    var links = tabs.querySelectorAll("a");
+    for (var i = 2; i < links.length; i++) {
+      links[i].style.display = signed ? "" : "none";
+    }
+    tabs.setAttribute("data-gate", signed ? "student" : "visitor");
+  }
+  apply();
+  setTimeout(apply, 900);
+  window.addEventListener("storage", apply);
+  window.addEventListener("pageshow", apply);
+})();
