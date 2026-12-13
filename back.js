@@ -16,7 +16,10 @@
     a.innerHTML = '<span aria-hidden="true" style="font-size:15px;line-height:1;">→</span><span>رجوع</span>';
     a.addEventListener("click", go);
     var host = document.querySelector("main") || document.body;
-    host.insertBefore(a, host.firstChild);
+    var row = document.createElement("div");
+    row.className = "mdx-back-row";
+    row.appendChild(a);
+    host.insertBefore(row, host.firstChild);
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", paint);
   else paint();

@@ -1320,3 +1320,7 @@ p.f-err.on{display:block!important;}
 p.send-err{display:none!important;margin:0 0 8px!important;color:#c62828!important;font-weight:800!important;font-size:12px!important;line-height:1.6!important;}
 p.send-err.on{display:block!important;}
 .top-strip{width:100%!important;}
+
+/* ===== v156: «رجوع» في صف لوحده فوق المحتوى، بيمشي مع الصفحة ومش بيركب على الكروت ===== */
+.mdx-back-row{display:block!important;width:100%!important;box-sizing:border-box;padding:10px 12px 4px;position:relative;z-index:1;}
+.mdx-back-row .mdx-back{margin:0!important;}
