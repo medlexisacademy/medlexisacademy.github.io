@@ -44,64 +44,59 @@
     <h2>الحجز والدفع — رياضيات</h2>
     <ol style="margin:0 0 6px;">
       <li>اكتب بياناتك واختار المستوى.</li>
-      <li>حوّل المبلغ على فودافون كاش أو إنستاباي.</li>
-      <li>ارفع صورة التحويل (من غيرها الطلب مش بيتحسب).</li>
+      <li>حوّل المبلغ على فودافون كاش أو إنستاباي (زرار النسخ جوه الصفحة).</li>
+      <li>ارفع صورة التحويل، وبعدها دوس «ابعت بياناتي».</li>
       <li>بعد المراجعة بيوصلك التفعيل والكود، وتلاقيه في «حسابي».</li>
     </ol>
   </div>
 
   <div class="card">
-    <h2>1) بيانات الطلب</h2>
+    <h2>1) بيانات الطلب<span class="h-en">Order Details</span></h2>
     <label for="b-name">الاسم</label>
     <input type="text" id="b-name" placeholder="الاسم بالكامل">
     <label for="b-phone">رقم الموبايل (واتساب)</label>
     <input type="tel" id="b-phone" inputmode="tel" dir="ltr" placeholder="01xxxxxxxxx">
     <label for="b-email">الإيميل</label>
-    <input type="email" id="b-email" dir="ltr" placeholder="name@gmail.com" required>
-    <select id="b-mode" hidden><option value="recorded" selected>محاضرات مسجلة</option></select>
-    <p class="muted" style="margin:10px 0 0;">نوع الحضور: <b>محاضرات مسجلة</b></p>
+    <input type="email" id="b-email" dir="ltr" placeholder="name@gmail.com">
+    <label for="b-gov">المحافظة</label>
+    <select id="b-gov"><option value="">اختار المحافظة</option><option value="القاهرة">القاهرة</option><option value="الجيزة">الجيزة</option><option value="الإسكندرية">الإسكندرية</option><option value="القليوبية">القليوبية</option><option value="الشرقية">الشرقية</option><option value="الدقهلية">الدقهلية</option><option value="الغربية">الغربية</option><option value="المنوفية">المنوفية</option><option value="البحيرة">البحيرة</option><option value="كفر الشيخ">كفر الشيخ</option><option value="دمياط">دمياط</option><option value="بورسعيد">بورسعيد</option><option value="الإسماعيلية">الإسماعيلية</option><option value="السويس">السويس</option><option value="شمال سيناء">شمال سيناء</option><option value="جنوب سيناء">جنوب سيناء</option><option value="الفيوم">الفيوم</option><option value="بني سويف">بني سويف</option><option value="المنيا">المنيا</option><option value="أسيوط">أسيوط</option><option value="سوهاج">سوهاج</option><option value="قنا">قنا</option><option value="الأقصر">الأقصر</option><option value="أسوان">أسوان</option><option value="البحر الأحمر">البحر الأحمر</option><option value="الوادي الجديد">الوادي الجديد</option><option value="مطروح">مطروح</option></select>
+    <label for="b-mode">نوع الحضور</label>
+    <select id="b-mode"><option value="online">أونلاين (زوم مباشر)</option><option value="recorded">محاضرات مسجلة</option></select>
     <label for="b-pay">هتحوّل على</label>
     <select id="b-pay"><option value="vodafone">فودافون كاش</option><option value="instapay">إنستاباي</option></select>
-    <p class="muted" style="margin:10px 0 0;">المادة: <b>رياضيات</b> — السعر بيتحدد من الأكاديمية، والأرقام تحت للتحويل.</p>
-    <div style="margin-top:12px;"><button class="btn ok wide" id="b-send" type="button"><span class="bi"><span>سجّل الطلب</span><span class="bi-en">Submit Order</span></span></button></div>
+    <p class="muted" style="margin:10px 0 0;">المادة: <b>رياضيات</b></p>
     <div class="status" id="b-msg"></div>
   </div>
 
-  <div id="b-pay-step" style="display:none;">
-    <div class="card">
-      <h2>ابعت بياناتك على واتساب</h2>
-      <p class="muted" style="margin:0 0 10px;">الرسالة جاهزة وفيها كل بياناتك ورقم طلبك. بعد ما تبعت الرسالة، ابعت صورة التحويل في نفس المحادثة.</p>
-      <a class="btn ok wide" id="b-wa" href="#" target="_blank" rel="noopener"><span class="bi"><span>ابعت بياناتك على واتساب</span><span class="bi-en">Send Your Details on WhatsApp</span></span></a>
-    </div>
-    <div class="card">
-      <h2>كود التفعيل</h2>
-      <p class="muted" style="margin:8px 0 0;font-size:12px;">الكود والرقم التسلسلي مش بيظهروا هنا خالص. بعد تأكيد استلام المبلغ هيوصلك الكود على واتساب.</p>
-      <p class="form-note" style="margin-top:10px;">مهم: صورة التحويل بتتبعت في نفس المحادثة — الرسالة لوحدها مش بتفعّل الحساب.</p>
-    </div>
-    <div class="card">
-      <h2>2) حوّل المبلغ</h2>
-      <div class="num"><div><b>01289499878</b><span class="muted">فودافون كاش</span></div>
-        <button class="btn" type="button" data-copy="01289499878">نسخ</button></div>
-      <div class="num"><div><b>01211616982</b><span class="muted">إنستاباي (رقم الموبايل)</span></div>
-        <button class="btn" type="button" data-copy="01211616982">نسخ</button></div>
-      <p class="muted" style="margin:8px 0 0;">طلبك تحت المراجعة. الكود والرقم التسلسلي هيوصلك على واتساب بعد تأكيد استلام المبلغ.</p>
-    </div>
-
-    <div class="card">
-      <h2>3) ارفع صورة التحويل</h2>
-      <p class="muted" style="margin:0 0 8px;">الصورة بتوصل للوحة الأكاديمية مربوطة برقم طلبك. لحد ما توصل، الطلب بيفضل «بانتظار صورة التحويل».</p>
-      <input id="b-file" type="file" accept="image/*">
-      <div style="margin-top:10px;"><button class="btn ok wide" id="b-proof" type="button"><span class="bi"><span>ارفع صورة التحويل</span><span class="bi-en">Upload Transfer Receipt</span></span></button></div>
-      <p class="muted" id="b-pmsg" style="margin:8px 0 0;"></p>
-      <a class="btn wide" style="margin-top:8px;" href="https://wa.me/201289499878?text=أنا عايز أحجز في رياضيات — أكاديمية ميدليكسيس" target="_blank" rel="noopener">ابعت الصورة على واتساب كمان</a>
-    </div>
-
-    <form id="b-form" method="post" hidden>
-      <input type="hidden" name="action" value="proof">
-      <input type="hidden" name="serial">
-      <input type="hidden" name="data"><input type="hidden" name="mime">
-    </form>
+  <div class="card">
+    <h2>2) حوّل المبلغ<span class="h-en">Transfer the Amount</span></h2>
+    <p class="muted" style="margin:0 0 10px;">اضغط على زرار التحويل عشان الرقم يتنسخ، حوّل المبلغ، وبعدها ارجع كمّل الخطوة اللي تحت.</p>
+    <div class="num"><div><b>01289499878</b><span class="muted">فودافون كاش</span></div>
+      <button class="btn" type="button" data-copy="01289499878">تحويل فودافون كاش · نسخ</button></div>
+    <div class="num"><div><b>01211616982</b><span class="muted">إنستاباي (رقم الموبايل)</span></div>
+      <button class="btn" type="button" data-copy="01211616982">تحويل إنستا · نسخ</button></div>
   </div>
+
+  <div class="card">
+    <h2>3) ارفع صورة التحويل<span class="h-en">Upload the Transfer Receipt</span></h2>
+    <p class="muted" style="margin:0 0 8px;">بعد ما تحوّل، صوّر التحويل وارفعه هنا. من غير الصورة الطلب مش بيتحسب.</p>
+    <input id="b-file" type="file" accept="image/*">
+    <div id="b-prev" hidden style="margin-top:10px;"></div>
+  </div>
+
+  <div class="card">
+    <h2>4) ابعت بياناتي<span class="h-en">Send My Details</span></h2>
+    <p class="muted" style="margin:0 0 10px;" id="b-send-note">الزرار بيظهر بعد ما ترفع صورة التحويل.</p>
+    <button class="btn ok wide" id="b-send" type="button" hidden><span class="bi"><span>ابعت بياناتي</span><span class="bi-en">Send My Details</span></span></button>
+  </div>
+
+  <div class="card" id="b-done" hidden>
+    <h2>تم إرسال بياناتك<span class="h-en">Sent</span></h2>
+    <p class="muted" style="margin:0 0 8px;">طلبك تحت المراجعة. هنراجع صورة التحويل، وبعد تأكيد استلام المبلغ هيوصلك الكود على واتساب.</p>
+    <p class="muted" style="margin:0 0 10px;">رقم طلبك: <b id="b-serial"></b></p>
+    <a class="btn ok wide" id="b-wa" href="#" target="_blank" rel="noopener"><span class="bi"><span>ابعت بياناتك على واتساب كمان</span><span class="bi-en">Send on WhatsApp</span></span></a>
+  </div>
+
 
   <div class="note">الطلب ما بيتحولش للمراجعة غير بعد صورة التحويل. لو حصلت مشكلة في التحويل <a href="https://wa.me/201289499878" target="_blank" rel="noopener">كلّمنا على واتساب</a>.</div>
   <p class="muted" style="margin:0;">حالة طلبك وحالة الدفع بتظهر في <a href="my.html">حسابي</a> والكود بيوصلك على واتساب بعد تأكيد استلام المبلغ.</p>
@@ -147,84 +142,117 @@
 </script>
 <script>
 (function(){
-
   var API = window.MEDLEXIS_API || "";
-  var TRACK = (new URLSearchParams(location.search)).get("track") || "foundation";
+  var SUBJ = "math", SUBJNAME = "رياضيات", serial = "";
   function api(action, data) {
     return fetch(API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" },
       body: JSON.stringify({ action: action, data: data || {} }) }).then(function (r) { return r.json(); });
   }
-  function esc(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
-  function ar(ts) { var d = new Date(ts); var days = ["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
-    var h = d.getHours(), m = d.getMinutes(), ap = h < 12 ? "ص" : "م", hh = h % 12; if (hh === 0) hh = 12;
-    return days[d.getDay()] + " " + d.getDate() + "/" + (d.getMonth() + 1) + " — " + hh + ":" + (m < 10 ? "0" + m : m) + " " + ap; }
-  function dur(m) { var h = m / 60; return h === 1 ? "ساعة" : h === 1.5 ? "ساعة ونص" : h === 2 ? "ساعتين" : (Math.round(h * 10) / 10) + " ساعة"; }
-
-  var SUBJ = "math", SUBJNAME = "رياضيات", serial = "";
   var msg = document.getElementById("b-msg");
   function say(m, bad) { msg.className = "status show" + (bad ? " error" : ""); msg.textContent = m; }
-  document.getElementById("b-send").addEventListener("click", function () {
+
+  /* نسخ الأرقام */
+  Array.prototype.forEach.call(document.querySelectorAll("[data-copy]"), function (b) {
+    b.addEventListener("click", function () {
+      var v = b.getAttribute("data-copy"), old = b.innerHTML;
+      function done() { b.innerHTML = "اتنسخ ✓"; setTimeout(function () { b.innerHTML = old; }, 1500); }
+      function fallback() {
+        var ta = document.createElement("textarea"); ta.value = v; document.body.appendChild(ta); ta.select();
+        try { document.execCommand("copy"); done(); } catch (e) {}
+        document.body.removeChild(ta);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(v).then(done).catch(fallback);
+      else fallback();
+    });
+  });
+
+  var fileInput = document.getElementById("b-file");
+  var sendBtn = document.getElementById("b-send");
+  var prev = document.getElementById("b-prev");
+  var sendNote = document.getElementById("b-send-note");
+  fileInput.addEventListener("change", function () {
+    var f = (this.files || [])[0];
+    sendBtn.hidden = !f;
+    if (f) {
+      var u = URL.createObjectURL(f);
+      prev.innerHTML = '<img src="' + u + '" alt="" style="max-width:100%;border-radius:10px;">';
+      prev.hidden = false;
+      if (sendNote) sendNote.textContent = "الصورة اتحددت. دوس «ابعت بياناتي» وهنبعت كل حاجة للإدارة.";
+    } else { prev.hidden = true; if (sendNote) sendNote.textContent = "الزرار بيظهر بعد ما ترفع صورة التحويل."; }
+  });
+
+  function toB64(f) {
+    return new Promise(function (res, rej) {
+      var img = new Image(), url = URL.createObjectURL(f);
+      img.onload = function () {
+        try {
+          var max = 1000, w = img.naturalWidth, h = img.naturalHeight;
+          if (w > max || h > max) { var k = Math.min(max / w, max / h); w = Math.round(w * k); h = Math.round(h * k); }
+          var c = document.createElement("canvas"); c.width = w; c.height = h;
+          c.getContext("2d").drawImage(img, 0, 0, w, h);
+          res(c.toDataURL("image/jpeg", 0.72).replace(/^data:[^,]*,/, ""));
+        } catch (e) { rej(e); }
+      };
+      img.onerror = rej;
+      img.src = url;
+    });
+  }
+
+  sendBtn.addEventListener("click", function () {
     var nm = document.getElementById("b-name").value.trim();
     var ph = document.getElementById("b-phone").value.trim();
     var em = document.getElementById("b-email").value.trim();
-    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) { say("اكتب إيميل صحيح — الإيميل أساسي عشان الأكاديمية تتواصل معاك.", true); return; }
-    if (nm.length < 3) { say("اكتب الاسم.", true); return; }
+    var gov = document.getElementById("b-gov").value;
+    var mode = document.getElementById("b-mode").value;
+    var pay = document.getElementById("b-pay").value;
+    var f = (fileInput.files || [])[0];
+    if (nm.length < 3) { say("اكتب الاسم بالكامل.", true); return; }
     if (ph.replace(/\D/g, "").length < 10) { say("اكتب رقم موبايل صح.", true); return; }
-    say("بنسجل الطلب...");
-    api("register", { name: nm, phone: ph, 
-      email: em, mode: document.getElementById("b-mode").value, payment: document.getElementById("b-pay").value,
-      subject: SUBJ, notes: "المادة: " + SUBJNAME }).then(function (r) {
-      if (!r || !r.ok) { say("مش اتسجل: " + ((r && r.error) || ""), true); return; }
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) { say("اكتب إيميل صحيح.", true); return; }
+    if (!gov) { say("اختار المحافظة.", true); return; }
+    if (!f) { say("ارفع صورة التحويل الأول.", true); return; }
+    sendBtn.disabled = true;
+    say("بنبعت بياناتك...");
+    api("register", { name: nm, phone: ph, email: em, mode: mode, payment: pay, subject: SUBJ,
+      notes: "المادة: " + SUBJNAME + " | المحافظة: " + gov }).then(function (r) {
+      if (!r || !r.ok) { sendBtn.disabled = false; say("مش اتسجل: " + ((r && r.error) || ""), true); return null; }
       serial = r.serial;
-      var se = document.getElementById("b-serial"); if (se) se.textContent = r.serial;
-      var ps = document.getElementById("b-pay-step"); if (ps) ps.style.display = "block";
-      say("اتسجل. رقم طلبك " + r.serial + " — كمّل التحويل وارفع الصورة.");
-      
-      var modeTxt = document.getElementById("b-mode").value === "recorded" ? "محاضرات مسجلة" : "أونلاين (زوم مباشر)";
-      var payTxt = document.getElementById("b-pay").value === "instapay" ? "إنستا" : "كاش";
-      var wtxt = "السلام عليكم، أنا " + nm + "\n" +
-        "الرقم التسلسلي: " + r.serial + "\n" +
-        "من كورس " + SUBJNAME + " – أكاديمية ميدليكسيس\n" +
-        "رقم تليفوني: " + ph + "\n" +
-        (em ? ("الإيميل: " + em + "\n") : "") +
-        "نوع الحضور: " + modeTxt + "\n" +
-        "طريقة الدفع: " + payTxt + "\n" +
-        "وأنا عايز كود التفعيل.";
-      var wa = document.getElementById("b-wa");
-      if (wa) wa.href = "https://wa.me/201289499878?text=" + encodeURIComponent(wtxt);
-      var s2 = document.getElementById("b-serial2");
-      if (s2) s2.textContent = r.serial;
-      var wa3 = document.getElementById("b-wa3");
-      if (wa3) wa3.href = "https://wa.me/201289499878?text=" + encodeURIComponent("السلام عليكم، أنا " + nm + " — رقمي التسلسلي " + r.serial + " — كورس " + SUBJNAME + " — عايز كود التفعيل");
-    }).catch(function () { say("النت مش واصل. جرّب تاني.", true); });
+      return toB64(f).then(function (b64) {
+        return api("proofup", { serial: serial, data: b64, mime: "image/jpeg", name: "transfer.jpg" });
+      });
+    }).then(function (p) {
+      if (p === null) return;
+      sendBtn.disabled = false;
+      if (!p || !p.ok) {
+        if (p && p.error === "already") { finish(); return; }
+        say("الصورة مش اتبعتت (" + ((p && p.error) || "") + "). جرّب تاني.", true); return;
+      }
+      finish();
+    }).catch(function () { sendBtn.disabled = false; say("النت مش واصل. جرّب تاني.", true); });
   });
-  document.getElementById("b-proof").addEventListener("click", function () {
-    var btn = this, f = (document.getElementById("b-file").files || [])[0];
-    var st = document.getElementById("b-pmsg");
-    if (!f) { st.textContent = "اختار صورة التحويل الأول."; return; }
-    if (!serial) { st.textContent = "سجّل الطلب الأول فوق."; return; }
-    if (f.type && !/^image\//.test(f.type)) { st.textContent = "الملف ده مش صورة."; return; }
-    btn.disabled = true; st.textContent = "بنجهّز الصورة...";
-    var img = new Image(), url = URL.createObjectURL(f);
-    img.onload = function () {
-      try {
-        var max = 1000, w = img.naturalWidth, h = img.naturalHeight;
-        if (w > max || h > max) { var k = Math.min(max / w, max / h); w = Math.round(w * k); h = Math.round(h * k); }
-        var c = document.createElement("canvas"); c.width = w; c.height = h;
-        c.getContext("2d").drawImage(img, 0, 0, w, h);
-        var data = c.toDataURL("image/jpeg", 0.72).replace(/^data:[^,]*,/, "");
-        var fm = document.getElementById("b-form");
-        fm.querySelector('input[name="data"]').value = data;
-        fm.querySelector('input[name="mime"]').value = "image/jpeg";
-        fm.querySelector('input[name="serial"]').value = serial;
-        fm.action = API;
-        st.textContent = "بترفع الصورة...";
-        fm.submit();
-      } catch (e) { btn.disabled = false; st.textContent = "الصورة مش اتقريت. جرّب صورة تانية."; }
-    };
-    img.onerror = function () { btn.disabled = false; st.textContent = "الصورة مش اتقريت."; };
-    img.src = url;
-  });
+
+  function finish() {
+    document.getElementById("b-serial").textContent = serial;
+    var nm = document.getElementById("b-name").value.trim();
+    var ph = document.getElementById("b-phone").value.trim();
+    var em = document.getElementById("b-email").value.trim();
+    var gov = document.getElementById("b-gov").value;
+    var mode = document.getElementById("b-mode").value === "recorded" ? "محاضرات مسجلة" : "أونلاين (زوم مباشر)";
+    var pay = document.getElementById("b-pay").value === "instapay" ? "إنستا" : "فودافون كاش";
+    var wtxt = "السلام عليكم، أنا " + nm + "\n" +
+      "الرقم التسلسلي: " + serial + "\n" +
+      "من كورس " + SUBJNAME + " – أكاديمية ميدليكسيس\n" +
+      "رقم تليفوني: " + ph + "\n" +
+      (em ? ("الإيميل: " + em + "\n") : "") +
+      "المحافظة: " + gov + "\n" +
+      "نوع الحضور: " + mode + "\n" +
+      "طريقة الدفع: " + pay + "\n" +
+      "وأنا عايز كود التفعيل.";
+    document.getElementById("b-wa").href = "https://wa.me/201289499878?text=" + encodeURIComponent(wtxt);
+    document.getElementById("b-done").hidden = false;
+    msg.className = "status"; msg.textContent = "";
+    document.getElementById("b-done").scrollIntoView({ block: "start" });
+  }
 })();
 </script>
 <script src="../../session.js?v=3"></script>
