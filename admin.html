@@ -101,7 +101,7 @@
     <strong>لوحة ميدليكسيس</strong>
     <div style="font-size:11px;color:#bcd3ea;margin-top:2px;">اللهم صل على محمد</div>
     <div class="who" id="who">—</div>
-    <div class="who" id="ver" style="background:#1d6fd8;color:#fff;display:inline-block;padding:2px 8px;border-radius:99px;font-weight:700;margin-top:4px;">نسخة v26</div>
+    <div class="who" id="ver" style="background:#1d6fd8;color:#fff;display:inline-block;padding:2px 8px;border-radius:99px;font-weight:700;margin-top:4px;">نسخة v27</div>
   </div>
   <div style="display:flex;gap:6px;">
     <button id="out" hidden style="background:transparent;color:#fff;border-color:#2f5678;white-space:nowrap;font-size:11.5px;padding:6px 10px;">خروج</button>
@@ -127,7 +127,7 @@
         </div>
         <div class="acts" style="margin-top:12px;"><button class="btn ok wide" type="button" id="l-code-btn">ابعتلي كود على الإيميل</button></div>
         <p class="muted" style="margin-top:10px;">الكود بيوصل على إيميل الأكاديمية بس. مفيش كود على الموبايل ولا واتساب.</p>
-        <p class="muted" id="stamp" style="margin-top:6px;font-size:11px;color:#7f96ad;">نسخة v26</p>
+        <p class="muted" id="stamp" style="margin-top:6px;font-size:11px;color:#7f96ad;">نسخة v27</p>
       </form>
 
     </div>
@@ -231,7 +231,7 @@
     var e = document.getElementById("err");
     if (e) { e.textContent = "خطأ في الصفحة: " + msg; }
     var st = document.getElementById("stamp");
-    if (st) { st.textContent = "نسخة v26 · خطأ"; }
+    if (st) { st.textContent = "نسخة v27 · خطأ"; }
   }
   window.onerror = function (m, src, line, col) { showFatal(String(m) + " @" + (line || 0)); };
   window.addEventListener("unhandledrejection", function (ev) {
@@ -337,6 +337,7 @@
         '<a class="btn" href="' + wa + '" target="_blank" rel="noopener"><span class="bi"><span>واتساب</span><span class="bi-en">WhatsApp</span></span></a>' +
         (st !== "approved" ? '<button class="btn" data-link="' + esc(r.serial) + '">لينك تفعيل</button>' : '') +
         '<button class="btn" data-resetdev="' + esc(r.serial) + '">فك ربط الجهاز</button>' +
+        '<button class="btn ok" data-newcode="' + esc(r.serial) + '">كود جديد</button>' +
         '</div>' +
         '<div class="linkbox" id="lb-' + esc(r.serial) + '">' +
         '<div class="hint">اللينك ده بيفعّل الطالب أول ما تفتحه — صالح 72 ساعة وبشتغل مرة واحدة، ولو الطالب لسه ما رفعش صورة التحويل مش هيفعّل حاجة.</div>' +
@@ -368,6 +369,20 @@
           if (!res || !res.ok) { alert("مش اتعمل. جرّب تاني."); return; }
           load();
         }).catch(function () { b.disabled = false; b.textContent = "فك ربط الجهاز"; });
+      });
+    });
+
+    box.querySelectorAll("[data-newcode]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var serial = b.getAttribute("data-newcode");
+        if (!window.confirm("كود جديد للطالب " + serial + "؟ الكود القديم هيتقفل، والجهاز اللي كان مربوط هيتفك.")) return;
+        b.disabled = true; b.textContent = "بيتصدر...";
+        call("reissue", { serial: serial }).then(function (res) {
+          b.disabled = false; b.textContent = "كود جديد";
+          if (!res || !res.ok) { alert("مش اتعمل: " + ((res && res.error) || "")); return; }
+          alert("الكود الجديد للطلب " + res.serial + ": " + res.code + "\nابعته للطالب على واتساب.");
+          load();
+        }).catch(function () { b.disabled = false; b.textContent = "كود جديد"; });
       });
     });
     box.querySelectorAll("[data-link]").forEach(function (b) {
