@@ -1224,3 +1224,13 @@ footer .wrap .foot-iconwrap{align-self:flex-end!important;margin-right:0!importa
   main.lg-live > .card{order:5}
   main.lg-live > #lg-who{order:6}
 }
+
+/* صفحة اللايف: تلات أعمدة على الكمبيوتر، عمود واحد على الموبايل */
+.live-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr) minmax(0,1fr);gap:14px;align-items:start;margin-top:16px}
+.live-col{display:flex;flex-direction:column;gap:14px}
+.zoom-screen{background:#0d2f4f;border-radius:16px;overflow:hidden;box-shadow:0 18px 40px rgba(13,47,79,.18)}
+.zoom-screen .zs-bar{background:#0a2440;color:#fff;font-weight:800;padding:10px 14px;font-size:14px}
+.zoom-screen .zs-body{aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;color:#dbe9f8;padding:16px;text-align:center}
+.zoom-screen .zs-body .btn{margin-top:6px}
+.live-stage{display:flex;flex-direction:column;gap:14px}
+@media(max-width:860px){.live-grid{grid-template-columns:1fr}.live-stage{order:-1}.zoom-screen .zs-body{aspect-ratio:16/10}}

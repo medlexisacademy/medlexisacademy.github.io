@@ -7,7 +7,7 @@
 <meta name="description" content="لوحة الترجمة الفورية اللايف: اكتب رقمك التسلسلي والكود، وهتلاقي ميعاد الحصة ولينك الزووم وقواعد الحضور.">
 <link rel="manifest" href="../../admin.webmanifest">
 <link rel="icon" href="../../icon-192.png">
-<link rel="stylesheet" href="../../style.css?v=142">
+<link rel="stylesheet" href="../../style.css?v=143">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-9GB6H92V43"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-9GB6H92V43");</script>
 </head>
@@ -41,40 +41,56 @@
     <p class="muted" style="margin:0;">اسمك: <b id="lg-myname">—</b></p>
   </div>
 
-
   <div class="card">
     <h2>قبل ما تختار</h2>
     <p class="muted" style="margin:0;">المنهج واحد — المصطلحات الطبية، ترجمة التقارير، وشيتات تدريب على نصوص حقيقية. اللايف على زوم بمواعيد، والمسجل تتفرج عليه في أي وقت. المستوى الأول: 20 ساعة.</p>
   </div>
 
-  <div class="card" id="lg-body" hidden>
-    <h2>قواعد الحضور والغياب</h2>
-    <ul style="margin:0 0 12px;padding-inline-start:20px;line-height:1.9;">
-      <li>التسجيل بيفتح نص ساعة قبل ميعاد الزوم وبيقفل نص ساعة بعده، وبعد كده الزوم بيتقفل.</li>
-      <li>لو مسجلتش حضور في الوقت ده، بيتسحب غيابك.</li>
-      <li>ساعاتك اللي خدتها وغيابك بيتحسبوا على جدول المحاضرات اللي تحت.</li>
-    </ul>
-    <p class="muted" style="margin:0 0 8px;font-weight:800;color:#0d2f4f;">يتم احتساب دخولك</p>
-    <div id="lg-sched"></div>
+  <div class="live-grid">
+    <aside class="live-col">
+      <div class="card" id="lg-body" hidden>
+        <h2>الجدول</h2>
+        <div id="lg-sched"></div>
+        <h2 style="margin-top:16px;">الحضور والمتابعة</h2>
+        <ul style="margin:0 0 8px;padding-inline-start:20px;line-height:1.9;">
+          <li>التسجيل بيفتح نص ساعة قبل ميعاد الزوم وبيقفل نص ساعة بعده.</li>
+          <li>لو مسجلتش حضورك في الوقت ده، بيتسحب غيابك.</li>
+          <li>ساعاتك وغيابك بيتحسبوا على الجدول اللي فوق.</li>
+        </ul>
+        <p class="muted" style="margin:0;font-weight:800;color:#0d2f4f;">يتم احتساب دخولك</p>
+      </div>
+    </aside>
+
+    <section class="live-stage">
+      <div class="zoom-screen">
+        <div class="zs-bar">محاضرة الزوم</div>
+        <div class="zs-body" id="lg-out">
+          <p class="muted" style="margin:0;color:#dbe9f8;">اكتب بياناتك تحت وهتلاقي باب الزوم هنا.</p>
+        </div>
+      </div>
+      <div class="card" id="livegate">
+        <h2>دخول الحصة</h2>
+        <p class="muted" style="margin:0 0 4px;">اسمك بالإنجليزي والرقم التسلسلي والكود اللي وصلك بعد التأكيد.</p>
+        <form id="lg-form">
+          <label for="lg-name">اسمك بالإنجليزي</label>
+          <input id="lg-name" name="name" dir="ltr" placeholder="Ali" autocomplete="given-name" required>
+          <label for="lg-serial">رقم طلبك (وهو نفسه الرقم التسلسلي بتاعك)</label>
+          <input id="lg-serial" name="serial" dir="ltr" placeholder="TRANS-01" autocomplete="off" required>
+          <label for="lg-code">الكود</label>
+          <input id="lg-code" name="code" dir="ltr" placeholder="XXXXXX" autocomplete="off" required>
+          <div class="acts"><button class="btn ok wide" type="submit">افتح المحاضرة</button></div>
+        </form>
+        <div class="form-status" id="lg-msg"></div>
+      </div>
+    </section>
+
+    <aside class="live-col">
+      <div class="card">
+        <h2>ملفات المحاضرة</h2>
+        <div id="lg-files"><p class="muted" style="margin:0;">أول ما تنزل ملفات للمحاضرة هتلاقيها هنا.</p></div>
+      </div>
+    </aside>
   </div>
-
-  <div class="card" id="livegate">
-    <h2>دخول الحصة</h2>
-    <p class="muted" style="margin:0 0 4px;">اسمك بالإنجليزي والرقم التسلسلي والكود اللي وصلك بعد التأكيد.</p>
-    <form id="lg-form">
-      <label for="lg-name">اسمك بالإنجليزي</label>
-      <input id="lg-name" name="name" dir="ltr" placeholder="Ali" autocomplete="given-name" required>
-      <label for="lg-serial">رقم طلبك (وهو نفسه الرقم التسلسلي بتاعك)</label>
-      <input id="lg-serial" name="serial" dir="ltr" placeholder="TRANS-01" autocomplete="off" required>
-      <label for="lg-code">الكود</label>
-      <input id="lg-code" name="code" dir="ltr" placeholder="XXXXXX" autocomplete="off" required>
-      <div class="acts"><button class="btn ok wide" type="submit">افتح المحاضرة</button></div>
-    </form>
-    <div class="form-status" id="lg-msg"></div>
-  </div>
-
-  <div id="lg-out"></div>
-
 </main>
 <footer>
   <div class="wrap">
