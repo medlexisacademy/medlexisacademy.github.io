@@ -179,24 +179,32 @@
       if (!r || !r.ok) { say("مش اتسجل: " + ((r && r.error) || ""), true); return; }
       serial = r.serial;
       document.getElementById("b-serial").textContent = r.serial;
-      document.getElementById("b-code").textContent = r.code;
       document.getElementById("b-pay-step").style.display = "block";
       say("اتسجل. رقم طلبك " + r.serial + " — كمّل التحويل وارفع الصورة.");
       var lvlTxt = document.getElementById("b-level").value === "2" ? "الثاني" : "الأول";
       var modeTxt = document.getElementById("b-mode").value === "recorded" ? "محاضرات مسجلة" : "أونلاين (زوم مباشر)";
       var payTxt = document.getElementById("b-pay").value === "instapay" ? "إنستاباي" : "فودافون كاش";
-      var wtxt = "طلب جديد — أكاديمية ميدليكسيس\n" +
-        "المادة: " + SUBJNAME + "\n" +
-        "الاسم: " + nm + "\n" +
-        "الموبايل: " + ph + "\n" +
-        "الإيميل: " + (em || "—") + "\n" +
-        "المستوى: " + lvlTxt + "\n" +
-        "نوع الحضور: " + modeTxt + "\n" +
-        "طريقة الدفع: " + payTxt + "\n" +
-        "حالة الطلب: تحت المراجعة";
+      var wtxt = "السلام عليكم ورحمة الله وبركاته،
+" +
+        "أنا " + nm + "
+" +
+        "رقمي: " + ph + "
+" +
+        "الإيميل: " + (em || "—") + "
+" +
+        "الكورس: " + SUBJNAME + "
+" +
+        "المستوى: " + lvlTxt + "
+" +
+        "نوع الحضور: " + modeTxt + "
+" +
+        "طريقة الدفع: " + payTxt + "
+" +
+        "الرقم التسلسلي: " + r.serial + "
+" +
+        "وأنا عايز الكود.";
       var wa = document.getElementById("b-wa");
       if (wa) wa.href = "https://wa.me/201289499878?text=" + encodeURIComponent(wtxt);
-      var wa2 = document.getElementById("b-wa2");
       if (wa2) wa2.href = "https://wa.me/201289499878?text=" + encodeURIComponent("```\n" + r.serial + "\n" + r.code + "\n```");
       var s2 = document.getElementById("b-serial2");
       if (s2) s2.textContent = r.serial;
