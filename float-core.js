@@ -1,0 +1,429 @@
+/* «حسابي» ثابت أعلى يسار الصفحة، وثلاث أيقونات صغيرة على أقصى يمين الشاشة
+   مخفية افتراضيًا مع زر صغير لإظهارها، ودورة: تظهر 3 ثواني وتختفي 20 ثانية. */
+(function () {
+  if (document.getElementById("mdx-float")) return;
+  var base = "/";
+  var ico = {
+    help: '<path d="M4 13v-1a8 8 0 0 1 16 0v1" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><rect x="2.5" y="12.5" width="4" height="6" rx="2" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="17.5" y="12.5" width="4" height="6" rx="2" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M19.5 18.5v.5a2.5 2.5 0 0 1-2.5 2.5h-3" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>',
+    wa: '<path d="M12 2.6a9.3 9.3 0 0 0-7.9 14.2L3 21.4l4.8-1.1A9.3 9.3 0 1 0 12 2.6z" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M8.6 7.9c.3-.1.6 0 .8.3l.9 1.4c.1.2.1.4 0 .6l-.5.6c.5 1 1.4 1.9 2.4 2.4l.6-.5c.2-.1.4-.1.6 0l1.4.9c.2.2.3.5.2.8-.2.7-.9 1.2-1.6 1.2-2.8 0-5-2.2-5-5 0-.7.5-1.4 1.2-1.6z" fill="currentColor"/>',
+    pay: '<rect x="2.5" y="5" width="19" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M2.5 10h19" stroke="currentColor" stroke-width="1.9"/>',
+    me: '<circle cx="12" cy="8" r="3.6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4.5 20.5c0-4 3.4-6 7.5-6s7.5 2 7.5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'
+  };
+
+  if (document.querySelector(".float-account")) { /* chip lives in the header markup */ }
+  else {
+  var me = document.createElement("a");
+  me.id = "mdx-float";
+  me.className = "float-account";
+  me.href = base + "my.html";
+  me.title = "تسجيل الدخول";
+  me.setAttribute("aria-label", "تسجيل الدخول");
+  me.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + ico.me + '</svg><span>تسجيل الدخول</span>';
+  document.body.appendChild(me);
+  }
+
+  var wrap = document.createElement("div");
+  wrap.className = "float-actions collapsed";
+  wrap.id = "mdx-icons";
+  wrap.innerHTML =
+    '<button type="button" class="fa-toggle" aria-label="إظهار أو إخفاء الأيقونات" title="الأزرار">' +
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
+    '</button>' +
+    '<div class="fa-stack">' +
+      '<a class="fa fa-help" href="' + base + 'support.html" aria-label="الدعم الفني" title="الدعم الفني"><svg viewBox="0 0 24 24" aria-hidden="true">' + ico.help + '</svg></a>' +
+      '<a class="fa fa-wa" href="https://wa.me/201289499878" target="_blank" rel="noopener" aria-label="تواصل الآن مع الإدارة" title="تواصل الآن مع الإدارة"><svg viewBox="0 0 24 24" aria-hidden="true">' + ico.wa + '</svg></a>' +
+      '<a class="fa fa-pay" href="' + base + 'payment.html" aria-label="احجز مكانك" title="احجز مكانك"><svg viewBox="0 0 24 24" aria-hidden="true">' + ico.pay + '</svg></a>' +
+    '</div>';
+  document.body.appendChild(wrap);
+
+  /* زر «دخول الحصة» في نفس العمود، تحت أيقونة الدعم الفني — بيفتح ويقفل بإيده */
+  var panel = document.getElementById("lg-panel");
+  var entryBtn = null;
+  function hasEntryRight() {
+    var signed = false;
+    try { signed = !!(window.MDX_SESSION && window.MDX_SESSION.signedIn && window.MDX_SESSION.signedIn()); } catch (e) {}
+    if (signed) return true;
+    var mk = (location.pathname.match(/\/s\/([a-z0-9-]+)\//) || [])[1] || "";
+    try {
+      if (mk && localStorage.getItem("mdx-ordered-" + mk)) return true;
+      if (localStorage.getItem("mdx-ordered")) return true;
+    } catch (e) {}
+    return false;
+  }
+  if (panel && !hasEntryRight()) {
+    /* الزائر: شاشة التفعيل مش موجودة في الصفحة خالص */
+    if (panel.parentNode) panel.parentNode.removeChild(panel);
+  }
+  if (panel && hasEntryRight()) {
+    entryBtn = document.createElement("button");
+    entryBtn.type = "button";
+    entryBtn.id = "fa-entry";
+    entryBtn.className = "fa fa-toggle fa-entry";
+    entryBtn.setAttribute("aria-label", "دخول الحصة");
+    entryBtn.title = "دخول الحصة";
+    entryBtn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    var stackEl = wrap.querySelector(".fa-stack");
+    var helpEl = stackEl.querySelector(".fa-help");
+    stackEl.appendChild(entryBtn);
+    try {
+      var signedNow = !!(window.MDX_SESSION && window.MDX_SESSION.signedIn && window.MDX_SESSION.signedIn());
+      if (!signedNow) {
+        var mk2 = (location.pathname.match(/\/s\/([a-z0-9-]+)\//) || [])[1] || "";
+        var ord = "";
+        try { ord = localStorage.getItem("mdx-ordered-" + mk2) || localStorage.getItem("mdx-ordered") || ""; } catch (e) {}
+        panel.hidden = false; panel.style.display = "";
+        if (ord) {
+          var si = panel.querySelector('[name="serial"]');
+          if (si) { si.value = ord; }
+          var ci = panel.querySelector('[name="code"]');
+          if (ci) setTimeout(function () { try { ci.focus(); } catch (e) {} }, 200);
+        }
+      }
+    } catch (e) {}
+    entryBtn.addEventListener("click", function () {
+      try { stopEntryPeek(); } catch (e) {}
+      var open = panel.hidden;
+      panel.hidden = !open;
+      panel.style.display = open ? "" : "none";
+      entryBtn.classList.toggle("on", open);
+      if (open) {
+        manual = true;
+        clearTimeout(timer);
+        setHidden(false);
+        var inp = panel.querySelector("input");
+        if (inp) setTimeout(function () { try { inp.focus(); } catch (e) {} }, 80);
+      }
+    });
+  }
+
+  var VISIBLE_MS = 12000, HIDDEN_MS = 60000, timer = null;
+  function setHidden(v) {
+    wrap.classList.toggle("collapsed", v);
+    
+  }
+  function cycle() {
+    clearTimeout(timer);
+    timer = setTimeout(function () {
+      setHidden(!wrap.classList.contains("collapsed"));
+      cycle();
+    }, wrap.classList.contains("collapsed") ? HIDDEN_MS : VISIBLE_MS);
+  }
+  var manual = false;
+  wrap.querySelector(".fa-toggle").addEventListener("click", function () {
+    manual = true;
+    clearTimeout(timer);
+    setHidden(!wrap.classList.contains("collapsed"));
+  });
+  /* «ادخل الآن» بيفتح صفحة الدخول بالكود اللي عندنا أصلاً — ولو داخل بالفعل يبقى «حسابي» */
+  function loginLabel() {
+    var a = document.querySelector("[data-login-link]");
+    if (!a) return;
+    var signed = false, nm = "";
+    try { if (window.MDX_SESSION && window.MDX_SESSION.signedIn) signed = window.MDX_SESSION.signedIn();
+      var s = window.MDX_SESSION && window.MDX_SESSION.get ? window.MDX_SESSION.get() : null;
+      if (s && s.name) nm = String(s.name).split(/\s+/)[0];
+    } catch (e) {}
+    a.textContent = signed ? (nm || "حسابي") : "ادخل الآن";
+  }
+  loginLabel();
+  window.addEventListener("storage", loginLabel);
+  setTimeout(loginLabel, 1200);
+
+  function gate() {
+    var signed = false;
+    try {
+      if (window.MDX_SESSION && window.MDX_SESSION.signedIn) signed = window.MDX_SESSION.signedIn();
+      if (!signed) {
+        var s = JSON.parse(localStorage.getItem("mdx_stu") || localStorage.getItem("mdx-stu") || "null");
+        signed = !!(s && s.serial && s.code);
+      }
+    } catch (e) {}
+    wrap.classList.toggle("student", signed);
+  }
+  gate();
+  window.addEventListener("storage", gate);
+  setHidden(false);
+  cycle();
+
+  /* الزر بيعرّف بنفسه مرة واحدة: يظهر ٥ ثواني، يختفي، يظهر، يختفي — ٣ مرات وبعدها بيفضل مخفي
+     لحد ما يدوس عليه، ولو داس عليه بطل العرض التلقائي خالص. */
+  var peekT = [];
+  function stopEntryPeek() {
+    for (var pi = 0; pi < peekT.length; pi++) clearTimeout(peekT[pi]);
+    peekT.length = 0;
+  }
+  function peekShow() {
+    if (!entryBtn || entryBtn.getAttribute("data-off") === "1") return;
+    entryBtn.style.display = "";
+    manual = true;
+    clearTimeout(timer);
+    setHidden(false);
+  }
+  function peekHide() { if (entryBtn) entryBtn.style.display = "none"; }
+  if (entryBtn) {
+    peekT.push(setTimeout(peekHide, 5000));
+    peekT.push(setTimeout(peekShow, 10000));
+    peekT.push(setTimeout(peekHide, 15000));
+    peekT.push(setTimeout(peekShow, 20000));
+    peekT.push(setTimeout(function () { peekHide(); manual = false; cycle(); }, 25000));
+    wrap.querySelector(".fa-toggle").addEventListener("click", function () {
+      stopEntryPeek();
+      if (!wrap.classList.contains("collapsed") && entryBtn.getAttribute("data-off") !== "1") entryBtn.style.display = "";
+    });
+  }
+})();
+
+/* التبويب الثالث في شريط الكورس: زر أخضر صغير «من هنا اشترك في الكورس» */
+(function () {
+  var LBL = "من هنا اشترك في الكورس";
+  function apply() {
+    var nav = document.querySelector("nav.course-tabs");
+    if (!nav) return;
+    var mobile = window.innerWidth <= 480;
+    if (mobile) {
+      nav.style.flexWrap = "wrap";
+      nav.style.gap = "5px";
+      nav.style.padding = "8px 10px";
+      nav.style.justifyContent = "flex-start";
+    }
+    var tabs = nav.querySelectorAll("a");
+    for (var i = 0; i < tabs.length; i++) {
+      var t = tabs[i];
+      if (getComputedStyle(t).display === "none") continue;
+      if (mobile && !t.classList.contains("book-tab")) {
+        t.style.fontSize = ".74rem";
+        t.style.padding = "6px 8px";
+        t.style.flex = "0 0 auto";
+      }
+    }
+    var a = nav.querySelector("a.book-tab");
+    if (!a) return;
+    a.style.background = "#0f7a4d";
+    a.style.color = "#fff";
+    a.style.borderRadius = "8px";
+    a.style.fontWeight = "700";
+    a.style.flexDirection = "row";
+    a.style.flexShrink = "0";
+    a.style.whiteSpace = "nowrap";
+    a.style.minWidth = "0";
+    a.style.transition = "none";
+    a.style.animation = "none";
+    a.style.gap = "3px";
+    a.style.boxSizing = "border-box";
+    if (mobile) {
+      a.style.fontSize = ".6rem";
+      a.style.padding = "3px 6px";
+      a.style.lineHeight = "1.2";
+      a.style.maxWidth = "100%";
+      a.style.whiteSpace = "normal";
+      a.style.textAlign = "center";
+    } else {
+      a.style.fontSize = ".72em";
+      a.style.padding = "3px 7px";
+    }
+    a.setAttribute("aria-label", LBL);
+    var sp = a.querySelectorAll("span");
+    for (var j = 0; j < sp.length; j++) { if (sp[j].parentNode) sp[j].parentNode.removeChild(sp[j]); }
+    var has = false;
+    for (var k = 0; k < a.childNodes.length; k++) {
+      var n = a.childNodes[k];
+      if (n.nodeType === 3 && (n.nodeValue || "").indexOf(LBL) > -1) has = true;
+    }
+    if (!has) a.appendChild(document.createTextNode(LBL));
+    var ic = a.querySelector("svg");
+    if (ic) { ic.style.width = mobile ? "10px" : "11px"; ic.style.height = mobile ? "10px" : "11px"; }
+  }
+  apply();
+  var __tm = null; function __later() { clearTimeout(__tm); __tm = setTimeout(apply, 120); }
+  window.addEventListener("resize", apply);
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", apply);
+  try { var __nav = document.querySelector("nav.course-tabs"); if (__nav && window.MutationObserver) new MutationObserver(__later).observe(__nav, {childList: true, subtree: true}); } catch (e) {}
+})();
+
+/* حسابي للأدمن بس: أي حد مالوش توكن أدمن مش بيشوف الزر خالص */
+(function () {
+  function hide() {
+    var tok = "";
+    try { tok = localStorage.getItem("mdx-mydrosy-token") || ""; } catch (e) {}
+    if (tok) return;
+    var els = document.querySelectorAll(".float-account, #mdx-float");
+    for (var i = 0; i < els.length; i++) { els[i].style.display = "none"; }
+  }
+  hide();
+  [300, 1200, 3000].forEach(function (ms) { setTimeout(hide, ms); });
+})();
+
+/* تاب الصفحة الحالية: يبقى أخضر عشان يبان إنه هو المفتوح */
+(function () {
+  function section(p) {
+    if (p === "/" || p === "" || p === "/index.html") return "home";
+    if (p.indexOf("/lecturer/") === 0) {
+      if (p.indexOf("aya-elnaggar") > -1) return "medical-translation";
+      if (p.indexOf("kids-english") > -1) return "kids-english";
+      if (p.indexOf("conversation") > -1) return "conversation";
+      if (p.indexOf("arabic-foreigners") > -1) return "arabic-foreigners";
+      if (p.indexOf("interpreting") > -1) return "interpreting";
+      return "";
+    }
+    var m = p.match(/^\/s\/([a-z0-9-]+)\//);
+    if (m) return m[1];
+    if (p.indexOf("my.html") > -1) return "my";
+    return "";
+  }
+  function mark() {
+    var sec = section(location.pathname);
+    var links = document.querySelectorAll("div.nav.course-row a.nav-course");
+    for (var i = 0; i < links.length; i++) {
+      var a = links[i], h = a.getAttribute("href") || "";
+      var on = false;
+      if (sec === "home" && (h === "/" || h === "/index.html")) on = true;
+      if (sec === "my" && h.indexOf("my.html") > -1) on = true;
+      if (sec && sec !== "home" && sec !== "my" && h.indexOf("/s/" + sec + "/") > -1) on = true;
+      a.classList.remove("mdx-on"); a.style.background = ""; a.style.color = "";
+      if (on) { a.classList.add("mdx-on"); a.style.background = "#0f7a4d"; a.style.color = "#fff"; }
+    }
+  }
+  mark();
+  [300, 1200, 3000].forEach(function (ms) { setTimeout(mark, ms); });
+})();
+
+/* إخفاء «حسابي» عن أي حد مش أدمن — بقاعدة CSS قوية */
+(function () {
+  var tok = "";
+  try { tok = localStorage.getItem("mdx-mydrosy-token") || ""; } catch (e) {}
+  var st = document.createElement("style");
+  st.id = "mdx-admin-gate";
+  st.textContent = tok ? "" : ".float-account,#mdx-float{display:none !important;visibility:hidden !important;}";
+  (document.head || document.documentElement).appendChild(st);
+  if (tok) document.documentElement.classList.add("mdx-admin");
+})();
+
+/* الزرار اسمه «حسابي» في كل مكان */
+(function () {
+  function ren() {
+    var els = document.querySelectorAll(".float-account, #mdx-float");
+    for (var i = 0; i < els.length; i++) {
+      var e = els[i];
+      e.setAttribute("title", "حسابي");
+      e.setAttribute("aria-label", "حسابي");
+      var sp = e.querySelector("span");
+      if (sp) sp.textContent = "حسابي";
+      else if ((e.textContent || "").indexOf("تسجيل الدخول") > -1) e.textContent = e.textContent.replace("تسجيل الدخول", "حسابي");
+    }
+  }
+  ren();
+  [300, 1200, 3000].forEach(function (ms) { setTimeout(ren, ms); });
+})();
+
+/* تاب الهيدر: يفتح الصفحة الكاملة على طول + لون أخضر ثابت */
+(function () {
+  var st = document.createElement("style");
+  st.textContent = "div.nav.course-row a.nav-course.mdx-on{background:#0f7a4d !important;color:#fff !important;}";
+  (document.head || document.documentElement).appendChild(st);
+  function fix() {
+    var links = document.querySelectorAll("div.nav.course-row a.nav-course");
+    for (var i = 0; i < links.length; i++) {
+      var a = links[i], h = a.getAttribute("href") || "";
+      var m = h.match(/^\/s\/([a-z0-9-]+)\/(details|index|course)\.html$/);
+      if (m) a.setAttribute("href", "/s/" + m[1] + "/");
+      /* اللون بيتحسب من المسار في البلوك التالي */
+    }
+  }
+  fix();
+  [300, 1200].forEach(function (ms) { setTimeout(fix, ms); });
+})();
+
+/* صف تابات الكورس موجود في كل صفحات الكورس، والزرار الأحمر مقاسه مرتب */
+(function () {
+  var LEC = { "medical-translation": "aya-elnaggar", "kids-english": "kids-english", "conversation": "conversation", "arabic-foreigners": "arabic-foreigners", "interpreting": "interpreting" };
+  function sec(p) {
+    if (p.indexOf("/lecturer/") === 0) {
+      var f = (p.split("/").pop() || "").replace(".html", "");
+      for (var k in LEC) if (LEC[k] === f) return k;
+      return "";
+    }
+    var m = p.match(/^\/s\/([a-z0-9-]+)\//);
+    return m ? m[1] : "";
+  }
+  function ensureRow() {
+    var ex = document.querySelector("nav.course-tabs");
+    if (ex) {
+      var vis = 0, kids = ex.querySelectorAll("a");
+      for (var q = 0; q < kids.length; q++) { if (getComputedStyle(kids[q]).display !== "none") vis++; }
+      if (vis >= 2) return;
+    }
+
+    var s = sec(location.pathname);
+    if (!s || !LEC[s]) return;
+    var nav = ex || document.createElement("nav");
+    nav.className = "course-tabs mdx-row-ensure";
+    nav.setAttribute("aria-label", "أقسام الكورس");
+    nav.innerHTML = '<a href="/lecturer/' + LEC[s] + '.html">نبذة عن المحاضر<span>Lecturer</span></a>' +
+      '<a href="/s/' + s + '/details.html">تفاصيل الكورس<span>Details</span></a>' +
+      '<a href="/s/' + s + '/booking.html" class="book-tab">من هنا اشترك في الكورس</a>';
+    if (!ex) { var host = document.querySelector("div.nav.course-row"); if (host && host.parentNode) host.parentNode.insertBefore(nav, host.nextSibling); }
+  }
+  function paint() {
+    var here = (location.pathname.split("/").pop() || "").toLowerCase();
+    var tabs = document.querySelectorAll("nav.course-tabs a");
+    for (var i = 0; i < tabs.length; i++) {
+      var a = tabs[i];
+      if (a.classList.contains("book-tab")) {
+        a.style.setProperty("background", "#f1c40f", "important");
+        a.style.setProperty("color", "#14243a", "important");
+        a.style.setProperty("font-weight", "800", "important");
+        a.style.setProperty("font-size", "1em", "important");
+        a.style.setProperty("padding", "0 16px", "important");
+        a.style.setProperty("height", "40px", "important");
+        a.style.setProperty("line-height", "40px", "important");
+        a.style.setProperty("border-radius", "8px", "important");
+        a.style.setProperty("white-space", "nowrap", "important");
+        a.style.setProperty("flex", "0 0 auto", "important");
+        a.style.setProperty("box-sizing", "border-box", "important");
+        a.style.setProperty("transition", "none", "important");
+        a.style.setProperty("animation", "none", "important");
+        a.style.setProperty("transform", "none", "important");
+        if (!a.getAttribute("data-red")) { a.setAttribute("data-red", "1"); a.addEventListener("click", function () { a.style.setProperty("background", "#c0392b", "important"); a.style.setProperty("color", "#fff", "important"); }); }
+        continue;
+      }
+      var h = (a.getAttribute("href") || "").split("/").pop().toLowerCase();
+      if (h && h === here) { a.style.background = "#0f7a4d"; a.style.color = "#fff"; }
+    }
+  }
+  ensureRow(); paint();
+  [300, 1000, 2500].forEach(function (ms) { setTimeout(function () { ensureRow(); paint(); }, ms); });
+})();
+
+/* ===== تنقّل ناعم: تحميل مسبق للتابات + دخول الصفحة بدون وميض ===== */
+(function () {
+  var seen = {};
+  function pre(u) {
+    if (!u || seen[u]) return;
+    seen[u] = 1;
+    try {
+      var l = document.createElement("link");
+      l.rel = "prefetch"; l.href = u; l.as = "document";
+      document.head.appendChild(l);
+    } catch (e) {}
+  }
+  function preAll() {
+    var links = document.querySelectorAll("nav.course-tabs a[href], div.nav.course-row a[href]");
+    for (var i = 0; i < links.length; i++) {
+      var h = links[i].getAttribute("href") || "";
+      if (h && h.charAt(0) !== "#" && !/^(mailto|tel|javascript):/i.test(h)) pre(links[i].href);
+    }
+  }
+  function anchorOf(e) {
+    var a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
+    if (!a) return null;
+    if (a.target === "_blank") return null;
+    var h = a.getAttribute("href") || "";
+    if (!h || h.charAt(0) === "#" || /^(mailto|tel|javascript):/i.test(h)) return null;
+    if (a.host && a.host !== location.host) return null;
+    return a;
+  }
+  document.addEventListener("pointerover", function (e) { var a = anchorOf(e); if (a) pre(a.href); }, true);
+  document.addEventListener("touchstart", function (e) { var a = anchorOf(e); if (a) pre(a.href); }, { capture: true, passive: true });
+  preAll();
+  [600, 2000, 4000].forEach(function (ms) { setTimeout(preAll, ms); });
+})();
