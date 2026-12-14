@@ -533,7 +533,8 @@
   }
   ["pointerup", "pointercancel", "pointerleave", "touchend", "mouseup", "blur"].forEach(function (ev) { document.addEventListener(ev, up, true); });
   fix(true);
-  setInterval(function () { fix(false); }, 500);
+  window.addEventListener("pageshow", function () { fix(true); });
+  window.addEventListener("resize", function () { fix(true); });
 })();
 
 /* ===== ضمان صف التابات في كل صفحة كورس + تلوين التاب النشط أخضر ===== */
@@ -735,7 +736,8 @@
     }
   }
   enforce();
-  setInterval(enforce, 600);
+  window.addEventListener("pageshow", function () { enforce(); });
+  window.addEventListener("resize", function () { enforce(); });
 })();
 
 /* ===== «من هنا اشترك في الكورس» آخر تاب في الصف ===== */
@@ -748,7 +750,8 @@
     if (nav.lastElementChild !== book) nav.appendChild(book);
   }
   fix();
-  setInterval(fix, 500);
+  window.addEventListener("pageshow", function () { fix(); });
+  window.addEventListener("resize", function () { fix(); });
 })();
 
 /* ===== صورة جدول المحاضرات ظاهرة دايمًا في تاب الجدول ===== */
@@ -839,7 +842,8 @@
     }
   }
   fix();
-  setInterval(fix, 500);
+  window.addEventListener("pageshow", function () { fix(); });
+  window.addEventListener("resize", function () { fix(); });
 })();
 
 /* ===== «حسابي» في الهيدر أعلى الشمال، زيه زي شعار M ===== */
@@ -867,3 +871,5 @@
   go();
   [600, 1800, 3500].forEach(function (ms) { setTimeout(go, ms); });
 })();
+
+/* mdx-quiet: مفيش أي إعادة رسم دورية */
