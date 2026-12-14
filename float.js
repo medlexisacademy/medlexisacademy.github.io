@@ -364,20 +364,21 @@
     for (var i = 0; i < tabs.length; i++) {
       var a = tabs[i];
       if (a.classList.contains("book-tab")) {
-        a.style.background = "#c0392b";
-        a.style.color = "#fff";
-        a.style.fontWeight = "700";
-        a.style.fontSize = "1em";
-        a.style.padding = "0 14px";
-        a.style.height = "40px";
-        a.style.lineHeight = "40px";
-        a.style.borderRadius = "8px";
-        a.style.whiteSpace = "nowrap";
-        a.style.flex = "0 0 auto";
-        a.style.boxSizing = "border-box";
-        a.style.transition = "none";
-        a.style.animation = "none";
-        a.style.transform = "none";
+        a.style.setProperty("background", "#f1c40f", "important");
+        a.style.setProperty("color", "#14243a", "important");
+        a.style.setProperty("font-weight", "800", "important");
+        a.style.setProperty("font-size", "1em", "important");
+        a.style.setProperty("padding", "0 16px", "important");
+        a.style.setProperty("height", "40px", "important");
+        a.style.setProperty("line-height", "40px", "important");
+        a.style.setProperty("border-radius", "8px", "important");
+        a.style.setProperty("white-space", "nowrap", "important");
+        a.style.setProperty("flex", "0 0 auto", "important");
+        a.style.setProperty("box-sizing", "border-box", "important");
+        a.style.setProperty("transition", "none", "important");
+        a.style.setProperty("animation", "none", "important");
+        a.style.setProperty("transform", "none", "important");
+        if (!a.getAttribute("data-red")) { a.setAttribute("data-red", "1"); a.addEventListener("click", function () { a.style.setProperty("background", "#c0392b", "important"); a.style.setProperty("color", "#fff", "important"); }); }
         continue;
       }
       var h = (a.getAttribute("href") || "").split("/").pop().toLowerCase();
