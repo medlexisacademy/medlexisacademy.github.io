@@ -1374,3 +1374,18 @@ h2.h2-read .h2-arrow{font-size:15px;line-height:1;color:#1d5fd0;font-weight:900;
 }
 #mdx-acctmenu-wrap{position:relative !important;top:auto !important;left:auto !important;display:inline-flex !important;align-items:center;}
 #mdx-acctmenu-list{position:absolute !important;top:calc(100% + 6px) !important;left:auto !important;right:0 !important;z-index:80 !important;}
+
+
+/* mdx-hdr3: عنوان كامل + حسابي في سطر مستقل تحت العنوان على الشمال */
+#mdx-acct{display:none !important;}
+@media (max-width:520px){
+  .site-head .head-top{padding-top:0 !important;}
+  .site-head .brand{gap:8px !important;align-items:center !important;min-width:0 !important;width:100% !important;}
+  .site-head .brand-mark{flex:0 0 32px !important;width:32px !important;height:32px !important;font-size:15px !important;line-height:32px !important;}
+  .site-head .brand-text{min-width:0 !important;flex:1 1 auto !important;}
+  .site-head .brand-text strong{font-size:14px !important;line-height:1.5 !important;}
+  .site-head .brand-text .brand-en{font-size:11px !important;}
+  #mdx-acctmenu-wrap{display:block !important;position:static !important;text-align:left !important;margin:4px 0 8px !important;padding:0 8px !important;}
+  #mdx-acctmenu-wrap #mdx-acctmenu-btn{margin:0 !important;}
+  #mdx-acctmenu-list{left:8px !important;right:auto !important;}
+}
