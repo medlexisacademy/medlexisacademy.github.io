@@ -96,9 +96,9 @@
     <button type="button" id="lg-close" class="lg-panel-x" aria-label="إغلاق">×</button>
       <div class="card" id="livegate">
         <h2>دخول الحصة</h2>
-        <p class="muted" style="margin:0 0 4px;">اسمك بالإنجليزي والرقم التسلسلي والكود اللي وصلك بعد التأكيد.</p>
+        <p class="muted" style="margin:0 0 4px;">اسمك والرقم التسلسلي والكود اللي وصلك بعد التأكيد.</p>
         <form id="lg-form">
-          <label for="lg-name">اسمك بالإنجليزي</label>
+          <label for="lg-name">اسمك</label>
           <input id="lg-name" name="name" dir="ltr" placeholder="Ali" autocomplete="given-name" required>
           <label for="lg-serial">رقم طلبك / الرقم التسلسلي — زي TRANS-01</label>
           <p class="muted" style="margin:-4px 0 6px;font-size:11.5px;">ده رقم طلبك نفسه، مش الكود.</p>
@@ -183,8 +183,7 @@
     var serial = (form.querySelector('[name="serial"]').value || "").trim().toUpperCase();
     var code = (form.querySelector('[name="code"]').value || "").trim().toUpperCase();
     var nm = ((form.querySelector('[name="name"]') || {}).value || "").trim().split(/\s+/).slice(0, 2).join(" ");
-    if (!nm || !serial || !code) { showErr("اكتب اسمك بالإنجليزي والرقم التسلسلي والكود."); return; }
-    if (/[\u0600-\u06FF]/.test(nm)) { showErr("اكتب اسمك بحروف إنجليزية، زي Ali."); return; }
+    if (!nm || !serial || !code) { showErr("اكتب اسمك والرقم التسلسلي والكود."); return; }
     var wc = wrongCourseHere(serial);
     if (wc) { showErr(wc); return; }
     try { if (window.MDX_SESSION) window.MDX_SESSION.set({ serial: serial, code: code, name: nm }); } catch (e) {}
