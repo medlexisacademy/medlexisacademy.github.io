@@ -349,6 +349,7 @@
         '<div class="meta">' + badge(st) + ' · <b>' + esc(courseName(r.subject)) + '</b> · المستوى ' + (String(r.level) === "2" ? "الثاني" : "الأول") + ' · ' + modeLabel(String(r.mode)) +
         '<br>' + esc(r.phone) + (r.email ? ' · ' + esc(r.email) : '') + '<br>الدفع: ' + payLabel(String(r.payment)) +
         '<br><span class="visits">' + fmtVisit(String(r.serial || '').toUpperCase()) + '</span>' +
+        '<br><span class="alw">الحصص: <input type="number" min="0" max="999" step="1" value="' + Number(r.allow || 0) + '" data-allow="' + esc(r.serial) + '" style="width:62px;padding:4px 6px;border:1px solid #dde8f5;border-radius:8px;font-family:inherit;font-size:13px;"> مسموح · اتستخدم <b>' + Number(r.used || 0) + '</b>' + (String(r.closed || '').toLowerCase() === 'yes' ? ' · <b style="color:#a3231b">مخرج من الكورس</b>' : '') + '</span>' +
         '<br><span class="devline">' + fmtDevice(String(r.serial || '').toUpperCase()) + '</span></div>' +
         proofHtml +
         '<div class="pays">اتحوّل على: ' + (String(r.pay || '').toLowerCase().indexOf('insta') > -1 ? 'إنستاباي <b dir="ltr">' + ((window.MDX_PAY || {}).instapay || '') + '</b>' : 'فودافون كاش <b dir="ltr">' + ((window.MDX_PAY || {}).vodafone || '') + '</b>') +
@@ -363,6 +364,9 @@
         (st !== "approved" ? '<button class="btn" data-link="' + esc(r.serial) + '">لينك تفعيل</button>' : '') +
         '<button class="btn" data-resetdev="' + esc(r.serial) + '">فك ربط الجهاز (لو الطالب غيّر موبايله — بيمسح ربط الجهاز القديم)</button>' +
         '<button class="btn ok" data-newcode="' + esc(r.serial) + '">كود جديد (يلغي القديم — لو الطالب ضيّع الكود أو غيّر الموبايل)</button>' +
+        (String(r.closed || '').toLowerCase() === 'yes'
+          ? '<button class="btn ok" data-reopen="' + esc(r.serial) + '">رجّعه للكورس</button>'
+          : '<button class="btn no" data-close="' + esc(r.serial) + '">إخراج من الكورس</button>') +
         '</div>' +
         '<div class="linkbox" id="lb-' + esc(r.serial) + '">' +
         '<div class="hint">اللينك ده بيفعّل الطالب أول ما تفتحه — صالح 72 ساعة وبشتغل مرة واحدة، ولو الطالب لسه ما رفعش صورة التحويل مش هيفعّل حاجة.</div>' +
@@ -1050,6 +1054,38 @@
   }
   go();
   [400, 1200, 2500].forEach(function (ms) { setTimeout(go, ms); });
+})();
+</script>
+<script>
+(function () {
+  var API = window.MEDLEXIS_API || "";
+  function tok() { return localStorage.getItem("mdx-admin-token") || localStorage.getItem("mdx-mydrosy-token") || ""; }
+  function call(doWhat, data) {
+    return fetch(API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, cache: "no-store", body: JSON.stringify({ action: "admin", token: tok(), do: doWhat, data: data || {} }) }).then(function (r) { return r.text(); }).then(function (t) { try { return JSON.parse(t); } catch (e) { return {}; } });
+  }
+  function refresh() { var rb = document.getElementById("refresh-btn"); if (rb) rb.click(); }
+  document.addEventListener("click", function (e) {
+    var b = e.target && e.target.closest ? e.target.closest("[data-close],[data-reopen]") : null;
+    if (!b) return;
+    var s = b.getAttribute("data-close") || b.getAttribute("data-reopen");
+    var closing = b.hasAttribute("data-close");
+    if (closing && !window.confirm("إخراج الطالب " + s + " من الكورس؟ كوده هيقف عن الشغل، وتقدر ترجّعه في أي وقت.")) return;
+    b.disabled = true;
+    call(closing ? "close" : "reopen", { serial: s }).then(function (res) {
+      b.disabled = false;
+      if (res && res.ok) refresh(); else alert("مش قادرين ننفذ الطلب دلوقتي.");
+    }).catch(function () { b.disabled = false; alert("النت مش واصل."); });
+  }, true);
+  document.addEventListener("change", function (e) {
+    var i = e.target && e.target.closest ? e.target.closest("[data-allow]") : null;
+    if (!i) return;
+    var s = i.getAttribute("data-allow");
+    var v = Math.max(0, Math.min(999, Number(i.value || 0)));
+    i.value = v;
+    call("allow", { serial: s, allow: v }).then(function (res) {
+      if (res && res.ok) refresh(); else alert("مش قادرين نحفظ عدد الحصص دلوقتي.");
+    });
+  }, true);
 })();
 </script>
 </body>
