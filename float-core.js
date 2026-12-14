@@ -933,3 +933,22 @@
   [300, 900, 1800, 3000].forEach(function (ms) { setTimeout(fixLabels, ms); });
   window.addEventListener("pageshow", fixLabels);
 })();
+
+/* زرار لوحة التحكم: نص واضح وواسع في الهيدر */
+(function () {
+  if (document.getElementById("mdx-dash-btn")) return;
+  var st = document.createElement("style"); st.id = "mdx-dash-btn";
+  st.textContent = "#mdx-acct{width:96px !important;font-size:11px !important;line-height:1.1 !important;white-space:nowrap !important;letter-spacing:0 !important;}";
+  (document.head || document.documentElement).appendChild(st);
+  function fix() {
+    var a = document.getElementById("mdx-acct");
+    if (!a) return;
+    if (a.getAttribute("data-dash") === "1" && (a.textContent || "").trim() === "لوحة التحكم") return;
+    a.setAttribute("data-dash", "1");
+    a.textContent = "لوحة التحكم";
+    a.setAttribute("aria-label", "لوحة التحكم");
+  }
+  fix();
+  [150, 600, 1300, 2400, 4000, 5200].forEach(function (ms) { setTimeout(fix, ms); });
+  window.addEventListener("pageshow", fix);
+})();
