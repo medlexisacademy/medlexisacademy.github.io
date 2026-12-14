@@ -1484,12 +1484,12 @@
     var card = document.createElement("div");
     card.id = "mdx-fincard";
     card.style.cssText = "background:#fff;border:1px solid #dbe6f2;border-radius:16px;padding:14px;margin:0 0 14px;";
-    card.innerHTML = '<h2 style="margin:0 0 4px;font-size:16px;color:#0d2f4f;">حسابات الأموال</h2>' +
+    card.innerHTML = '<h2 style="margin:0 0 4px;font-size:16px;color:#0d2f4f;">شيت الحسابات</h2><div style="font-size:11.5px;color:#7b8fa6;margin:0 0 6px;">حسابات الموقع</div>' +
       '<p style="margin:0 0 10px;font-size:12px;color:#5b7590;line-height:1.7;">قسم منفصل للشريك: يشوف الأموال بس، ومش شايف أكواد ولا طلاب ولا اللوحة.</p>' +
       '<div style="display:flex;gap:8px;"><input id="mfx-email" type="email" dir="ltr" placeholder="partner@gmail.com" style="flex:1;min-width:0;padding:9px;border:1px solid #dbe6f2;border-radius:10px;font-size:13px;">' +
       '<button id="mfx-add" type="button" style="padding:9px 14px;border:0;border-radius:10px;background:#1d5fd0;color:#fff;font-weight:900;font-size:13px;">أضف شريك</button></div>' +
       '<div id="mfx-list" style="margin-top:8px;font-size:12.5px;color:#7b8fa6;">بنجيب القايمة...</div>' +
-      '<a href="/finance.html" target="_blank" rel="noopener" style="display:block;margin-top:10px;text-align:center;padding:10px;border-radius:10px;background:#eef4fd;color:#1d5fd0;font-weight:900;font-size:13px;text-decoration:none;">افتح صفحة حسابات الأموال</a>';  
+      '<a href="/finance.html" target="_blank" rel="noopener" style="display:block;margin-top:10px;text-align:center;padding:10px;border-radius:10px;background:#eef4fd;color:#1d5fd0;font-weight:900;font-size:13px;text-decoration:none;">افتح شيت الحسابات</a>';  
     var anchor = document.getElementById("mdx-acc") || document.getElementById("mdx-round");
     if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(card, anchor.nextSibling);
     else panel.insertBefore(card, panel.firstElementChild);
