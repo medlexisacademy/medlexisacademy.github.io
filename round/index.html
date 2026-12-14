@@ -87,20 +87,19 @@
         $("lec-t").textContent = res.title || "المحاضرة";
         $("lec-s").textContent = res.subject ? ("كورس: " + res.subject) : "";
         var box = $("files"); box.innerHTML = "";
-        var files = res.files || [];
-        if (!files.length) { box.innerHTML = '<div class="note">المحاضرة مش متاحة دلوقتي — كلمنا على واتساب.</div>'; }
-        files.forEach(function (f) {
-          var url = String(f.url || "");
-          if (/\.mp4($|\?)/i.test(url)) {
-            var v = document.createElement("video");
-            v.controls = true; v.preload = "metadata"; v.src = url;
-            box.appendChild(v);
-          }
-          var a = document.createElement("a");
-          a.href = url || "#"; a.target = "_blank"; a.rel = "noopener";
-          a.textContent = f.name || "افتح الملف";
-          box.appendChild(a);
-        });
+        var url = String(res.url || "");
+        if (!url) { box.innerHTML = '<div class="note">المحاضرة مش متاحة دلوقتي — كلمنا على واتساب.</div>'; }
+        if (/\.mp4($|\?)/i.test(url)) {
+          var v = document.createElement("video");
+          v.controls = true; v.preload = "metadata"; v.src = url;
+          box.appendChild(v);
+        }
+        if (url) {
+          var a2 = document.createElement("a");
+          a2.href = url; a2.target = "_blank"; a2.rel = "noopener";
+          a2.textContent = "افتح المحاضرة في نافذة جديدة";
+          box.appendChild(a2);
+        }
         $("lec").style.display = "block";
         msg("المحاضرة اتفتحت — شوفها براحتك.", true);
       })
