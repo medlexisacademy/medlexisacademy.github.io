@@ -1335,6 +1335,8 @@
 })();
 </script>
 
+
+
 <script id="mdx-accounts">
 (function () {
   function api(){ return window.MEDLEXIS_API || ""; }
@@ -1365,10 +1367,12 @@
       if (!body) return;
       var paid = rows.filter(function(r){ return Number(r.amount||0) > 0 || String(r.proof||'').trim(); });
       if (!paid.length) { body.innerHTML = '<div style="color:#7b8fa6">مفيش مدفوعات مسجلة لسه. المبلغ بيتسجل أوتوماتيك مع كل طلب جديد بسعر الكورس.</div>'; return; }
+      var noAmt = paid.filter(function(r){ return !Number(r.amount||0); }).length;
+      var note = noAmt ? '<div style="background:#fff8e8;border:1px solid #f3e2b8;color:#7a5a12;border-radius:11px;padding:8px 10px;margin-bottom:10px;font-size:11.5px;line-height:1.7;">' + noAmt + ' طلب قديم اتسجل قبل ما نضيف خانة المبلغ، عشان كده مكتوب "—" ومش داخل في الإجمالي. لما تقولّي كل واحد دفع كام هيتحسب.</div>' : '';
       var groups = {};
       paid.forEach(function(r){ var k = String(r.subject||''); (groups[k] = groups[k] || []).push(r); });
       var grand = 0;
-      var html = '';
+      var html = note;
       Object.keys(groups).forEach(function(k){
         var list = groups[k], tot = 0;
         var items = list.map(function(r){
