@@ -353,12 +353,13 @@
     if (document.getElementById('mdx-acctmenu-wrap')) return;
     var old = document.getElementById('mdx-acct');
     if (old) old.style.display = 'none';
-    var host = document.querySelector('.nav.course-row') || document.querySelector('.head-top') || document.querySelector('header');
+    var row0 = document.querySelector('.nav.course-row');
+    var host = row0 ? row0.parentNode : (document.querySelector('.head-top') || document.querySelector('header'));
     if (!host) return;
     var wrap = document.createElement('div');
     wrap.id = 'mdx-acctmenu-wrap';
     wrap.innerHTML = '<button type="button" id="mdx-acctmenu-btn">حسابي <span class="car">\u25be</span></button><div id="mdx-acctmenu-list" hidden><a href="/admin.html">لوحة التحكم</a><a href="/stats.html">الإحصائيات</a><a href="/finance.html">الحسابات</a></div>';
-    host.appendChild(wrap);
+    if (row0 && row0.parentNode) row0.parentNode.insertBefore(wrap, row0); else host.appendChild(wrap);
     wrap.style.position = 'relative';
     wrap.style.top = 'auto';
     wrap.style.left = 'auto';
