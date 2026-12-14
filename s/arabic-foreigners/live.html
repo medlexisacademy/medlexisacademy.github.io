@@ -172,7 +172,7 @@
   function wrongCourseHere(serial) {
     var mm = location.pathname.match(/\/s\/([a-z0-9-]+)\//);
     var here = mm ? mm[1] : "";
-    var p = String(serial || "").trim().toUpperCase().split("-")[0];
+    var sr = String(serial || "").trim().toUpperCase(); if (sr.indexOf("-") < 0) return ""; var p = sr.split("-")[0];
     var oc = PFXW[p] || "";
     if (!here || !oc || oc === here) return "";
     return "الكود اللي معاك بتاع كورس " + (CNAMEW[oc] || "") + ". كل كورس له كود لوحده، والكورس ده محتاج كود خاص بيه — اطلب كود للكورس ده من الأكاديمية على واتساب.";
