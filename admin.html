@@ -1088,5 +1088,76 @@
   }, true);
 })();
 </script>
+<script>
+/* إدارة الأكواد: قسم جوه اللوحة، والإحصائيات اختيار تحته */
+(function () {
+  var API = window.MEDLEXIS_API || "";
+  function tok() { return localStorage.getItem("mdx-admin-token") || localStorage.getItem("mdx-mydrosy-token") || ""; }
+  function call(doWhat, data) {
+    return fetch(API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, cache: "no-store", body: JSON.stringify({ action: "admin", token: tok(), do: doWhat, data: data || {} }) }).then(function (r) { return r.text(); }).then(function (t) { try { return JSON.parse(t); } catch (e) { return {}; } });
+  }
+  function esc(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+  function host() {
+    var b = document.getElementById("codes-box2");
+    if (b) return b;
+    b = document.createElement("div");
+    b.id = "codes-box2";
+    b.style.cssText = "margin:10px 0;";
+    var btn = document.getElementById("go-codes");
+    var card = btn ? btn.closest(".card") : null;
+    var panel = document.getElementById("panel");
+    if (card && card.parentNode) card.parentNode.insertBefore(b, card.nextSibling);
+    else if (panel) panel.insertBefore(b, panel.firstChild);
+    return b;
+  }
+  var busy = false;
+  function render() {
+    var h = host();
+    if (busy) return;
+    busy = true;
+    h.innerHTML = '<div class="card"><h2 style="font-size:15px;margin:0 0 8px;">إدارة الأكواد</h2><div id="codes-list" style="font-size:13px;color:#41586e;">بنجهّز...</div></div>';
+    call("list").then(function (res) {
+      busy = false;
+      var list = document.getElementById("codes-list");
+      if (!list) return;
+      if (!res || !res.ok) { list.textContent = "مش قادرين نجيب البيانات دلوقتي."; return; }
+      var rows = res.rows || [];
+      if (!rows.length) { list.textContent = "مفيش طلبة لسه."; return; }
+      list.innerHTML = rows.map(function (r) {
+        var closed = String(r.closed || "").toLowerCase() === "yes";
+        return '<div style="border:1px solid #dde8f5;border-radius:12px;padding:10px;margin:8px 0;background:#fff;">' +
+          '<div style="font-weight:800;color:#12263a;">' + esc(r.name) + ' · <span dir="ltr">' + esc(r.serial) + '</span></div>' +
+          '<div style="margin:4px 0;color:#41586e;">' + esc(r.subject || "") + ' · كود: <b dir="ltr">' + esc(r.code || "—") + '</b>' + (closed ? ' · <b style="color:#a3231b">مخرج من الكورس</b>' : '') + '</div>' +
+          '<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">' +
+          '<span>الحصص: <input type="number" min="0" max="999" value="' + Number(r.allow || 0) + '" data-allow="' + esc(r.serial) + '" style="width:62px;padding:4px 6px;border:1px solid #dde8f5;border-radius:8px;font-family:inherit;"></span>' +
+          '<span>اتستخدم <b>' + Number(r.used || 0) + '</b></span>' +
+          (closed ? '<button class="btn ok" data-reopen="' + esc(r.serial) + '">رجّعه للكورس</button>' : '<button class="btn no" data-close="' + esc(r.serial) + '">إخراج من الكورس</button>') +
+          '</div></div>';
+      }).join("");
+    }).catch(function () { busy = false; var l = document.getElementById("codes-list"); if (l) l.textContent = "النت مش واصل."; });
+  }
+  document.addEventListener("click", function (e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+    if (t.closest("#go-codes")) {
+      var sb = document.getElementById("stats-box");
+      if (sb) sb.hidden = true;
+      render();
+      var h = document.getElementById("codes-box2");
+      if (h) h.scrollIntoView({ block: "start" });
+      return;
+    }
+    if (t.closest("#go-stats")) {
+      var b2 = document.getElementById("stats-box");
+      if (b2) { b2.hidden = !b2.hidden; if (!b2.hidden) b2.scrollIntoView({ block: "start" }); }
+      return;
+    }
+    if (t.closest("[data-close],[data-reopen]")) setTimeout(render, 3000);
+  }, true);
+  document.addEventListener("change", function (e) {
+    if (e.target && e.target.closest && e.target.closest("[data-allow]")) setTimeout(render, 3000);
+  }, true);
+})();
+</script>
 </body>
 </html>
