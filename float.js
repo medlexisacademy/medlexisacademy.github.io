@@ -246,3 +246,36 @@
   hide();
   [300, 1200, 3000].forEach(function (ms) { setTimeout(hide, ms); });
 })();
+
+/* تاب الصفحة الحالية: يبقى أخضر عشان يبان إنه هو المفتوح */
+(function () {
+  function section(p) {
+    if (p === "/" || p === "" || p === "/index.html") return "home";
+    if (p.indexOf("/lecturer/") === 0) {
+      if (p.indexOf("aya-elnaggar") > -1) return "medical-translation";
+      if (p.indexOf("kids-english") > -1) return "kids-english";
+      if (p.indexOf("conversation") > -1) return "conversation";
+      if (p.indexOf("arabic-foreigners") > -1) return "arabic-foreigners";
+      if (p.indexOf("interpreting") > -1) return "interpreting";
+      return "";
+    }
+    var m = p.match(/^\/s\/([a-z0-9-]+)\//);
+    if (m) return m[1];
+    if (p.indexOf("my.html") > -1) return "my";
+    return "";
+  }
+  function mark() {
+    var sec = section(location.pathname);
+    var links = document.querySelectorAll("div.nav.course-row a.nav-course");
+    for (var i = 0; i < links.length; i++) {
+      var a = links[i], h = a.getAttribute("href") || "";
+      var on = false;
+      if (sec === "home" && (h === "/" || h === "/index.html")) on = true;
+      if (sec === "my" && h.indexOf("my.html") > -1) on = true;
+      if (sec && sec !== "home" && sec !== "my" && h.indexOf("/s/" + sec + "/") > -1) on = true;
+      if (on) { a.style.background = "#0f7a4d"; a.style.color = "#fff"; }
+    }
+  }
+  mark();
+  [300, 1200, 3000].forEach(function (ms) { setTimeout(mark, ms); });
+})();
