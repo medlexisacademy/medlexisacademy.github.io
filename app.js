@@ -122,7 +122,8 @@
         if (window.mdxEvent) window.mdxEvent("event", "submit_booking", { level: level, mode: mode, payment: pay });
         var data = {
           name: val(form, "name"), phone: val(form, "phone"), email: val(form, "email"),
-          level: level, mode: mode, payment: pay, code: val(form, "code"), notes: val(form, "notes")
+          level: level, mode: mode, payment: pay, code: val(form, "code"), notes: val(form, "notes"),
+          country: val(form, "country"), governorate: val(form, "governorate")
         };
         apiPost("register", data).then(function (res) { finish(form, res && res.ok ? res : null); })
           .catch(function () { finish(form, null); });
