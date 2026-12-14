@@ -912,3 +912,24 @@
   [300, 900, 1800, 3000].forEach(function (ms) { setTimeout(paintBorders, ms); });
   window.addEventListener("pageshow", paintBorders);
 })();
+
+/* شريط الأيقونات العايم: كونتينر نظيف تحت، وتاب الجدول سطر واحد */
+(function () {
+  var st = document.createElement("style");
+  st.id = "mdx-rail-fix";
+  st.textContent =
+    ".float-actions{top:auto !important;bottom:84px !important;left:10px !important;background:#fff !important;border:1px solid #dbe6f2 !important;border-radius:14px !important;padding:6px !important;width:auto !important;height:auto !important;display:flex !important;flex-direction:column !important;gap:6px !important;align-items:center !important;box-shadow:0 6px 18px rgba(12,42,72,.14) !important;z-index:60 !important;}" +
+    ".float-actions > *{width:32px !important;height:32px !important;min-width:32px !important;display:flex !important;align-items:center !important;justify-content:center !important;border-radius:10px !important;}" +
+    "nav.course-tabs a:not(.book-tab){white-space:nowrap !important;font-size:10.5px !important;}";
+  (document.head || document.documentElement).appendChild(st);
+  function fixLabels() {
+    var as = document.querySelectorAll("nav.course-tabs a:not(.book-tab)");
+    for (var i = 0; i < as.length; i++) {
+      var t = (as[i].textContent || "").trim();
+      if (t.indexOf("الجدول والحضور") === 0 && t !== "الجدول والحضور") as[i].textContent = "الجدول والحضور";
+    }
+  }
+  fixLabels();
+  [300, 900, 1800, 3000].forEach(function (ms) { setTimeout(fixLabels, ms); });
+  window.addEventListener("pageshow", fixLabels);
+})();
