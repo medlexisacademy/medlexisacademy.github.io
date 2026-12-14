@@ -509,8 +509,9 @@
     for (var i = 0; i < a.length; i++) {
       if (!force && (a[i].__mdxDown || (a[i].__mdxGreenUntil && Date.now() < a[i].__mdxGreenUntil))) continue;
       a[i].__mdxGreenUntil = 0;
-      a[i].style.setProperty("background", Y, "important");
-      a[i].style.setProperty("color", YT, "important");
+      var onBook = //booking.html$/.test(location.pathname);
+      a[i].style.setProperty("background", onBook ? G : Y, "important");
+      a[i].style.setProperty("color", onBook ? "#fff" : YT, "important");
       a[i].style.setProperty("border-color", Y, "important");
       a[i].style.setProperty("transition", "none", "important");
       a[i].style.setProperty("animation", "none", "important");
@@ -532,4 +533,61 @@
   ["pointerup", "pointercancel", "pointerleave", "touchend", "mouseup", "blur"].forEach(function (ev) { document.addEventListener(ev, up, true); });
   fix(true);
   setInterval(function () { fix(false); }, 500);
+})();
+
+/* ===== ضمان صف التابات في كل صفحة كورس + تلوين التاب النشط أخضر ===== */
+(function () {
+  var LEC = { "medical-translation": "aya-elnaggar", "kids-english": "kids-english", "conversation": "conversation", "arabic-foreigners": "arabic-foreigners", "interpreting": "interpreting" };
+  function sec(p) {
+    if (p.indexOf("/lecturer/") === 0) {
+      var f = (p.split("/").pop() || "").replace(".html", "");
+      for (var k in LEC) if (LEC[k] === f) return k;
+      return "";
+    }
+    var m = p.match(/^\/s\/([a-z0-9-]+)\//);
+    return m ? m[1] : "";
+  }
+  function build(s) {
+    var nav = document.createElement("nav");
+    nav.className = "course-tabs";
+    nav.setAttribute("aria-label", "أقسام الكورس");
+    nav.innerHTML = '<a href="/lecturer/' + LEC[s] + '.html">نبذة عن المحاضر</a>' +
+      '<a href="/s/' + s + '/details.html">تفاصيل الكورس</a>' +
+      '<a href="/s/' + s + '/booking.html" class="book-tab">من هنا اشترك في الكورس</a>';
+    return nav;
+  }
+  function paint(nav) {
+    var here = (location.pathname.split("/").pop() || "").toLowerCase();
+    var links = nav.querySelectorAll("a");
+    for (var i = 0; i < links.length; i++) {
+      var a = links[i];
+      if (a.className && String(a.className).indexOf("book-tab") > -1) continue;
+      var h = (a.getAttribute("href") || "").split("/").pop().toLowerCase();
+      if (h && h === here) { a.style.setProperty("background", "#0f7a4d", "important"); a.style.setProperty("color", "#fff", "important"); }
+    }
+  }
+  function ensure() {
+    var s = sec(location.pathname);
+    if (!s || !LEC[s]) return;
+    var ex = document.querySelector("nav.course-tabs");
+    if (ex) {
+      var vis = 0, kids = ex.querySelectorAll("a");
+      for (var i = 0; i < kids.length; i++) if (getComputedStyle(kids[i]).display !== "none") vis++;
+      if (vis >= 2) { paint(ex); return; }
+      var fresh = build(s);
+      if (ex.parentNode) { ex.parentNode.replaceChild(fresh, ex); paint(fresh); }
+      return;
+    }
+    var nav = build(s);
+    var host = document.querySelector("div.nav.course-row");
+    if (host && host.parentNode) host.parentNode.insertBefore(nav, host.nextSibling);
+    else {
+      var hd = document.querySelector("header.site-head") || document.querySelector("header");
+      if (hd && hd.parentNode) hd.parentNode.insertBefore(nav, hd.nextSibling);
+      else document.body.insertBefore(nav, document.body.firstChild);
+    }
+    paint(nav);
+  }
+  ensure();
+  [400, 1200, 2500, 4000].forEach(function (ms) { setTimeout(ensure, ms); });
 })();
