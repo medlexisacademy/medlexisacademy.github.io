@@ -12,14 +12,19 @@
 
   if (document.querySelector(".float-account")) { /* chip lives in the header markup */ }
   else {
+  var __tok = "";
+  try { __tok = localStorage.getItem("mdx-mydrosy-token") || ""; } catch (e) {}
+  if (!__tok) { var __hc = document.querySelector(".float-account"); if (__hc) __hc.style.display = "none"; }
+  if (__tok) {
   var me = document.createElement("a");
   me.id = "mdx-float";
   me.className = "float-account";
   me.href = base + "my.html";
-  me.title = "تسجيل الدخول";
-  me.setAttribute("aria-label", "تسجيل الدخول");
-  me.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + ico.me + '</svg><span>تسجيل الدخول</span>';
+  me.title = "حسابي";
+  me.setAttribute("aria-label", "حسابي");
+  me.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + ico.me + '</svg><span>حسابي</span>';
   document.body.appendChild(me);
+  }
   }
 
   var wrap = document.createElement("div");
