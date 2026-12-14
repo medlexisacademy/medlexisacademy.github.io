@@ -135,8 +135,12 @@
               <input id="name" name="name" type="text" data-label="الاسم" autocomplete="name" required>
             </div>
             <div class="field">
-              <label for="phone">رقم الموبايل</label>
-              <input id="phone" name="phone" type="tel" data-label="رقم الموبايل" inputmode="tel" autocomplete="tel" required>
+              <label for="cc">البلد ورقم الموبايل</label>
+              <div style="display:flex;gap:8px;">
+                <select id="cc" name="cc" data-label="البلد" style="max-width:46%;"></select>
+                <input id="phone" name="phone" type="tel" data-label="رقم الموبايل" inputmode="numeric" autocomplete="tel" placeholder="01xxxxxxxxx" required style="flex:1;min-width:0;">
+              </div>
+              <p id="cc-hint" style="margin:6px 0 0;font-size:11.5px;color:#5c7186;"></p>
             </div>
             <div class="field">
               <label for="country">البلد</label>
@@ -454,6 +458,49 @@
       .catch(function () {});
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
+})();
+</script>
+<script>
+window.MDX_CC = [["EG","مصر","20",11,1],["SA","السعودية","966",9,0],["AE","الإمارات","971",9,0],["KW","الكويت","965",8,0],["QA","قطر","974",8,0],["BH","البحرين","973",8,0],["OM","عمان","968",8,0],["JO","الأردن","962",9,0],["LB","لبنان","961",8,0],["SY","سوريا","963",9,0],["IQ","العراق","964",10,0],["PS","فلسطين","970",9,0],["YE","اليمن","967",9,0],["SD","السودان","249",9,0],["LY","ليبيا","218",9,0],["TN","تونس","216",8,0],["DZ","الجزائر","213",9,0],["MA","المغرب","212",9,0],["MR","موريتانيا","222",8,0],["TR","تركيا","90",10,0],["US","أمريكا","1",10,0],["CA","كندا","1",10,0],["GB","بريطانيا","44",10,0],["DE","ألمانيا","49",11,0],["FR","فرنسا","33",9,0],["IT","إيطاليا","39",10,0],["ES","إسبانيا","34",9,0],["NL","هولندا","31",9,0],["BE","بلجيكا","32",9,0],["SE","السويد","46",9,0],["NO","النرويج","47",8,0],["DK","الدنمارك","45",8,0],["AT","النمسا","43",10,0],["CH","سويسرا","41",9,0],["GR","اليونان","30",10,0],["RU","روسيا","7",10,0],["UA","أوكرانيا","380",9,0],["IN","الهند","91",10,0],["PK","باكستان","92",10,0],["BD","بنغلاديش","880",10,0],["PH","الفلبين","63",10,0],["ID","إندونيسيا","62",10,0],["MY","ماليزيا","60",9,0],["SG","سنغافورة","65",8,0],["AU","أستراليا","61",9,0],["NZ","نيوزيلندا","64",9,0],["BR","البرازيل","55",11,0],["AR","الأرجنتين","54",10,0],["ZA","جنوب أفريقيا","27",9,0],["NG","نيجيريا","234",10,0],["KE","كينيا","254",9,0],["ET","إثيوبيا","251",9,0],["CN","الصين","86",11,0],["JP","اليابان","81",10,0],["KR","كوريا الجنوبية","82",10,0]];
+(function () {
+  var CC = window.MDX_CC;
+  var sel = document.getElementById('cc');
+  var inp = document.getElementById('phone');
+  var hint = document.getElementById('cc-hint');
+  if (!sel || !inp) return;
+  sel.innerHTML = CC.map(function (c) { return '<option value="' + c[0] + '"' + (c[0] === 'EG' ? ' selected' : '') + '>' + c[1] + ' (+' + c[2] + ')</option>'; }).join('');
+  function cur() { var f = CC.filter(function (c) { return c[0] === sel.value; })[0]; return f || CC[0]; }
+  function sync() {
+    var c = cur();
+    inp.placeholder = c[4] ? '01xxxxxxxxx' : new Array(c[3]).join('x');
+    hint.style.color = '#5c7186';
+    hint.textContent = 'الرقم لازم يكون ' + c[3] + ' رقم' + (c[4] ? ' ويبدأ بـ0' : '') + ' — كود البلد +' + c[2];
+  }
+  sel.onchange = sync; sync();
+  inp.addEventListener('input', function () {
+    if (inp.value.charAt(0) === '+') return;
+    inp.value = inp.value.replace(/[^\d]/g, '');
+  });
+  function digitsOf() {
+    var v = (inp.value || '').trim();
+    if (v.charAt(0) === '+') { var sp = v.indexOf(' '); v = sp > -1 ? v.slice(sp + 1) : v.replace(/\D/g, ''); }
+    return v.replace(/\D/g, '');
+  }
+  var form = document.getElementById('booking-form');
+  if (form) form.addEventListener('submit', function (e) {
+    var c = cur(), v = digitsOf();
+    var ok = v.length === c[3] && (!c[4] || v.charAt(0) === '0');
+    if (!ok) {
+      e.preventDefault(); e.stopImmediatePropagation();
+      hint.style.color = '#b3261e';
+      hint.textContent = 'الرقم مش مظبوط: لازم ' + c[3] + ' رقم' + (c[4] ? ' ويبدأ بـ0' : '') + ' — اللي مكتوب ' + v.length + ' رقم.';
+      inp.focus();
+      return false;
+    }
+    inp.value = '+' + c[2] + ' ' + (c[4] ? v.slice(1) : v);
+    hint.style.color = '#0f5d3c';
+    hint.textContent = 'هيتسجل: ' + inp.value;
+  }, true);
 })();
 </script>
 </body>
