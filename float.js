@@ -279,7 +279,8 @@
       if (sec === "home" && (h === "/" || h === "/index.html")) on = true;
       if (sec === "my" && h.indexOf("my.html") > -1) on = true;
       if (sec && sec !== "home" && sec !== "my" && h.indexOf("/s/" + sec + "/") > -1) on = true;
-      if (on) { a.style.background = "#0f7a4d"; a.style.color = "#fff"; }
+      a.classList.remove("mdx-on"); a.style.background = ""; a.style.color = "";
+      if (on) { a.classList.add("mdx-on"); a.style.background = "#0f7a4d"; a.style.color = "#fff"; }
     }
   }
   mark();
@@ -325,31 +326,9 @@
       var a = links[i], h = a.getAttribute("href") || "";
       var m = h.match(/^\/s\/([a-z0-9-]+)\/(details|index|course)\.html$/);
       if (m) a.setAttribute("href", "/s/" + m[1] + "/");
-      if (a.style.background) { a.classList.add("mdx-on"); }
+      /* اللون بيتحسب من المسار في البلوك التالي */
     }
   }
   fix();
   [300, 1200].forEach(function (ms) { setTimeout(fix, ms); });
-})();
-
-/* تلوين تاب الصفحة المفتوحة جوه شريط الكورس، والزرار الأخضر يحمرّ لما يتدوس */
-(function () {
-  var st = document.createElement("style");
-  st.textContent = "nav.course-tabs a.mdx-tab-on{background:#0f7a4d !important;color:#fff !important;}";
-  (document.head || document.documentElement).appendChild(st);
-  function mark() {
-    var here = (location.pathname.split("/").pop() || "").toLowerCase();
-    var tabs = document.querySelectorAll("nav.course-tabs a");
-    for (var i = 0; i < tabs.length; i++) {
-      var a = tabs[i], h = (a.getAttribute("href") || "").split("/").pop().toLowerCase();
-      if (h && h === here && h.indexOf("booking") < 0) a.classList.add("mdx-tab-on");
-    }
-    var bk = document.querySelector("nav.course-tabs a.book-tab");
-    if (bk && !bk.getAttribute("data-red")) {
-      bk.setAttribute("data-red", "1");
-      bk.addEventListener("click", function () { bk.style.background = "#c0392b"; });
-    }
-  }
-  mark();
-  [300, 1200, 3000].forEach(function (ms) { setTimeout(mark, ms); });
 })();
