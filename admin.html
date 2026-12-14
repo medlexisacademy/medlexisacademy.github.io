@@ -1334,5 +1334,69 @@
   window.addEventListener("pageshow", tick);
 })();
 </script>
+
+<script id="mdx-accounts">
+(function () {
+  function api(){ return window.MEDLEXIS_API || ""; }
+  function tok(){ return localStorage.getItem("mdx-admin-token") || localStorage.getItem("mdx-mydrosy-token") || ""; }
+  function post(doWhat, data){ return fetch(api(), { method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, cache:"no-store", body: JSON.stringify({ action:"admin", token: tok(), do: doWhat, data: data || {} }) }).then(function(r){ return r.text(); }).then(function(t){ try { return JSON.parse(t); } catch(e){ return {}; } }); }
+  var NAMES = { 'medical-translation':'الترجمة الطبية', 'interpreting':'الترجمة الفورية', 'kids-english':'تأسيس إنجليزي', 'conversation':'كورس المحادثة', 'arabic-foreigners':'تأهيل الأعاجم' };
+  function cname(k){ return NAMES[String(k||'')] || (String(k||'') || 'بدون كورس'); }
+  function money(n){ var v = Number(n||0); return v ? v.toLocaleString('ar-EG') + ' جنيه' : '—'; }
+  function d2(ts){ if(!ts) return ''; try { var d=new Date(ts); return d.toLocaleDateString('ar-EG',{day:'2-digit',month:'2-digit',year:'numeric'}); } catch(e){ return ''; } }
+  function build(){
+    var panel = document.getElementById("panel");
+    if (!panel || document.getElementById("mdx-acc")) return;
+    var card = document.createElement("div");
+    card.id = "mdx-acc";
+    card.style.cssText = "background:#fff;border:1px solid #dbe6f2;border-radius:16px;padding:14px;margin:0 0 14px;";
+    card.innerHTML = '<h2 style="margin:0 0 4px;font-size:16px;color:#0d2f4f;">الحسابات</h2>' +
+      '<p style="margin:0 0 10px;font-size:12px;color:#5b7590;line-height:1.7;">مين دفع، وبكام، ولكل كورس. صوّر الشاشة دي وابعتها للمحاسب.</p>' +
+      '<div id="mdx-acc-body" style="font-size:12.5px;color:#7b8fa6;">بنجيب البيانات...</div>';
+    var round = document.getElementById("mdx-round");
+    if (round && round.parentNode) round.parentNode.insertBefore(card, round.nextSibling);
+    else panel.insertBefore(card, panel.firstElementChild);
+    load();
+  }
+  function load(){
+    post("list", {}).then(function(res){
+      var rows = (res && res.rows) || [];
+      var body = document.getElementById("mdx-acc-body");
+      if (!body) return;
+      var paid = rows.filter(function(r){ return Number(r.amount||0) > 0 || String(r.proof||'').trim(); });
+      if (!paid.length) { body.innerHTML = '<div style="color:#7b8fa6">مفيش مدفوعات مسجلة لسه. المبلغ بيتسجل أوتوماتيك مع كل طلب جديد بسعر الكورس.</div>'; return; }
+      var groups = {};
+      paid.forEach(function(r){ var k = String(r.subject||''); (groups[k] = groups[k] || []).push(r); });
+      var grand = 0;
+      var html = '';
+      Object.keys(groups).forEach(function(k){
+        var list = groups[k], tot = 0;
+        var items = list.map(function(r){
+          var amt = Number(r.amount||0); tot += amt;
+          var pid = (String(r.proof||'').match(/id=([A-Za-z0-9_-]+)/)||[])[1] || '';
+          var th = pid ? '<a href="https://drive.google.com/file/d/' + pid + '/view" target="_blank" rel="noopener"><img src="' + String(r.proof) + '" style="width:34px;height:34px;object-fit:cover;border-radius:8px;border:1px solid #dbe6f2"></a>' : '<span style="display:inline-block;width:34px;height:34px;border-radius:8px;background:#f4f7fb;border:1px solid #e6eff9"></span>';
+          return '<div style="display:flex;align-items:center;gap:8px;padding:6px 0;border-top:1px solid #f1f6fb;">' + th +
+            '<div style="flex:1;min-width:0"><div style="font-weight:800;color:#12263a;">' + String(r.name||'') + '</div>' +
+            '<div style="font-size:11px;color:#7b8fa6;">' + String(r.serial||'') + ' · ' + (r.payment === 'instapay' ? 'إنستاباي' : 'فودافون كاش') + ' · ' + d2(r.paid_at || r.date) + '</div></div>' +
+            '<div style="font-weight:900;color:#0f5d3c;white-space:nowrap;">' + money(amt) + '</div></div>';
+        }).join('');
+        grand += tot;
+        html += '<div style="border:1px solid #eef3fa;border-radius:13px;padding:10px 12px;margin-bottom:10px;background:#fbfdff;">' +
+          '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;"><b style="font-size:13.5px;color:#0d2f4f;">' + cname(k) + '</b>' +
+          '<span style="font-size:11.5px;font-weight:800;background:#eef4fd;color:#1d5fd0;padding:3px 9px;border-radius:99px;">' + list.length + ' مشترك</span></div>' +
+          items +
+          '<div style="display:flex;justify-content:space-between;padding-top:8px;margin-top:4px;border-top:1px solid #e6eff9;font-weight:900;color:#0d2f4f;"><span>إجمالي ' + cname(k) + '</span><span>' + money(tot) + '</span></div></div>';
+      });
+      html += '<div style="display:flex;justify-content:space-between;padding:12px 14px;border-radius:13px;background:#0d2f4f;color:#fff;font-weight:900;font-size:14px;"><span>الإجمالي العام</span><span>' + money(grand) + '</span></div>' +
+        '<div style="text-align:left;font-size:11px;color:#7b8fa6;margin-top:8px;">تاريخ التقرير: ' + d2(Date.now()) + '</div>';
+      body.innerHTML = html;
+    });
+  }
+  function tick(){ build(); }
+  tick();
+  [1000, 2200, 4500, 7500].forEach(function(ms){ setTimeout(tick, ms); });
+  window.addEventListener("pageshow", tick);
+})();
+</script>
 </body>
 </html>
