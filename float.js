@@ -12,19 +12,14 @@
 
   if (document.querySelector(".float-account")) { /* chip lives in the header markup */ }
   else {
-  var __tok = "";
-  try { __tok = localStorage.getItem("mdx-mydrosy-token") || ""; } catch (e) {}
-  if (!__tok) { var __hc = document.querySelector(".float-account"); if (__hc) __hc.style.display = "none"; }
-  if (__tok) {
   var me = document.createElement("a");
   me.id = "mdx-float";
   me.className = "float-account";
   me.href = base + "my.html";
-  me.title = "حسابي";
-  me.setAttribute("aria-label", "حسابي");
-  me.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + ico.me + '</svg><span>حسابي</span>';
+  me.title = "تسجيل الدخول";
+  me.setAttribute("aria-label", "تسجيل الدخول");
+  me.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + ico.me + '</svg><span>تسجيل الدخول</span>';
   document.body.appendChild(me);
-  }
   }
 
   var wrap = document.createElement("div");
@@ -237,4 +232,17 @@
   [200, 600, 1200, 2500, 4000, 6000].forEach(function (ms) { setTimeout(apply, ms); });
   window.addEventListener("resize", apply);
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", apply);
+})();
+
+/* حسابي للأدمن بس: أي حد مالوش توكن أدمن مش بيشوف الزر خالص */
+(function () {
+  function hide() {
+    var tok = "";
+    try { tok = localStorage.getItem("mdx-mydrosy-token") || ""; } catch (e) {}
+    if (tok) return;
+    var els = document.querySelectorAll(".float-account, #mdx-float");
+    for (var i = 0; i < els.length; i++) { els[i].style.display = "none"; }
+  }
+  hide();
+  [300, 1200, 3000].forEach(function (ms) { setTimeout(hide, ms); });
 })();
