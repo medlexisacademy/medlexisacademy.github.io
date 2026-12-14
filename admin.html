@@ -1659,5 +1659,68 @@
   window.addEventListener('pageshow', tick);
 })();
 </script>
+
+<script id="mdx-roundsel">
+(function () {
+  var NAMES = { 'medical-translation':'الترجمة الطبية', 'interpreting':'الترجمة الفورية', 'kids-english':'تأسيس إنجليزي', 'conversation':'كورس المحادثة', 'arabic-foreigners':'تأهيل الأعاجم' };
+  var COUNTS = null;
+  function api(){ return window.MEDLEXIS_API || ""; }
+  function words(n){ return Number(n).toLocaleString('ar-EG'); }
+  function fetchLevels(cb){
+    if (COUNTS) return cb(COUNTS);
+    fetch(api(), { method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, cache:'no-store', body: JSON.stringify({ action:'levels', data:{} }) })
+      .then(function(r){ return r.text(); }).then(function(t){ var res; try { res = JSON.parse(t); } catch(e){ return; }
+        var m = {}; ((res && res.levels) || []).forEach(function(l){ if (Number(l.lectures||0) > 0) m[String(l.subject)+'|'+String(l.level)] = Number(l.lectures); });
+        COUNTS = m; cb(m); })
+      .catch(function(){});
+  }
+  function build(){
+    var card = document.getElementById('mdx-round');
+    if (!card || document.getElementById('mdr-course-sel')) return;
+    var courseInp = card.querySelector('input[placeholder*="اسم الكورس"]');
+    var lvlSel = card.querySelector('select');
+    var nameInp = card.querySelector('input[placeholder*="المحاضرة الأولى"]');
+    if (!courseInp || !lvlSel || !nameInp) return;
+    var sel = document.createElement('select');
+    sel.id = 'mdr-course-sel';
+    sel.style.cssText = 'flex:1;min-width:0;padding:9px;border:1px solid #dbe6f2;border-radius:10px;font-size:13px;';
+    sel.innerHTML = '<option value="">اختر الكورس</option>' + Object.keys(NAMES).map(function(k){ return '<option value="' + k + '">' + NAMES[k] + '</option>'; }).join('');
+    courseInp.parentNode.insertBefore(sel, courseInp);
+    courseInp.style.display = 'none';
+    var lec = document.createElement('select');
+    lec.id = 'mdr-lec';
+    lec.style.cssText = 'width:100%;padding:9px;border:1px solid #dbe6f2;border-radius:10px;font-size:13px;';
+    nameInp.parentNode.insertBefore(lec, nameInp);
+    var note = document.createElement('div');
+    note.id = 'mdr-lecnote';
+    note.style.cssText = 'font-size:11.5px;color:#8a5a00;margin-top:4px;';
+    lec.parentNode.insertBefore(note, lec.nextSibling);
+    function fill(){
+      var k = sel.value, lvl = lvlSel.value;
+      courseInp.value = k ? NAMES[k] : '';
+      lec.innerHTML = '';
+      note.textContent = '';
+      if (!k) return;
+      fetchLevels(function(map){
+        var n = map[k + '|' + lvl] || 0;
+        if (!n) { note.textContent = 'حدد عدد المحاضرات للكورس ده الأول (من كارت عدد المحاضرات).'; return; }
+        var opts = '';
+        for (var i = 1; i <= n; i++) opts += '<option value="' + i + '">المحاضرة ' + words(i) + '</option>';
+        lec.innerHTML = opts;
+        if (!nameInp.value) nameInp.value = 'محاضرة ' + words(1);
+      });
+    }
+    sel.onchange = fill;
+    lvlSel.addEventListener('change', fill);
+    lec.onchange = function(){
+      if (lec.value) nameInp.value = 'محاضرة ' + words(Number(lec.value));
+    };
+  }
+  function tick(){ build(); }
+  tick();
+  [1500, 3500, 7000, 11000].forEach(function(ms){ setTimeout(tick, ms); });
+  window.addEventListener("pageshow", tick);
+})();
+</script>
 </body>
 </html>
