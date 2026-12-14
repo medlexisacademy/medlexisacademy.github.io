@@ -737,3 +737,16 @@
   enforce();
   setInterval(enforce, 600);
 })();
+
+/* ===== «من هنا اشترك في الكورس» آخر تاب في الصف ===== */
+(function () {
+  function fix() {
+    var nav = document.querySelector("nav.course-tabs");
+    if (!nav) return;
+    var book = nav.querySelector("a.book-tab");
+    if (!book) return;
+    if (nav.lastElementChild !== book) nav.appendChild(book);
+  }
+  fix();
+  setInterval(fix, 500);
+})();
