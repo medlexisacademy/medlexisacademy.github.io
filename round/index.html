@@ -85,7 +85,8 @@
           return;
         }
         $("lec-t").textContent = res.title || "المحاضرة";
-        $("lec-s").textContent = res.subject ? ("كورس: " + res.subject) : "";
+        var CN = { "medical-translation": "الترجمة الطبية", "interpreting": "الترجمة الفورية", "kids-english": "تأسيس إنجليزي", "conversation": "كورس المحادثة", "arabic-foreigners": "تأهيل الأعاجم" };
+        $("lec-s").textContent = res.subject ? ("كورس: " + (CN[res.subject] || res.subject)) : "";
         var box = $("files"); box.innerHTML = "";
         var url = String(res.url || "");
         if (!url) { box.innerHTML = '<div class="note">المحاضرة مش متاحة دلوقتي — كلمنا على واتساب.</div>'; }
