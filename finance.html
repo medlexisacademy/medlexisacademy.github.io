@@ -171,11 +171,11 @@
       h += '<tr><td><b>'+ (r.name||"") +'</b><br><span class="muted" dir="ltr">'+ (r.phone||"") +'</span><br><span class="muted">'+ d2(r.date) + ' · ' + t2(r.date) +'</span></td>' +
            '<td>'+ sname(r.subject) +'<br><span class="muted">مستوى '+ (r.level||"1") +' · '+ (PAY[r.payment]||r.payment||"—") +'</span><br>'+ st + (r.code_sent_at ? '<br><span class="muted">اتبعت الكود</span>' : '') +'</td>' +
            '<td class="in">'+ money(r.amount) +'</td>' +
-           '<td>'+ (tot0 ? tot0 : '—') +'</td>' +
+           '<td>'+ (tot0 ? tot0 : 'غير محدد') +'</td>' +
            '<td>'+ (per ? Math.round(per) : '—') +'</td>' +
            '<td>'+ (op ? op : '0') +'</td>' +
-           '<td>'+ (used ? Math.round(used) : 0) +'</td>' +
-           '<td class="' + (remMoney ? 'in' : 'out') + '">'+ (tot0 ? (remLec ? Math.round(remMoney) + ' <span class="muted">(' + remLec + ' محاضرة)</span>' : 'خلصت') : '—') +'</td></tr>';
+           '<td>'+ (used ? Math.round(used) : '—') +'</td>' +
+           '<td class="' + (tot0 ? 'in' : 'muted') + '">'+ (tot0 ? (remLec ? Math.round(remMoney) + ' <span class="muted">(' + remLec + ' محاضرة)</span>' : 'خلصت') : 'غير محدد') +'</td></tr>';
     });
     h += '</tbody><tfoot><tr><td colspan="2">الإجمالي — ' + money(paid.length) + ' طالب</td><td>' + money(sum) + '</td><td colspan="3"></td><td>' + money(Math.round(sumUsed)) + '</td><td>' + money(Math.round(sumRem)) + '</td></tr></tfoot></table>';
     $("tbl").innerHTML = h;
