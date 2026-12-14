@@ -591,3 +591,29 @@
   ensure();
   [400, 1200, 2500, 4000].forEach(function (ms) { setTimeout(ensure, ms); });
 })();
+
+/* ===== أي زرار «اشترك في الكورس» يودّي على booking.html بتاعة نفس الكورس ===== */
+(function () {
+  var LECM = { "aya-elnaggar": "medical-translation", "kids-english": "kids-english", "conversation": "conversation", "arabic-foreigners": "arabic-foreigners", "interpreting": "interpreting" };
+  function courseHere() {
+    var m = location.pathname.match(/^\/s\/([a-z0-9-]+)\//);
+    if (m) return m[1];
+    if (location.pathname.indexOf("/lecturer/") === 0) {
+      var f = (location.pathname.split("/").pop() || "").replace(".html", "");
+      return LECM[f] || "";
+    }
+    return "";
+  }
+  function fix() {
+    var c = courseHere();
+    if (!c) return;
+    var links = document.querySelectorAll("a[href]");
+    for (var i = 0; i < links.length; i++) {
+      var a = links[i], h = a.getAttribute("href") || "";
+      if ((a.textContent || "").indexOf("اشترك") === -1) continue;
+      if (/(^|\/)booking\.html(\?|$)/.test(h) && h.charAt(0) !== "/") a.setAttribute("href", "/s/" + c + "/booking.html");
+    }
+  }
+  fix();
+  [400, 1200, 2500, 4000].forEach(function (ms) { setTimeout(fix, ms); });
+})();
