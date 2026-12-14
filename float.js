@@ -184,10 +184,12 @@
       a.style.color = "#fff";
       a.style.borderRadius = "9px";
       a.style.fontWeight = "700";
-      a.style.padding = "6px 10px";
-      a.style.fontSize = ".9em";
+      a.style.padding = "3px 7px";
+      a.style.fontSize = ".72em";
       a.style.flexDirection = "row";
       a.style.gap = "4px";
+      var ic = a.querySelector("svg");
+      if (ic) { ic.style.width = "11px"; ic.style.height = "11px"; ic.setAttribute("data-sub-ico", "1"); }
       a.setAttribute("aria-label", LBL);
       var sp = a.querySelectorAll("span");
       for (var j = 0; j < sp.length; j++) { if (sp[j].parentNode) sp[j].parentNode.removeChild(sp[j]); }
