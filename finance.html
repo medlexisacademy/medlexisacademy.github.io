@@ -11,7 +11,7 @@
   header{background:var(--navy);color:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center}
   header b{font-size:16px;display:block}
   header span{font-size:11.5px;opacity:.85}
-  main{max-width:600px;margin:0 auto;padding:14px}
+  main{max-width:640px;margin:0 auto;padding:14px}
   .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
   h2{font-size:15px;margin:0 0 10px;color:var(--navy)}
   label{display:block;font-size:12px;color:var(--muted);margin:8px 0 4px}
@@ -22,12 +22,8 @@
   .ghost{background:#eef4fd;color:var(--blue)}
   .row{display:flex;gap:8px}
   .row>*{flex:1;min-width:0}
-  .tot{display:flex;gap:8px;margin-bottom:12px}
-  .tot div{flex:1;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
-  .tot b{display:block;font-size:16px;color:var(--navy)}
-  .tot span{font-size:11px;color:var(--muted)}
   table{width:100%;border-collapse:collapse;font-size:12px}
-  th{background:#eef4fd;color:var(--navy);padding:7px 5px;text-align:right;font-size:11px}
+  th{background:#eef4fd;color:var(--navy);padding:7px 5px;text-align:right;font-size:11px;white-space:nowrap}
   td{padding:7px 5px;border-top:1px solid #eef3fa;vertical-align:top}
   .in{color:#0f5d3c;font-weight:800}
   .out{color:#b3261e;font-weight:800}
@@ -37,6 +33,8 @@
   .err{color:#b3261e;font-size:12.5px;min-height:18px;margin-top:8px}
   .muted{color:var(--muted);font-size:12px}
   .hide{display:none}
+  tfoot td{background:#0d2f4f;color:#fff;font-weight:900;border:0;padding:10px 6px;font-size:12.5px}
+  .sub{background:#f2f7ff;color:#0d2f4f;font-weight:800}
 </style>
 </head>
 <body>
@@ -63,112 +61,117 @@
 
   <div id="app" class="hide">
     <p class="muted" id="roleline" style="margin:0 0 8px"></p>
-    <div class="tot">
-      <div><b id="t-in">0</b><span>دخل</span></div>
-      <div><b id="t-out">0</b><span>مصاريف</span></div>
-      <div><b id="t-net">0</b><span>الصافي</span></div>
-    </div>
-
-    <div class="card" id="addcard">
-      <h2>إضافة حركة</h2>
-      <div class="row">
-        <select id="kind"><option value="in">دخل (دفع طالب)</option><option value="out">مصاريف (خارج)</option></select>
-        <input id="date" type="datetime-local">
+    <div class="card">
+      <h2>الملخص</h2>
+      <div class="row" style="margin-bottom:8px">
+        <div style="text-align:center;background:#f7fafe;border:1px solid var(--line);border-radius:12px;padding:10px"><b id="s-count" style="display:block;font-size:18px;color:var(--navy)">0</b><span class="muted">طالب</span></div>
+        <div style="text-align:center;background:#f7fafe;border:1px solid var(--line);border-radius:12px;padding:10px"><b id="s-sum" style="display:block;font-size:18px;color:#0f5d3c">0</b><span class="muted">إجمالي المدفوع</span></div>
+        <div style="text-align:center;background:#f7fafe;border:1px solid var(--line);border-radius:12px;padding:10px"><b id="s-pend" style="display:block;font-size:18px;color:#8a5a00">0</b><span class="muted">معلق</span></div>
       </div>
-      <label for="name">الاسم / البيان</label>
-      <input id="name" placeholder="اسم اللي دفع أو بيان المصروف">
-      <div class="row">
-        <div><label for="amount">المبلغ</label><input id="amount" inputmode="decimal" placeholder="0"></div>
-        <div><label for="method">طريقة الدفع</label>
-          <select id="method"><option value="instapay">إنستاباي</option><option value="vodafone">فودافون كاش</option><option value="cash">كاش</option><option value="other">تاني</option></select></div>
-      </div>
-      <div class="row">
-        <div><label for="status">حالة الدفع</label>
-          <select id="status"><option value="paid">تم الدفع</option><option value="pending">معلق</option></select></div>
-        <div><label for="subject">الكورس</label>
-          <input id="subject" list="courses" placeholder="الكورس (اختياري)">
-          <datalist id="courses"><option value="الترجمة الطبية"><option value="الترجمة الفورية"><option value="تأسيس إنجليزي"><option value="كورس المحادثة"><option value="تأهيل الأعاجم"></datalist></div>
-      </div>
-      <label for="note">ملاحظة (اختياري)</label>
-      <input id="note" placeholder="أي تفصيلة">
-      <div style="margin-top:12px"><button class="primary ok" id="add" type="button">سجّل الحركة</button></div>
-      <p class="err" id="aerr"></p>
+      <div id="bycourse"></div>
     </div>
 
     <div class="card">
-      <h2>السجل</h2>
       <div class="row" style="margin-bottom:10px">
+        <select id="filter"><option value="">كل الكورسات</option></select>
         <button class="ghost" id="exp" type="button">تحميل Excel / CSV</button>
-        <button class="ghost" id="reload" type="button">تحديث</button>
       </div>
       <div id="tbl"></div>
     </div>
+
+    <div class="card hide" id="expcard">
+      <h2>مصاريف (للمالك فقط)</h2>
+      <div class="row">
+        <input id="ename" placeholder="بيان المصروف">
+        <input id="eamount" inputmode="decimal" placeholder="المبلغ">
+      </div>
+      <div style="margin-top:10px"><button class="primary ok" id="eadd" type="button">سجّل المصروف</button></div>
+      <div id="elist" style="margin-top:10px"></div>
+    </div>
   </div>
 </main>
-<script src="config.js?v=3"></script>
+<script src="config.js?v=4"></script>
 <script>
 (function(){
   var API = window.MEDLEXIS_API || "";
   var KEY = "mdx-fin-token";
   var token = localStorage.getItem(KEY) || "";
-  var rows = [], myRole = "";
+  var rows = [], exp = [], myRole = "";
   function $(id){ return document.getElementById(id); }
-  function post(payload){
-    return fetch(API, {method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, cache:"no-store", body: JSON.stringify(payload)})
+  function post(p){
+    return fetch(API, {method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, cache:"no-store", body: JSON.stringify(p)})
       .then(function(r){ return r.text(); })
       .then(function(t){ try { return JSON.parse(t); } catch(e){ return {ok:false,error:"parse"}; } });
   }
   function admin(doWhat, data){ return post({action:"admin", token:token, do:doWhat, data:data||{}}); }
   function money(n){ return Number(n||0).toLocaleString("ar-EG"); }
-  function d2(ts){ if(!ts) return ""; var d=new Date(ts); return d.toLocaleDateString("ar-EG",{day:"2-digit",month:"2-digit",year:"numeric"}); }
+  function d2(ts){ if(!ts) return "—"; var d=new Date(ts); return d.toLocaleDateString("ar-EG",{day:"2-digit",month:"2-digit",year:"numeric"}); }
   function t2(ts){ if(!ts) return ""; var d=new Date(ts); return d.toLocaleTimeString("ar-EG",{hour:"2-digit",minute:"2-digit"}); }
-  var MN = {instapay:"إنستاباي", vodafone:"فودافون كاش", cash:"كاش", other:"تاني"};
+  var SUBJ = {"medical-translation":"الترجمة الطبية","interpreting":"الترجمة الفورية","kids-english":"تأسيس إنجليزي","conversation":"كورس المحادثة","arabic-foreigners":"تأهيل الأعاجم"};
+  var PAY = {instapay:"إنستاباي", vodafone:"فودافون كاش", cash:"كاش", other:"تاني"};
+  function sname(k){ return SUBJ[String(k||"")] || (String(k||"") || "بدون كورس"); }
+  function paidRow(r){ return String(r.status||"") === "approved" || String(r.status||"") === "code_sent" || !!Number(r.paid_at||0); }
 
-  function showApp(){
-    $("gate").classList.add("hide"); $("app").classList.remove("hide"); $("out").classList.remove("hide");
-    load();
-  }
+  function showApp(){ $("gate").classList.add("hide"); $("app").classList.remove("hide"); $("out").classList.remove("hide"); load(); }
   function load(){
-    admin("fin_list", {}).then(function(res){
+    admin("fin_sheet", {}).then(function(res){
       if(!res || !res.ok){
         if(res && (res.error==="auth" || res.error==="forbidden")){ logout(); $("gerr").textContent = "الإيميل ده مش مسموح له بشيت الحسابات."; return; }
-        $("aerr").textContent = "مش قادرين نجيب البيانات دلوقتي."; return;
+        return;
       }
-      rows = res.rows || [];
-      myRole = res.role || "";
-      var canWrite = (myRole === "owner");
-      $("addcard").classList.toggle("hide", !canWrite);
-      $("roleline").textContent = canWrite ? "دخول مالك — تقدر تضيف وتعدّل" : "دخول شريك — قراءة فقط";
-      render(canWrite);
+      rows = res.rows || []; myRole = res.role || "";
+      $("expcard").classList.toggle("hide", myRole !== "owner");
+      $("roleline").textContent = myRole === "owner" ? "دخول مالك" : "دخول شريك — قراءة فقط";
+      var f = $("filter"), cur = f.value;
+      f.innerHTML = '<option value="">كل الكورسات</option>' + Object.keys(SUBJ).map(function(k){ return '<option value="'+k+'">'+SUBJ[k]+'</option>'; }).join("");
+      f.value = cur;
+      if(myRole === "owner") loadExp();
+      render();
     });
   }
-  function render(canWrite){
-    var ti=0, to=0;
-    rows.forEach(function(r){ if(r.kind==="out") to += Number(r.amount||0); else ti += Number(r.amount||0); });
-    $("t-in").textContent = money(ti); $("t-out").textContent = money(to); $("t-net").textContent = money(ti-to);
-    if(!rows.length){ $("tbl").innerHTML = '<p class="muted">مفيش حركات مسجلة لسه.</p>'; return; }
-    var sorted = rows.slice().sort(function(a,b){ return (b.date||0)-(a.date||0); });
-    var h = '<table><thead><tr><th>الاسم</th><th>اليوم</th><th>الساعة</th><th>المبلغ</th><th>الطريقة</th><th>الحالة</th>' + (canWrite ? '<th></th>' : '') + '</tr></thead><tbody>';
+  function loadExp(){
+    admin("fin_list", {}).then(function(res){
+      exp = ((res && res.rows) || []).filter(function(r){ return r.kind === "out"; });
+      renderExp();
+    });
+  }
+  function renderExp(){
+    var el = $("elist");
+    if(!exp.length){ el.innerHTML = '<p class="muted">مفيش مصاريف مسجلة.</p>'; return; }
+    var tot = exp.reduce(function(a,r){ return a + Number(r.amount||0); }, 0);
+    el.innerHTML = exp.map(function(r){ return '<div style="display:flex;justify-content:space-between;padding:5px 0;border-top:1px solid #f1f6fb;"><span>'+ (r.name||"") +'</span><span class="out">'+ money(r.amount) +'</span></div>'; }).join("") +
+      '<div style="display:flex;justify-content:space-between;padding-top:8px;margin-top:4px;border-top:1px solid #e6eff9;font-weight:900;"><span>إجمالي المصاريف</span><span class="out">'+ money(tot) +'</span></div>';
+  }
+  function visible(){ var f = $("filter").value; return f ? rows.filter(function(r){ return String(r.subject||"") === f; }) : rows; }
+  function render(){
+    var list = visible();
+    var paid = list.filter(paidRow);
+    var sum = paid.reduce(function(a,r){ return a + Number(r.amount||0); }, 0);
+    var pend = list.length - paid.length;
+    $("s-count").textContent = money(paid.length);
+    $("s-sum").textContent = money(sum);
+    $("s-pend").textContent = money(pend);
+    var groups = {};
+    paid.forEach(function(r){ var k = String(r.subject||""); groups[k] = (groups[k]||0) + Number(r.amount||0); });
+    $("bycourse").innerHTML = Object.keys(groups).length
+      ? Object.keys(groups).map(function(k){ return '<div style="display:flex;justify-content:space-between;padding:5px 0;border-top:1px solid #f1f6fb;font-size:12.5px;"><span>'+ sname(k) +'</span><b style="color:#0f5d3c">'+ money(groups[k]) +'</b></div>'; }).join("")
+      : '<p class="muted">مفيش مدفوعات لسه.</p>';
+    if(!list.length){ $("tbl").innerHTML = '<p class="muted">مفيش طلاب مسجلين لسه.</p>'; return; }
+    var sorted = list.slice().sort(function(a,b){ return (b.date||0)-(a.date||0); });
+    var h = '<table><thead><tr><th>الطالب</th><th>الكورس</th><th>التاريخ</th><th>الدفع</th><th>المبلغ</th><th>الحالة</th><th>فتحات</th></tr></thead><tbody>';
     sorted.forEach(function(r){
-      var st = String(r.status||"paid") === "pending" ? '<span class="pill pend">معلق</span>' : '<span class="pill paid">تم الدفع</span>';
-      h += '<tr><td>'+ (r.name||"") +'</td><td>'+ d2(r.date) +'</td><td>'+ t2(r.date) +'</td>' +
-           '<td class="'+ (r.kind==="out"?"out":"in") +'">'+ (r.kind==="out"?"-":"") + money(r.amount) +'</td>' +
-           '<td>'+ (MN[r.method]||r.method||"") +'</td><td>'+ st +'</td>' +
-           (canWrite ? '<td><button class="ghost" data-del="'+ r.id +'" type="button" style="padding:4px 8px;font-size:11px">مسح</button></td>' : '') +
-           '</tr>';
+      var st = paidRow(r) ? '<span class="pill paid">تم الدفع</span>' : '<span class="pill pend">معلق</span>';
+      h += '<tr><td><b>'+ (r.name||"") +'</b><br><span class="muted" dir="ltr">'+ (r.phone||"") +'</span></td>' +
+           '<td>'+ sname(r.subject) +'<br><span class="muted">مستوى '+ (r.level||"1") +'</span></td>' +
+           '<td>'+ d2(r.date) +'<br><span class="muted">'+ t2(r.date) +'</span></td>' +
+           '<td>'+ (PAY[r.payment]||r.payment||"—") +'</td>' +
+           '<td class="in">'+ money(r.amount) +'</td><td>'+ st +'</td>' +
+           '<td>'+ (r.opens ? r.opens + ' مرة' : '—') +'</td></tr>';
     });
-    h += '</tbody></table>';
+    h += '</tbody><tfoot><tr><td colspan="4">الإجمالي — ' + money(paid.length) + ' طالب دفعوا</td><td colspan="3">' + money(sum) + ' جنيه</td></tr></tfoot></table>';
     $("tbl").innerHTML = h;
-    Array.prototype.forEach.call(document.querySelectorAll("[data-del]"), function(b){
-      b.onclick = function(){ del(b.getAttribute("data-del")); };
-    });
   }
-  function del(id){
-    if(!confirm("تمسح الحركة دي؟")) return;
-    admin("fin_del", {id:id}).then(function(res){
-      if(res && res.ok) load(); else $("aerr").textContent = "مش قادرين نمسحها.";
-    });
-  }
+  $("filter").onchange = render;
   $("send").onclick = function(){
     var em = ($("email").value||"").trim();
     $("gerr").textContent = "";
@@ -200,35 +203,24 @@
     $("app").classList.add("hide"); $("gate").classList.remove("hide"); $("out").classList.add("hide");
     $("step1").classList.remove("hide"); $("step2").classList.add("hide");
   }
-  $("add").onclick = function(){
-    var amt = Number(($("amount").value||"").replace(/[^\d.]/g,""));
-    $("aerr").textContent = "";
-    if(!amt){ $("aerr").textContent = "اكتب المبلغ."; return; }
-    if(!($("name").value||"").trim()){ $("aerr").textContent = "اكتب الاسم أو البيان."; return; }
-    $("add").disabled = true; $("add").textContent = "بنسجل...";
-    admin("fin_add", {
-      kind: $("kind").value, name: ($("name").value||"").trim(), amount: amt,
-      method: $("method").value, subject: ($("subject").value||"").trim(), note: ($("note").value||"").trim(),
-      status: $("status").value, date: $("date").value || ""
-    }).then(function(res){
-      $("add").disabled = false; $("add").textContent = "سجّل الحركة";
-      if(!res || !res.ok){ $("aerr").textContent = (res && res.error==="forbidden") ? "الدخول ده قراءة فقط." : "مش قادرين نسجل. جرّب تاني."; return; }
-      $("name").value = ""; $("amount").value = ""; $("note").value = "";
-      load();
+  $("eadd").onclick = function(){
+    var amt = Number(($("eamount").value||"").replace(/[^\d.]/g,""));
+    var nm = ($("ename").value||"").trim();
+    if(!amt || !nm) return;
+    admin("fin_add", { kind:"out", name:nm, amount:amt, method:"cash", status:"paid" }).then(function(res){
+      if(res && res.ok){ $("ename").value = ""; $("eamount").value = ""; loadExp(); }
     });
   };
-  $("reload").onclick = load;
   $("exp").onclick = function(){
-    var sorted = rows.slice().sort(function(a,b){ return (a.date||0)-(b.date||0); });
-    var lines = ["النوع,الاسم,اليوم,الساعة,المبلغ,طريقة الدفع,حالة الدفع,الكورس,ملاحظة"];
-    sorted.forEach(function(r){
-      lines.push([ r.kind==="out"?"مصاريف":"دخل", r.name||"", d2(r.date), t2(r.date), Number(r.amount||0), MN[r.method]||r.method||"", (String(r.status||"paid")==="pending"?"معلق":"تم الدفع"), r.subject||"", (r.note||"") ]
+    var list = visible();
+    var lines = ["الطالب,الموبايل,الكورس,المستوى,التاريخ,الساعة,طريقة الدفع,المبلغ,الحالة,فتحات المحاضرات"];
+    list.forEach(function(r){
+      lines.push([ r.name||"", r.phone||"", sname(r.subject), r.level||"", d2(r.date), t2(r.date), PAY[r.payment]||r.payment||"", Number(r.amount||0), paidRow(r)?"تم الدفع":"معلق", r.opens||0 ]
         .map(function(v){ return '"' + String(v).replace(/"/g,'""') + '"'; }).join(","));
     });
     var blob = new Blob(["\ufeff" + lines.join("\n")], {type:"text/csv;charset=utf-8"});
     var a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = "medlexis-accounts.csv";
+    a.href = URL.createObjectURL(blob); a.download = "medlexis-accounts.csv";
     document.body.appendChild(a); a.click(); a.remove();
   };
   if(token) showApp();
