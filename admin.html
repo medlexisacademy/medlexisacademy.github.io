@@ -1312,10 +1312,17 @@
         var on = String(r.status) === "active";
         var box = el("div", "border:1px solid #eef3fa;border-radius:12px;padding:10px 12px;margin-bottom:8px;background:#fbfdff;");
         box.innerHTML = '<div style="display:flex;justify-content:space-between;gap:8px;align-items:center;"><b dir="ltr" style="font-family:monospace;font-size:15px;">' + r.code + '</b><span style="font-size:11.5px;font-weight:800;padding:3px 9px;border-radius:99px;' + (on ? "background:#e7f6ec;color:#0f7a4d" : "background:#f6f8fb;color:#7b8fa6") + '">' + (on ? "شغال" : "متوقف") + '</span></div>' +
-          '<div style="font-size:12px;color:#41586e;margin-top:6px;line-height:1.7;">' + (r.video_title || "") + (r.end_at ? "<br>ينتهي: " + fmt(r.end_at) : "") + "<br>اتعمل: " + fmt(r.created_at) + '</div>';
+          '<div style="font-size:12px;color:#41586e;margin-top:6px;line-height:1.7;">' + (r.video_title || "") + (r.end_at ? "<br>ينتهي: " + fmt(r.end_at) : "") + "<br>اتعمل: " + fmt(r.created_at) + '</div>' +
+          '<div data-rviews="' + r.code + '" style="font-size:12px;font-weight:800;color:#0f5d3c;margin-top:4px;">دخل ' + Number(r.views || 0) + ' مرة' + (r.last_view ? ' · آخر دخول ' + fmt(r.last_view) : '') + '</div>';
         var b = el("button", "margin-top:8px;padding:8px 12px;border:1px solid #cfdcea;border-radius:10px;background:#fff;font-family:inherit;font-weight:800;font-size:12px;cursor:pointer;", on ? "إيقاف الكود" : "تشغيل الكود");
         b.type = "button";
         b.onclick = function(){ post("round_set", { code: r.code, status: on ? "off" : "active" }).then(function(){ list(); }); };
+        var cb = el("button", "margin-top:8px;margin-right:6px;padding:8px 12px;border:1px solid #cfdcea;border-radius:10px;background:#fff;font-family:inherit;font-weight:800;font-size:12px;cursor:pointer;", "التعليقات");
+        cb.type = "button";
+        var cbox = el("div", "margin-top:8px;font-size:12px;color:#41586e;line-height:1.8;display:none;");
+        cb.onclick = function(){ if (cbox.style.display === "block") { cbox.style.display = "none"; return; } cbox.style.display = "block"; cbox.textContent = "بنجيب التعليقات..."; post("roundclist", { code: r.code }).then(function(x){ var cs = (x && x.comments) || []; cbox.innerHTML = cs.length ? cs.map(function(c){ return '<div style="border-top:1px solid #eef3fa;padding-top:4px;margin-top:4px"><b>' + (c.name || 'زائر') + '</b>: ' + String(c.text || '').replace(/[<>&]/g, '') + '</div>'; }).join("") : "مفيش تعليقات لسه."; }); };
+        box.appendChild(cb);
+        box.appendChild(cbox);
         box.appendChild(b);
         listBox.appendChild(box);
       });
