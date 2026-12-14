@@ -952,3 +952,11 @@
   [150, 600, 1300, 2400, 4000, 5200].forEach(function (ms) { setTimeout(fix, ms); });
   window.addEventListener("pageshow", fix);
 })();
+
+/* شريط الأيقونات العايم اتشال خلاص: كان عايم فوق الكروت وأيقونة الهيدفون بايظة */
+(function () {
+  if (document.getElementById("mdx-rail-off")) return;
+  var st = document.createElement("style"); st.id = "mdx-rail-off";
+  st.textContent = ".float-actions,.float-toggle,#float-toggle,#float-actions{display:none !important;visibility:hidden !important;}";
+  (document.head || document.documentElement).appendChild(st);
+})();
