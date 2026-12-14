@@ -175,12 +175,11 @@
 
 /* التبويب الثالث في شريط الكورس: زر أخضر صغير «من هنا اشترك في الكورس» */
 (function () {
-  function fix() {
+  var LBL = "من هنا اشترك في الكورس";
+  function apply() {
     var tabs = document.querySelectorAll("nav.course-tabs a.book-tab");
     for (var i = 0; i < tabs.length; i++) {
       var a = tabs[i];
-      if (a.getAttribute("data-subtab") === "1") continue;
-      a.setAttribute("data-subtab", "1");
       a.style.background = "#0f7a4d";
       a.style.color = "#fff";
       a.style.borderRadius = "9px";
@@ -189,14 +188,18 @@
       a.style.fontSize = ".9em";
       a.style.flexDirection = "row";
       a.style.gap = "4px";
-      var sp = a.querySelector("span");
-      if (sp && sp.parentNode) sp.parentNode.removeChild(sp);
-      var svg = a.querySelector("svg");
-      var txt = document.createTextNode("من هنا اشترك في الكورس");
-      if (svg && svg.nextSibling) a.insertBefore(txt, svg.nextSibling); else a.appendChild(txt);
-      a.setAttribute("aria-label", "من هنا اشترك في الكورس");
+      a.setAttribute("aria-label", LBL);
+      var sp = a.querySelectorAll("span");
+      for (var j = 0; j < sp.length; j++) { if (sp[j].parentNode) sp[j].parentNode.removeChild(sp[j]); }
+      var has = false;
+      for (var k = 0; k < a.childNodes.length; k++) {
+        var n = a.childNodes[k];
+        if (n.nodeType === 3 && (n.nodeValue || "").indexOf(LBL) > -1) has = true;
+      }
+      if (!has) a.appendChild(document.createTextNode(LBL));
     }
   }
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", fix); else fix();
-  setTimeout(fix, 900);
+  apply();
+  [200, 600, 1200, 2500, 4000, 6000].forEach(function (ms) { setTimeout(apply, ms); });
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", apply);
 })();
