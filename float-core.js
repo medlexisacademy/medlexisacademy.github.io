@@ -853,11 +853,11 @@
     a.href = "/admin.html";
     a.textContent = "حسابي";
     a.setAttribute("aria-label", "حسابي — لوحة التحكم");
-    var st = "position:absolute;left:10px;top:50%;transform:translateY(-50%);width:46px;height:46px;display:flex;align-items:center;justify-content:center;border-radius:14px;background:linear-gradient(150deg,#0b2b45,#103a5c 60%,#1d5fd0);color:#bcd9fb;font-weight:800;font-size:10.5px;line-height:1;text-decoration:none;box-shadow:inset 0 0 0 1px rgba(143,189,242,.4);z-index:3;";
+    var st = "position:absolute;left:10px;top:50%;transform:translateY(-50%);width:46px;height:46px;display:flex;align-items:center;justify-content:center;border-radius:14px;background:#f1c40f;color:#14243a;font-weight:800;font-size:10.5px;line-height:1;text-decoration:none;box-shadow:inset 0 0 0 1px rgba(143,189,242,.4);z-index:3;";
     if (mark) {
       var cs = getComputedStyle(mark);
-      if (cs.backgroundImage && cs.backgroundImage !== "none") st += "background:" + cs.backgroundImage + ";";
-      st += "border-radius:" + cs.borderRadius + ";color:" + cs.color + ";";
+      st += "background:#f1c40f;";
+      st += "border-radius:" + cs.borderRadius + ";color:#14243a;box-shadow:inset 0 0 0 1px rgba(20,36,58,.18);";
     }
     a.style.cssText = st;
     var pos = getComputedStyle(ht).position;
