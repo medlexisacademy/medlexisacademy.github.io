@@ -882,3 +882,30 @@
     ".course-stats .st b{color:#0b2b45 !important;}";
   (document.head || document.documentElement).appendChild(st);
 })();
+
+/* حدود التابات: أزرق فاتح في العادي، أخضر لما تكون نشطة */
+(function () {
+  var st = document.createElement("style");
+  st.id = "mdx-tab-outline";
+  st.textContent = "nav.course-tabs a:not(.book-tab){border:1.5px solid rgba(29,95,208,.55) !important;background:#f4f8fd !important;color:#0b2b45 !important;box-sizing:border-box !important;}" +
+    "nav.course-tabs a:not(.book-tab):hover{border-color:rgba(29,95,208,.75) !important;}";
+  (document.head || document.documentElement).appendChild(st);
+  function paintBorders() {
+    var as = document.querySelectorAll("nav.course-tabs a:not(.book-tab)");
+    for (var i = 0; i < as.length; i++) {
+      var a = as[i];
+      var inlineBg = a.getAttribute("style") || "";
+      var green = inlineBg.indexOf("15, 122, 77") > -1 || inlineBg.indexOf("#0f7a4d") > -1;
+      if (green) {
+        a.style.setProperty("border-color", "#0f7a4d", "important");
+        a.style.setProperty("background", "#0f7a4d", "important");
+        a.style.setProperty("color", "#fff", "important");
+      } else {
+        a.style.setProperty("border-color", "rgba(29,95,208,.55)", "important");
+      }
+    }
+  }
+  paintBorders();
+  [300, 900, 1800, 3000].forEach(function (ms) { setTimeout(paintBorders, ms); });
+  window.addEventListener("pageshow", paintBorders);
+})();
