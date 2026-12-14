@@ -750,3 +750,29 @@
   fix();
   setInterval(fix, 500);
 })();
+
+/* ===== صورة جدول المحاضرات ظاهرة دايمًا في تاب الجدول ===== */
+(function () {
+  var m = location.pathname.match(/^\/s\/([a-z0-9-]+)\/(schedule|attendance)\.html$/);
+  if (!m) return;
+  var course = m[1];
+  function go() {
+    if (document.getElementById("mdx-sched-img")) return;
+    var host = document.querySelector("main") || document.body;
+    var box = document.createElement("div");
+    box.id = "mdx-sched-img";
+    box.style.cssText = "max-width:980px;margin:16px auto;padding:12px;border:1px solid #dde8f5;border-radius:16px;background:#fff;text-align:center;";
+    var h = document.createElement("h2");
+    h.textContent = "جدول المحاضرات";
+    h.style.cssText = "margin:0 0 10px;font-size:17px;color:#12263a;";
+    var img = document.createElement("img");
+    img.src = "/schedule/" + course + ".png";
+    img.alt = "جدول المحاضرات";
+    img.style.cssText = "max-width:100%;height:auto;border-radius:10px;display:block;margin:0 auto;";
+    img.onerror = function () { box.style.display = "none"; };
+    box.appendChild(h);
+    box.appendChild(img);
+    host.insertBefore(box, host.firstChild);
+  }
+  [700, 2000, 4000].forEach(function (ms) { setTimeout(go, ms); });
+})();
