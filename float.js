@@ -290,3 +290,20 @@
   (document.head || document.documentElement).appendChild(st);
   if (tok) document.documentElement.classList.add("mdx-admin");
 })();
+
+/* الزرار اسمه «حسابي» في كل مكان */
+(function () {
+  function ren() {
+    var els = document.querySelectorAll(".float-account, #mdx-float");
+    for (var i = 0; i < els.length; i++) {
+      var e = els[i];
+      e.setAttribute("title", "حسابي");
+      e.setAttribute("aria-label", "حسابي");
+      var sp = e.querySelector("span");
+      if (sp) sp.textContent = "حسابي";
+      else if ((e.textContent || "").indexOf("تسجيل الدخول") > -1) e.textContent = e.textContent.replace("تسجيل الدخول", "حسابي");
+    }
+  }
+  ren();
+  [300, 1200, 3000].forEach(function (ms) { setTimeout(ren, ms); });
+})();
