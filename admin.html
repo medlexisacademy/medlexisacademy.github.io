@@ -367,7 +367,7 @@
           ? '<button class="btn ok" data-set="approved" data-s="' + esc(r.serial) + '"' + (proof ? '' : ' data-need="1"') + (st === "approved" ? ' data-reissue="1"' : '') + '>تم استلام المبلغ</button>'
           : '') +
         (st !== "approved"
-          ? '<button class="btn ok" data-sendcode="' + esc(r.serial) + '">' + (r.code_sent_at ? 'اتبعت ' + fmtSent(r.code_sent_at) + ' — ابعت تاني' : 'ابعت كود التفعيل') + '</button>'
+          ? '<button class="btn ok" data-sendcode="' + esc(r.serial) + '">' + (st === "code_sent" ? 'اتبعت الكود — ابعت تاني' : 'ابعت كود التفعيل') + '</button>'
           : '') +
         '<button class="btn no" data-note="' + esc(r.serial) + '">رفض / التحويل مش واضح</button>' +
         (st !== "pending" ? '<button class="btn" data-set="pending" data-s="' + esc(r.serial) + '">رجّع للمراجعة</button>' : '') +
