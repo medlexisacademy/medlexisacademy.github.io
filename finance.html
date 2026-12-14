@@ -90,7 +90,7 @@
     </div>
   </div>
 </main>
-<script src="config.js?v=5"></script>
+<script src="config.js?v=6"></script>
 <script>
 (function(){
   var API = window.MEDLEXIS_API || "";
@@ -186,7 +186,7 @@
     $("gerr").textContent = "";
     if(!em){ $("gerr").textContent = "اكتب الإيميل."; return; }
     $("send").disabled = true; $("send").textContent = "بنبعت الكود...";
-    post({action:"logincode", data:{email:em}}).then(function(res){
+    post({action:"finlogincode", data:{email:em}}).then(function(res){
       $("send").disabled = false; $("send").textContent = "ابعتلي كود على الإيميل";
       if(!res || !res.ok){
         $("gerr").textContent = (res && res.error === "noaccess")
