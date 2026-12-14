@@ -408,8 +408,8 @@
   function words(n) {
     if (n === 1) return 'محاضرة واحدة';
     if (n === 2) return 'محاضرتين';
-    if (n <= 10) return n + ' محاضرات';
-    return n + ' محاضرة';
+    if (n <= 10) return Number(n).toLocaleString('ar-EG') + ' محاضرات';
+    return Number(n).toLocaleString('ar-EG') + ' محاضرة';
   }
   function go() {
     var api = window.MEDLEXIS_API || '';
