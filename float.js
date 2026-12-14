@@ -172,3 +172,31 @@
     });
   }
 })();
+
+/* التبويب الثالث في شريط الكورس: زر أخضر صغير «من هنا اشترك في الكورس» */
+(function () {
+  function fix() {
+    var tabs = document.querySelectorAll("nav.course-tabs a.book-tab");
+    for (var i = 0; i < tabs.length; i++) {
+      var a = tabs[i];
+      if (a.getAttribute("data-subtab") === "1") continue;
+      a.setAttribute("data-subtab", "1");
+      a.style.background = "#0f7a4d";
+      a.style.color = "#fff";
+      a.style.borderRadius = "9px";
+      a.style.fontWeight = "700";
+      a.style.padding = "6px 10px";
+      a.style.fontSize = ".9em";
+      a.style.flexDirection = "row";
+      a.style.gap = "4px";
+      var sp = a.querySelector("span");
+      if (sp && sp.parentNode) sp.parentNode.removeChild(sp);
+      var svg = a.querySelector("svg");
+      var txt = document.createTextNode("من هنا اشترك في الكورس");
+      if (svg && svg.nextSibling) a.insertBefore(txt, svg.nextSibling); else a.appendChild(txt);
+      a.setAttribute("aria-label", "من هنا اشترك في الكورس");
+    }
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", fix); else fix();
+  setTimeout(fix, 900);
+})();
