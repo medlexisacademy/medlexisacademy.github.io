@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حسابات الأموال — أكاديمية ميدليكسيس</title>
+<style>
+  :root{ --navy:#0d2f4f; --blue:#1d5fd0; --line:#dbe6f2; --muted:#5b7590; --bg:#f5f8fc; }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:#12263a;font-family:"Segoe UI",Tahoma,Arial,sans-serif;font-size:14px}
+  header{background:var(--navy);color:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center}
+  header b{font-size:16px}
+  header span{font-size:11.5px;opacity:.85}
+  main{max-width:560px;margin:0 auto;padding:14px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+  h2{font-size:15px;margin:0 0 10px;color:var(--navy)}
+  label{display:block;font-size:12px;color:var(--muted);margin:8px 0 4px}
+  input,select{width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;font-size:14px;font-family:inherit;background:#fff}
+  button{border:0;border-radius:11px;padding:12px;font-weight:800;font-size:14px;font-family:inherit;cursor:pointer}
+  .primary{background:var(--blue);color:#fff;width:100%}
+  .ok{background:#0f5d3c;color:#fff}
+  .ghost{background:#eef4fd;color:var(--blue)}
+  .row{display:flex;gap:8px}
+  .row>*{flex:1;min-width:0}
+  .tot{display:flex;gap:8px;margin-bottom:12px}
+  .tot div{flex:1;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
+  .tot b{display:block;font-size:16px;color:var(--navy)}
+  .tot span{font-size:11px;color:var(--muted)}
+  table{width:100%;border-collapse:collapse;font-size:12.5px}
+  th{background:#eef4fd;color:var(--navy);padding:7px 6px;text-align:right;font-size:11.5px}
+  td{padding:7px 6px;border-top:1px solid #eef3fa;vertical-align:top}
+  .in{color:#0f5d3c;font-weight:800}
+  .out{color:#b3261e;font-weight:800}
+  .err{color:#b3261e;font-size:12.5px;min-height:18px;margin-top:8px}
+  .muted{color:var(--muted);font-size:12px}
+  .hide{display:none}
+</style>
+</head>
+<body>
+<header>
+  <div><b>حسابات الأموال</b><br><span>أكاديمية ميدليكسيس</span></div>
+  <button class="ghost hide" id="out" type="button">خروج</button>
+</header>
+<main>
+  <div class="card" id="gate">
+    <h2>دخول القسم المالي</h2>
+    <div id="step1">
+      <label for="email">الإيميل المسجل</label>
+      <input id="email" type="email" dir="ltr" placeholder="name@gmail.com" autocomplete="username">
+      <label for="phone">رقم الموبايل</label>
+      <input id="phone" type="tel" dir="ltr" placeholder="01xxxxxxxxx" autocomplete="tel">
+      <div style="margin-top:12px"><button class="primary" id="send" type="button">ابعتلي كود على الإيميل</button></div>
+    </div>
+    <div id="step2" class="hide">
+      <label for="code">الكود اللي وصلك على الإيميل</label>
+      <input id="code" inputmode="numeric" dir="ltr" maxlength="6" placeholder="000000" autocomplete="one-time-code">
+      <div style="margin-top:12px"><button class="primary ok" id="verify" type="button">تأكيد الدخول</button></div>
+    </div>
+    <p class="err" id="gerr"></p>
+    <p class="muted" style="margin-top:10px">القسم ده للأموال بس. مش بيوري أكواد ولا طلاب.</p>
+  </div>
+
+  <div id="app" class="hide">
+    <div class="tot">
+      <div><b id="t-in">0</b><span>دخل</span></div>
+      <div><b id="t-out">0</b><span>مصاريف</span></div>
+      <div><b id="t-net">0</b><span>الصافي</span></div>
+    </div>
+
+    <div class="card">
+      <h2>إضافة حركة</h2>
+      <div class="row">
+        <select id="kind"><option value="in">دخل (دفع طالب)</option><option value="out">مصاريف (خارج)</option></select>
+        <input id="date" type="datetime-local">
+      </div>
+      <label for="name">الاسم / البيان</label>
+      <input id="name" placeholder="اسم اللي دفع أو بيان المصروف">
+      <div class="row">
+        <div><label for="amount">المبلغ</label><input id="amount" inputmode="decimal" placeholder="0"></div>
+        <div><label for="method">طريقة الدفع</label>
+          <select id="method"><option value="instapay">إنستاباي</option><option value="vodafone">فودافون كاش</option><option value="cash">كاش</option><option value="other">تاني</option></select></div>
+      </div>
+      <label for="subject">الكورس</label>
+      <input id="subject" list="courses" placeholder="الكورس (اختياري)">
+      <datalist id="courses"><option value="الترجمة الطبية"><option value="الترجمة الفورية"><option value="تأسيس إنجليزي"><option value="كورس المحادثة"><option value="تأهيل الأعاجم"></datalist>
+      <label for="note">ملاحظة (اختياري)</label>
+      <input id="note" placeholder="أي تفصيلة">
+      <div style="margin-top:12px"><button class="primary ok" id="add" type="button">سجّل الحركة</button></div>
+      <p class="err" id="aerr"></p>
+    </div>
+
+    <div class="card">
+      <h2>السجل</h2>
+      <div class="row" style="margin-bottom:10px">
+        <button class="ghost" id="exp" type="button">تحميل Excel / CSV</button>
+        <button class="ghost" id="reload" type="button">تحديث</button>
+      </div>
+      <div id="tbl"></div>
+    </div>
+  </div>
+</main>
+<script src="config.js?v=1"></script>
+<script>
+(function(){
+  var API = window.MEDLEXIS_API || "";
+  var KEY = "mdx-fin-token";
+  var token = localStorage.getItem(KEY) || "";
+  var rows = [];
+  function $(id){ return document.getElementById(id); }
+  function post(payload){
+    return fetch(API, {method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, cache:"no-store", body: JSON.stringify(payload)})
+      .then(function(r){ return r.text(); })
+      .then(function(t){ try { return JSON.parse(t); } catch(e){ return {ok:false,error:"parse"}; } });
+  }
+  function admin(doWhat, data){ return post({action:"admin", token:token, do:doWhat, data:data||{}}); }
+  function money(n){ return Number(n||0).toLocaleString("ar-EG"); }
+  function d2(ts){ if(!ts) return ""; var d=new Date(ts); return d.toLocaleDateString("ar-EG",{day:"2-digit",month:"2-digit",year:"numeric"}); }
+  function t2(ts){ if(!ts) return ""; var d=new Date(ts); return d.toLocaleTimeString("ar-EG",{hour:"2-digit",minute:"2-digit"}); }
+  var MN = {instapay:"إنستاباي", vodafone:"فودافون كاش", cash:"كاش", other:"تاني"};
+
+  function showApp(){
+    $("gate").classList.add("hide"); $("app").classList.remove("hide"); $("out").classList.remove("hide");
+    load();
+  }
+  function load(){
+    admin("fin_list", {}).then(function(res){
+      if(!res || !res.ok){
+        if(res && (res.error==="auth" || res.error==="forbidden")){ logout(); $("gerr").textContent = "الإيميل ده مش مسموح له بالقسم المالي."; return; }
+        $("aerr").textContent = "مش قادرين نجيب البيانات دلوقتي."; return;
+      }
+      rows = res.rows || [];
+      render();
+    });
+  }
+  function render(){
+    var ti=0, to=0;
+    rows.forEach(function(r){ if(r.kind==="out") to += Number(r.amount||0); else ti += Number(r.amount||0); });
+    $("t-in").textContent = money(ti); $("t-out").textContent = money(to); $("t-net").textContent = money(ti-to);
+    if(!rows.length){ $("tbl").innerHTML = '<p class="muted">مفيش حركات مسجلة لسه.</p>'; return; }
+    var sorted = rows.slice().sort(function(a,b){ return (b.date||0)-(a.date||0); });
+    var h = '<table><thead><tr><th>الاسم</th><th>اليوم</th><th>الساعة</th><th>المبلغ</th><th>الطريقة</th><th>الكورس</th><th></th></tr></thead><tbody>';
+    sorted.forEach(function(r){
+      h += '<tr><td>'+ (r.name||"") +'</td><td>'+ d2(r.date) +'</td><td>'+ t2(r.date) +'</td>' +
+           '<td class="'+ (r.kind==="out"?"out":"in") +'">'+ (r.kind==="out"?"-":"") + money(r.amount) +'</td>' +
+           '<td>'+ (MN[r.method]||r.method||"") +'</td><td>'+ (r.subject||"") +'</td>' +
+           '<td><button class="ghost" data-del="'+ r.id +'" type="button" style="padding:4px 8px;font-size:11px">مسح</button></td></tr>';
+    });
+    h += '</tbody></table>';
+    $("tbl").innerHTML = h;
+    Array.prototype.forEach.call(document.querySelectorAll("[data-del]"), function(b){
+      b.onclick = function(){ del(b.getAttribute("data-del")); };
+    });
+  }
+  function del(id){
+    if(!confirm("تمسح الحركة دي؟")) return;
+    admin("fin_del", {id:id}).then(function(res){
+      if(res && res.ok) load(); else $("aerr").textContent = "مش قادرين نمسحها.";
+    });
+  }
+  $("send").onclick = function(){
+    var em = ($("email").value||"").trim(), ph = ($("phone").value||"").trim();
+    $("gerr").textContent = "";
+    if(!em){ $("gerr").textContent = "اكتب الإيميل."; return; }
+    if(ph.replace(/\D/g,"").length < 10){ $("gerr").textContent = "اكتب رقم الموبايل."; return; }
+    $("send").disabled = true; $("send").textContent = "بنبعت الكود...";
+    post({action:"logincode", data:{email:em, phone:ph}}).then(function(res){
+      $("send").disabled = false; $("send").textContent = "ابعتلي كود على الإيميل";
+      if(!res || !res.ok){ $("gerr").textContent = "مش قادرين نبعت الكود. راجع الإيميل والرقم."; return; }
+      $("step1").classList.add("hide"); $("step2").classList.remove("hide");
+    });
+  };
+  $("verify").onclick = function(){
+    var em = ($("email").value||"").trim(), cd = ($("code").value||"").trim();
+    $("gerr").textContent = "";
+    if(!cd){ $("gerr").textContent = "اكتب الكود."; return; }
+    post({action:"verify", data:{email:em, code:cd}}).then(function(res){
+      if(!res || !res.ok){ $("gerr").textContent = "الكود مش مظبوط أو انتهت صلاحيته."; return; }
+      token = res.token; localStorage.setItem(KEY, token); showApp();
+    });
+  };
+  $("out").onclick = function(){ logout(); };
+  function logout(){
+    token = ""; try { localStorage.removeItem(KEY); } catch(e){}
+    $("app").classList.add("hide"); $("gate").classList.remove("hide"); $("out").classList.add("hide");
+    $("step1").classList.remove("hide"); $("step2").classList.add("hide");
+  }
+  $("add").onclick = function(){
+    var amt = Number(($("amount").value||"").replace(/[^\d.]/g,""));
+    $("aerr").textContent = "";
+    if(!amt){ $("aerr").textContent = "اكتب المبلغ."; return; }
+    if(!($("name").value||"").trim()){ $("aerr").textContent = "اكتب الاسم أو البيان."; return; }
+    $("add").disabled = true; $("add").textContent = "بنسجل...";
+    admin("fin_add", {
+      kind: $("kind").value, name: ($("name").value||"").trim(), amount: amt,
+      method: $("method").value, subject: ($("subject").value||"").trim(), note: ($("note").value||"").trim(),
+      date: $("date").value || ""
+    }).then(function(res){
+      $("add").disabled = false; $("add").textContent = "سجّل الحركة";
+      if(!res || !res.ok){ $("aerr").textContent = "مش قادرين نسجل. جرّب تاني."; return; }
+      $("name").value = ""; $("amount").value = ""; $("note").value = "";
+      load();
+    });
+  };
+  $("reload").onclick = load;
+  $("exp").onclick = function(){
+    var sorted = rows.slice().sort(function(a,b){ return (a.date||0)-(b.date||0); });
+    var lines = ["النوع,الاسم,اليوم,الساعة,المبلغ,طريقة الدفع,الكورس,ملاحظة"];
+    sorted.forEach(function(r){
+      lines.push([ r.kind==="out"?"مصاريف":"دخل", r.name||"", d2(r.date), t2(r.date), Number(r.amount||0), MN[r.method]||r.method||"", r.subject||"", (r.note||"") ]
+        .map(function(v){ return '"' + String(v).replace(/"/g,'""') + '"'; }).join(","));
+    });
+    var blob = new Blob(["\ufeff" + lines.join("\n")], {type:"text/csv;charset=utf-8"});
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "medlexis-money.csv";
+    document.body.appendChild(a); a.click(); a.remove();
+  };
+  if(token) showApp();
+})();
+</script>
+</body>
+</html>
