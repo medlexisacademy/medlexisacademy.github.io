@@ -1722,5 +1722,21 @@
   window.addEventListener("pageshow", tick);
 })();
 </script>
+
+<div id="mdx-navbar">
+  <a class="n1" href="#" id="mdx-nav-panel">لوحة التحكم</a>
+  <a class="n2" href="https://medlexisacademy.github.io/" target="_blank" rel="noopener">الرئيسية</a>
+</div>
+<script>
+(function(){var b=document.getElementById('mdx-nav-panel');if(!b)return;b.onclick=function(e){e.preventDefault();try{window.scrollTo({top:0,behavior:'smooth'});}catch(err){window.scrollTo(0,0);}var p=document.getElementById('panel');if(p&&p.classList.contains('hide')){var g=document.getElementById('gate');if(g)g.classList.add('hide');p.classList.remove('hide');}var t=document.querySelector('[data-tab],[role="tab"]');if(t)t.click();};})();
+</script>
 </body>
 </html>
+
+<style id="mdx-navbar-css">
+#mdx-navbar{position:fixed;left:0;right:0;bottom:0;z-index:99998;display:flex;gap:8px;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:rgba(13,47,79,.97);box-shadow:0 -2px 12px rgba(13,47,79,.18);}
+#mdx-navbar a{flex:1;text-align:center;padding:11px 8px;border-radius:11px;font-weight:900;font-size:13.5px;text-decoration:none;font-family:inherit;}
+#mdx-navbar a.n1{background:#1d5fd0;color:#fff;}
+#mdx-navbar a.n2{background:#fff;color:#0d2f4f;}
+body{padding-bottom:74px;}
+</style>
