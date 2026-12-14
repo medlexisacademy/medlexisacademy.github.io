@@ -394,36 +394,36 @@
   [300, 1000, 2500].forEach(function (ms) { setTimeout(function () { ensureRow(); paint(); }, ms); });
 })();
 
-/* ===== ثبات لون زرار «من هنا اشترك في الكورس»: أصفر دايمًا، أحمر لحظة الضغط بس ===== */
+/* ===== تنقّل ناعم: تحميل مسبق للتابات + دخول الصفحة بدون وميض ===== */
 (function () {
-  var Y = "#f1c40f", YT = "#14243a", R = "#c0392b";
-  function tabs() { return document.querySelectorAll("nav.course-tabs a.book-tab"); }
-  function fix(force) {
-    var a = tabs();
-    for (var i = 0; i < a.length; i++) {
-      if (!force && a[i].__mdxDown) continue;
-      a[i].style.setProperty("background", Y, "important");
-      a[i].style.setProperty("color", YT, "important");
-      a[i].style.setProperty("border-color", Y, "important");
-      a[i].style.setProperty("transition", "none", "important");
-      a[i].style.setProperty("animation", "none", "important");
+  var seen = {};
+  function pre(u) {
+    if (!u || seen[u]) return;
+    seen[u] = 1;
+    try {
+      var l = document.createElement("link");
+      l.rel = "prefetch"; l.href = u; l.as = "document";
+      document.head.appendChild(l);
+    } catch (e) {}
+  }
+  function preAll() {
+    var links = document.querySelectorAll("nav.course-tabs a[href], div.nav.course-row a[href]");
+    for (var i = 0; i < links.length; i++) {
+      var h = links[i].getAttribute("href") || "";
+      if (h && h.charAt(0) !== "#" && !/^(mailto|tel|javascript):/i.test(h)) pre(links[i].href);
     }
   }
-  document.addEventListener("pointerdown", function (e) {
-    var el = e.target && e.target.closest ? e.target.closest("a.book-tab") : null;
-    if (!el) return;
-    el.__mdxDown = 1;
-    el.style.setProperty("background", R, "important");
-    el.style.setProperty("color", "#fff", "important");
-  }, true);
-  function up() {
-    var a = tabs();
-    for (var i = 0; i < a.length; i++) a[i].__mdxDown = 0;
-    setTimeout(function () { fix(true); }, 120);
+  function anchorOf(e) {
+    var a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
+    if (!a) return null;
+    if (a.target === "_blank") return null;
+    var h = a.getAttribute("href") || "";
+    if (!h || h.charAt(0) === "#" || /^(mailto|tel|javascript):/i.test(h)) return null;
+    if (a.host && a.host !== location.host) return null;
+    return a;
   }
-  ["pointerup", "pointercancel", "pointerleave", "touchend", "mouseup", "blur"].forEach(function (ev) {
-    document.addEventListener(ev, up, true);
-  });
-  fix(true);
-  setInterval(function () { fix(false); }, 600);
+  document.addEventListener("pointerover", function (e) { var a = anchorOf(e); if (a) pre(a.href); }, true);
+  document.addEventListener("touchstart", function (e) { var a = anchorOf(e); if (a) pre(a.href); }, { capture: true, passive: true });
+  preAll();
+  [600, 2000, 4000].forEach(function (ms) { setTimeout(preAll, ms); });
 })();
