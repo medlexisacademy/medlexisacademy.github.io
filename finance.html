@@ -165,7 +165,7 @@
     $("send").disabled = true; $("send").textContent = "بنبعت الكود...";
     post({action:"logincode", data:{email:em, phone:ph}}).then(function(res){
       $("send").disabled = false; $("send").textContent = "ابعتلي كود على الإيميل";
-      if(!res || !res.ok){ $("gerr").textContent = "مش قادرين نبعت الكود. راجع الإيميل والرقم."; return; }
+      if(!res || !res.ok){ $("gerr").textContent = (res && res.error === "noaccess") ? "الإيميل ده مش مسجل في القسم المالي. كلّم إدارة الأكاديمية عشان تضيفه." : "مش قادرين نبعت الكود. راجع الإيميل والرقم."; return; }
       $("step1").classList.add("hide"); $("step2").classList.remove("hide");
     });
   };
