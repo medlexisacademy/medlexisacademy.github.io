@@ -123,7 +123,8 @@
         var data = {
           name: val(form, "name"), phone: val(form, "phone"), email: val(form, "email"),
           level: level, mode: mode, payment: pay, code: val(form, "code"), notes: val(form, "notes"),
-          country: val(form, "country"), governorate: val(form, "governorate")
+          country: val(form, "country"), governorate: val(form, "governorate"),
+          subject: (document.body && document.body.getAttribute("data-pcourse")) || "medical-translation"
         };
         apiPost("register", data).then(function (res) { finish(form, res && res.ok ? res : null); })
           .catch(function () { finish(form, null); });
