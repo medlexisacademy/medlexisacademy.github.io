@@ -711,7 +711,7 @@
     }
     return "";
   }
-  var WANT = ["نبذة عن المحاضر", "تفاصيل الكورس", "من هنا اشترك في الكورس", "الجدول والحضور والمتابعة"];
+  var WANT = ["نبذة عن المحاضر", "تفاصيل الكورس", "الجدول والحضور والمتابعة", "من هنا اشترك في الكورس"];
   function enforce() {
     var c = courseHere();
     if (!c) return;
@@ -726,8 +726,8 @@
       nav.innerHTML =
         '<a href="/lecturer/' + LEC[c] + '.html">نبذة عن المحاضر</a>' +
         '<a href="/s/' + c + '/details.html">تفاصيل الكورس</a>' +
-        '<a href="/s/' + c + '/booking.html" class="book-tab">من هنا اشترك في الكورس</a>' +
-        '<a href="/s/' + c + '/schedule.html">الجدول والحضور والمتابعة</a>';
+        '<a href="/s/' + c + '/schedule.html">الجدول والحضور والمتابعة</a>' +
+        '<a href="/s/' + c + '/booking.html" class="book-tab">من هنا اشترك في الكورس</a>';
       links = nav.querySelectorAll("a");
     }
     for (var q = 0; q < links.length; q++) {
