@@ -346,17 +346,22 @@
     return m ? m[1] : "";
   }
   function ensureRow() {
-    if (document.querySelector("nav.course-tabs")) return;
+    var ex = document.querySelector("nav.course-tabs");
+    if (ex) {
+      var vis = 0, kids = ex.querySelectorAll("a");
+      for (var q = 0; q < kids.length; q++) { if (getComputedStyle(kids[q]).display !== "none") vis++; }
+      if (vis >= 2) return;
+    }
+
     var s = sec(location.pathname);
     if (!s || !LEC[s]) return;
-    var nav = document.createElement("nav");
+    var nav = ex || document.createElement("nav");
     nav.className = "course-tabs mdx-row-ensure";
     nav.setAttribute("aria-label", "أقسام الكورس");
     nav.innerHTML = '<a href="/lecturer/' + LEC[s] + '.html">نبذة عن المحاضر<span>Lecturer</span></a>' +
       '<a href="/s/' + s + '/details.html">تفاصيل الكورس<span>Details</span></a>' +
       '<a href="/s/' + s + '/booking.html" class="book-tab">من هنا اشترك في الكورس</a>';
-    var host = document.querySelector("div.nav.course-row");
-    if (host && host.parentNode) host.parentNode.insertBefore(nav, host.nextSibling);
+    if (!ex) { var host = document.querySelector("div.nav.course-row"); if (host && host.parentNode) host.parentNode.insertBefore(nav, host.nextSibling); }
   }
   function paint() {
     var here = (location.pathname.split("/").pop() || "").toLowerCase();
