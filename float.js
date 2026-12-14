@@ -177,31 +177,59 @@
 (function () {
   var LBL = "من هنا اشترك في الكورس";
   function apply() {
-    var tabs = document.querySelectorAll("nav.course-tabs a.book-tab");
-    for (var i = 0; i < tabs.length; i++) {
-      var a = tabs[i];
-      a.style.background = "#0f7a4d";
-      a.style.color = "#fff";
-      a.style.borderRadius = "9px";
-      a.style.fontWeight = "700";
-      a.style.padding = "3px 7px";
-      a.style.fontSize = ".72em";
-      a.style.flexDirection = "row";
-      a.style.gap = "4px";
-      var ic = a.querySelector("svg");
-      if (ic) { ic.style.width = "11px"; ic.style.height = "11px"; ic.setAttribute("data-sub-ico", "1"); }
-      a.setAttribute("aria-label", LBL);
-      var sp = a.querySelectorAll("span");
-      for (var j = 0; j < sp.length; j++) { if (sp[j].parentNode) sp[j].parentNode.removeChild(sp[j]); }
-      var has = false;
-      for (var k = 0; k < a.childNodes.length; k++) {
-        var n = a.childNodes[k];
-        if (n.nodeType === 3 && (n.nodeValue || "").indexOf(LBL) > -1) has = true;
-      }
-      if (!has) a.appendChild(document.createTextNode(LBL));
+    var nav = document.querySelector("nav.course-tabs");
+    if (!nav) return;
+    var mobile = window.innerWidth <= 480;
+    if (mobile) {
+      nav.style.flexWrap = "wrap";
+      nav.style.gap = "5px";
+      nav.style.padding = "8px 10px";
+      nav.style.justifyContent = "flex-start";
     }
+    var tabs = nav.querySelectorAll("a");
+    for (var i = 0; i < tabs.length; i++) {
+      var t = tabs[i];
+      if (getComputedStyle(t).display === "none") continue;
+      if (mobile && !t.classList.contains("book-tab")) {
+        t.style.fontSize = ".74rem";
+        t.style.padding = "6px 8px";
+        t.style.flex = "0 0 auto";
+      }
+    }
+    var a = nav.querySelector("a.book-tab");
+    if (!a) return;
+    a.style.background = "#0f7a4d";
+    a.style.color = "#fff";
+    a.style.borderRadius = "8px";
+    a.style.fontWeight = "700";
+    a.style.flexDirection = "row";
+    a.style.gap = "3px";
+    a.style.boxSizing = "border-box";
+    if (mobile) {
+      a.style.fontSize = ".6rem";
+      a.style.padding = "3px 6px";
+      a.style.lineHeight = "1.2";
+      a.style.maxWidth = "100%";
+      a.style.whiteSpace = "normal";
+      a.style.textAlign = "center";
+    } else {
+      a.style.fontSize = ".72em";
+      a.style.padding = "3px 7px";
+    }
+    a.setAttribute("aria-label", LBL);
+    var sp = a.querySelectorAll("span");
+    for (var j = 0; j < sp.length; j++) { if (sp[j].parentNode) sp[j].parentNode.removeChild(sp[j]); }
+    var has = false;
+    for (var k = 0; k < a.childNodes.length; k++) {
+      var n = a.childNodes[k];
+      if (n.nodeType === 3 && (n.nodeValue || "").indexOf(LBL) > -1) has = true;
+    }
+    if (!has) a.appendChild(document.createTextNode(LBL));
+    var ic = a.querySelector("svg");
+    if (ic) { ic.style.width = mobile ? "10px" : "11px"; ic.style.height = mobile ? "10px" : "11px"; }
   }
   apply();
   [200, 600, 1200, 2500, 4000, 6000].forEach(function (ms) { setTimeout(apply, ms); });
+  window.addEventListener("resize", apply);
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", apply);
 })();
