@@ -139,6 +139,22 @@
               <input id="phone" name="phone" type="tel" data-label="رقم الموبايل" inputmode="tel" autocomplete="tel" required>
             </div>
             <div class="field">
+              <label for="country">البلد</label>
+              <select id="country" name="country" data-label="البلد">
+                <option value="مصر" selected>مصر</option>
+                <option value="السعودية">السعودية</option>
+                <option value="الإمارات">الإمارات</option>
+                <option value="الكويت">الكويت</option>
+                <option value="قطر">قطر</option>
+                <option value="الأردن">الأردن</option>
+                <option value="أخرى">أخرى</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="governorate">المحافظة / المدينة</label>
+              <input id="governorate" name="governorate" type="text" data-label="المحافظة" placeholder="مثال: القاهرة" autocomplete="address-level1">
+            </div>
+            <div class="field">
               <label for="level">المستوى</label>
               <select id="level" name="level" data-label="المستوى">
                 <option value="1">المستوى الأول — 20 ساعة</option>
