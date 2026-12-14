@@ -367,11 +367,17 @@
         a.style.background = "#c0392b";
         a.style.color = "#fff";
         a.style.fontWeight = "700";
-        a.style.fontSize = ".78em";
-        a.style.padding = "6px 10px";
+        a.style.fontSize = "1em";
+        a.style.padding = "0 14px";
+        a.style.height = "40px";
+        a.style.lineHeight = "40px";
         a.style.borderRadius = "8px";
         a.style.whiteSpace = "nowrap";
-        a.style.flexShrink = "0";
+        a.style.flex = "0 0 auto";
+        a.style.boxSizing = "border-box";
+        a.style.transition = "none";
+        a.style.animation = "none";
+        a.style.transform = "none";
         continue;
       }
       var h = (a.getAttribute("href") || "").split("/").pop().toLowerCase();
