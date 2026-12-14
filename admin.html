@@ -1246,19 +1246,18 @@
 
 <script id="mdx-round-card">
 (function () {
-  var COURSES = [['medical-translation','الترجمة الطبية'],['interpreting','الترجمة الفورية'],['kids-english','تأسيس إنجليزي'],['conversation','كورس المحادثة'],['arabic-foreigners','تأهيل الأعاجم']];
+  var COURSES = [["medical-translation","الترجمة الطبية"],["interpreting","الترجمة الفورية"],["kids-english","تأسيس إنجليزي"],["conversation","كورس المحادثة"],["arabic-foreigners","تأهيل الأعاجم"]];
   function api(){ return window.MEDLEXIS_API || ""; }
   function tok(){ return localStorage.getItem("mdx-admin-token") || localStorage.getItem("mdx-mydrosy-token") || ""; }
-  function post(doWhat, data){
-    return fetch(api(), { method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, cache:"no-store",
-      body: JSON.stringify({ action:"admin", token: tok(), do: doWhat, data: data || {} }) }).then(function(r){ return r.text(); }).then(function(t){ try { return JSON.parse(t); } catch(e){ return {}; } });
-  }
+  function post(doWhat, data){ return fetch(api(), { method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, cache:"no-store", body: JSON.stringify({ action:"admin", token: tok(), do: doWhat, data: data || {} }) }).then(function(r){ return r.text(); }).then(function(t){ try { return JSON.parse(t); } catch(e){ return {}; } }); }
   function el(tag, css, txt){ var e=document.createElement(tag); if(css) e.style.cssText=css; if(txt!=null) e.textContent=txt; return e; }
-  var card = null, selC, selL, selV, inpEnd, outCode, listBox;
+  var selC, selL, inTitle, inUrl, inpEnd, outCode, listBox;
+  var INP = "width:100%;padding:11px;border:1px solid #cfdcea;border-radius:11px;font-family:inherit;font-size:14px;";
+  var LBL = "display:block;font-size:12.5px;font-weight:800;color:#0d2f4f;margin:12px 0 6px;";
   function build(){
     var panel = document.getElementById("panel");
     if (!panel || document.getElementById("mdx-round")) return;
-    card = el("div", "background:#fff;border:1px solid #dbe6f2;border-radius:16px;padding:14px;margin:0 0 14px;");
+    var card = el("div", "background:#fff;border:1px solid #dbe6f2;border-radius:16px;padding:14px;margin:0 0 14px;");
     card.id = "mdx-round";
     card.appendChild(el("h2", "margin:0 0 4px;font-size:16px;color:#0d2f4f;", "راوند"));
     card.appendChild(el("p", "margin:0 0 10px;font-size:12px;color:#5b7590;line-height:1.7;", "كود واحد يفتح محاضرة واحدة (فيديو) لأي حد معاه الكود. من غير اسم ولا موبايل، وتقدر توقفه في أي وقت."));
@@ -1268,47 +1267,37 @@
     selL = el("select", "flex:0 0 120px;padding:11px;border:1px solid #cfdcea;border-radius:11px;font-family:inherit;font-size:14px;");
     [["1","المستوى الأول"],["2","المستوى الثاني"]].forEach(function(l){ var o=el("option", null, l[1]); o.value=l[0]; selL.appendChild(o); });
     row1.appendChild(selC); row1.appendChild(selL); card.appendChild(row1);
-    card.appendChild(el("label", "display:block;font-size:12.5px;font-weight:800;color:#0d2f4f;margin:12px 0 6px;", "المحاضرة"));
-    selV = el("select", "width:100%;padding:11px;border:1px solid #cfdcea;border-radius:11px;font-family:inherit;font-size:14px;");
-    card.appendChild(selV);
-    card.appendChild(el("label", "display:block;font-size:12.5px;font-weight:800;color:#0d2f4f;margin:12px 0 6px;", "ينتهي في (اختياري)"));
-    inpEnd = el("input", "width:100%;padding:11px;border:1px solid #cfdcea;border-radius:11px;font-family:inherit;font-size:14px;");
-    inpEnd.type = "datetime-local";
+    card.appendChild(el("label", LBL, "اسم المحاضرة"));
+    inTitle = el("input", INP); inTitle.placeholder = "مثال: المحاضرة الأولى — مقدمة";
+    card.appendChild(inTitle);
+    card.appendChild(el("label", LBL, "لينك الفيديو"));
+    inUrl = el("input", INP); inUrl.dir = "ltr"; inUrl.placeholder = "https://drive.google.com/...";
+    card.appendChild(inUrl);
+    card.appendChild(el("label", LBL, "ينتهي في (اختياري)"));
+    inpEnd = el("input", INP); inpEnd.type = "datetime-local";
     card.appendChild(inpEnd);
     var btn = el("button", "margin-top:12px;width:100%;padding:13px;border:0;border-radius:12px;background:#1d6fd8;color:#fff;font-weight:900;font-family:inherit;font-size:14px;cursor:pointer;", "اعمل كود راوند");
-    btn.type = "button";
-    btn.onclick = create;
-    card.appendChild(btn);
+    btn.type = "button"; btn.onclick = create; card.appendChild(btn);
     outCode = el("div", "margin-top:12px;font-size:13px;color:#0f5d3c;font-weight:800;display:none;");
     card.appendChild(outCode);
     card.appendChild(el("div", "height:1px;background:#eef3fa;margin:14px 0;", ""));
-    listBox = el("div", null, "");
-    card.appendChild(listBox);
+    listBox = el("div"); card.appendChild(listBox);
     panel.insertBefore(card, panel.firstElementChild);
-    selL.onchange = loadVideos; selC.onchange = loadVideos;
-    loadVideos(); list();
-  }
-  function loadVideos(){
-    selV.innerHTML = "";
-    var o = el("option", null, "بنجيب المحاضرات..."); selV.appendChild(o);
-    post("round_videos", { level: selL.value }).then(function(res){
-      selV.innerHTML = "";
-      var vids = (res && res.videos) || [];
-      if (!vids.length) { selV.appendChild(el("option", null, "مفيش محاضرات مسجلة للمستوى ده")); return; }
-      vids.forEach(function(v){ var op=el("option", null, v.title + (v.files ? " (" + v.files + " ملف)" : "")); op.value=v.id; selV.appendChild(op); });
-    });
+    list();
   }
   function create(){
-    var vid = selV.value; if (!vid) { outCode.style.display="block"; outCode.style.color="#a3231b"; outCode.textContent="اختار محاضرة الأول"; return; }
+    var url = String(inUrl.value || "").trim();
+    if (url.length < 8) { outCode.style.display="block"; outCode.style.color="#a3231b"; outCode.textContent="لزق لينك الفيديو الأول"; return; }
     outCode.style.display = "block"; outCode.style.color = "#5b7590"; outCode.textContent = "بيعمل الكود...";
-    post("round_new", { subject: selC.value, level: selL.value, video_id: vid, end_at: inpEnd.value || "" }).then(function(res){
+    post("round_new", { subject: selC.value, level: selL.value, title: inTitle.value || "", url: url, end_at: inpEnd.value || "" }).then(function(res){
       if (!res || !res.ok) { outCode.style.color="#a3231b"; outCode.textContent = "مش قادر أعمل الكود: " + ((res && res.error) || ""); return; }
       outCode.style.color = "#0f5d3c";
       outCode.innerHTML = "الكود: <b dir=\"ltr\" style=\"font-family:monospace;font-size:16px;letter-spacing:1px\">" + res.code + "</b> · " + (res.video_title || "") + "<br><span style=\"font-weight:600;color:#5b7590\">ابعت اللينك medlexisacademy.github.io/round</span>";
+      inUrl.value = ""; inTitle.value = "";
       list();
     });
   }
-  function fmt(ts){ if(!ts) return ""; try { var d=new Date(ts); return d.toLocaleDateString('ar-EG',{day:'2-digit',month:'2-digit'}) + ' ' + d.toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'}); } catch(e){ return ""; } }
+  function fmt(ts){ if(!ts) return ""; try { var d=new Date(ts); return d.toLocaleDateString("ar-EG",{day:"2-digit",month:"2-digit"}) + " " + d.toLocaleTimeString("ar-EG",{hour:"2-digit",minute:"2-digit"}); } catch(e){ return ""; } }
   function list(){
     listBox.innerHTML = '<div style="font-size:12px;color:#7b8fa6;">بنجيب الأكواد...</div>';
     post("round_list", {}).then(function(res){
@@ -1318,8 +1307,8 @@
       rows.reverse().forEach(function(r){
         var on = String(r.status) === "active";
         var box = el("div", "border:1px solid #eef3fa;border-radius:12px;padding:10px 12px;margin-bottom:8px;background:#fbfdff;");
-        box.innerHTML = '<div style="display:flex;justify-content:space-between;gap:8px;align-items:center;"><b dir="ltr" style="font-family:monospace;font-size:15px;">' + r.code + '</b><span style="font-size:11.5px;font-weight:800;padding:3px 9px;border-radius:99px;' + (on ? 'background:#e7f6ec;color:#0f7a4d' : 'background:#f6f8fb;color:#7b8fa6') + '">' + (on ? 'شغال' : 'متوقف') + '</span></div>' +
-          '<div style="font-size:12px;color:#41586e;margin-top:6px;line-height:1.7;">' + (r.video_title || "") + (r.end_at ? '<br>ينتهي: ' + fmt(r.end_at) : '') + '<br>اتعمل: ' + fmt(r.created_at) + '</div>';
+        box.innerHTML = '<div style="display:flex;justify-content:space-between;gap:8px;align-items:center;"><b dir="ltr" style="font-family:monospace;font-size:15px;">' + r.code + '</b><span style="font-size:11.5px;font-weight:800;padding:3px 9px;border-radius:99px;' + (on ? "background:#e7f6ec;color:#0f7a4d" : "background:#f6f8fb;color:#7b8fa6") + '">' + (on ? "شغال" : "متوقف") + '</span></div>' +
+          '<div style="font-size:12px;color:#41586e;margin-top:6px;line-height:1.7;">' + (r.video_title || "") + (r.end_at ? "<br>ينتهي: " + fmt(r.end_at) : "") + "<br>اتعمل: " + fmt(r.created_at) + '</div>';
         var b = el("button", "margin-top:8px;padding:8px 12px;border:1px solid #cfdcea;border-radius:10px;background:#fff;font-family:inherit;font-weight:800;font-size:12px;cursor:pointer;", on ? "إيقاف الكود" : "تشغيل الكود");
         b.type = "button";
         b.onclick = function(){ post("round_set", { code: r.code, status: on ? "off" : "active" }).then(function(){ list(); }); };
