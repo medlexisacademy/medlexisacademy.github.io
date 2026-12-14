@@ -533,6 +533,7 @@
   }
   ["pointerup", "pointercancel", "pointerleave", "touchend", "mouseup", "blur"].forEach(function (ev) { document.addEventListener(ev, up, true); });
   fix(true);
+  [300, 800, 1500, 2500, 4000].forEach(function (ms) { setTimeout(function () { fix(true); }, ms); });
   window.addEventListener("pageshow", function () { fix(true); });
   window.addEventListener("resize", function () { fix(true); });
 })();
@@ -750,6 +751,7 @@
     if (nav.lastElementChild !== book) nav.appendChild(book);
   }
   fix();
+  [300, 800, 1500, 2500, 4000].forEach(function (ms) { setTimeout(function () { fix(); }, ms); });
   window.addEventListener("pageshow", function () { fix(); });
   window.addEventListener("resize", function () { fix(); });
 })();
@@ -842,6 +844,7 @@
     }
   }
   fix();
+  [300, 800, 1500, 2500, 4000].forEach(function (ms) { setTimeout(function () { fix(); }, ms); });
   window.addEventListener("pageshow", function () { fix(); });
   window.addEventListener("resize", function () { fix(); });
 })();
