@@ -804,3 +804,40 @@
     "}";
   (document.head || document.documentElement).appendChild(st);
 })();
+
+/* ===== تثبيت عرض التابات بالإنلاين: تلاتة في سطر والزرار سطر لوحده ===== */
+(function () {
+  function fix() {
+    var nav = document.querySelector("nav.course-tabs");
+    if (!nav) return;
+    var as = nav.querySelectorAll("a");
+    for (var i = 0; i < as.length; i++) {
+      var a = as[i];
+      var isBook = a.className && String(a.className).indexOf("book-tab") > -1;
+      if (isBook) {
+        a.style.setProperty("flex", "1 0 100%", "important");
+        a.style.setProperty("width", "auto", "important");
+        a.style.setProperty("height", "40px", "important");
+        a.style.setProperty("min-height", "40px", "important");
+        a.style.setProperty("max-height", "40px", "important");
+        a.style.setProperty("margin", "8px 0 0 0", "important");
+        a.style.setProperty("box-sizing", "border-box", "important");
+      } else {
+        a.style.setProperty("flex", "1 1 0%", "important");
+        a.style.setProperty("width", "auto", "important");
+        a.style.setProperty("min-width", "0", "important");
+        a.style.setProperty("height", "44px", "important");
+        a.style.setProperty("min-height", "44px", "important");
+        a.style.setProperty("max-height", "44px", "important");
+        a.style.setProperty("box-sizing", "border-box", "important");
+        a.style.setProperty("display", "flex", "important");
+        a.style.setProperty("align-items", "center", "important");
+        a.style.setProperty("justify-content", "center", "important");
+        a.style.setProperty("font-weight", "800", "important");
+        a.style.setProperty("transition", "none", "important");
+      }
+    }
+  }
+  fix();
+  setInterval(fix, 500);
+})();
