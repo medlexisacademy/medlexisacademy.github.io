@@ -203,6 +203,11 @@
     a.style.borderRadius = "8px";
     a.style.fontWeight = "700";
     a.style.flexDirection = "row";
+    a.style.flexShrink = "0";
+    a.style.whiteSpace = "nowrap";
+    a.style.minWidth = "0";
+    a.style.transition = "none";
+    a.style.animation = "none";
     a.style.gap = "3px";
     a.style.boxSizing = "border-box";
     if (mobile) {
@@ -229,9 +234,10 @@
     if (ic) { ic.style.width = mobile ? "10px" : "11px"; ic.style.height = mobile ? "10px" : "11px"; }
   }
   apply();
-  [200, 600, 1200, 2500, 4000, 6000].forEach(function (ms) { setTimeout(apply, ms); });
+  var __tm = null; function __later() { clearTimeout(__tm); __tm = setTimeout(apply, 120); }
   window.addEventListener("resize", apply);
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", apply);
+  try { var __nav = document.querySelector("nav.course-tabs"); if (__nav && window.MutationObserver) new MutationObserver(__later).observe(__nav, {childList: true, subtree: true}); } catch (e) {}
 })();
 
 /* حسابي للأدمن بس: أي حد مالوش توكن أدمن مش بيشوف الزر خالص */
