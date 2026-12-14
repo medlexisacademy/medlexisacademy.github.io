@@ -873,3 +873,12 @@
 })();
 
 /* mdx-quiet: مفيش أي إعادة رسم دورية */
+
+/* حدود واضحة لكروت الساعات والحضور والغياب */
+(function () {
+  var st = document.createElement("style");
+  st.id = "mdx-st-border";
+  st.textContent = ".course-stats .st{border:1.5px solid rgba(29,95,208,.42) !important;box-shadow:0 1px 3px rgba(29,95,208,.10) !important;}" +
+    ".course-stats .st b{color:#0b2b45 !important;}";
+  (document.head || document.documentElement).appendChild(st);
+})();
