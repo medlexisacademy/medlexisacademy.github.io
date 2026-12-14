@@ -31,6 +31,8 @@
   .lec .sub{font-size:12px;color:#5b7590;margin:0 0 12px}
   .files{display:flex;flex-direction:column;gap:8px}
   .files a{display:block;padding:12px 14px;border:1px solid #cfdcea;border-radius:12px;background:#f7fbff;color:#0d2f4f;font-weight:800;font-size:13.5px;text-decoration:none}
+  .files a.bigbtn{background:#1d6fd8;border-color:#1d6fd8;color:#fff;text-align:center;font-size:16px;padding:16px 14px;font-weight:900;box-shadow:0 10px 20px -14px rgba(29,111,216,.9)}
+  .files .mid{margin-top:10px;padding:10px 12px;border:1px dashed #9cc0ee;border-radius:11px;background:#f2f8ff;font-size:13px;color:#0d2f4f;line-height:1.9;text-align:center}
   .files a:active{background:#e9f2fd}
   video{width:100%;border-radius:12px;background:#000;margin-bottom:8px}
   .note{font-size:11.5px;color:#7b8fa6;margin-top:14px;line-height:1.7}
@@ -96,10 +98,19 @@
           box.appendChild(v);
         }
         if (url) {
-          var a2 = document.createElement("a");
-          a2.href = url; a2.target = "_blank"; a2.rel = "noopener";
-          a2.textContent = "افتح المحاضرة في نافذة جديدة";
-          box.appendChild(a2);
+          var isZoom = /zoom\.us/i.test(url);
+          var btn = document.createElement("a");
+          btn.href = url; btn.target = "_blank"; btn.rel = "noopener";
+          btn.className = "bigbtn";
+          btn.textContent = isZoom ? "ادخل المحاضرة" : (/\.mp4($|\?)/i.test(url) ? "افتح الفيديو في نافذة جديدة" : "افتح المحاضرة");
+          box.appendChild(btn);
+          var mm = url.match(/\/j\/(\d{6,})/);
+          if (mm) {
+            var idBox = document.createElement("div");
+            idBox.className = "mid";
+            idBox.innerHTML = "Meeting ID: <b dir=\"ltr\">" + mm[1] + "</b>" + (res.note ? "<br>Passcode: <b dir=\"ltr\">" + String(res.note).replace(/[<>&]/g, "") + "</b>" : "");
+            box.appendChild(idBox);
+          }
         }
         $("lec").style.display = "block";
         msg("المحاضرة اتفتحت — شوفها براحتك.", true);
