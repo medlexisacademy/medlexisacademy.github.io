@@ -1472,5 +1472,54 @@
   window.addEventListener("pageshow", tick);
 })();
 </script>
+
+<script id="mdx-fincard">
+(function () {
+  function api(){ return window.MEDLEXIS_API || ""; }
+  function tok(){ return localStorage.getItem("mdx-admin-token") || ""; }
+  function post(doWhat, data){ return fetch(api(), { method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, cache:"no-store", body: JSON.stringify({ action:"admin", token: tok(), do: doWhat, data: data || {} }) }).then(function(r){ return r.text(); }).then(function(t){ try { return JSON.parse(t); } catch(e){ return {}; } }); }
+  function build(){
+    var panel = document.getElementById("panel");
+    if (!panel || document.getElementById("mdx-fincard")) return;
+    var card = document.createElement("div");
+    card.id = "mdx-fincard";
+    card.style.cssText = "background:#fff;border:1px solid #dbe6f2;border-radius:16px;padding:14px;margin:0 0 14px;";
+    card.innerHTML = '<h2 style="margin:0 0 4px;font-size:16px;color:#0d2f4f;">حسابات الأموال</h2>' +
+      '<p style="margin:0 0 10px;font-size:12px;color:#5b7590;line-height:1.7;">قسم منفصل للشريك: يشوف الأموال بس، ومش شايف أكواد ولا طلاب ولا اللوحة.</p>' +
+      '<div style="display:flex;gap:8px;"><input id="mfx-email" type="email" dir="ltr" placeholder="partner@gmail.com" style="flex:1;min-width:0;padding:9px;border:1px solid #dbe6f2;border-radius:10px;font-size:13px;">' +
+      '<button id="mfx-add" type="button" style="padding:9px 14px;border:0;border-radius:10px;background:#1d5fd0;color:#fff;font-weight:900;font-size:13px;">أضف شريك</button></div>' +
+      '<div id="mfx-list" style="margin-top:8px;font-size:12.5px;color:#7b8fa6;">بنجيب القايمة...</div>' +
+      '<a href="/finance.html" target="_blank" rel="noopener" style="display:block;margin-top:10px;text-align:center;padding:10px;border-radius:10px;background:#eef4fd;color:#1d5fd0;font-weight:900;font-size:13px;text-decoration:none;">افتح صفحة حسابات الأموال</a>';  
+    var anchor = document.getElementById("mdx-acc") || document.getElementById("mdx-round");
+    if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(card, anchor.nextSibling);
+    else panel.insertBefore(card, panel.firstElementChild);
+    document.getElementById("mfx-add").onclick = add;
+    load();
+  }
+  function load(){
+    post("fin_users", {}).then(function(res){
+      var el = document.getElementById("mfx-list");
+      if (!el) return;
+      var em = (res && res.emails) || [];
+      if (!em.length) { el.innerHTML = '<span style="color:#7b8fa6">مفيش شريك مسجل لسه.</span>'; return; }
+      el.innerHTML = em.map(function(e){ return '<div style="padding:5px 0;border-top:1px solid #f1f6fb;direction:ltr;text-align:left;">' + e + '</div>'; }).join("");
+    });
+  }
+  function add(){
+    var inp = document.getElementById("mfx-email");
+    var el = document.getElementById("mfx-list");
+    var v = (inp.value || "").trim();
+    if (!v || v.indexOf("@") < 0) { el.innerHTML = '<span style="color:#b3261e">اكتب إيميل صح.</span>'; return; }
+    post("fin_allow", { email: v }).then(function(res){
+      if (!res || !res.ok) { el.innerHTML = '<span style="color:#b3261e">مش عارفين نضيفه. جرّب تاني.</span>'; return; }
+      inp.value = ""; load();
+    });
+  }
+  function tick(){ build(); }
+  tick();
+  [1200, 3000, 6000, 9000].forEach(function(ms){ setTimeout(tick, ms); });
+  window.addEventListener("pageshow", tick);
+})();
+</script>
 </body>
 </html>
