@@ -698,3 +698,42 @@
   }
   [700, 2000, 4000].forEach(function (ms) { setTimeout(go, ms); });
 })();
+
+/* ===== صف التابات: أربعة بالظبط، بنفس الترتيب، في كل صفحات الكورس ===== */
+(function () {
+  var LEC = { "medical-translation": "aya-elnaggar", "kids-english": "kids-english", "conversation": "conversation", "arabic-foreigners": "arabic-foreigners", "interpreting": "interpreting" };
+  function courseHere() {
+    var m = location.pathname.match(/^\/s\/([a-z0-9-]+)\//);
+    if (m) return m[1];
+    if (location.pathname.indexOf("/lecturer/") === 0) {
+      var f = (location.pathname.split("/").pop() || "").replace(".html", "");
+      for (var k in LEC) if (LEC[k] === f) return k;
+    }
+    return "";
+  }
+  var WANT = ["نبذة عن المحاضر", "تفاصيل الكورس", "من هنا اشترك في الكورس", "الجدول والحضور والمتابعة"];
+  function enforce() {
+    var c = courseHere();
+    if (!c) return;
+    var nav = document.querySelector("nav.course-tabs");
+    if (!nav) return;
+    var links = nav.querySelectorAll("a");
+    var labels = [];
+    for (var i = 0; i < links.length; i++) labels.push((links[i].textContent || "").trim().split("\n")[0]);
+    var same = links.length === 4;
+    if (same) for (var j = 0; j < 4; j++) if (labels[j].indexOf(WANT[j]) !== 0) same = false;
+    if (!same) {
+      nav.innerHTML =
+        '<a href="/lecturer/' + LEC[c] + '.html">نبذة عن المحاضر</a>' +
+        '<a href="/s/' + c + '/details.html">تفاصيل الكورس</a>' +
+        '<a href="/s/' + c + '/booking.html" class="book-tab">من هنا اشترك في الكورس</a>' +
+        '<a href="/s/' + c + '/schedule.html">الجدول والحضور والمتابعة</a>';
+      links = nav.querySelectorAll("a");
+    }
+    for (var q = 0; q < links.length; q++) {
+      if (getComputedStyle(links[q]).display === "none") links[q].style.setProperty("display", "", "important");
+    }
+  }
+  enforce();
+  setInterval(enforce, 600);
+})();
