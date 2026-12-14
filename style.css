@@ -1334,3 +1334,13 @@ h2.h2-read .h2-arrow{font-size:15px;line-height:1;color:#1d5fd0;font-weight:900;
 .lec-btn.lec-subscribe{background:#0f7a4d!important;border-color:#0f7a4d!important;color:#fff!important;}
 .lec-btn.lec-subscribe:hover{background:#0c6a42!important;border-color:#0c6a42!important;}
 .lec-btn.lec-subscribe small{color:rgba(255,255,255,.82)!important;}
+
+
+/* إصلاح: زرار لوحة التحكم يتشال من فوق العنوان ويبقى في سطر لوحده */
+#mdx-acct{position:static !important;display:block !important;width:auto !important;height:auto !important;left:auto !important;right:auto !important;top:auto !important;bottom:auto !important;margin:8px auto 0 !important;padding:7px 14px !important;background:#1d5fd0 !important;color:#fff !important;font-size:11.5px !important;font-weight:800 !important;border-radius:10px !important;line-height:1.6 !important;text-align:center !important;box-shadow:none !important;}
+
+/* صف أزرار الكورسات: يلتف في سطرين بدل ما يتقطع */
+@media (max-width:520px){
+  .nav.course-row{flex-wrap:wrap !important;overflow:visible !important;justify-content:center !important;row-gap:6px !important;padding:0 6px !important;}
+  .nav.course-row .nav-course{flex:0 0 auto !important;max-width:100%;}
+}
