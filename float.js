@@ -313,3 +313,21 @@
   ren();
   [300, 1200, 3000].forEach(function (ms) { setTimeout(ren, ms); });
 })();
+
+/* تاب الهيدر: يفتح الصفحة الكاملة على طول + لون أخضر ثابت */
+(function () {
+  var st = document.createElement("style");
+  st.textContent = "div.nav.course-row a.nav-course.mdx-on{background:#0f7a4d !important;color:#fff !important;}";
+  (document.head || document.documentElement).appendChild(st);
+  function fix() {
+    var links = document.querySelectorAll("div.nav.course-row a.nav-course");
+    for (var i = 0; i < links.length; i++) {
+      var a = links[i], h = a.getAttribute("href") || "";
+      var m = h.match(/^\/s\/([a-z0-9-]+)\/(details|index|course)\.html$/);
+      if (m) a.setAttribute("href", "/s/" + m[1] + "/");
+      if (a.style.background) { a.classList.add("mdx-on"); }
+    }
+  }
+  fix();
+  [300, 1200].forEach(function (ms) { setTimeout(fix, ms); });
+})();
