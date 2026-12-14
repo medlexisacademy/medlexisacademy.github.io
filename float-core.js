@@ -721,7 +721,7 @@
     var labels = [];
     for (var i = 0; i < links.length; i++) labels.push((links[i].textContent || "").trim().split("\n")[0]);
     var same = links.length === 4;
-    if (same) for (var j = 0; j < 4; j++) if (labels[j].indexOf(WANT[j]) !== 0) same = false;
+    if (same) for (var j = 0; j < 4; j++) { var hh = (links[j].getAttribute("href") || "").split("?")[0].replace(/^https?:\/\/[^\/]+/, ""); if (hh !== ["/lecturer/" + LEC[c] + ".html", "/s/" + c + "/details.html", "/s/" + c + "/schedule.html", "/s/" + c + "/booking.html"][j]) same = false; }
     if (!same) {
       nav.innerHTML =
         '<a href="/lecturer/' + LEC[c] + '.html">نبذة عن المحاضر</a>' +
@@ -786,6 +786,21 @@
     "nav.course-tabs{display:flex !important;flex-wrap:wrap !important;gap:6px !important;align-items:stretch !important;padding:0 8px !important;box-sizing:border-box !important;}" +
     "nav.course-tabs a:not(.book-tab){flex:1 1 0 !important;min-width:0 !important;width:auto !important;white-space:normal !important;word-break:break-word !important;text-align:center !important;font-size:11px !important;line-height:1.25 !important;padding:6px 3px !important;display:flex !important;align-items:center !important;justify-content:center !important;box-sizing:border-box !important;}" +
     "nav.course-tabs a.book-tab{flex:1 0 100% !important;margin:8px 0 0 !important;text-align:center !important;justify-content:center !important;}" +
+    "}";
+  (document.head || document.documentElement).appendChild(st);
+})();
+
+/* ===== ثبات صف التابات: عرض وارتفاع ثابت، والتغيير في اللون بس ===== */
+(function () {
+  var st = document.createElement("style");
+  st.id = "mdx-tabs-stable";
+  st.textContent =
+    "nav.course-tabs{row-gap:8px !important;}" +
+    "nav.course-tabs a{box-sizing:border-box !important;font-weight:800 !important;border:1px solid transparent !important;transition:none !important;animation:none !important;transform:none !important;}" +
+    "nav.course-tabs a:not(.book-tab){height:44px !important;min-height:44px !important;max-height:44px !important;display:flex !important;align-items:center !important;justify-content:center !important;}" +
+    "@media (max-width:560px){" +
+    "nav.course-tabs a:not(.book-tab){flex:1 1 0 !important;width:0 !important;min-width:0 !important;font-size:11px !important;line-height:1.2 !important;white-space:normal !important;text-align:center !important;padding:4px 3px !important;}" +
+    "nav.course-tabs a.book-tab{flex:1 0 100% !important;height:40px !important;min-height:40px !important;max-height:40px !important;display:flex !important;align-items:center !important;justify-content:center !important;margin:8px 0 0 !important;}" +
     "}";
   (document.head || document.documentElement).appendChild(st);
 })();
