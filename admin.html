@@ -1328,6 +1328,13 @@
       });
     });
   }
+  function rm(email){
+    var el = document.getElementById("mfx-list");
+    post("fin_remove", { email: email }).then(function(res){
+      if (!res || !res.ok) { if (el) el.innerHTML = '<span style="color:#b3261e">مش عارفين نمسحه.</span>'; return; }
+      load();
+    });
+  }
   function tick(){ build(); }
   tick();
   [800, 2000, 4000, 7000].forEach(function(ms){ setTimeout(tick, ms); });
@@ -1501,8 +1508,10 @@
       var el = document.getElementById("mfx-list");
       if (!el) return;
       var em = (res && res.emails) || [];
-      if (!em.length) { el.innerHTML = '<span style="color:#7b8fa6">مفيش شريك مسجل لسه.</span>'; return; }
-      el.innerHTML = em.map(function(e){ return '<div style="padding:5px 0;border-top:1px solid #f1f6fb;direction:ltr;text-align:left;">' + e + '</div>'; }).join("");
+      var head = '<div style="margin:0 0 6px;color:#5b7590;">' + em.length + ' من ١٠ مسجلين</div>';
+      if (!em.length) { el.innerHTML = head + '<span style="color:#7b8fa6">مفيش حد مسجل لسه.</span>'; return; }
+      el.innerHTML = head + em.map(function(e){ return '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:5px 0;border-top:1px solid #f1f6fb;"><span style="direction:ltr;text-align:left;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;">' + e + '</span><button type="button" data-rm="' + e + '" style="padding:3px 9px;border:0;border-radius:8px;background:#fdecea;color:#b3261e;font-weight:800;font-size:11px;">مسح</button></div>'; }).join("");
+      Array.prototype.forEach.call(el.querySelectorAll('[data-rm]'), function(b){ b.onclick = function(){ rm(b.getAttribute('data-rm')); }; });
     });
   }
   function add(){
@@ -1511,7 +1520,7 @@
     var v = (inp.value || "").trim();
     if (!v || v.indexOf("@") < 0) { el.innerHTML = '<span style="color:#b3261e">اكتب إيميل صح.</span>'; return; }
     post("fin_allow", { email: v }).then(function(res){
-      if (!res || !res.ok) { el.innerHTML = '<span style="color:#b3261e">مش عارفين نضيفه. جرّب تاني.</span>'; return; }
+      if (!res || !res.ok) { el.innerHTML = '<span style="color:#b3261e">' + (res && res.error === 'limit' ? 'القايمة وصلت ١٠. امسح واحد الأول.' : (res && res.error === 'owner' ? 'الإيميل ده مالك اللوحة، عنده صلاحية كاملة.' : 'مش عارفين نضيفه. جرّب تاني.')) + '</span>'; return; }
       inp.value = ""; load();
     });
   }
