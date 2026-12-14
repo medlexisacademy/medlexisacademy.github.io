@@ -1355,3 +1355,13 @@ h2.h2-read .h2-arrow{font-size:15px;line-height:1;color:#1d5fd0;font-weight:900;
 #mdx-acctmenu-list a:first-child{border-top:0;}
 #mdx-acctmenu-list a:active{background:#eef4fd;}
 @media (max-width:400px){#mdx-acctmenu-btn{font-size:11px;padding:5px 9px;} #mdx-acctmenu-list{min-width:140px;}}
+
+
+/* mdx-head2: حسابي في سطر لوحده فوق العنوان */
+#mdx-acct{display:none !important;}
+@media (max-width:520px){
+  .site-head .head-top{padding-top:34px !important;}
+  #mdx-acctmenu-wrap{top:6px !important;left:6px !important;}
+  .nav.course-row .nav-course{padding:7px 9px !important;}
+  .nav.course-row .nav-course .lbl-full,.nav.course-row .nav-course .lbl-short{font-size:11px !important;}
+}
