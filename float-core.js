@@ -617,3 +617,65 @@
   fix();
   [400, 1200, 2500, 4000].forEach(function (ms) { setTimeout(fix, ms); });
 })();
+
+/* ===== صفحة المحاضر: قسم «تفاصيل الكورس» + زرار اشتراك كبير تحت ===== */
+(function () {
+  if (location.pathname.indexOf("/lecturer/") !== 0) return;
+  var LECM = { "aya-elnaggar": "medical-translation", "kids-english": "kids-english", "conversation": "conversation", "arabic-foreigners": "arabic-foreigners", "interpreting": "interpreting" };
+  var f = (location.pathname.split("/").pop() || "").replace(".html", "");
+  var course = LECM[f] || "";
+  if (!course) return;
+  function build(ul) {
+    var sec = document.createElement("section");
+    sec.id = "mdx-lec-details";
+    sec.style.cssText = "max-width:980px;margin:18px auto;padding:16px;border:1px solid #dde8f5;border-radius:16px;background:#fff;";
+    var h = document.createElement("h2");
+    h.textContent = "تفاصيل الكورس";
+    h.style.cssText = "margin:0 0 10px;font-size:18px;color:#12263a;";
+    sec.appendChild(h);
+    if (ul) {
+      var list = ul.cloneNode(true);
+      list.style.cssText = "margin:0;padding-inline-start:18px;line-height:2;font-size:14px;color:#243b53;";
+      sec.appendChild(list);
+    } else {
+      var p = document.createElement("p");
+      p.style.cssText = "margin:0;font-size:14px;color:#5c7186;";
+      p.textContent = "افتح صفحة تفاصيل الكورس لمعرفة المنهج والمواعيد والأسعار.";
+      sec.appendChild(p);
+    }
+    var a = document.createElement("a");
+    a.href = "/s/" + course + "/details.html";
+    a.textContent = "صفحة التفاصيل كاملة";
+    a.style.cssText = "display:inline-block;margin-top:12px;font-weight:800;color:#1d6fd8;text-decoration:none;font-size:14px;";
+    sec.appendChild(a);
+    var btn = document.createElement("a");
+    btn.href = "/s/" + course + "/booking.html";
+    btn.textContent = "اشترك في الكورس";
+    btn.style.cssText = "display:block;width:100%;box-sizing:border-box;text-align:center;margin-top:16px;background:#0f7a4d;color:#fff;font-weight:800;font-size:16px;padding:14px 16px;border-radius:12px;text-decoration:none;";
+    sec.appendChild(btn);
+    return sec;
+  }
+  function place(sec) {
+    var host = document.querySelector("main") || document.body;
+    var contact = null;
+    var all = host.querySelectorAll("section,div.card");
+    for (var i = 0; i < all.length; i++) {
+      var t = all[i].textContent || "";
+      if (/واتس|واتساب|اتصال|اتصل|كلمنا/.test(t) && all[i].querySelector("a[href*='wa.me'], a[href^='tel:']")) { contact = all[i]; break; }
+    }
+    if (contact && contact.parentNode) contact.parentNode.insertBefore(sec, contact);
+    else host.appendChild(sec);
+  }
+  function go() {
+    if (document.getElementById("mdx-lec-details")) return;
+    fetch("/s/" + course + "/details.html", { cache: "no-store" })
+      .then(function (r) { return r.text(); })
+      .then(function (html) {
+        var doc = new DOMParser().parseFromString(html, "text/html");
+        var ul = doc.querySelector("main ul, .card ul, ul");
+        place(build(ul));
+      })
+      .catch(function () { place(build(null)); });
+  }
+  [700, 2000, 4000].forEach(function (ms) { setTimeout(go, ms); });
+})();
