@@ -279,3 +279,14 @@
   mark();
   [300, 1200, 3000].forEach(function (ms) { setTimeout(mark, ms); });
 })();
+
+/* إخفاء «حسابي» عن أي حد مش أدمن — بقاعدة CSS قوية */
+(function () {
+  var tok = "";
+  try { tok = localStorage.getItem("mdx-mydrosy-token") || ""; } catch (e) {}
+  var st = document.createElement("style");
+  st.id = "mdx-admin-gate";
+  st.textContent = tok ? "" : ".float-account,#mdx-float{display:none !important;visibility:hidden !important;}";
+  (document.head || document.documentElement).appendChild(st);
+  if (tok) document.documentElement.classList.add("mdx-admin");
+})();
