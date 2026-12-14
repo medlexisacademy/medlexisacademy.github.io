@@ -776,3 +776,16 @@
   }
   [700, 2000, 4000].forEach(function (ms) { setTimeout(go, ms); });
 })();
+
+/* ===== الموبايل: التلات تابات في سطر واحد، وزرار الاشتراك سطر لوحده ===== */
+(function () {
+  var st = document.createElement("style");
+  st.id = "mdx-tabs-mobile";
+  st.textContent =
+    "@media (max-width:560px){" +
+    "nav.course-tabs{display:flex !important;flex-wrap:wrap !important;gap:6px !important;align-items:stretch !important;padding:0 8px !important;box-sizing:border-box !important;}" +
+    "nav.course-tabs a:not(.book-tab){flex:1 1 0 !important;min-width:0 !important;width:auto !important;white-space:normal !important;word-break:break-word !important;text-align:center !important;font-size:11px !important;line-height:1.25 !important;padding:6px 3px !important;display:flex !important;align-items:center !important;justify-content:center !important;box-sizing:border-box !important;}" +
+    "nav.course-tabs a.book-tab{flex:1 0 100% !important;margin:8px 0 0 !important;text-align:center !important;justify-content:center !important;}" +
+    "}";
+  (document.head || document.documentElement).appendChild(st);
+})();
