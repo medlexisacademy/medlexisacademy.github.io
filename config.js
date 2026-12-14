@@ -1,5 +1,5 @@
-window.MEDLEXIS_API = "https://script.google.com/macros/s/AKfycbwT4VK7Zgj4S5lz8qxWGZOihlu09T_TblE-bXjlTXuHwP3dsPCoFqWsU7S-pWrJWJDT/exec";
-window.MEDLEXIS_AUTH = "https://script.google.com/macros/s/AKfycbwT4VK7Zgj4S5lz8qxWGZOihlu09T_TblE-bXjlTXuHwP3dsPCoFqWsU7S-pWrJWJDT/exec?auth=1";
+window.MEDLEXIS_API = "https://script.google.com/macros/s/AKfycbz497mByYG-NrvqE9C74ceRau3qRDDCFI5zAjNGIlg7xRRd65och-Bt6Fqd4WGIWXab/exec";
+window.MEDLEXIS_AUTH = "https://script.google.com/macros/s/AKfycbz497mByYG-NrvqE9C74ceRau3qRDDCFI5zAjNGIlg7xRRd65och-Bt6Fqd4WGIWXab/exec?auth=1";
 
 document.addEventListener("click", function (e) {
   var b = e.target && e.target.closest ? e.target.closest("[data-copy]") : null;
