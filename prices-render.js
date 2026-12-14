@@ -48,3 +48,42 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", fill);
   else fill();
 })();
+
+
+/* عدد المحاضرات لكل كورس — بييجي من السيرفر، وبيظهر جنب السعر */
+(function () {
+  function words(n) {
+    if (n === 1) return 'محاضرة واحدة';
+    if (n === 2) return 'محاضرتين';
+    if (n <= 10) return n + ' محاضرات';
+    return n + ' محاضرة';
+  }
+  function annotate(ls) {
+    var map = {};
+    (ls || []).forEach(function (l) { if (Number(l.lectures || 0) > 0) map[String(l.subject) + '|' + String(l.level)] = Number(l.lectures); });
+    var els = document.querySelectorAll('[data-pcell]');
+    for (var i = 0; i < els.length; i++) {
+      var el = els[i];
+      if ((el.getAttribute('data-pkind') || 'now') !== 'now') continue;
+      var parts = String(el.getAttribute('data-pcell') || '').split('|');
+      var course = el.getAttribute('data-pcourse') || 'medical-translation';
+      var n = map[course + '|' + parts[0]];
+      if (!n || !el.parentNode) continue;
+      if (el.parentNode.querySelector('.mdx-lecbadge')) continue;
+      var sp = document.createElement('span');
+      sp.className = 'mdx-lecbadge';
+      sp.style.cssText = 'display:inline-block;margin-inline-start:6px;font-size:12px;color:#1d5fd0;font-weight:800;';
+      sp.textContent = words(n);
+      el.parentNode.insertBefore(sp, el.nextSibling);
+    }
+  }
+  function go() {
+    var api = window.MEDLEXIS_API || '';
+    if (!api) return;
+    fetch(api, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, cache: 'no-store', body: JSON.stringify({ action: 'levels', data: {} }) })
+      .then(function (r) { return r.text(); })
+      .then(function (t) { var res; try { res = JSON.parse(t); } catch (e) { return; } annotate(res && res.levels); })
+      .catch(function () {});
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
+})();
