@@ -82,6 +82,71 @@
         <p class="muted" style="margin-top:10px;">هنبعت كود من 6 أرقام على إيميل الأكاديمية.</p>
         <p class="muted" id="stamp" style="margin-top:6px;font-size:11px;color:#7f96ad;">نسخة v9</p>
       </form>
+      <div class="card" style="margin-top:14px;">
+        <h2>دخول بكود على الإيميل</h2>
+        <p class="muted" style="margin:0 0 6px;">لو لسه مفيش كلمة مرور، أو نسيتها: ابعت كود على إيميلك، وبعد الدخول حط كلمة المرور بنفسك.</p>
+        <label for="cl-email">الإيميل</label>
+        <input id="cl-email" type="email" dir="ltr" autocomplete="username" value="aboouais15@gmail.com">
+        <label for="cl-phone">رقم الموبايل المسجل</label>
+        <input id="cl-phone" type="tel" dir="ltr" inputmode="numeric" placeholder="01xxxxxxxxx">
+        <div class="acts" style="margin-top:10px;"><button class="btn ok wide" type="button" id="cl-send">ابعت الكود</button></div>
+        <label for="cl-code">الكود (6 أرقام)</label>
+        <input id="cl-code" type="text" dir="ltr" inputmode="numeric" maxlength="6" style="letter-spacing:4px;text-align:center;">
+        <div class="acts" style="margin-top:10px;"><button class="btn wide" type="button" id="cl-verify">دخول</button></div>
+        <div id="cl-setwrap" hidden style="margin-top:12px;">
+          <label for="cl-newpass">حط كلمة المرور بتاعتك (8 حروف على الأقل)</label>
+          <input id="cl-newpass" type="password" dir="ltr" autocomplete="new-password">
+          <div class="acts" style="margin-top:10px;"><button class="btn ok wide" type="button" id="cl-set">حفظ كلمة المرور</button></div>
+        </div>
+        <div class="acts" style="margin-top:10px;"><button class="btn wide" type="button" id="cl-go" hidden>ادخل اللوحة</button></div>
+        <p class="muted" id="cl-msg" style="margin-top:10px;"></p>
+      </div>
+      <script>
+      (function () {
+        var API = window.MEDLEXIS_API || "";
+        function $(i){ return document.getElementById(i); }
+        function msg(t, err){ var m = $("cl-msg"); if(!m) return; m.textContent = t; m.style.color = err ? "#992018" : "#116b2c"; }
+        function post(body){
+          return fetch(API, {method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, cache:"no-store", body: JSON.stringify(body)})
+            .then(function(r){ return r.text(); }).then(function(t){ try { return JSON.parse(t); } catch(e){ return {}; } });
+        }
+        function tok(){ try { return localStorage.getItem("mdx-mydrosy-token") || ""; } catch(e){ return ""; } }
+        var send = $("cl-send"), ver = $("cl-verify"), setb = $("cl-set"), go = $("cl-go"), wrap = $("cl-setwrap");
+        if (send) send.addEventListener("click", function(){
+          var em = ($("cl-email").value || "").trim();
+          if (!em) { msg("اكتب الإيميل", true); return; }
+          msg("بنبعت الكود...");
+          post({action:"logincode", data:{email: em, phone: ($("cl-phone").value || "").trim()}}).then(function(res){
+            if (res && res.ok) msg("لو البيانات صح، الكود وصل على الإيميل. اكتبه تحت.");
+            else msg("مقدرناش نبعت الكود دلوقتي. جرب تاني بعد شوية.", true);
+          });
+        });
+        if (ver) ver.addEventListener("click", function(){
+          var em = ($("cl-email").value || "").trim();
+          var cd = ($("cl-code").value || "").trim();
+          if (!cd) { msg("اكتب الكود", true); return; }
+          post({action:"verify", data:{email: em, code: cd, remember: true}}).then(function(res){
+            if (res && res.ok && res.token) {
+              try { localStorage.setItem("mdx-mydrosy-token", res.token); } catch(e) {}
+              msg("تم الدخول. حط كلمة المرور بتاعتك دلوقتي، أو ادخل على طول.");
+              if (wrap) wrap.hidden = false;
+              if (go) go.hidden = false;
+            } else msg("الكود غلط أو انتهت صلاحيته. ابعت كود جديد.", true);
+          });
+        });
+        if (setb) setb.addEventListener("click", function(){
+          var pw = $("cl-newpass").value || "";
+          if (pw.length < 8) { msg("كلمة المرور 8 حروف على الأقل", true); return; }
+          post({action:"setpass1", data:{token: tok(), password: pw}}).then(function(res){
+            if (res && res.ok) { msg("تم حفظ كلمة المرور. من المرة الجاية: إيميل + باسورد + كود."); setTimeout(function(){ location.reload(); }, 900); }
+            else if (res && res.error === "exists") msg("عندك كلمة مرور بالفعل. استخدم «غيّر كلمة المرور» جوه اللوحة.");
+            else msg("مش قادرين نحفظ كلمة المرور دلوقتي.", true);
+          });
+        });
+        if (go) go.addEventListener("click", function(){ location.reload(); });
+        try { if (tok()) { if (wrap) wrap.hidden = false; if (go) go.hidden = false; } } catch(e) {}
+      })();
+      </script>
 
     </div>
   </div>
