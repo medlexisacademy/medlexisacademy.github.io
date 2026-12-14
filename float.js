@@ -383,7 +383,7 @@
         a.style.setProperty("transition", "none", "important");
         a.style.setProperty("animation", "none", "important");
         a.style.setProperty("transform", "none", "important");
-        if (!a.getAttribute("data-red")) { a.setAttribute("data-red", "1");  }
+        if (!a.getAttribute("data-red")) { a.setAttribute("data-red", "1"); a.addEventListener("click", function () { a.style.setProperty("background", "#c0392b", "important"); a.style.setProperty("color", "#fff", "important"); }); }
         continue;
       }
       var h = (a.getAttribute("href") || "").split("/").pop().toLowerCase();
@@ -394,72 +394,36 @@
   [300, 1000, 2500].forEach(function (ms) { setTimeout(function () { ensureRow(); paint(); }, ms); });
 })();
 
-/* ===== نظام ألوان الزراير: أحمر عند الضغط، أخضر عند التنقّل ===== */
+/* ===== ثبات لون زرار «من هنا اشترك في الكورس»: أصفر دايمًا، أحمر لحظة الضغط بس ===== */
 (function () {
-  var RED = "#c0392b", GREEN = "#0f7a4d";
-  var st = document.createElement("style");
-  st.textContent = "nav.course-tabs{flex-wrap:wrap !important;overflow:visible !important;max-width:100% !important;box-sizing:border-box !important;}nav.course-tabs a.book-tab,nav.course-tabs a.book-tab:hover,nav.course-tabs a.book-tab:focus,nav.course-tabs a.book-tab:active{background:#f1c40f !important;color:#14243a !important;}";
-  (document.head || document.documentElement).appendChild(st);
-  function txt(el) { return (el.textContent || "").replace(/\s+/g, " "); }
-  function isSub(el) { return txt(el).indexOf("اشترك") > -1; }
-  function isSend(el) { return el.tagName === "BUTTON" && txt(el).indexOf("بياناتي") > -1; }
-  function setC(el, bg, fg) {
-    el.style.setProperty("background", bg, "important");
-    el.style.setProperty("color", fg || "#fff", "important");
-    el.style.setProperty("border-color", bg, "important");
-  }
-  function remember(el) {
-    if (el.__mdxBg) return;
-    var cs = getComputedStyle(el);
-    el.__mdxBg = cs.backgroundColor;
-    el.__mdxFg = cs.color;
-    el.__mdxBd = cs.borderColor;
-  }
-  function lbl(el) { return el.querySelector("span.bi > span") || el.querySelector("span"); }
-  function restore(el) {
-    if (!el.__mdxBg) return;
-    el.style.setProperty("background", el.__mdxBg, "important");
-    el.style.setProperty("color", el.__mdxFg, "important");
-    el.style.setProperty("border-color", el.__mdxBd || el.__mdxBg, "important");
-    if (el.__mdxTxt) { var s = lbl(el); if (s) s.textContent = el.__mdxTxt; else if (el.tagName === "BUTTON") el.textContent = el.__mdxTxt; el.__mdxTxt = null; }
+  var Y = "#f1c40f", YT = "#14243a", R = "#c0392b";
+  function tabs() { return document.querySelectorAll("nav.course-tabs a.book-tab"); }
+  function fix(force) {
+    var a = tabs();
+    for (var i = 0; i < a.length; i++) {
+      if (!force && a[i].__mdxDown) continue;
+      a[i].style.setProperty("background", Y, "important");
+      a[i].style.setProperty("color", YT, "important");
+      a[i].style.setProperty("border-color", Y, "important");
+      a[i].style.setProperty("transition", "none", "important");
+      a[i].style.setProperty("animation", "none", "important");
+    }
   }
   document.addEventListener("pointerdown", function (e) {
-    var el = e.target && e.target.closest ? e.target.closest("a,button") : null;
+    var el = e.target && e.target.closest ? e.target.closest("a.book-tab") : null;
     if (!el) return;
-    remember(el);
-    if (isSub(el)) { setC(el, RED); return; }
-    if (isSend(el)) {
-      var s = lbl(el);
-      el.__mdxTxt = (s ? s.textContent : el.textContent).trim() || "ابعت بياناتي";
-      if (s) s.textContent = "جاري التحميل"; else el.textContent = "جاري التحميل";
-      setC(el, RED);
-      return;
-    }
-    if (el.tagName === "A") setC(el, GREEN);
+    el.__mdxDown = 1;
+    el.style.setProperty("background", R, "important");
+    el.style.setProperty("color", "#fff", "important");
   }, true);
-  document.addEventListener("pointerup", function (e) {
-    var el = e.target && e.target.closest ? e.target.closest("a,button") : null;
-    if (!el || !el.__mdxBg) return;
-    setTimeout(function () { if (!el.__mdxOk) restore(el); }, 280);
-  }, true);
-  document.addEventListener("pointercancel", function (e) {
-    var el = e.target && e.target.closest ? e.target.closest("a,button") : null;
-    if (el) restore(el);
-  }, true);
-  function watch() {
-    var box = document.querySelector("#b-msg, .status, .form-status");
-    if (!box || box.__mdxW) return;
-    box.__mdxW = 1;
-    var chk = function () {
-      var t = box.textContent || "";
-      if (/تم|نجح|وصل/.test(t) && box.offsetParent !== null) {
-        var b = document.querySelector("#b-send");
-        if (b) { b.__mdxOk = 1; setC(b, GREEN); var s = lbl(b); if (s) s.textContent = "تم الإرسال"; }
-      }
-    };
-    try { new MutationObserver(chk).observe(box, { childList: true, subtree: true, characterData: true }); } catch (err) {}
-    chk();
+  function up() {
+    var a = tabs();
+    for (var i = 0; i < a.length; i++) a[i].__mdxDown = 0;
+    setTimeout(function () { fix(true); }, 120);
   }
-  watch();
-  [800, 2000, 4000].forEach(function (ms) { setTimeout(watch, ms); });
+  ["pointerup", "pointercancel", "pointerleave", "touchend", "mouseup", "blur"].forEach(function (ev) {
+    document.addEventListener(ev, up, true);
+  });
+  fix(true);
+  setInterval(function () { fix(false); }, 600);
 })();
