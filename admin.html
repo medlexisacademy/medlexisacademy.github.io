@@ -1262,8 +1262,12 @@
     card.appendChild(el("h2", "margin:0 0 4px;font-size:16px;color:#0d2f4f;", "محاضرة الراوند ميديلكس"));
     card.appendChild(el("p", "margin:0 0 10px;font-size:12px;color:#5b7590;line-height:1.7;", "كود واحد يفتح محاضرة واحدة (فيديو) لأي حد معاه الكود. من غير اسم ولا موبايل، وتقدر توقفه في أي وقت."));
     var row1 = el("div", "display:flex;gap:8px;flex-wrap:wrap;");
-    selC = el("select", "flex:1 1 160px;padding:11px;border:1px solid #cfdcea;border-radius:11px;font-family:inherit;font-size:14px;");
-    COURSES.forEach(function(c){ var o=el("option", null, c[1]); o.value=c[0]; selC.appendChild(o); });
+    selC = el("input", "flex:1 1 160px;padding:11px;border:1px solid #cfdcea;border-radius:11px;font-family:inherit;font-size:14px;");
+    selC.placeholder = "اسم الكورس (اكتب أي اسم)";
+    selC.setAttribute("list", "mdx-round-courses");
+    var dl = el("datalist"); dl.id = "mdx-round-courses";
+    COURSES.forEach(function(c){ var o = el("option"); o.value = c[1]; dl.appendChild(o); });
+    card.appendChild(dl);
     selL = el("select", "flex:0 0 120px;padding:11px;border:1px solid #cfdcea;border-radius:11px;font-family:inherit;font-size:14px;");
     [["1","المستوى الأول"],["2","المستوى الثاني"]].forEach(function(l){ var o=el("option", null, l[1]); o.value=l[0]; selL.appendChild(o); });
     row1.appendChild(selC); row1.appendChild(selL); card.appendChild(row1);
