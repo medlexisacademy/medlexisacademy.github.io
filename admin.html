@@ -1159,5 +1159,35 @@
   }, true);
 })();
 </script>
+
+<script id="mdx-boot-guard">
+/* لو حصل أي خطأ في التحميل، ما نسيبهاش صفحة بيضا: نطلع شاشة الدخول ورسالة + زرار محاولة تانية */
+(function () {
+  function reveal() {
+    var g = document.getElementById("gate"), p = document.getElementById("panel"), m = document.querySelector("main");
+    if (!g || !p || !m) return;
+    if (!g.hidden || !p.hidden) return;
+    g.hidden = false;
+    var box = document.getElementById("mdx-boot-err");
+    if (!box) {
+      box = document.createElement("div");
+      box.id = "mdx-boot-err";
+      box.style.cssText = "margin:10px 0 0;padding:12px 14px;border:1px solid #f0c9c9;background:#fff6f6;border-radius:12px;color:#7a1d1d;font-size:13px;line-height:1.6;";
+      m.insertBefore(box, m.firstChild);
+    }
+    box.textContent = "الصفحة مش قادرة تجيب بياناتها. اتأكد من النت وحدّث الصفحة.";
+    var b = document.createElement("button");
+    b.type = "button";
+    b.textContent = "حدّث الصفحة";
+    b.style.cssText = "margin-top:8px;padding:9px 16px;border:0;border-radius:10px;background:#1d6fd0;color:#fff;font-weight:800;font-size:13px;";
+    b.onclick = function () { location.reload(); };
+    box.appendChild(document.createElement("br"));
+    box.appendChild(b);
+  }
+  window.addEventListener("unhandledrejection", function () { setTimeout(reveal, 400); });
+  window.addEventListener("error", function () { setTimeout(reveal, 400); });
+  setTimeout(reveal, 18000);
+})();
+</script>
 </body>
 </html>
