@@ -183,7 +183,7 @@
       if (signed) {
         last.innerHTML = last.getAttribute("data-orig-html");
       } else {
-        last.innerHTML = '<svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true" style="width:14px;height:14px;vertical-align:-2px;margin-inline-end:4px;"><rect x="2.5" y="6" width="19" height="12" rx="3" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.9"/></svg><span>أسعار الكورس والاشتراك</span>';
+        last.innerHTML = '<svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true" style="width:14px;height:14px;vertical-align:-2px;margin-inline-end:4px;"><rect x="2.5" y="6" width="19" height="12" rx="3" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.9"/></svg>من هنا اشترك في الكورس';
       }
     }
     tabs.setAttribute("data-gate", signed ? "student" : "visitor");
