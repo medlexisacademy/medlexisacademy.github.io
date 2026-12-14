@@ -513,6 +513,7 @@
       a[i].style.setProperty("background", onBook ? G : Y, "important");
       a[i].style.setProperty("color", onBook ? "#fff" : YT, "important");
       a[i].style.setProperty("border-color", Y, "important");
+      if (a[i].textContent.trim() !== "من هنا اشترك في الكورس") a[i].textContent = "من هنا اشترك في الكورس";
       a[i].style.setProperty("transition", "none", "important");
       a[i].style.setProperty("animation", "none", "important");
     }
