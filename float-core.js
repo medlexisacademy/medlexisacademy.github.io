@@ -841,3 +841,29 @@
   fix();
   setInterval(fix, 500);
 })();
+
+/* ===== «حسابي» في الهيدر أعلى الشمال، زيه زي شعار M ===== */
+(function () {
+  function go() {
+    var ht = document.querySelector("header.site-head .head-top") || document.querySelector(".head-top");
+    if (!ht || document.getElementById("mdx-acct")) return;
+    var mark = ht.querySelector(".brand-mark");
+    var a = document.createElement("a");
+    a.id = "mdx-acct";
+    a.href = "/admin.html";
+    a.textContent = "حسابي";
+    a.setAttribute("aria-label", "حسابي — لوحة التحكم");
+    var st = "position:absolute;left:10px;top:50%;transform:translateY(-50%);width:46px;height:46px;display:flex;align-items:center;justify-content:center;border-radius:14px;background:linear-gradient(150deg,#0b2b45,#103a5c 60%,#1d5fd0);color:#bcd9fb;font-weight:800;font-size:10.5px;line-height:1;text-decoration:none;box-shadow:inset 0 0 0 1px rgba(143,189,242,.4);z-index:3;";
+    if (mark) {
+      var cs = getComputedStyle(mark);
+      if (cs.backgroundImage && cs.backgroundImage !== "none") st += "background:" + cs.backgroundImage + ";";
+      st += "border-radius:" + cs.borderRadius + ";color:" + cs.color + ";";
+    }
+    a.style.cssText = st;
+    var pos = getComputedStyle(ht).position;
+    if (pos === "static") ht.style.position = "relative";
+    ht.appendChild(a);
+  }
+  go();
+  [600, 1800, 3500].forEach(function (ms) { setTimeout(go, ms); });
+})();
