@@ -1035,5 +1035,22 @@
 <script src="/gauth.js?v=2"></script>
 <script src="/back.js?v=2" defer></script>
 <script src="/pay.js?v=1" defer></script>
+<script>
+/* إدارة الأكواد والإحصائيات أول حاجة بعد الدخول */
+(function () {
+  function go() {
+    var c = document.getElementById("go-codes");
+    if (!c) return;
+    var card = c.closest(".card");
+    var panel = document.getElementById("panel");
+    if (!card || !panel) return;
+    if (panel.firstElementChild === card) return;
+    panel.insertBefore(card, panel.firstElementChild);
+    card.style.marginTop = "0";
+  }
+  go();
+  [400, 1200, 2500].forEach(function (ms) { setTimeout(go, ms); });
+})();
+</script>
 </body>
 </html>
