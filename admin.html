@@ -1530,5 +1530,70 @@
   window.addEventListener("pageshow", tick);
 })();
 </script>
+
+<script id="mdx-lecjs">
+(function () {
+  var NAMES = { 'medical-translation':'الترجمة الطبية', 'interpreting':'الترجمة الفورية', 'kids-english':'تأسيس إنجليزي', 'conversation':'كورس المحادثة', 'arabic-foreigners':'تأهيل الأعاجم' };
+  function api(){ return window.MEDLEXIS_API || ""; }
+  function tok(){ return localStorage.getItem("mdx-admin-token") || ""; }
+  function post(doWhat, data){ return fetch(api(), { method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, cache:"no-store", body: JSON.stringify({ action:"admin", token: tok(), do: doWhat, data: data || {} }) }).then(function(r){ return r.text(); }).then(function(t){ try { return JSON.parse(t); } catch(e){ return {}; } }); }
+  function build(){
+    var panel = document.getElementById("panel");
+    if (!panel || document.getElementById("mdx-lec")) return;
+    var card = document.createElement("div");
+    card.id = "mdx-lec";
+    card.style.cssText = "background:#fff;border:1px solid #dbe6f2;border-radius:16px;padding:14px;margin:0 0 14px;";
+    var rows = Object.keys(NAMES).map(function(k){
+      return '<div data-k="' + k + '" style="display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px solid #f1f6fb;">' +
+        '<span style="flex:1;min-width:0;font-weight:800;font-size:13px;color:#12263a;">' + NAMES[k] + '</span>' +
+        '<select data-lvl style="width:96px;padding:7px;border:1px solid #dbe6f2;border-radius:9px;font-size:12px;"><option value="1">المستوى الأول</option><option value="2">المستوى الثاني</option></select>' +
+        '<input data-num inputmode="numeric" placeholder="غير محدد" style="width:86px;padding:7px;border:1px solid #dbe6f2;border-radius:9px;font-size:13px;text-align:center;">' +
+        '<button data-save type="button" style="padding:7px 12px;border:0;border-radius:9px;background:#1d5fd0;color:#fff;font-weight:900;font-size:12px;">حفظ</button>' +
+      '</div>';
+    }).join("");
+    card.innerHTML = '<h2 style="margin:0 0 4px;font-size:16px;color:#0d2f4f;">عدد المحاضرات</h2>' +
+      '<p style="margin:0 0 8px;font-size:12px;color:#5b7590;line-height:1.7;">اكتب عدد محاضرات كل كورس واحفظ. الرقم ده هو اللي بيظهر للطالب في صفحة الكورس وبيتحسب بيه سعر المحاضرة والباقي في شيت الحسابات.</p>' + rows +
+      '<div id="mdx-lec-msg" style="margin-top:8px;font-size:12px;color:#5b7590;min-height:16px;"></div>';
+    var anchor = document.getElementById("mdx-fincard") || document.getElementById("mdx-acc") || document.getElementById("mdx-round");
+    if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(card, anchor.nextSibling);
+    else panel.insertBefore(card, panel.firstElementChild);
+    Array.prototype.forEach.call(card.querySelectorAll('[data-k]'), function(row){
+      var btn = row.querySelector('[data-save]');
+      btn.onclick = function(){ save(row, btn); };
+    });
+    load();
+  }
+  function load(){
+    fetch(api(), { method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, cache:"no-store", body: JSON.stringify({ action:"levels", data:{} }) })
+      .then(function(r){ return r.text(); }).then(function(t){ try { return JSON.parse(t); } catch(e){ return {}; } })
+      .then(function(res){
+        (res && res.levels || []).forEach(function(l){
+          var row = document.querySelector('#mdx-lec [data-k="' + l.subject + '"]');
+          if (!row) return;
+          if (String(l.level) === String(row.querySelector('[data-lvl]').value)) {
+            if (Number(l.lectures || 0) > 0) row.querySelector('[data-num]').value = Number(l.lectures);
+          }
+        });
+      });
+  }
+  function save(row, btn){
+    var k = row.getAttribute('data-k');
+    var lvl = row.querySelector('[data-lvl]').value;
+    var v = (row.querySelector('[data-num]').value || '').trim();
+    var msg = document.getElementById('mdx-lec-msg');
+    btn.disabled = true; btn.textContent = 'بيحفظ...';
+    post('lvl_set', { subject: k, level: lvl, lectures: v }).then(function(res){
+      btn.disabled = false; btn.textContent = 'حفظ';
+      if (!res || !res.ok) { msg.style.color = '#b3261e'; msg.textContent = 'مش عارفين نحفظ. جرّب تاني.'; return; }
+      msg.style.color = '#0f5d3c';
+      msg.textContent = 'تم الحفظ: ' + NAMES[k] + ' — المستوى ' + lvl + ' — ' + (res.lectures ? res.lectures + ' محاضرة' : 'غير محدد');
+    });
+  }
+  function tick(){ build(); }
+  tick();
+  [1200, 3000, 6000, 9000].forEach(function(ms){ setTimeout(tick, ms); });
+  window.addEventListener("pageshow", tick);
+})();
+</script>
 </body>
 </html>
