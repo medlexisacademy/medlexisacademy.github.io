@@ -206,7 +206,10 @@
         lec.classList.add("lec-subscribe");
         if (lbl) lbl.textContent = "اشترك في الكورس";
         if (sub) sub.textContent = "Subscribe";
-        lec.setAttribute("href", "booking.html");
+        var LECM2 = { "aya-elnaggar": "medical-translation", "kids-english": "kids-english", "conversation": "conversation", "arabic-foreigners": "arabic-foreigners", "interpreting": "interpreting" };
+        var cur2 = (location.pathname.match(/^/s/([a-z0-9-]+)//) || [])[1];
+        if (!cur2 && location.pathname.indexOf("/lecturer/") === 0) cur2 = LECM2[(location.pathname.split("/").pop() || "").replace(".html", "")] || "";
+        lec.setAttribute("href", cur2 ? ("/s/" + cur2 + "/booking.html") : "/s/medical-translation/booking.html");
       }
     }
   }
