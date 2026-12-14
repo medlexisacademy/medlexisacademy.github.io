@@ -21,6 +21,7 @@
   #tr-menu svg{width:16px;height:16px;color:#1d5fd0;}
   #list.tr-only .row:not(.has-proof){display:none;}
 
+  .badge.b-sent{background:#e7f6ec;color:#0f7a4d;border-color:#bfe6cd;}
   .codebox{margin:8px 0 0;padding:8px 10px;border:1px dashed #9cc0ee;border-radius:10px;background:#eef4fd;font-size:13px;color:#0d2f4f;display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
   .codebox b{font-family:monospace;font-size:15px;letter-spacing:1px;}
   .codebox.off{background:#f6f8fb;border-color:#dbe6f2;color:#7b8fa6;}
@@ -289,8 +290,8 @@
   function badge(st) {
     if (st === "approved") return '<span class="badge b-approved">مفعّل</span>';
     if (st === "rejected") return '<span class="badge b-rejected">مرفوض</span>';
-    if (st === "awaiting_proof") return '<span class="badge b-wait">بانتظار صورة التحويل</span>';
-    return '<span class="badge b-pending">تحت المراجعة</span>';
+    if (st === "code_sent") return '<span class="badge b-sent">اتبعت الكود</span>';
+    return '<span class="badge b-wait">بانتظار الدفع</span>';
   }
   var COURSES = {
     "medical-translation": "الترجمة الطبية",
@@ -312,6 +313,13 @@
       return '<div class="pfx-row"><label for="pfx-' + esc(key) + '">' + esc(s[1]) + '</label>' +
         '<input id="pfx-' + esc(key) + '" dir="ltr" value="' + esc(pfx[key] || "") + '" data-pfx="' + esc(key) + '"></div>';
     }).join("");
+  }
+  function fmtSent(v) {
+    try {
+      var d = new Date(typeof v === 'number' ? v : String(v));
+      if (isNaN(d.getTime())) return '';
+      return d.toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' }) + ' · ' + d.toLocaleDateString('ar-EG', { day: '2-digit', month: '2-digit' });
+    } catch (e) { return ''; }
   }
   function payLabel(p) { return p === "instapay" ? "إنستاباي" : p === "vodafone" ? "فودافون كاش" : "—"; }
   function modeLabel(m2) { return m2 === "recorded" ? "محاضرات مسجلة" : m2 === "online" ? "أونلاين" : "—"; }
@@ -357,6 +365,9 @@
         '<div class="acts">' +
         (st !== "approved" || !hasCode
           ? '<button class="btn ok" data-set="approved" data-s="' + esc(r.serial) + '"' + (proof ? '' : ' data-need="1"') + (st === "approved" ? ' data-reissue="1"' : '') + '>تم استلام المبلغ</button>'
+          : '') +
+        (hasCode && st !== "approved"
+          ? '<button class="btn ok" data-sendcode="' + esc(r.serial) + '">' + (r.code_sent_at ? 'اتبعت ' + fmtSent(r.code_sent_at) + ' — ابعت تاني' : 'ابعت كود التفعيل') + '</button>'
           : '') +
         '<button class="btn no" data-note="' + esc(r.serial) + '">رفض / التحويل مش واضح</button>' +
         (st !== "pending" ? '<button class="btn" data-set="pending" data-s="' + esc(r.serial) + '">رجّع للمراجعة</button>' : '') +
@@ -1187,6 +1198,49 @@
   window.addEventListener("unhandledrejection", function () { setTimeout(reveal, 400); });
   window.addEventListener("error", function () { setTimeout(reveal, 400); });
   setTimeout(reveal, 18000);
+})();
+</script>
+
+<script id="mdx-sendcode">
+(function () {
+  function api() { return window.MEDLEXIS_API || ""; }
+  function tok() { return localStorage.getItem("mdx-admin-token") || localStorage.getItem("mdx-mydrosy-token") || ""; }
+  function toast(msg, ok) {
+    var t = document.getElementById("mdx-toast");
+    if (!t) { t = document.createElement("div"); t.id = "mdx-toast"; t.style.cssText = "position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:9999;padding:10px 16px;border-radius:12px;font-size:13px;font-weight:800;box-shadow:0 8px 22px -12px rgba(13,47,79,.6);"; document.body.appendChild(t); }
+    t.style.background = ok ? "#0f7a4d" : "#a3231b";
+    t.style.color = "#fff";
+    t.textContent = msg;
+    t.style.display = "block";
+    setTimeout(function () { t.style.display = "none"; }, 6000);
+  }
+  document.addEventListener("click", function (e) {
+    var b = e.target && e.target.closest ? e.target.closest("[data-sendcode]") : null;
+    if (!b) return;
+    var serial = b.getAttribute("data-sendcode");
+    var again = /اتبعت/.test(b.textContent || "");
+    if (again && !confirm("الكود اتبعت قبل كده لـ " + serial + ". تبعته تاني؟")) return;
+    b.disabled = true;
+    var oldTxt = b.textContent;
+    b.textContent = "بينفّذ...";
+    fetch(api(), { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, cache: "no-store",
+      body: JSON.stringify({ action: "admin", token: tok(), do: "sendcode", data: { serial: serial } }) })
+      .then(function (r) { return r.text(); })
+      .then(function (t) {
+        var res = {};
+        try { res = JSON.parse(t); } catch (e) {}
+        if (res.ok) {
+          toast("الكود اتبعت على " + (res.email || "إيميل الطالب"), true);
+          var rb = document.getElementById("refresh-btn");
+          if (rb) rb.click();
+        } else {
+          var map = { noemail: "الطالب مفيش عنده إيميل — زوّده الأول", mail: "الإيميل مرفوض من جوجل — جرّب بعد شوية", auth: "الجلسة انتهت — سجّل دخول تاني", forbidden: "مش مسموح", notfound: "الطلب مش موجود" };
+          toast(map[res.error] || ("فشل: " + (res.error || "")), false);
+          b.disabled = false; b.textContent = oldTxt;
+        }
+      })
+      .catch(function () { toast("النت فصل — جرّب تاني", false); b.disabled = false; b.textContent = oldTxt; });
+  });
 })();
 </script>
 </body>
