@@ -366,7 +366,7 @@
         (st !== "approved" || !hasCode
           ? '<button class="btn ok" data-set="approved" data-s="' + esc(r.serial) + '"' + (proof ? '' : ' data-need="1"') + (st === "approved" ? ' data-reissue="1"' : '') + '>تم استلام المبلغ</button>'
           : '') +
-        (hasCode && st !== "approved"
+        (st !== "approved"
           ? '<button class="btn ok" data-sendcode="' + esc(r.serial) + '">' + (r.code_sent_at ? 'اتبعت ' + fmtSent(r.code_sent_at) + ' — ابعت تاني' : 'ابعت كود التفعيل') + '</button>'
           : '') +
         '<button class="btn no" data-note="' + esc(r.serial) + '">رفض / التحويل مش واضح</button>' +
