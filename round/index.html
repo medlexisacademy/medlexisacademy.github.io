@@ -35,6 +35,14 @@
   .files .mid{margin-top:10px;padding:10px 12px;border:1px dashed #9cc0ee;border-radius:11px;background:#f2f8ff;font-size:13px;color:#0d2f4f;line-height:1.9;text-align:center}
   .files a:active{background:#e9f2fd}
   video{width:100%;border-radius:12px;background:#000;margin-bottom:8px}
+  .views{margin:10px 0 0;font-size:12.5px;font-weight:800;color:#0f5d3c;text-align:center}
+  .cbox{margin-top:16px;border-top:1px solid #eef3fa;padding-top:12px}
+  .cbox h4{margin:0 0 8px;font-size:13.5px;color:#0d2f4f}
+  .clist{display:flex;flex-direction:column;gap:6px;margin-bottom:10px}
+  .clist .c{background:#f7fbff;border:1px solid #e6eff9;border-radius:11px;padding:8px 10px;font-size:12.5px;line-height:1.7;color:#22384f}
+  .clist .c b{color:#0d2f4f}
+  .cbox input,.cbox textarea{width:100%;margin-top:8px;padding:11px 12px;border:1px solid #cfdcea;border-radius:11px;font-family:inherit;font-size:14px}
+  .cbox textarea{min-height:70px;resize:vertical}
   .note{font-size:11.5px;color:#7b8fa6;margin-top:14px;line-height:1.7}
   footer{text-align:center;font-size:11.5px;color:#7b8fa6;padding:0 16px 24px}
 </style>
@@ -58,6 +66,15 @@
       <h3 id="lec-t"></h3>
       <p class="sub" id="lec-s"></p>
       <div class="files" id="files"></div>
+      <div class="views" id="views" style="display:none"></div>
+      <div class="cbox" id="cbox">
+        <h4>التعليقات</h4>
+        <div id="clist" class="clist"></div>
+        <input id="cn" placeholder="اسمك (اختياري)" maxlength="40">
+        <textarea id="ct" placeholder="اكتب تعليقك على المحاضرة" maxlength="400"></textarea>
+        <button id="cgo" type="button" style="margin-top:8px">أضف تعليق</button>
+        <div class="msg" id="cmsg"></div>
+      </div>
     </div>
   </div>
   <p class="note">الكود بيفتح محاضرة واحدة بس، وبيقف لما الأكاديمية توقفه. لو الكود مش شغال كلمنا على واتساب 01289499878.</p>
@@ -113,10 +130,44 @@
           }
         }
         $("lec").style.display = "block";
+        lastCode = code;
+        var vw = $("views"); if (vw && res.views) { vw.style.display = "block"; vw.textContent = "دخل المحاضرة " + res.views + " مرة"; }
+        loadComments();
         msg("المحاضرة اتفتحت — شوفها براحتك.", true);
       })
       .catch(function () { b.disabled = false; b.textContent = "افتح المحاضرة"; msg("النت فصل — جرّب تاني", false); });
   }
+  var lastCode = "";
+  function esc2(t){ return String(t || "").replace(/[<>&]/g, function(c){ return {"<":"&lt;",">":"&gt;","&":"&amp;"}[c]; }); }
+  function loadComments(){
+    if (!lastCode) return;
+    fetch(API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, cache: "no-store",
+      body: JSON.stringify({ action: "roundclist", data: { code: lastCode } }) })
+      .then(function(r){ return r.text(); }).then(function(t){
+        var res = {}; try { res = JSON.parse(t); } catch(e){}
+        var list = (res && res.comments) || [];
+        var box = $("clist");
+        if (!box) return;
+        if (!list.length) { box.innerHTML = '<div class="note" style="margin:0">مفيش تعليقات لسه — كن أول واحد.</div>'; return; }
+        box.innerHTML = list.map(function(c){ return '<div class="c"><b>' + esc2(c.name || "زائر") + '</b>: ' + esc2(c.text) + '</div>'; }).join("");
+      });
+  }
+  var cgo = $("cgo");
+  if (cgo) cgo.addEventListener("click", function(){
+    var tx = String($("ct").value || "").trim();
+    var cm = $("cmsg");
+    if (tx.length < 2) { cm.className = "msg err"; cm.textContent = "اكتب تعليق الأول"; return; }
+    cgo.disabled = true; cgo.textContent = "بيبعت...";
+    fetch(API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, cache: "no-store",
+      body: JSON.stringify({ action: "roundc", data: { code: lastCode, name: $("cn").value || "", text: tx } }) })
+      .then(function(r){ return r.text(); }).then(function(t){
+        var res = {}; try { res = JSON.parse(t); } catch(e){}
+        cgo.disabled = false; cgo.textContent = "أضف تعليق";
+        if (res && res.ok) { $("ct").value = ""; cm.className = "msg ok"; cm.textContent = "تعليقك اتسجل"; loadComments(); }
+        else { cm.className = "msg err"; cm.textContent = "مش قادرين نسجل التعليق — جرّب تاني"; }
+      })
+      .catch(function(){ cgo.disabled = false; cgo.textContent = "أضف تعليق"; cm.className = "msg err"; cm.textContent = "النت فصل — جرّب تاني"; });
+  });
   $("go").addEventListener("click", function () { open($("rc").value); });
   $("rc").addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); open($("rc").value); } });
 })();
