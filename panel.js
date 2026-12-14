@@ -83,8 +83,7 @@
     var code = (stuForm.querySelector('[name="code"]').value || "").trim().toUpperCase();
     var nameIn = (stuForm.querySelector('[name="name"]') || {}).value || "";
     nameIn = nameIn.trim().split(/\s+/).slice(0, 2).join(" ");
-    if (!serial || !code || !nameIn) { say("stu-msg", "اكتب اسمك بالإنجليزي والرقم التسلسلي والكود.", true); return; }
-    if (/[\u0600-\u06FF]/.test(nameIn)) { say("stu-msg", "اكتب اسمك بحروف إنجليزية، زي Ali.", true); return; }
+    if (!serial || !code || !nameIn) { say("stu-msg", "اكتب اسمك والرقم التسلسلي والكود.", true); return; }
     say("stu-msg", "بنجهّز محاضراتك...");
     post({ action: "myday", data: { serial: serial, code: code, device: devTok(), ua: devUa() } })
       .then(function (res) {
