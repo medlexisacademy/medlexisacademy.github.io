@@ -1365,3 +1365,12 @@ h2.h2-read .h2-arrow{font-size:15px;line-height:1;color:#1d5fd0;font-weight:900;
   .nav.course-row .nav-course{padding:7px 9px !important;}
   .nav.course-row .nav-course .lbl-full,.nav.course-row .nav-course .lbl-short{font-size:11px !important;}
 }
+
+
+/* mdx-acct3: حسابي داخل صف الأزرار تحت العنوان */
+#mdx-acct{display:none !important;}
+@media (max-width:520px){
+  .site-head .head-top{padding-top:0 !important;}
+}
+#mdx-acctmenu-wrap{position:relative !important;top:auto !important;left:auto !important;display:inline-flex !important;align-items:center;}
+#mdx-acctmenu-list{position:absolute !important;top:calc(100% + 6px) !important;left:auto !important;right:0 !important;z-index:80 !important;}
