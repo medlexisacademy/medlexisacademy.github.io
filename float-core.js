@@ -679,3 +679,21 @@
   }
   [700, 2000, 4000].forEach(function (ms) { setTimeout(go, ms); });
 })();
+
+/* ===== زرار «اشترك في الكورس» في آخر صفحة «تفاصيل الكورس» ===== */
+(function () {
+  var m = location.pathname.match(/^\/s\/([a-z0-9-]+)\/details\.html$/);
+  if (!m) return;
+  var course = m[1];
+  function go() {
+    if (document.getElementById("mdx-details-sub")) return;
+    var host = document.querySelector("main") || document.body;
+    var a = document.createElement("a");
+    a.id = "mdx-details-sub";
+    a.href = "/s/" + course + "/booking.html";
+    a.textContent = "اشترك في الكورس";
+    a.style.cssText = "display:block;width:100%;box-sizing:border-box;text-align:center;margin:20px auto 28px;max-width:980px;background:#0f7a4d;color:#fff;font-weight:800;font-size:16px;padding:14px 16px;border-radius:12px;text-decoration:none;";
+    host.appendChild(a);
+  }
+  [700, 2000, 4000].forEach(function (ms) { setTimeout(go, ms); });
+})();
