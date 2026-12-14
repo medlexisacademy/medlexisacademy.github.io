@@ -402,5 +402,43 @@
 <script src="/live-chip.js?v=3" defer></script>
 <script src="/back.js?v=2" defer></script>
 <script src="/pay.js?v=1" defer></script>
+
+<script>
+(function () {
+  function words(n) {
+    if (n === 1) return 'محاضرة واحدة';
+    if (n === 2) return 'محاضرتين';
+    if (n <= 10) return n + ' محاضرات';
+    return n + ' محاضرة';
+  }
+  function go() {
+    var api = window.MEDLEXIS_API || '';
+    if (!api) return;
+    var course = (document.body && document.body.getAttribute('data-pcourse')) || 'medical-translation';
+    fetch(api, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, cache: 'no-store', body: JSON.stringify({ action: 'levels', data: {} }) })
+      .then(function (r) { return r.text(); })
+      .then(function (t) {
+        var res; try { res = JSON.parse(t); } catch (e) { return; }
+        var map = {};
+        ((res && res.levels) || []).forEach(function (l) { if (Number(l.lectures || 0) > 0) map[String(l.subject) + '|' + String(l.level)] = Number(l.lectures); });
+        [['pack-1', '1'], ['pack-2', '2']].forEach(function (pair) {
+          var pack = document.getElementById(pair[0]);
+          if (!pack) return;
+          var n = map[course + '|' + pair[1]];
+          if (!n) return;
+          var hrs = pack.querySelector('.hrs');
+          if (!hrs || hrs.querySelector('.mdx-lecbadge')) return;
+          var sp = document.createElement('span');
+          sp.className = 'mdx-lecbadge';
+          sp.style.cssText = 'display:inline-block;margin-inline-start:6px;font-weight:800;color:#1d5fd0;';
+          sp.textContent = ' · ' + words(n);
+          hrs.appendChild(sp);
+        });
+      })
+      .catch(function () {});
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
+})();
+</script>
 </body>
 </html>
