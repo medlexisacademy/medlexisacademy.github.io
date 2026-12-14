@@ -158,19 +158,26 @@
       : '<p class="muted">مفيش مدفوعات لسه.</p>';
     if(!list.length){ $("tbl").innerHTML = '<p class="muted">مفيش طلاب مسجلين لسه.</p>'; return; }
     var sorted = list.slice().sort(function(a,b){ return (b.date||0)-(a.date||0); });
-    var h = '<table><thead><tr><th>الطالب</th><th>الكورس</th><th>المبلغ</th><th>الحالة</th><th>محاضرات</th><th>فتح</th><th>الباقي</th></tr></thead><tbody>';
+    var sumUsed = 0, sumRem = 0;
+    var h = '<table><thead><tr><th>الطالب</th><th>الكورس</th><th>دفع</th><th>محاضرات</th><th>سعر المحاضرة</th><th>حضر</th><th>المستهلك</th><th>الباقي</th></tr></thead><tbody>';
     sorted.forEach(function(r){
       var st = paidRow(r) ? '<span class="pill paid">تم الدفع</span>' : '<span class="pill pend">معلق</span>';
       var tot0 = Number(r.lectures_total||0), op = Number(r.opens||0);
-      var rem = tot0 ? Math.max(0, tot0 - op) : 0;
-      var remTxt = tot0 ? (rem === 0 ? 'خلصت' : 'باقي ' + rem) : '—';
-      var remCls = tot0 && rem === 0 ? 'out' : 'in';
+      var per = tot0 ? (Number(r.amount||0) / tot0) : 0;
+      var used = per * op;
+      var remMoney = Math.max(0, Number(r.amount||0) - used);
+      var remLec = tot0 ? Math.max(0, tot0 - op) : 0;
+      sumUsed += used; sumRem += remMoney;
       h += '<tr><td><b>'+ (r.name||"") +'</b><br><span class="muted" dir="ltr">'+ (r.phone||"") +'</span><br><span class="muted">'+ d2(r.date) + ' · ' + t2(r.date) +'</span></td>' +
-           '<td>'+ sname(r.subject) +'<br><span class="muted">مستوى '+ (r.level||"1") +' · '+ (PAY[r.payment]||r.payment||"—") +'</span></td>' +
-           '<td class="in">'+ money(r.amount) +'</td><td>'+ st + (r.code_sent_at ? '<br><span class="muted">اتبعت الكود</span>' : '') +'</td>' +
-           '<td>'+ (tot0 ? tot0 : '—') +'</td><td>'+ (op ? op : '0') +'</td><td class="'+ remCls +'">'+ remTxt +'</td></tr>';
+           '<td>'+ sname(r.subject) +'<br><span class="muted">مستوى '+ (r.level||"1") +' · '+ (PAY[r.payment]||r.payment||"—") +'</span><br>'+ st + (r.code_sent_at ? '<br><span class="muted">اتبعت الكود</span>' : '') +'</td>' +
+           '<td class="in">'+ money(r.amount) +'</td>' +
+           '<td>'+ (tot0 ? tot0 : '—') +'</td>' +
+           '<td>'+ (per ? Math.round(per) : '—') +'</td>' +
+           '<td>'+ (op ? op : '0') +'</td>' +
+           '<td>'+ (used ? Math.round(used) : 0) +'</td>' +
+           '<td class="' + (remMoney ? 'in' : 'out') + '">'+ (tot0 ? (remLec ? Math.round(remMoney) + ' <span class="muted">(' + remLec + ' محاضرة)</span>' : 'خلصت') : '—') +'</td></tr>';
     });
-    h += '</tbody><tfoot><tr><td colspan="2">الإجمالي — ' + money(paid.length) + ' طالب دفعوا</td><td colspan="5">' + money(sum) + ' جنيه</td></tr></tfoot></table>';
+    h += '</tbody><tfoot><tr><td colspan="2">الإجمالي — ' + money(paid.length) + ' طالب</td><td>' + money(sum) + '</td><td colspan="3"></td><td>' + money(Math.round(sumUsed)) + '</td><td>' + money(Math.round(sumRem)) + '</td></tr></tfoot></table>';
     $("tbl").innerHTML = h;
   }
   $("filter").onchange = render;
