@@ -1458,3 +1458,9 @@ h2.h2-read .h2-arrow{font-size:15px;line-height:1;color:#1d5fd0;font-weight:900;
 }
 /* شيل السطر الإنجليزي تحت زرار المحاضر */
 .lec-btn small,.lec-btn .en,small.en{display:none !important;}
+
+
+/* mdx-pin-brand: مقاسات الشعار من أول رسم عشان مفيش قفزة بعد التحميل */
+.site-head .brand-en{display:block;line-height:15px;}
+.site-head .brand-en .bwrap{display:inline-block;line-height:15px;height:15px;}
+.site-head .brand-en .bl{display:inline-block;font-size:11px;line-height:15px;height:15px;vertical-align:top;}
