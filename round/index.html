@@ -60,6 +60,8 @@
     <h2>اكتب كود المحاضرة</h2>
     <label for="rc">الكود</label>
     <input id="rc" dir="ltr" inputmode="latin" autocomplete="off" placeholder="RND-XXXXXX" style="letter-spacing:1.5px;text-transform:uppercase">
+    <label for="rs">الرقم التسلسلي</label>
+    <input id="rs" dir="ltr" inputmode="latin" autocomplete="off" placeholder="TRANS-F01" style="letter-spacing:1px;text-transform:uppercase">
     <button id="go" type="button">افتح المحاضرة</button>
     <div class="msg" id="msg"></div>
     <div class="lec" id="lec">
@@ -77,7 +79,7 @@
       </div>
     </div>
   </div>
-  <p class="note">الكود بيفتح محاضرة واحدة بس، وبيقف لما الأكاديمية توقفه. لو الكود مش شغال كلمنا على واتساب 01289499878.</p>
+  <p class="note">الكود بيفتح محاضرة واحدة بس، وبيقف لما الأكاديمية توقفه. لو الكود مش شغال كلمنا على واتساب من صفحة التواصل.</p>
 </main>
 <footer>© 2026 أكاديمية ميدليكسيس</footer>
 <script src="/config.js?v=88"></script>
@@ -89,16 +91,17 @@
   function open(code) {
     code = String(code || "").trim().toUpperCase();
     if (!code) { msg("اكتب الكود الأول", false); return; }
+    if (!String(($("rs") || {}).value || "").trim()) { msg("اكتب الرقم التسلسلي اللي وصلك مع الكود", false); return; }
     var b = $("go"); b.disabled = true; b.textContent = "بيفتح...";
     fetch(API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, cache: "no-store",
-      body: JSON.stringify({ action: "round", data: { code: code } }) })
+      body: JSON.stringify({ action: "round", data: { code: code, serial: String(($("rs") || {}).value || "").trim().toUpperCase() } }) })
       .then(function (r) { return r.text(); })
       .then(function (t) {
         var res = {};
         try { res = JSON.parse(t); } catch (e) {}
         b.disabled = false; b.textContent = "افتح المحاضرة";
         if (!res.ok) {
-          var map = { code: "الكود مش موجود — راجع الكود اللي وصلك", off: "الكود ده متوقف حاليًا", expired: "الكود ده انتهت مدته", novideo: "المحاضرة مش متاحة دلوقتي — كلمنا على واتساب" };
+          var map = { code: "الكود مش موجود — راجع الكود اللي وصلك", off: "الكود ده متوقف حاليًا", expired: "الكود ده انتهت مدته", novideo: "المحاضرة مش متاحة دلوقتي — كلمنا على واتساب", serial: "اكتب الرقم التسلسلي اللي وصلك مع الكود", mismatch: "الرقم التسلسلي مش مطابق للكود — راجع الرسالة اللي وصلك", taken: "الكود ده مستخدم بالفعل بطالب تاني" };
           msg(map[res.error] || "مش قادرين نفتح المحاضرة دلوقتي", false);
           $("lec").style.display = "none";
           return;
