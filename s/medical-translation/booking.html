@@ -11,6 +11,18 @@
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-9GB6H92V43"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-9GB6H92V43");</script>
 <style></style>
+<style id="mdx-bk3">
+.mdx-back-row{display:none!important;}
+.nav.course-row .nav-course{font-size:15px!important;}
+.nav.course-row .nav-course .lbl-short,.nav.course-row .nav-course .lbl-full{font-size:15px!important;}
+.mdx-paycard{display:flex;flex-direction:column;align-items:center;gap:8px;background:#fff;border:1px solid #dbe6f2;border-radius:14px;padding:14px 12px;margin-top:12px;}
+.mdx-pc-logo,.mdx-pc-logo svg{width:72px;height:72px;display:block;}
+.mdx-pc-copy{border:1px solid #1d5fd0;background:#eef4ff;color:#12357a;font-family:inherit;font-size:14px;font-weight:800;padding:8px 26px;border-radius:10px;}
+.mdx-pc-copy:active{background:#dbe8ff;}
+.mdx-pc-num{font-size:16px;font-weight:800;color:#0b2b45;direction:ltr;text-decoration:none;font-variant-numeric:tabular-nums;}
+.mdx-pc-acct{font-size:12.5px;font-weight:700;color:#6b7c93;}
+footer{padding-bottom:26px;}
+</style>
 </head>
 <body>
 <header class="site-head">
@@ -38,12 +50,12 @@
   <div class="subhead">
     <h1>الترجمة الطبية</h1>
   <div class="tabs"><a href="details.html">صفحة الكورس</a><a href="booking.html" class="on">احجز مكانك</a><a href="../../my.html">حسابي</a></div>
-    <p class="muted" style="margin:0;">حجز مكانك</p>
+    
   </div>
   
 
   <div class="card">
-    <h2>حجز مكانك — الترجمة الطبية</h2>
+    <h2>الترجمة الطبية</h2>
     <ol style="margin:0 0 6px;">
       <li>اكتب بياناتك واختار المحافظة ونوع الحضور.</li>
       <li>حوّل المبلغ على فودافون كاش أو إنستاباي (زرار النسخ جوه الصفحة).</li>
@@ -95,14 +107,16 @@
 
 
     <label for="b-pay" style="margin-top:14px;">هتحوّل على</label>
-    <select id="b-pay"><option value="vodafone">فودافون كاش</option><option value="instapay">إنستاباي</option></select>
-    <div class="num" style="margin-top:10px;"><div><b data-pay="vodafone"></b><span class="muted">فودافون كاش</span></div>
-      <button class="btn" type="button" data-copy-pay="vodafone">تحويل فودافون كاش · نسخ</button></div>
-    <div class="num"><div><b data-pay="instapay"></b><span class="muted">إنستاباي (رقم الموبايل)</span></div>
-      <button class="btn" type="button" data-copy-pay="instapay">تحويل إنستا · نسخ</button></div>
+    <select id="b-pay"><option value="vodafone">فودافون كاش</option><option value="orange">أورانج كاش</option><option value="instapay">إنستاباي</option></select>
+    <div class="mdx-paycard" id="b-paycard">
+      <div class="mdx-pc-logo" id="b-pc-logo"></div>
+      <button class="mdx-pc-copy" type="button" id="b-pc-copy">نسخ</button>
+      <a class="mdx-pc-num" id="b-pc-num" dir="ltr" href="#" hidden></a>
+      <div class="mdx-pc-acct">اسم الحساب: محمد.ع.ا</div>
+    </div>
 
     <p class="f-err" id="e-gov"></p>
-    <p class="muted" style="margin:10px 0 0;">المادة: <b>الترجمة الطبية</b></p>
+    
     <div class="status" id="b-msg"></div>
     <p class="send-err" id="b-send-err"></p>
     <button class="btn ok wide" id="b-send" type="button"><span class="bi"><span>ابعت بياناتي</span></span></button>
@@ -518,5 +532,38 @@
 <script src="/open-course.js?v=31" defer></script>
 <script src="/back.js?v=2" defer></script>
 <script src="/pay.js?v=1" defer></script>
+<script id="mdx-pc-js">
+(function(){
+  var sel=document.getElementById("b-pay"), box=document.getElementById("b-paycard"),
+      logo=document.getElementById("b-pc-logo"), num=document.getElementById("b-pc-num"),
+      btn=document.getElementById("b-pc-copy");
+  if(!sel||!box||!logo||!num||!btn) return;
+  function draw(){
+    var k=sel.value;
+    logo.innerHTML=(window.MDX_PAY_LOGOS||{})[k]||"";
+    num.hidden=true; num.style.display="none"; num.textContent="";
+  }
+  function copy(t){
+    try{ if(navigator.clipboard&&navigator.clipboard.writeText) return navigator.clipboard.writeText(t);}catch(e){}
+    try{var ta=document.createElement("textarea");ta.value=t;ta.style.cssText="position:fixed;top:-1000px;opacity:0";document.body.appendChild(ta);ta.select();document.execCommand("copy");document.body.removeChild(ta);}catch(e2){}
+    return null;
+  }
+  function toast(m){
+    if(window.MDX_TOAST) return window.MDX_TOAST(m);
+    var t=document.getElementById("mdx-toast");
+    if(!t){t=document.createElement("div");t.id="mdx-toast";t.style.cssText="position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:#0d2f4f;color:#fff;font-family:inherit;font-size:14px;font-weight:700;padding:11px 18px;border-radius:12px;z-index:99999;";document.body.appendChild(t);}
+    t.textContent=m;t.style.opacity="1";clearTimeout(t.__h);t.__h=setTimeout(function(){t.style.opacity="0";},2200);
+  }
+  btn.addEventListener("click",function(){
+    var k=sel.value,p=(window.MDX_PAY||{})[k];
+    if(!p){toast("الرقم مش متاح دلوقتي");return;}
+    num.hidden=false; num.style.display="block"; num.textContent=p;
+    num.setAttribute("href","tel:+20"+String(p).replace(/^0/,""));
+    copy(p); toast("تم نسخ الرقم");
+  });
+  sel.addEventListener("change",draw);
+  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",draw); else draw();
+})();
+</script>
 </body>
 </html>
