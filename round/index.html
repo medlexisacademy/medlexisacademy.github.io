@@ -91,7 +91,6 @@
   function open(code) {
     code = String(code || "").trim().toUpperCase();
     if (!code) { msg("اكتب الكود الأول", false); return; }
-    if (!String(($("rs") || {}).value || "").trim()) { msg("اكتب الرقم التسلسلي اللي وصلك مع الكود", false); return; }
     var b = $("go"); b.disabled = true; b.textContent = "بيفتح...";
     fetch(API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, cache: "no-store",
       body: JSON.stringify({ action: "round", data: { code: code, serial: String(($("rs") || {}).value || "").trim().toUpperCase() } }) })
