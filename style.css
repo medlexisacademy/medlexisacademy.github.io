@@ -1415,3 +1415,15 @@ h2.h2-read .h2-arrow{font-size:15px;line-height:1;color:#1d5fd0;font-weight:900;
   .nav.course-row .nav-course,.nav.course-row .nav-course span{font-size:9px !important;white-space:nowrap !important;line-height:1.2 !important;}
   .nav.course-row .nav-course .nav-ico{width:11px !important;height:11px !important;flex:0 0 11px !important;}
 }
+
+
+/* mdx-hdr6: صف واحد على أي جهاز مهما كبر الخط */
+@media (max-width:560px){
+  html{-webkit-text-size-adjust:100% !important;text-size-adjust:100% !important;}
+  .nav.course-row{display:flex !important;flex-wrap:nowrap !important;overflow:visible !important;gap:2px !important;width:100% !important;}
+  .nav.course-row .nav-course{flex:1 1 0 !important;min-width:0 !important;width:auto !important;max-width:none !important;padding:4px 1px !important;gap:1px !important;justify-content:center !important;text-align:center !important;}
+  .nav.course-row .nav-course .bi{display:block !important;white-space:normal !important;line-height:1.1 !important;font-size:clamp(7px,2.05vw,10px) !important;word-break:normal !important;overflow-wrap:normal !important;}
+  .nav.course-row .nav-course .lbl-short{display:none !important;}
+  .nav.course-row .nav-course .lbl-full{display:inline !important;white-space:normal !important;font-size:inherit !important;line-height:inherit !important;}
+  .nav.course-row .nav-course .nav-ico{width:clamp(8px,2.5vw,13px) !important;height:clamp(8px,2.5vw,13px) !important;flex:0 0 auto !important;}
+}
