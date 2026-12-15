@@ -82,8 +82,8 @@
       if (!num) { toast("رقم " + NAMES[kind] + " مش متاح دلوقتي"); return; }
       var logo = b.querySelector(".pay-tile-logo");
       var numEl = b.querySelector(".pay-tile-num");
-      logo.hidden = true;
-      numEl.hidden = false;
+      logo.style.display = "none";
+      numEl.style.display = "flex";
       numEl.textContent = num;
       copy(num);
       toast("تم نسخ الرقم");
@@ -110,3 +110,5 @@
 })();
 
 /* mdx-hidefix */
+
+/* mdx-inlinehide */
