@@ -29,6 +29,7 @@
     ".pay-copy-btn{margin-top:2px;border:1px solid #1d5fd0;background:#eef4ff;color:#12357a;font-family:inherit;font-size:11.5px;font-weight:800;padding:4px 12px;border-radius:8px;cursor:pointer;}" +
     ".pay-copy-btn:active{background:#dbe8ff;}" +
     ".pay-tile-logo[hidden],.pay-tile-num[hidden]{display:none!important;}" +
+    ".pay-tile-num{text-decoration:none;}" +
     "@media(max-width:360px){.pay-tile{padding:8px 4px 6px;min-height:98px}.pay-tile-name{font-size:12px}.pay-tile-hint{font-size:10px}.pay-tiles{gap:7px}}";
   function injectCss() {
     if (document.getElementById("mdx-pay-css")) return;
@@ -75,7 +76,7 @@
     b.innerHTML =
       '<span class="pay-tile-box">' +
         '<span class="pay-tile-logo">' + LOGOS[kind] + '</span>' +
-        '<span class="pay-tile-num" dir="ltr" hidden></span>' +
+        '<a class="pay-tile-num" dir="ltr" href="#" hidden></a>' +
       '</span>' +
       '<span class="pay-tile-name">' + NAMES[kind] + '</span>' +
       '<span class="pay-tile-hint">اضغط هنا عشان تنسخ الرقم</span>' +
@@ -90,8 +91,9 @@
       logo.style.display = "none";
       numEl.hidden = false; numEl.style.display = "flex";
       numEl.textContent = num;
+      try { numEl.setAttribute("href", "tel:+20" + String(num).replace(/^0/, "")); } catch (e) {}
       btn.hidden = false; btn.style.display = "inline-block";
-      if (hint) hint.textContent = "اضغط تاني لو محتاج تنسخه مرة كمان";
+      if (hint) hint.textContent = "اضغط مطوّل عشان تنسخ";
       copy(num);
       toast("تم نسخ الرقم");
     }
