@@ -1842,7 +1842,10 @@
       var cnt = document.getElementById("mdx-on-count");
       if (!res || !res.ok) { list.textContent = "مش عارف أجيب القايمة دلوقتي."; return; }
       var arr = res.online || [];
-      if (cnt) cnt.textContent = "أونلاين دلوقتي: " + res.count;
+      var t0 = new Date(); t0.setHours(0,0,0,0);
+      var enteredToday = arr.filter(function(x){ return Number(x.first) >= t0.getTime(); }).length;
+      var lastAt = arr.length ? new Date(arr[0].last) : null;
+      if (cnt) cnt.textContent = "أونلاين دلوقتي: " + res.count + " · دخلوا النهاردة: " + enteredToday + (lastAt ? (" · آخر دخول " + arTime_(("0"+lastAt.getHours()).slice(-2)+":"+("0"+lastAt.getMinutes()).slice(-2))) : "");
       if (!arr.length) { list.innerHTML = '<div style="color:#7b8fa6;">مفيش حد داخل محاضرة دلوقتي.</div>'; return; }
       var hm = function (d) { return arTime_(("0" + d.getHours()).slice(-2) + ":" + ("0" + d.getMinutes()).slice(-2)); };
       var head = arr[0];
@@ -1893,6 +1896,7 @@
 <script id="mdx-hub-js">
 (function(){
   function panel(){ return document.getElementById("panel"); }
+  (function(){ if (document.getElementById("hub-hidecss")) return; var st=document.createElement("style"); st.id="hub-hidecss"; st.appendChild(document.createTextNode("#tr-chev,#stats-rail{display:none!important;} .hub-card{max-width:100%!important;}")); (document.head||document.documentElement).appendChild(st); })();
   function api(){ return window.MEDLEXIS_API || ""; }
   function tok(){ return localStorage.getItem("mdx-admin-token") || localStorage.getItem("mdx-mydrosy-token") || ""; }
   function post(doWhat, data){ return fetch(api(), { method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, cache:"no-store", body: JSON.stringify({ action:"admin", token: tok(), do: doWhat, data: data || {} }) }).then(function(r){ return r.text(); }).then(function(t){ try { return JSON.parse(t); } catch(e){ return {}; } }); }
