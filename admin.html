@@ -1457,6 +1457,8 @@
           '<input class="mfx-s" data-i="' + k + '" data-f="mail" dir="ltr" placeholder="الجيميل" style="display:block;width:100%;box-sizing:border-box;padding:11px 12px;border:1px solid #dbe6f2;border-radius:10px;font-size:14px;font-family:inherit;margin:0 0 12px;">' +
           '<input class="mfx-s" data-i="' + k + '" data-f="phone" dir="ltr" inputmode="tel" placeholder="رقم الموبايل / واتساب" style="display:block;width:100%;box-sizing:border-box;padding:11px 12px;border:1px solid #dbe6f2;border-radius:10px;font-size:14px;font-family:inherit;margin:0 0 12px;">' +
           '<input class="mfx-s" data-i="' + k + '" data-f="city" list="mfx-cities" placeholder="اختار المدينة" style="display:block;width:100%;box-sizing:border-box;padding:11px 12px;border:1px solid #dbe6f2;border-radius:10px;font-size:14px;font-family:inherit;margin:0 0 12px;margin-bottom:0;">' +
+          '<button type="button" class="mfx-one" data-k="' + k + '" style="display:block;width:100%;margin-top:12px;padding:11px;border:0;border-radius:10px;background:#1d5fd0;color:#fff;font-family:inherit;font-weight:900;font-size:14px;">توليد الكود</button>' +
+          '<div class="mfx-oneout" data-o="' + k + '"></div>' +
         '</div>';
       }
       stu.innerHTML = h || '<p style="margin:0 0 10px;font-size:12px;color:#7b8fa6;">اختار عدد الطلاب فوق الأول.</p>';
@@ -1464,6 +1466,7 @@
         inp.value = STU[Number(inp.getAttribute("data-i"))][inp.getAttribute("data-f")] || "";
         inp.oninput = function(){ STU[Number(inp.getAttribute("data-i"))][inp.getAttribute("data-f")] = inp.value; };
       });
+      stu.querySelectorAll(".mfx-one").forEach(function(b){ b.onclick = function(){ oneGo(Number(b.getAttribute("data-k"))); }; });
     }
     card.querySelectorAll(".mfx-add").forEach(function(b){ b.onclick = function(){
       var n = Number(b.getAttribute("data-add"));
@@ -1471,6 +1474,34 @@
       if (STU.length > n) STU.length = n;
       drawStu();
     }; });
+    function oneGo(k){
+      var msg = document.getElementById("mfx-msg");
+      var st = STU[k] || {};
+      var title = (document.getElementById("mfx-title").value || "").trim();
+      var date = (document.getElementById("mfx-date").value || "").trim();
+      var time = (document.getElementById("mfx-time").value || "").trim();
+      if (!st.name || !String(st.name).trim()) { msg.style.color = "#b3261e"; msg.textContent = "اكتب اسم الطالب " + (k+1) + "."; return; }
+      if (!st.phone || !String(st.phone).trim()) { msg.style.color = "#b3261e"; msg.textContent = "اكتب موبايل الطالب " + (k+1) + "."; return; }
+      if (!String(st.city || "").trim()) { msg.style.color = "#b3261e"; msg.textContent = "اختار مدينة الطالب " + (k+1) + "."; return; }
+      if (!title || !date || !time) { msg.style.color = "#b3261e"; msg.textContent = "كمّل المحاضرة والتاريخ والساعة فوق الأول."; return; }
+      var box = document.querySelector('.mfx-oneout[data-o="' + k + '"]');
+      if (box) box.innerHTML = '<div style="margin-top:8px;font-size:12px;color:#5b7590;">بنجهز الكود...</div>';
+      post("free_new", { n:1, students:[{name:st.name,mail:st.mail,phone:st.phone,wa:st.phone,city:st.city}], title:title, date:date, time:time, subject:document.getElementById("mfx-subject").value, url:(document.getElementById("mfx-url").value||"").trim() }).then(function(res){
+        if (!res || !res.ok || !res.codes || !res.codes[0]) { if (box) box.innerHTML = '<div style="margin-top:8px;color:#b3261e;font-size:12px;font-weight:800;">مش عارف أعمل الكود. جرّب تاني.</div>'; return; }
+        var c = res.codes[0];
+        var txt = "أهلاً " + st.name + "\n" + "المحاضرة: " + title + "\n" + "الكورس: " + cname(document.getElementById("mfx-subject").value) + "\n" + "التاريخ: " + date + " — الساعة: " + time + "\n" + "المدينة: " + st.city + "\n" + "الموبايل / واتساب: " + st.phone + "\n" + "الرقم التسلسلي: " + c.serial + "\n" + "الكود: " + c.code + "\n" + "افتح صفحة اللايف واكتب الرقم التسلسلي والكود مع بعض. الكود بيشتغل مرة واحدة.";
+        if (box) box.innerHTML = '<div style="margin-top:10px;border:1px solid #dbe6f2;border-radius:12px;padding:12px;background:#f4f9ff;text-align:center;">' +
+          '<div style="font-family:monospace;font-size:20px;font-weight:900;color:#1d5fd0;direction:ltr;letter-spacing:1px;">' + c.code + '</div>' +
+          '<div style="font-size:13px;font-weight:900;color:#0d2f4f;direction:ltr;margin-top:6px;">' + c.serial + '</div>' +
+          '<button type="button" class="mfx-cp1" style="margin-top:10px;border:1px solid #1d5fd0;background:#eef4ff;color:#12357a;font-family:inherit;font-size:13px;font-weight:800;padding:8px 18px;border-radius:10px;">نسخ</button></div>';
+        if (box) { var cb = box.querySelector(".mfx-cp1"); if (cb) cb.onclick = function(){
+          var done = function(){ msg.style.color = "#0f5d3c"; msg.textContent = "تم نسخ التسلسلي والكود"; };
+          try { if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(txt).then(done, done); } else { throw 0; } }
+          catch(e){ try { var ta=document.createElement("textarea"); ta.value=txt; ta.style.cssText="position:fixed;top:-1000px;opacity:0"; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); document.body.removeChild(ta); done(); } catch(e2){} }
+        }; }
+        msg.style.color = "#0f5d3c"; msg.textContent = "تم عمل كود للطالب " + (k+1);
+      });
+    }
     document.getElementById("mfx-gen").onclick = go;
     drawStu();
   }
@@ -1543,7 +1574,57 @@
     var w = window.open("", "_blank");
     if (!w) return;
     var rows = LAST.codes.map(function(c, i){ var st = LAST.students[i] || {}; return '<tr><td style="padding:6px;border:1px solid #ccc;">' + (i+1) + '</td><td style="padding:6px;border:1px solid #ccc;">' + (st.name||"") + (st.city? '<br><span style="font-size:11px;color:#666;">' + st.city + '</span>' : '') + '</td><td style="padding:6px;border:1px solid #ccc;font-family:monospace;font-size:11px;">' + c.serial + '</td><td style="padding:6px;border:1px solid #ccc;font-family:monospace;font-size:14px;">' + c.code + '</td><td style="padding:6px;border:1px solid #ccc;">☐</td></tr>'; }).join("");
-    w.document.write('<!doctype html><html dir="rtl" lang="ar"><head><meta charset="utf-8"><title>أكواد طوارئ — ' + LAST.title + '</title></head><body style="font-family:Arial;padding:18px;"><h2 style="margin:0 0 4px;">أكاديمية ميدليكسيس — أكواد محاضرة</h2><div style="font-size:13px;color:#444;margin-bottom:10px;">' + (cname(LAST.subject)||'') + ' · ' + LAST.title + ' · ' + LAST.date + ' الساعة ' + LAST.time + ' · دفعة ' + LAST.batch + '</div><table style="width:100%;border-collapse:collapse;font-size:13px;"><thead><tr><th style="padding:6px;border:1px solid #ccc;">#</th><th style="padding:6px;border:1px solid #ccc;">الطالب</th><th style="padding:6px;border:1px solid #ccc;">الرقم التسلسلي</th><th style="padding:6px;border:1px solid #ccc;">الكود</th><th style="padding:6px;border:1px solid #ccc;">اتسلّم</th></tr></thead><tbody>' + rows + '</tbody></table><p style="font-size:12px;color:#555;margin-top:12px;">كل كود لطالب واحد بس، وبيشتغل مرة واحدة. الطالب بيدخل بالرقم التسلسلي والكود مع بعض.</p></body></html>');
+    w.document.write('<!doctype html><html dir="rtl" lang="ar"><head><meta charset="utf-8"><title>أكواد طوارئ — ' + LAST.title + '</title></head><body style="font-family:Arial;padding:18px;"><h2 style="margin:0 0 4px;">أكاديمية ميدليكسيس — أكواد محاضرة</h2><div style="font-size:13px;color:#444;margin-bottom:10px;">' + (cname(LAST.subject)||'') + ' · ' + LAST.title + ' · ' + LAST.date + ' الساعة ' + LAST.time + ' · دفعة ' + LAST.batch + '</div><table style="width:100%;border-collapse:collapse;font-size:13px;"><thead><tr><th style="padding:6px;border:1px solid #ccc;">#</th><th style="padding:6px;border:1px solid #ccc;">الطالب</th><th style="padding:6px;border:1px solid #ccc;">الرقم التسلسلي</th><th style="padding:6px;border:1px solid #ccc;">الكود</th><th style="padding:6px;border:1px solid #ccc;">اتسلّم</th></tr></thead><tbody>' + rows + '</tbody></table><p style="font-size:12px;color:#555;margin-top:12px;">كل كود لطالب واحد بس، وبيشتغل مرة واحدة. الطالب بيدخل بالرقم التسلسلي والكود مع بعض.</p><script id="mdx-online-js">
+(function(){
+  function api(){ return window.MEDLEXIS_API || ""; }
+  function tok(){ return localStorage.getItem("mdx-admin-token") || localStorage.getItem("mdx-mydrosy-token") || ""; }
+  function post(doWhat, data){ return fetch(api(), { method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, cache:"no-store", body: JSON.stringify({ action:"admin", token: tok(), do: doWhat, data: data || {} }) }).then(function(r){ return r.text(); }).then(function(t){ try { return JSON.parse(t); } catch(e){ return {}; } }); }
+  var TIMER = null;
+  function build(){
+    var panel = document.getElementById("panel");
+    if (!panel || document.getElementById("mdx-online")) return;
+    var card = document.createElement("div");
+    card.id = "mdx-online";
+    card.style.cssText = "background:#fff;border:1px solid #dbe6f2;border-radius:16px;padding:14px;margin:0 0 14px;";
+    card.innerHTML = '<h2 style="margin:0 0 4px;font-size:16px;color:#0d2f4f;">الطلاب في المحاضرة الآن</h2>' +
+      '<div id="mdx-on-count" style="font-size:13px;font-weight:900;color:#0f7a4d;margin:0 0 10px;">...</div>' +
+      '<div id="mdx-on-list" style="font-size:13px;color:#5b7590;">بنجيب القايمة...</div>';
+    var anchor = document.getElementById("mdx-free");
+    if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(card, anchor.nextSibling);
+    else panel.insertBefore(card, panel.firstElementChild);
+    load();
+    if (!TIMER) TIMER = setInterval(load, 20000);
+  }
+  function load(){
+    var list = document.getElementById("mdx-on-list"); if (!list) return;
+    post("round_online", {}).then(function(res){
+      var cnt = document.getElementById("mdx-on-count");
+      if (!res || !res.ok) { list.textContent = "مش عارف أجيب القايمة دلوقتي."; return; }
+      var arr = res.online || [];
+      if (cnt) cnt.textContent = "أونلاين دلوقتي: " + res.count;
+      if (!arr.length) { list.innerHTML = '<div style="color:#7b8fa6;">مفيش حد داخل محاضرة دلوقتي.</div>'; return; }
+      list.innerHTML = arr.map(function(x){
+        var t = new Date(x.at);
+        var hh = ("0" + t.getHours()).slice(-2) + ":" + ("0" + t.getMinutes()).slice(-2);
+        return '<div style="border-top:1px solid #f1f6fb;padding:9px 0;">' +
+          '<div style="font-size:13px;font-weight:900;color:#0d2f4f;">' + (x.name || "بدون اسم") + '</div>' +
+          '<div style="font-size:11.5px;color:#6b7c93;margin:2px 0 6px;">' + (x.city || "") + ' · <span dir="ltr">' + (x.serial || "") + '</span> · دخل ' + hh + '</div>' +
+          '<button type="button" class="mdx-on-stop" data-c="' + x.code + '" style="border:1px solid #c62828;background:#fdecec;color:#b3261e;font-family:inherit;font-size:12px;font-weight:800;padding:6px 14px;border-radius:9px;">إيقاف</button>' +
+        '</div>';
+      }).join("");
+      list.querySelectorAll(".mdx-on-stop").forEach(function(b){ b.onclick = function(){
+        b.disabled = true; b.textContent = "بوقف...";
+        post("round_set", { code: b.getAttribute("data-c"), status: "off" }).then(function(){ setTimeout(load, 600); });
+      }; });
+    });
+  }
+  function tick(){ build(); }
+  tick();
+  [1200, 3000, 6000, 9000].forEach(function(ms){ setTimeout(tick, ms); });
+  window.addEventListener("pageshow", tick);
+})();
+</script>
+</body></html>');
     w.document.close();
     setTimeout(function(){ try { w.print(); } catch(e){} }, 500);
   }
@@ -1741,6 +1822,56 @@
 </div>
 <script>
 (function(){var b=document.getElementById('mdx-nav-panel');if(!b)return;b.onclick=function(e){e.preventDefault();try{window.scrollTo({top:0,behavior:'smooth'});}catch(err){window.scrollTo(0,0);}var p=document.getElementById('panel');if(p&&p.classList.contains('hide')){var g=document.getElementById('gate');if(g)g.classList.add('hide');p.classList.remove('hide');}var t=document.querySelector('[data-tab],[role="tab"]');if(t)t.click();};})();
+</script>
+<script id="mdx-online-js">
+(function(){
+  function api(){ return window.MEDLEXIS_API || ""; }
+  function tok(){ return localStorage.getItem("mdx-admin-token") || localStorage.getItem("mdx-mydrosy-token") || ""; }
+  function post(doWhat, data){ return fetch(api(), { method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, cache:"no-store", body: JSON.stringify({ action:"admin", token: tok(), do: doWhat, data: data || {} }) }).then(function(r){ return r.text(); }).then(function(t){ try { return JSON.parse(t); } catch(e){ return {}; } }); }
+  var TIMER = null;
+  function build(){
+    var panel = document.getElementById("panel");
+    if (!panel || document.getElementById("mdx-online")) return;
+    var card = document.createElement("div");
+    card.id = "mdx-online";
+    card.style.cssText = "background:#fff;border:1px solid #dbe6f2;border-radius:16px;padding:14px;margin:0 0 14px;";
+    card.innerHTML = '<h2 style="margin:0 0 4px;font-size:16px;color:#0d2f4f;">الطلاب في المحاضرة الآن</h2>' +
+      '<div id="mdx-on-count" style="font-size:13px;font-weight:900;color:#0f7a4d;margin:0 0 10px;">...</div>' +
+      '<div id="mdx-on-list" style="font-size:13px;color:#5b7590;">بنجيب القايمة...</div>';
+    var anchor = document.getElementById("mdx-free");
+    if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(card, anchor.nextSibling);
+    else panel.insertBefore(card, panel.firstElementChild);
+    load();
+    if (!TIMER) TIMER = setInterval(load, 20000);
+  }
+  function load(){
+    var list = document.getElementById("mdx-on-list"); if (!list) return;
+    post("round_online", {}).then(function(res){
+      var cnt = document.getElementById("mdx-on-count");
+      if (!res || !res.ok) { list.textContent = "مش عارف أجيب القايمة دلوقتي."; return; }
+      var arr = res.online || [];
+      if (cnt) cnt.textContent = "أونلاين دلوقتي: " + res.count;
+      if (!arr.length) { list.innerHTML = '<div style="color:#7b8fa6;">مفيش حد داخل محاضرة دلوقتي.</div>'; return; }
+      list.innerHTML = arr.map(function(x){
+        var t = new Date(x.at);
+        var hh = ("0" + t.getHours()).slice(-2) + ":" + ("0" + t.getMinutes()).slice(-2);
+        return '<div style="border-top:1px solid #f1f6fb;padding:9px 0;">' +
+          '<div style="font-size:13px;font-weight:900;color:#0d2f4f;">' + (x.name || "بدون اسم") + '</div>' +
+          '<div style="font-size:11.5px;color:#6b7c93;margin:2px 0 6px;">' + (x.city || "") + ' · <span dir="ltr">' + (x.serial || "") + '</span> · دخل ' + hh + '</div>' +
+          '<button type="button" class="mdx-on-stop" data-c="' + x.code + '" style="border:1px solid #c62828;background:#fdecec;color:#b3261e;font-family:inherit;font-size:12px;font-weight:800;padding:6px 14px;border-radius:9px;">إيقاف</button>' +
+        '</div>';
+      }).join("");
+      list.querySelectorAll(".mdx-on-stop").forEach(function(b){ b.onclick = function(){
+        b.disabled = true; b.textContent = "بوقف...";
+        post("round_set", { code: b.getAttribute("data-c"), status: "off" }).then(function(){ setTimeout(load, 600); });
+      }; });
+    });
+  }
+  function tick(){ build(); }
+  tick();
+  [1200, 3000, 6000, 9000].forEach(function(ms){ setTimeout(tick, ms); });
+  window.addEventListener("pageshow", tick);
+})();
 </script>
 </body>
 </html>
