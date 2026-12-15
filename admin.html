@@ -1903,7 +1903,9 @@
       var title = h ? (h.textContent || "").trim() : "";
       if (!title && !el.id) return;
       if (!el.id) el.id = "hub-sec-" + i;
-      out.push({ el: el, title: NICE[el.id] || title || "قسم" });
+      var fb = (el.textContent || "").replace(/\s+/g, " ").trim().slice(0, 34);
+      if (!title && !fb) return;
+      out.push({ el: el, title: NICE[el.id] || title || fb });
     });
     SECS = out;
     return SECS.length > 0;
