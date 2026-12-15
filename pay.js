@@ -4,7 +4,7 @@
   var PAY = {
     instapay: "01211616982",
     vodafone: "01289499878",
-    orange: "",
+    orange: "01211616982",
     support: "01289499878",
     whatsapp: "201289499878"
   };
