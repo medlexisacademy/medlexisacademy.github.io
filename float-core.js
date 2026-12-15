@@ -372,10 +372,10 @@
         a.style.setProperty("background", "#f1c40f", "important");
         a.style.setProperty("color", "#14243a", "important");
         a.style.setProperty("font-weight", "800", "important");
-        a.style.setProperty("font-size", "1em", "important");
-        a.style.setProperty("padding", "0 16px", "important");
-        a.style.setProperty("height", "40px", "important");
-        a.style.setProperty("line-height", "40px", "important");
+        a.style.setProperty("font-size", "15px", "important");
+        a.style.setProperty("padding", "12px 14px", "important");
+        a.style.setProperty("height", "auto", "important");
+        a.style.setProperty("line-height", "1.35", "important");
         a.style.setProperty("border-radius", "8px", "important");
         a.style.setProperty("white-space", "nowrap", "important");
         a.style.setProperty("flex", "0 0 auto", "important");
@@ -820,11 +820,11 @@
       var a = as[i];
       var isBook = a.className && String(a.className).indexOf("book-tab") > -1;
       if (isBook) {
-        a.style.setProperty("flex", "1 0 100%", "important");
+        a.style.setProperty("flex", "0 0 100%", "important");
         a.style.setProperty("width", "auto", "important");
-        a.style.setProperty("height", "40px", "important");
-        a.style.setProperty("min-height", "40px", "important");
-        a.style.setProperty("max-height", "40px", "important");
+        a.style.setProperty("height", "auto", "important");
+        a.style.setProperty("min-height", "48px", "important");
+        a.style.setProperty("max-height", "none", "important");
         a.style.setProperty("margin", "8px 0 0 0", "important");
         a.style.setProperty("box-sizing", "border-box", "important");
       } else {
@@ -962,3 +962,5 @@
 })();
 
 ;(function(){try{var s9=document.createElement('style');s9.id='mdx-style-9';s9.appendChild(document.createTextNode("html body nav.course-tabs{display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:6px!important;row-gap:10px!important;padding:8px 8px 12px!important;margin:0 0 12px!important;overflow:visible!important;height:auto!important;max-height:none!important;box-sizing:border-box!important;}html body nav.course-tabs a:not(.book-tab){flex:1 1 0!important;min-width:0!important;height:38px!important;min-height:38px!important;max-height:38px!important;font-size:10.5px!important;line-height:1.2!important;padding:4px 3px!important;display:flex!important;align-items:center!important;justify-content:center!important;box-sizing:border-box!important;}html body nav.course-tabs a.book-tab{flex:0 0 100%!important;width:100%!important;order:9!important;position:static!important;transform:none!important;margin:10px 0 0!important;padding:12px 14px!important;min-height:48px!important;height:auto!important;max-height:none!important;font-size:15px!important;line-height:1.35!important;display:flex!important;align-items:center!important;justify-content:center!important;box-sizing:border-box!important;border-radius:12px!important;}html body nav.course-tabs a.book-tab span{display:none!important;}html body .lec-btn small,html body small.en{display:none!important;}html body .site-head{padding-bottom:6px!important;}html body .site-head .brand{align-items:center!important;margin-top:-2px!important;}html body .nav.course-row{margin:8px 0 0!important;}html body .nav.course-row .nav-course{padding:5px 2px!important;min-height:34px!important;height:auto!important;}html body main.pg{padding-top:8px!important;}"));(document.head||document.documentElement).appendChild(s9);}catch(e){}})();
+
+/* mdx-fix11 hits=7 */
