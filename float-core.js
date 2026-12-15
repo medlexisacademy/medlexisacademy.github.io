@@ -182,8 +182,8 @@
     var mobile = window.innerWidth <= 480;
     if (mobile) {
       nav.style.flexWrap = "wrap";
-      nav.style.gap = "5px";
-      nav.style.padding = "8px 10px";
+      nav.style.gap = "6px";
+      nav.style.padding = "8px 8px 12px";
       nav.style.justifyContent = "flex-start";
     }
     var tabs = nav.querySelectorAll("a");
@@ -211,9 +211,9 @@
     a.style.gap = "3px";
     a.style.boxSizing = "border-box";
     if (mobile) {
-      a.style.fontSize = ".6rem";
-      a.style.padding = "3px 6px";
-      a.style.lineHeight = "1.2";
+      a.style.fontSize = "15px"; a.style.height = "auto"; a.style.minHeight = "48px"; a.style.maxHeight = "none"; a.style.flex = "0 0 100%"; a.style.margin = "10px 0 0";
+      a.style.padding = "12px 14px";
+      a.style.lineHeight = "1.35";
       a.style.maxWidth = "100%";
       a.style.whiteSpace = "normal";
       a.style.textAlign = "center";
@@ -237,7 +237,7 @@
   var __tm = null; function __later() { clearTimeout(__tm); __tm = setTimeout(apply, 120); }
   window.addEventListener("resize", apply);
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", apply);
-  try { var __nav = document.querySelector("nav.course-tabs"); if (__nav && window.MutationObserver) new MutationObserver(__later).observe(__nav, {childList: true, subtree: true}); } catch (e) {}
+  /* mdx-fix10: شلنا الـ observer اللي كان بيعيد تنسيق الشريط في لوب */
 })();
 
 /* حسابي للأدمن بس: أي حد مالوش توكن أدمن مش بيشوف الزر خالص */
@@ -250,7 +250,7 @@
     for (var i = 0; i < els.length; i++) { els[i].style.display = "none"; }
   }
   hide();
-  [300, 1200, 3000].forEach(function (ms) { setTimeout(hide, ms); });
+  hide(); /* mdx-fix10: مرة واحدة بدل ٣ مرات متأخرة */
 })();
 
 /* تاب الصفحة الحالية: يبقى أخضر عشان يبان إنه هو المفتوح */
