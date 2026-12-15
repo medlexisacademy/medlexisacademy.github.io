@@ -1802,13 +1802,18 @@
       var arr = res.online || [];
       if (cnt) cnt.textContent = "أونلاين دلوقتي: " + res.count;
       if (!arr.length) { list.innerHTML = '<div style="color:#7b8fa6;">مفيش حد داخل محاضرة دلوقتي.</div>'; return; }
-      list.innerHTML = arr.map(function(x){
-        var t = new Date(x.at);
-        var hh = ("0" + t.getHours()).slice(-2) + ":" + ("0" + t.getMinutes()).slice(-2);
+      var hm = function (d) { return ("0" + d.getHours()).slice(-2) + ":" + ("0" + d.getMinutes()).slice(-2); };
+      var head = arr[0];
+      var headHtml = '<div style="background:#f4f9ff;border:1px solid #dbe6f2;border-radius:12px;padding:10px;margin:0 0 10px;">' +
+        '<div style="font-size:13.5px;font-weight:900;color:#0d2f4f;">' + (head.subject_name || "") + ' — ' + (head.title || "") + '</div>' +
+        '<div style="font-size:11.5px;color:#6b7c93;margin-top:3px;">' + (head.lec_date || "") + ' · ' + (head.lec_time || "") + '</div></div>';
+      list.innerHTML = headHtml + arr.map(function(x){
+        var f = new Date(x.first), l = new Date(x.last);
         return '<div style="border-top:1px solid #f1f6fb;padding:9px 0;">' +
-          '<div style="font-size:13px;font-weight:900;color:#0d2f4f;">' + (x.name || "بدون اسم") + '</div>' +
-          '<div style="font-size:11.5px;color:#6b7c93;margin:2px 0 6px;">' + (x.city || "") + ' · <span dir="ltr">' + (x.serial || "") + '</span> · دخل ' + hh + '</div>' +
-          '<button type="button" class="mdx-on-stop" data-c="' + x.code + '" style="border:1px solid #c62828;background:#fdecec;color:#b3261e;font-family:inherit;font-size:12px;font-weight:800;padding:6px 14px;border-radius:9px;">إيقاف</button>' +
+          '<div style="font-size:13px;font-weight:900;color:#0d2f4f;">' + (x.name || "بدون اسم") +
+            (x.online ? ' <span style="color:#0f7a4d;font-size:11px;font-weight:800;">● موجود</span>' : ' <span style="color:#8a5a00;font-size:11px;font-weight:800;">خرج</span>') + '</div>' +
+          '<div style="font-size:11.5px;color:#6b7c93;margin:2px 0 6px;">' + (x.city || "") + ' · <span dir="ltr">' + (x.serial || "") + '</span> · دخل ' + hm(f) + (x.online ? '' : ' · خرج ' + hm(l)) + '</div>' +
+          (x.online ? '<button type="button" class="mdx-on-stop" data-c="' + x.code + '" style="border:1px solid #c62828;background:#fdecec;color:#b3261e;font-family:inherit;font-size:12px;font-weight:800;padding:6px 14px;border-radius:9px;">إيقاف</button>' : '') +
         '</div>';
       }).join("");
       list.querySelectorAll(".mdx-on-stop").forEach(function(b){ b.onclick = function(){
