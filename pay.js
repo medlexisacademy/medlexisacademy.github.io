@@ -116,6 +116,7 @@
     var old = document.querySelectorAll(".mdx-payicons");
     for (var j = 0; j < old.length; j++) { if (old[j].parentNode) old[j].parentNode.removeChild(old[j]); }
   }
+  window.MDX_PAY_LOGOS = LOGOS; window.MDX_PAY_NAMES = NAMES;
   window.MDX_PAY_RENDER = render;
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", render);
   else render();
