@@ -95,7 +95,7 @@
     injectCss();
     var hosts = document.querySelectorAll("[data-pay-tiles]");
     for (var i = 0; i < hosts.length; i++) {
-      if (hosts[i].getAttribute("data-done") === "1") continue;
+      if (hosts[i].getAttribute("data-done") === "1" || hosts[i].children.length) continue;
       hosts[i].setAttribute("data-done", "1");
       hosts[i].innerHTML = "";
       ["vodafone", "orange", "instapay"].forEach(function (k) { hosts[i].appendChild(tile(k)); });
@@ -106,7 +106,7 @@
   window.MDX_PAY_RENDER = render;
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", render);
   else render();
-  [400, 1200, 2500].forEach(function (ms) { setTimeout(render, ms); });
+  [300, 900].forEach(function (ms) { setTimeout(render, ms); }); /* mdx-norerender */
 })();
 
 /* mdx-hidefix */
