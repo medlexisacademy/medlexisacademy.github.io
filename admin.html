@@ -1935,10 +1935,10 @@
     }).join("");
     var extra = '<button type="button" class="hub-card" data-open="1" style="display:block;width:100%;text-align:right;background:#fff;border:1px solid #dbe6f2;border-radius:16px;padding:16px;margin:0 0 10px;font-family:inherit;box-shadow:0 1px 3px rgba(12,42,72,.06);">' +
         '<div style="font-size:15px;font-weight:900;color:#0d2f4f;">ملفات الطلاب</div>' +
-        '<div class="hub-stat" style="font-size:12px;color:#6b7c93;margin-top:6px;">كل الطلاب وبياناتهم وحالتهم</div></button>' +
+        '<div class="hub-stat" data-s="-1" style="font-size:12px;color:#6b7c93;margin-top:6px;">كل الطلاب وبياناتهم وحالتهم</div></button>' +
       '<button type="button" class="hub-card" data-open="1" style="display:block;width:100%;text-align:right;background:#fff;border:1px solid #dbe6f2;border-radius:16px;padding:16px;margin:0 0 10px;font-family:inherit;box-shadow:0 1px 3px rgba(12,42,72,.06);">' +
         '<div style="font-size:15px;font-weight:900;color:#0d2f4f;">الحضور والغياب والإيقافات</div>' +
-        '<div class="hub-stat" style="font-size:12px;color:#6b7c93;margin-top:6px;">سجل الحضور والإيقافات</div></button>';
+        '<div class="hub-stat" data-s="-1" style="font-size:12px;color:#6b7c93;margin-top:6px;">سجل الحضور والإيقافات</div></button>';
     home.innerHTML = '<div style="font-size:13px;font-weight:900;color:#5b7590;margin:0 0 10px;">أقسام اللوحة</div>' + extra + grid;
     p.insertBefore(home, p.firstChild);
     var back = document.createElement("button");
@@ -1980,6 +1980,7 @@
       map[0] = "الطلاب: " + (s.students || 0) + " · أونلاين: " + (s.online || 0) + " · دفعات: " + (s.batches || 0) + " · إيقافات: " + (s.holds || 0);
       document.querySelectorAll("#mdx-hub-home .hub-stat").forEach(function(el){
         var i = Number(el.getAttribute("data-s"));
+        if (i === -1) { el.textContent = "الطلاب: " + (s.students || 0); return; }
         el.textContent = map[i] || "افتح القسم";
       });
     });
