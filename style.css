@@ -1464,3 +1464,7 @@ h2.h2-read .h2-arrow{font-size:15px;line-height:1;color:#1d5fd0;font-weight:900;
 .site-head .brand-en{display:block;line-height:15px;}
 .site-head .brand-en .bwrap{display:inline-block;line-height:15px;height:15px;}
 .site-head .brand-en .bl{display:inline-block;font-size:11px;line-height:15px;height:15px;vertical-align:top;}
+
+/* mdx-booktab-fixed */
+.book-tab{-webkit-tap-highlight-color:transparent!important;transition:none!important;}
+.book-tab,.book-tab:hover,.book-tab:active,.book-tab:focus,.book-tab:focus-visible{background:#f1c40f!important;color:#0b2b45!important;transform:none!important;box-shadow:none!important;outline:none!important;filter:none!important;opacity:1!important;}
