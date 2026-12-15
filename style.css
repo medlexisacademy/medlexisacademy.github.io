@@ -1396,3 +1396,22 @@ h2.h2-read .h2-arrow{font-size:15px;line-height:1;color:#1d5fd0;font-weight:900;
   #mdx-acctmenu-wrap{position:relative !important;}
   #mdx-acctmenu-list{top:calc(100% + 4px) !important;left:0 !important;right:auto !important;}
 }
+
+
+/* mdx-hdr5: صف الأزرار واحد + حسابي أعلى الشمال */
+@media (max-width:520px){
+  .site-head{position:relative !important;overflow:visible !important;}
+  .site-head .head-top{position:relative !important;padding-top:0 !important;}
+  #mdx-acctmenu-wrap{position:absolute !important;top:6px !important;left:6px !important;right:auto !important;display:block !important;text-align:left !important;margin:0 !important;padding:0 !important;width:auto !important;z-index:70 !important;}
+  #mdx-acctmenu-wrap #mdx-acctmenu-btn{margin:0 !important;padding:5px 10px !important;font-size:12px !important;line-height:1 !important;}
+  #mdx-acctmenu-list{position:absolute !important;top:calc(100% + 4px) !important;left:0 !important;right:auto !important;z-index:80 !important;}
+  .site-head .brand{gap:10px !important;align-items:center !important;}
+  .site-head .brand-mark{flex:0 0 30px !important;width:30px !important;height:30px !important;font-size:14px !important;line-height:30px !important;}
+  .site-head .brand-text{min-width:0 !important;}
+  .site-head .brand-text strong{font-size:14px !important;line-height:1.5 !important;}
+  .site-head .brand-text .brand-en{font-size:11px !important;}
+  .nav.course-row{flex-wrap:nowrap !important;overflow:visible !important;gap:3px !important;width:100% !important;margin:6px 0 0 !important;}
+  .nav.course-row .nav-course{flex:1 1 0 !important;min-width:0 !important;padding:6px 3px !important;gap:2px !important;justify-content:center !important;}
+  .nav.course-row .nav-course,.nav.course-row .nav-course span{font-size:9px !important;white-space:nowrap !important;line-height:1.2 !important;}
+  .nav.course-row .nav-course .nav-ico{width:11px !important;height:11px !important;flex:0 0 11px !important;}
+}
