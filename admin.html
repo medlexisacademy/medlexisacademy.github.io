@@ -1896,7 +1896,7 @@
 <script id="mdx-hub-js">
 (function(){
   function panel(){ return document.getElementById("panel"); }
-  (function(){ if (document.getElementById("hub-hidecss")) return; var st=document.createElement("style"); st.id="hub-hidecss"; st.appendChild(document.createTextNode("#tr-chev,#stats-rail{display:none!important;} .hub-card{max-width:100%!important;}")); (document.head||document.documentElement).appendChild(st); })();
+  (function(){ if (document.getElementById("hub-hidecss")) return; var st=document.createElement("style"); st.id="hub-hidecss"; st.appendChild(document.createTextNode("#tr-chev,#stats-rail,#tr-menu,#tr-panel{display:none!important;} .hub-card{max-width:100%!important;}")); (document.head||document.documentElement).appendChild(st); })();
   function api(){ return window.MEDLEXIS_API || ""; }
   function tok(){ return localStorage.getItem("mdx-admin-token") || localStorage.getItem("mdx-mydrosy-token") || ""; }
   function post(doWhat, data){ return fetch(api(), { method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, cache:"no-store", body: JSON.stringify({ action:"admin", token: tok(), do: doWhat, data: data || {} }) }).then(function(r){ return r.text(); }).then(function(t){ try { return JSON.parse(t); } catch(e){ return {}; } }); }
