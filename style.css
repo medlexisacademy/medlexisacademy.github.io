@@ -1442,3 +1442,19 @@ h2.h2-read .h2-arrow{font-size:15px;line-height:1;color:#1d5fd0;font-weight:900;
   .course-tabs .book-tab{flex:0 0 100% !important;width:100% !important;order:9 !important;position:static !important;z-index:auto !important;margin:6px 0 0 !important;transform:none !important;}
   .course-tabs > a:not(.book-tab),.course-tabs > button:not(.book-tab){order:1 !important;flex:1 1 0 !important;min-width:0 !important;}
 }
+
+
+/* mdx-hdr9: تنسيق عام */
+@media (max-width:560px){
+  .course-tabs{overflow:visible !important;height:auto !important;max-height:none !important;padding:8px 8px 12px !important;margin:0 0 10px !important;row-gap:10px !important;}
+  .course-tabs .book-tab{flex:0 0 100% !important;width:100% !important;order:9 !important;position:static !important;transform:none !important;margin:10px 0 0 !important;padding:12px 14px !important;min-height:48px !important;font-size:15px !important;line-height:1.35 !important;display:flex !important;align-items:center !important;justify-content:center !important;box-sizing:border-box !important;overflow:visible !important;border-radius:12px !important;}
+  .course-tabs .book-tab span{display:none !important;}
+  .nav.course-row .nav-course{padding:5px 2px !important;min-height:34px !important;}
+  .site-head{padding-bottom:6px !important;}
+  .site-head .brand{align-items:center !important;margin-top:-2px !important;}
+  .site-head .brand-mark{align-self:center !important;}
+  .nav.course-row{margin:8px 0 0 !important;}
+  main.pg{padding-top:8px !important;}
+}
+/* شيل السطر الإنجليزي تحت زرار المحاضر */
+.lec-btn small,.lec-btn .en,small.en{display:none !important;}
