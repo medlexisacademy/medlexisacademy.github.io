@@ -503,5 +503,117 @@ window.MDX_CC = [["EG","مصر","20",11,1],["SA","السعودية","966",9,0],[
   }, true);
 })();
 </script>
+<script id="mdx-cc2">
+/* اختيار الدولة + فاليديشن الرقم — نسخة موسّعة */
+(function () {
+  var CC = [
+    ["EG","مصر","20",11,1,"Egypt"],["SA","السعودية","966",9,1,"Saudi Arabia"],["AE","الإمارات","971",9,1,"United Arab Emirates"],
+    ["KW","الكويت","965",8,0,"Kuwait"],["QA","قطر","974",8,0,"Qatar"],["BH","البحرين","973",8,0,"Bahrain"],["OM","عمان","968",8,0,"Oman"],
+    ["JO","الأردن","962",9,1,"Jordan"],["LB","لبنان","961",8,0,"Lebanon"],["SY","سوريا","963",9,0,"Syria"],["IQ","العراق","964",10,0,"Iraq"],
+    ["PS","فلسطين","970",9,0,"Palestine"],["YE","اليمن","967",9,0,"Yemen"],["SD","السودان","249",9,0,"Sudan"],["LY","ليبيا","218",9,0,"Libya"],
+    ["TN","تونس","216",8,0,"Tunisia"],["DZ","الجزائر","213",9,0,"Algeria"],["MA","المغرب","212",9,0,"Morocco"],["MR","موريتانيا","222",8,0,"Mauritania"],
+    ["SO","الصومال","252",9,0,"Somalia"],["DJ","جيبوتي","253",8,0,"Djibouti"],["KM","جزر القمر","269",7,0,"Comoros"],
+    ["TR","تركيا","90",10,0,"Turkey"],["IR","إيران","98",10,0,"Iran"],["PK","باكستان","92",10,0,"Pakistan"],["IN","الهند","91",10,0,"India"],
+    ["BD","بنغلاديش","880",10,0,"Bangladesh"],["PH","الفلبين","63",10,0,"Philippines"],["ID","إندونيسيا","62",10,0,"Indonesia"],
+    ["MY","ماليزيا","60",9,0,"Malaysia"],["SG","سنغافورة","65",8,0,"Singapore"],["CN","الصين","86",11,0,"China"],["JP","اليابان","81",10,0,"Japan"],
+    ["KR","كوريا الجنوبية","82",10,0,"South Korea"],["TH","تايلاند","66",9,0,"Thailand"],["VN","فيتنام","84",9,0,"Vietnam"],
+    ["LK","سريلانكا","94",9,0,"Sri Lanka"],["NP","نيبال","977",10,0,"Nepal"],["AF","أفغانستان","93",9,0,"Afghanistan"],
+    ["GB","بريطانيا","44",10,0,"United Kingdom"],["IE","أيرلندا","353",9,0,"Ireland"],["FR","فرنسا","33",9,0,"France"],["DE","ألمانيا","49",10,0,"Germany"],
+    ["IT","إيطاليا","39",10,0,"Italy"],["ES","إسبانيا","34",9,0,"Spain"],["PT","البرتغال","351",9,0,"Portugal"],["NL","هولندا","31",9,0,"Netherlands"],
+    ["BE","بلجيكا","32",9,0,"Belgium"],["CH","سويسرا","41",9,0,"Switzerland"],["AT","النمسا","43",10,0,"Austria"],["SE","السويد","46",9,0,"Sweden"],
+    ["NO","النرويج","47",8,0,"Norway"],["DK","الدنمارك","45",8,0,"Denmark"],["FI","فنلندا","358",9,0,"Finland"],["PL","بولندا","48",9,0,"Poland"],
+    ["CZ","التشيك","420",9,0,"Czechia"],["SK","سلوفاكيا","421",9,0,"Slovakia"],["HU","المجر","36",9,0,"Hungary"],["RO","رومانيا","40",9,0,"Romania"],
+    ["BG","بلغاريا","359",9,0,"Bulgaria"],["GR","اليونان","30",10,0,"Greece"],["CY","قبرص","357",8,0,"Cyprus"],["MT","مالطا","356",8,0,"Malta"],
+    ["RU","روسيا","7",10,0,"Russia"],["UA","أوكرانيا","380",9,0,"Ukraine"],["BY","بيلاروسيا","375",9,0,"Belarus"],["KZ","كازاخستان","7",10,0,"Kazakhstan"],
+    ["UZ","أوزبكستان","998",9,0,"Uzbekistan"],["AZ","أذربيجان","994",9,0,"Azerbaijan"],["GE","جورجيا","995",9,0,"Georgia"],["AM","أرمينيا","374",8,0,"Armenia"],
+    ["IL","إسرائيل","972",9,0,"Israel"],["US","أمريكا","1",10,0,"United States"],["CA","كندا","1",10,0,"Canada"],["MX","المكسيك","52",10,0,"Mexico"],
+    ["BR","البرازيل","55",11,0,"Brazil"],["AR","الأرجنتين","54",10,0,"Argentina"],["CL","تشيلي","56",9,0,"Chile"],["CO","كولومبيا","57",10,0,"Colombia"],
+    ["PE","بيرو","51",9,0,"Peru"],["VE","فنزويلا","58",10,0,"Venezuela"],["EC","الإكوادور","593",9,0,"Ecuador"],
+    ["AU","أستراليا","61",9,0,"Australia"],["NZ","نيوزيلندا","64",9,0,"New Zealand"],
+    ["ZA","جنوب أفريقيا","27",9,0,"South Africa"],["NG","نيجيريا","234",10,0,"Nigeria"],["KE","كينيا","254",9,0,"Kenya"],["GH","غانا","233",9,0,"Ghana"],
+    ["ET","إثيوبيا","251",9,0,"Ethiopia"],["TZ","تنزانيا","255",9,0,"Tanzania"],["UG","أوغندا","256",9,0,"Uganda"],["SN","السنغال","221",9,0,"Senegal"],
+    ["CI","ساحل العاج","225",10,0,"Ivory Coast"],["CM","الكاميرون","237",9,0,"Cameroon"],["ZW","زيمبابوي","263",9,0,"Zimbabwe"],["ZM","زامبيا","260",9,0,"Zambia"],
+    ["MU","موريشيوس","230",8,0,"Mauritius"],["MG","مدغشقر","261",9,0,"Madagascar"]
+  ];
+  var sel = document.getElementById("cc");
+  var inp = document.getElementById("phone");
+  var hint = document.getElementById("cc-hint");
+  if (!sel || !inp) return;
+  function byIso(i) { for (var k = 0; k < CC.length; k++) if (CC[k][0] === i) return CC[k]; return CC[0]; }
+  function cur() { return byIso(sel.value); }
+
+  sel.innerHTML = CC.map(function (c) {
+    return '<option value="' + c[0] + '"' + (c[0] === "EG" ? " selected" : "") + '>' + c[1] + " (+" + c[2] + ")</option>";
+  }).join("");
+
+  var box = document.createElement("div");
+  box.style.cssText = "margin:0 0 8px;display:flex;gap:8px;align-items:center;";
+  box.innerHTML = '<input id="cc-search" type="text" placeholder="دوّر على البلد: مصر / Egypt / EG" style="flex:1;min-width:0;padding:9px 12px;border:1px solid #cfdcec;border-radius:10px;font-family:inherit;font-size:14px;">';
+  sel.parentNode.parentNode.insertBefore(box, sel.parentNode);
+
+  var badge = document.createElement("span");
+  badge.textContent = "غير متحقق";
+  badge.style.cssText = "display:inline-block;margin-inline-start:6px;padding:2px 8px;border-radius:999px;background:#fff4e5;color:#8a5a00;font-size:10.5px;font-weight:800;vertical-align:middle;";
+  var lab = document.querySelector('label[for="phone"]');
+  if (lab) lab.appendChild(badge);
+
+  var s = document.getElementById("cc-search");
+  s.addEventListener("input", function () {
+    var q = String(s.value || "").trim().toLowerCase();
+    var shown = CC.filter(function (c) {
+      return !q || c[1].indexOf(q) > -1 || c[5].toLowerCase().indexOf(q) > -1 || c[0].toLowerCase().indexOf(q) === 0 || ("+" + c[2]).indexOf(q) === 0 || c[2].indexOf(q.replace(/^\+/, "")) === 0;
+    });
+    if (!shown.length) shown = CC;
+    var keep = sel.value;
+    sel.innerHTML = shown.map(function (c) { return '<option value="' + c[0] + '">' + c[1] + " (+" + c[2] + ")</option>"; }).join("");
+    for (var i = 0; i < shown.length; i++) if (shown[i][0] === keep) { sel.value = keep; break; }
+    validate();
+  });
+
+  function digits() { return String(inp.value || "").replace(/\D/g, ""); }
+
+  function validate() {
+    var c = cur();
+    var d = digits();
+    inp.setCustomValidity("");
+    if (!d) { hint.style.color = "#5c7186"; hint.textContent = "لازم رقم موبايل عليه واتساب — الكود بيتبعت عليه."; return true; }
+    if (c[0] === "EG") {
+      if (d.length !== 11 || d.indexOf("01") !== 0) {
+        inp.setCustomValidity("رقم مصر لازم 11 رقم ويبدأ بـ 01");
+        hint.style.color = "#c62828"; hint.textContent = "رقم مصر لازم 11 رقم ويبدأ بـ 01 — انت كتبت " + d.length + " رقم.";
+        return false;
+      }
+    } else {
+      if (d.length < 6 || d.length > 15) {
+        inp.setCustomValidity("الرقم لازم بين 6 و15 رقم");
+        hint.style.color = "#c62828"; hint.textContent = "الرقم لازم بين 6 و15 رقم.";
+        return false;
+      }
+      if (c[3] && d.length !== c[3]) {
+        inp.setCustomValidity("طول الرقم لـ" + c[1] + " لازم " + c[3] + " رقم");
+        hint.style.color = "#c62828"; hint.textContent = "طول الرقم لـ" + c[1] + " لازم " + c[3] + " رقم — انت كتبت " + d.length + ".";
+        return false;
+      }
+    }
+    hint.style.color = "#0f7a4d";
+    hint.textContent = "رقمك: +" + c[2] + " " + d + " — لازم يكون عليه واتساب (غير متحقق لحد ما كود الواتساب يتفعّل).";
+    return true;
+  }
+
+  inp.addEventListener("input", function () {
+    var d = digits();
+    if (inp.value !== d) inp.value = d;
+    validate();
+  });
+  inp.addEventListener("blur", validate);
+  sel.addEventListener("change", validate);
+  validate();
+  var form = inp.closest("form");
+  if (form) form.addEventListener("submit", function (e) {
+    if (!validate()) { e.preventDefault(); inp.reportValidity(); }
+  });
+})();
+</script>
+
 </body>
 </html>
