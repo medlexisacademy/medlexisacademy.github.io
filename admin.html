@@ -1424,14 +1424,16 @@
     card.id = "mdx-free";
     card.style.cssText = "background:#fff;border:1px solid #dbe6f2;border-radius:16px;padding:14px;margin:0 0 14px;";
     card.innerHTML = '<h2 style="margin:0 0 4px;font-size:16px;color:#0d2f4f;">أكواد الطوارئ</h2>' +
-      '<p style="margin:0 0 10px;font-size:12px;color:#5b7590;line-height:1.7;">كود مجاني يفتح محاضرة واحدة لمرة واحدة بس، ومعاه رقم سيريال. تحمّله PDF وتوزعه.</p>' +
-      '<div style="display:flex;gap:8px;margin-bottom:8px;">' +
-      '<input id="mfx-title" placeholder="اسم المحاضرة" style="flex:1;min-width:0;padding:9px;border:1px solid #dbe6f2;border-radius:10px;font-size:13px;">' +
-      '<select id="mfx-level" style="padding:9px;border:1px solid #dbe6f2;border-radius:10px;font-size:13px;"><option value="1">المستوى الأول</option><option value="2">المستوى الثاني</option></select></div>' +
-      '<div style="display:flex;gap:8px;margin-bottom:8px;">' +
-      '<input id="mfx-subject" list="mfx-courses" placeholder="الكورس" style="flex:1;min-width:0;padding:9px;border:1px solid #dbe6f2;border-radius:10px;font-size:13px;">' +
+      '<p style="margin:0 0 12px;font-size:12px;color:#5b7590;line-height:1.7;">كل كود ليه رقم تسلسلي. الطالب بيدخل اللايف بالرقم التسلسلي والكود مع بعض، والكود بيشتغل مرة واحدة لطالب واحد بس.</p>' +
+      '<label for="mfx-title" style="display:block;font-size:12.5px;font-weight:800;color:#0d2f4f;margin:0 0 6px;">اسم المحاضرة</label>' +
+      '<input id="mfx-title" placeholder="مثال: أساسيات المصطلحات الطبية" style="display:block;width:100%;box-sizing:border-box;padding:11px 12px;border:1px solid #dbe6f2;border-radius:10px;font-size:14px;font-family:inherit;margin:0 0 12px;">' +
+      '<label for="mfx-subject" style="display:block;font-size:12.5px;font-weight:800;color:#0d2f4f;margin:0 0 6px;">اختار الكورس</label>' +
+      '<input id="mfx-subject" list="mfx-courses" placeholder="اكتب أو اختار الكورس" style="display:block;width:100%;box-sizing:border-box;padding:11px 12px;border:1px solid #dbe6f2;border-radius:10px;font-size:14px;font-family:inherit;margin:0 0 12px;">' +
       '<datalist id="mfx-courses"><option value="الترجمة الطبية"><option value="الترجمة الفورية"><option value="تأسيس إنجليزي"><option value="كورس المحادثة"><option value="تأهيل الأعاجم"></datalist>' +
-      '<input id="mfx-url" placeholder="لينك المحاضرة (اختياري)" style="flex:1;min-width:0;padding:9px;border:1px solid #dbe6f2;border-radius:10px;font-size:13px;direction:ltr;"></div>' +
+      '<label for="mfx-level" style="display:block;font-size:12.5px;font-weight:800;color:#0d2f4f;margin:0 0 6px;">المستوى</label>' +
+      '<select id="mfx-level" style="display:block;width:100%;box-sizing:border-box;padding:11px 12px;border:1px solid #dbe6f2;border-radius:10px;font-size:14px;font-family:inherit;margin:0 0 12px;"><option value="1">المستوى الأول</option><option value="2">المستوى الثاني</option></select>' +
+      '<label for="mfx-url" style="display:block;font-size:12.5px;font-weight:800;color:#0d2f4f;margin:0 0 6px;">المحاضرة (اختياري)</label>' +
+      '<input id="mfx-url" dir="ltr" placeholder="لينك المحاضرة" style="display:block;width:100%;box-sizing:border-box;padding:11px 12px;border:1px solid #dbe6f2;border-radius:10px;font-size:14px;font-family:inherit;margin:0 0 12px;">' +
       '<div style="display:flex;gap:8px;">' +
       '<button data-n="10" class="mfx-go" style="flex:1;padding:11px;border:0;border-radius:11px;background:#1d5fd0;color:#fff;font-weight:900;font-size:14px;">١٠ أكواد</button>' +
       '<button data-n="20" class="mfx-go" style="flex:1;padding:11px;border:0;border-radius:11px;background:#1d5fd0;color:#fff;font-weight:900;font-size:14px;">٢٠ كود</button>' +
@@ -1459,17 +1461,28 @@
   function show(res, title){
     LAST = { codes: res.codes, title: title, batch: res.batch, subject: (document.getElementById("mfx-subject").value||"").trim(), level: document.getElementById("mfx-level").value };
     var out = document.getElementById("mfx-out");
-    var rows = res.codes.map(function(c){ return '<div style="display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-top:1px solid #f1f6fb;"><span style="font-family:monospace;font-weight:900;color:#0d2f4f;direction:ltr;">' + c.code + '</span><span style="font-size:11px;color:#7b8fa6;direction:ltr;">' + c.serial + '</span></div>'; }).join("");
+    var rows = res.codes.map(function(c){ return '<div style="display:grid;grid-template-columns:1fr 1fr auto;gap:8px;align-items:center;padding:7px 0;border-top:1px solid #f1f6fb;">' +
+      '<span style="font-size:11.5px;color:#5b7590;direction:ltr;font-weight:700;">' + c.serial + '</span>' +
+      '<span style="font-family:monospace;font-weight:900;color:#0d2f4f;direction:ltr;">' + c.code + '</span>' +
+      '<button type="button" class="mfx-cp" data-s="' + c.serial + '" data-c="' + c.code + '" style="border:1px solid #1d5fd0;background:#eef4ff;color:#12357a;font-family:inherit;font-size:12px;font-weight:800;padding:6px 12px;border-radius:9px;">نسخ</button></div>'; }).join("");
     out.innerHTML = '<div style="margin-top:10px;border:1px solid #eef3fa;border-radius:12px;padding:10px;background:#fbfdff;max-height:260px;overflow:auto;">' + rows + '</div>' +
       '<button id="mfx-pdf" style="margin-top:10px;width:100%;padding:12px;border:0;border-radius:11px;background:#0f5d3c;color:#fff;font-weight:900;font-size:14px;">تحميل PDF</button>';
+    out.querySelectorAll(".mfx-cp").forEach(function(b){
+      b.onclick = function(){
+        var txt = "الرقم التسلسلي: " + b.getAttribute("data-s") + "\nالكود: " + b.getAttribute("data-c");
+        var done = function(){ var m = document.getElementById("mfx-msg"); if (m) { m.style.color = "#0f5d3c"; m.textContent = "تم نسخ الرقم التسلسلي والكود"; } };
+        try { if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(txt).then(done, done); } else { throw 0; } }
+        catch(e){ try { var ta=document.createElement("textarea"); ta.value=txt; ta.style.cssText="position:fixed;top:-1000px;opacity:0"; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); document.body.removeChild(ta); done(); } catch(e2){} }
+      };
+    });
     document.getElementById("mfx-pdf").onclick = pdf;
   }
   function pdf(){
     if (!LAST) return;
     var w = window.open("", "_blank");
     if (!w) return;
-    var rows = LAST.codes.map(function(c, i){ return '<tr><td style="padding:6px;border:1px solid #ccc;">' + (i+1) + '</td><td style="padding:6px;border:1px solid #ccc;font-family:monospace;font-size:14px;">' + c.code + '</td><td style="padding:6px;border:1px solid #ccc;font-family:monospace;font-size:11px;">' + c.serial + '</td><td style="padding:6px;border:1px solid #ccc;">☐</td></tr>'; }).join("");
-    w.document.write('<!doctype html><html dir="rtl" lang="ar"><head><meta charset="utf-8"><title>أكواد مجانية — ' + LAST.title + '</title></head><body style="font-family:Arial;padding:18px;"><h2 style="margin:0 0 4px;">أكاديمية ميدليكسيس — أكواد محاضرة مجانية</h2><div style="font-size:13px;color:#444;margin-bottom:10px;">المحاضرة: ' + LAST.title + ' · ' + (cname(LAST.subject)||'') + ' · المستوى ' + LAST.level + ' · دفعة ' + LAST.batch + '</div><table style="width:100%;border-collapse:collapse;font-size:13px;"><thead><tr><th style="padding:6px;border:1px solid #ccc;">#</th><th style="padding:6px;border:1px solid #ccc;">الكود</th><th style="padding:6px;border:1px solid #ccc;">السيريال</th><th style="padding:6px;border:1px solid #ccc;">اتسلّم</th></tr></thead><tbody>' + rows + '</tbody></table><p style="font-size:12px;color:#555;margin-top:12px;">كل كود يفتح المحاضرة مرة واحدة بس. الطالب يدخل صفحة الراوند ويكتب الكود.</p></body></html>');
+    var rows = LAST.codes.map(function(c, i){ return '<tr><td style="padding:6px;border:1px solid #ccc;">' + (i+1) + '</td><td style="padding:6px;border:1px solid #ccc;font-family:monospace;font-size:11px;">' + c.serial + '</td><td style="padding:6px;border:1px solid #ccc;font-family:monospace;font-size:14px;">' + c.code + '</td><td style="padding:6px;border:1px solid #ccc;">☐</td></tr>'; }).join("");
+    w.document.write('<!doctype html><html dir="rtl" lang="ar"><head><meta charset="utf-8"><title>أكواد مجانية — ' + LAST.title + '</title></head><body style="font-family:Arial;padding:18px;"><h2 style="margin:0 0 4px;">أكاديمية ميدليكسيس — أكواد محاضرة مجانية</h2><div style="font-size:13px;color:#444;margin-bottom:10px;">المحاضرة: ' + LAST.title + ' · ' + (cname(LAST.subject)||'') + ' · المستوى ' + LAST.level + ' · دفعة ' + LAST.batch + '</div><table style="width:100%;border-collapse:collapse;font-size:13px;"><thead><tr><th style="padding:6px;border:1px solid #ccc;">#</th><th style="padding:6px;border:1px solid #ccc;">الرقم التسلسلي</th><th style="padding:6px;border:1px solid #ccc;">الكود</th><th style="padding:6px;border:1px solid #ccc;">اتسلّم</th></tr></thead><tbody>' + rows + '</tbody></table><p style="font-size:12px;color:#555;margin-top:12px;">كل كود يفتح المحاضرة مرة واحدة بس، وبيتسلم لطالب واحد. الطالب بيدخل بالرقم التسلسلي والكود مع بعض.</p></body></html>');
     w.document.close();
     setTimeout(function(){ try { w.print(); } catch(e){} }, 500);
   }
