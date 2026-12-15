@@ -26,6 +26,7 @@
     ".pay-tile-num{display:flex;align-items:center;justify-content:center;width:100%;height:48px;font-size:12.5px;font-weight:800;color:#0b2b45;letter-spacing:0;direction:ltr;font-variant-numeric:tabular-nums;white-space:nowrap;} /* mdx-numfix */" +
     ".pay-tile-name{font-size:13px;font-weight:800;color:#0b2b45;line-height:1.2;text-align:center;}" +
     ".pay-tile-hint{font-size:10.5px;font-weight:600;color:#6b7c93;line-height:1.25;text-align:center;}" +
+    ".pay-tile-logo[hidden],.pay-tile-num[hidden]{display:none!important;}" +
     "@media(max-width:360px){.pay-tile{padding:8px 4px 6px;min-height:98px}.pay-tile-name{font-size:12px}.pay-tile-hint{font-size:10px}.pay-tiles{gap:7px}}";
   function injectCss() {
     if (document.getElementById("mdx-pay-css")) return;
@@ -107,3 +108,5 @@
   else render();
   [400, 1200, 2500].forEach(function (ms) { setTimeout(render, ms); });
 })();
+
+/* mdx-hidefix */
