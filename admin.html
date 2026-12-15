@@ -1939,7 +1939,9 @@
     groups.push({ key:"other", title:"أخرى", secs:[] });
     SECS.forEach(function(s){
       var t = s.title + " " + (s.el.id || "");
-      var g = groups.filter(function(x){ return x.key !== "other" && x.re.test(t); })[0] || groups[groups.length - 1];
+      var g = null;
+      for (var gi2 = 0; gi2 < groups.length; gi2++) { var gg = groups[gi2]; if (gg.re && gg.re.test(t)) { g = gg; break; } }
+      if (!g) g = groups[groups.length - 1];
       g.secs.push(s);
     });
     window.__HUB_GROUPS = groups;
