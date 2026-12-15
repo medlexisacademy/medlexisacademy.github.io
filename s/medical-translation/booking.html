@@ -538,9 +538,14 @@ footer{padding-bottom:26px;}
       logo=document.getElementById("b-pc-logo"), num=document.getElementById("b-pc-num"),
       btn=document.getElementById("b-pc-copy");
   if(!sel||!box||!logo||!num||!btn) return;
-  function draw(){
+  function paint(){
     var k=sel.value;
     logo.innerHTML=(window.MDX_PAY_LOGOS||{})[k]||"";
+    if(!logo.innerHTML && paint.tries<15){ paint.tries++; setTimeout(paint,300); }
+  }
+  paint.tries=0;
+  function draw(){
+    paint();
     num.hidden=true; num.style.display="none"; num.textContent="";
   }
   function copy(t){
@@ -562,7 +567,9 @@ footer{padding-bottom:26px;}
     copy(p); toast("تم نسخ الرقم");
   });
   sel.addEventListener("change",draw);
-  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",draw); else draw();
+  draw();
+  window.addEventListener("load",paint);
+  setTimeout(paint,600); setTimeout(paint,1500);
 })();
 </script>
 </body>
