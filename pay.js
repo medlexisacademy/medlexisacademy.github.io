@@ -26,6 +26,8 @@
     ".pay-tile-num{display:flex;align-items:center;justify-content:center;width:100%;height:48px;font-size:12.5px;font-weight:800;color:#0b2b45;letter-spacing:0;direction:ltr;font-variant-numeric:tabular-nums;white-space:nowrap;} /* mdx-numfix */" +
     ".pay-tile-name{font-size:13px;font-weight:800;color:#0b2b45;line-height:1.2;text-align:center;}" +
     ".pay-tile-hint{font-size:10.5px;font-weight:600;color:#6b7c93;line-height:1.25;text-align:center;}" +
+    ".pay-copy-btn{margin-top:2px;border:1px solid #1d5fd0;background:#eef4ff;color:#12357a;font-family:inherit;font-size:11.5px;font-weight:800;padding:4px 12px;border-radius:8px;cursor:pointer;}" +
+    ".pay-copy-btn:active{background:#dbe8ff;}" +
     ".pay-tile-logo[hidden],.pay-tile-num[hidden]{display:none!important;}" +
     "@media(max-width:360px){.pay-tile{padding:8px 4px 6px;min-height:98px}.pay-tile-name{font-size:12px}.pay-tile-hint{font-size:10px}.pay-tiles{gap:7px}}";
   function injectCss() {
@@ -64,9 +66,10 @@
   }
 
   function tile(kind) {
-    var b = document.createElement("button");
-    b.type = "button";
+    var b = document.createElement("div");
     b.className = "pay-tile";
+    b.setAttribute("role", "button");
+    b.setAttribute("tabindex", "0");
     b.setAttribute("data-pay-tile", kind);
     b.setAttribute("aria-label", NAMES[kind] + " — اضغط عشان تنسخ الرقم");
     b.innerHTML =
@@ -75,19 +78,27 @@
         '<span class="pay-tile-num" dir="ltr" hidden></span>' +
       '</span>' +
       '<span class="pay-tile-name">' + NAMES[kind] + '</span>' +
-      '<span class="pay-tile-hint">اضغط هنا عشان تنسخ الرقم</span>';
-    b.addEventListener("click", function (ev) {
-      ev.preventDefault();
+      '<span class="pay-tile-hint">اضغط هنا عشان تنسخ الرقم</span>' +
+      '<button class="pay-copy-btn" type="button" hidden>نسخ</button>';
+    function doCopy() {
       var num = PAY[kind];
       if (!num) { toast("رقم " + NAMES[kind] + " مش متاح دلوقتي"); return; }
       var logo = b.querySelector(".pay-tile-logo");
       var numEl = b.querySelector(".pay-tile-num");
+      var btn = b.querySelector(".pay-copy-btn");
+      var hint = b.querySelector(".pay-tile-hint");
       logo.style.display = "none";
       numEl.hidden = false; numEl.style.display = "flex";
       numEl.textContent = num;
+      btn.hidden = false; btn.style.display = "inline-block";
+      if (hint) hint.textContent = "اضغط تاني لو محتاج تنسخه مرة كمان";
       copy(num);
       toast("تم نسخ الرقم");
-    });
+    }
+    b.addEventListener("click", function (ev) { ev.preventDefault(); doCopy(); });
+    b.addEventListener("keydown", function (ev) { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); doCopy(); } });
+    var cb = b.querySelector(".pay-copy-btn");
+    if (cb) cb.addEventListener("click", function (ev) { ev.stopPropagation(); doCopy(); });
     return b;
   }
 
