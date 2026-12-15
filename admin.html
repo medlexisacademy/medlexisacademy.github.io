@@ -1850,6 +1850,7 @@
           '<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:4px;">' +
             '<button type="button" class="mdx-h-hold" data-c="' + x.code + '" data-k="h" style="border:1px solid #8a5a00;background:#fff8e8;color:#8a5a00;font-family:inherit;font-size:11.5px;font-weight:800;padding:6px 10px;border-radius:9px;">إيقاف مؤقت</button>' +
             '<button type="button" class="mdx-h-hold" data-c="' + x.code + '" data-k="d" style="border:1px solid #8a5a00;background:#fff8e8;color:#8a5a00;font-family:inherit;font-size:11.5px;font-weight:800;padding:6px 10px;border-radius:9px;">إيقاف كامل</button>' +
+            '<button type="button" class="mdx-h-hold" data-c="' + x.code + '" data-k="l" style="border:1px solid #8a5a00;background:#fff8e8;color:#8a5a00;font-family:inherit;font-size:11.5px;font-weight:800;padding:6px 10px;border-radius:9px;">إيقاف بمحاضرات</button>' +
             '<button type="button" class="mdx-on-stop" data-c="' + x.code + '" style="border:1px solid #c62828;background:#fdecec;color:#b3261e;font-family:inherit;font-size:11.5px;font-weight:800;padding:6px 10px;border-radius:9px;">إخراجه الآن</button>' +
             '<button type="button" class="mdx-h-clear" data-c="' + x.code + '" style="border:1px solid #0f7a4d;background:#eefaf3;color:#0f7a4d;font-family:inherit;font-size:11.5px;font-weight:800;padding:6px 10px;border-radius:9px;">فك الإيقاف</button>' +
           '</div>' +
@@ -1861,12 +1862,12 @@
       }; });
       list.querySelectorAll(".mdx-h-hold").forEach(function(b){ b.onclick = function(){
         var k = b.getAttribute("data-k");
-        var q = k === "h" ? prompt("إيقاف مؤقت — عدد الساعات؟ (من 1 لـ 72)", "24") : prompt("إيقاف كامل — عدد الأيام؟", "7");
+        var q = k === "h" ? prompt("إيقاف مؤقت — عدد الساعات؟ (من 1 لـ 72)", "24") : (k === "l" ? prompt("إيقاف بعدد محاضرات؟", "3") : prompt("إيقاف كامل — عدد الأيام؟", "7"));
         if (q === null) return;
         var v = Number(q); if (!v || v < 1) return;
         b.disabled = true; b.textContent = "بيوقف...";
-        var data = { code: b.getAttribute("data-c"), note: k === "h" ? ("إيقاف مؤقت " + v + " ساعة") : ("إيقاف كامل " + v + " يوم") };
-        if (k === "h") data.hours = v; else data.days = v;
+        var data = { code: b.getAttribute("data-c"), note: k === "h" ? ("إيقاف مؤقت " + v + " ساعة") : (k === "l" ? ("إيقاف " + v + " محاضرة") : ("إيقاف كامل " + v + " يوم")) };
+        if (k === "h") data.hours = v; else if (k === "l") data.lectures = v; else data.days = v;
         post("round_hold", data).then(function(){ setTimeout(load, 600); });
       }; });
       list.querySelectorAll(".mdx-h-clear").forEach(function(b){ b.onclick = function(){
