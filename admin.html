@@ -1530,9 +1530,9 @@
   var LAST = null;
   function isoDate_(v){
     var s = String(v || "").trim();
-    var m = /^(\\d{4})-(\\d{2})-(\\d{2})$/.exec(s);
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s);
     if (m) return s;
-    var m2 = /^(\\d{1,2})[\\/\\-.](\\d{1,2})[\\/\\-.](\\d{4})$/.exec(s);
+    var m2 = /^(\d{1,2})[/.-](\d{1,2})[/.-](\d{4})$/.exec(s);
     if (m2) return m2[3] + "-" + ("0" + m2[2]).slice(-2) + "-" + ("0" + m2[1]).slice(-2);
     return "";
   }
