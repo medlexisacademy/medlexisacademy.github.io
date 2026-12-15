@@ -1927,10 +1927,27 @@
     var home = document.createElement("div");
     home.id = "mdx-hub-home";
     home.style.cssText = "margin:0 0 14px;";
-    var grid = SECS.map(function(s, i){
-      return '<button type="button" class="hub-card" data-i="' + i + '" style="display:block;width:100%;text-align:right;background:#fff;border:1px solid #dbe6f2;border-radius:16px;padding:16px;margin:0 0 10px;font-family:inherit;box-shadow:0 1px 3px rgba(12,42,72,.06);">' +
-        '<div style="font-size:15px;font-weight:900;color:#0d2f4f;">' + s.title + '</div>' +
-        '<div class="hub-stat" data-s="' + i + '" style="font-size:12px;color:#6b7c93;margin-top:6px;">…</div>' +
+    var GROUPS = [
+      { key:"accounts", title:"الحسابات", re:/حساب|مسموح/ },
+      { key:"round", title:"الراوند", re:/راوند|محاضرات|الفترة|تحويل/ },
+      { key:"codes", title:"توليد الأكواد", re:/أكواد الطوارئ/ },
+      { key:"live", title:"إدارة اللايف", re:/المحاضرة الآن|أونلاين/ },
+      { key:"pay", title:"الدفع", re:/دفع/ },
+      { key:"settings", title:"الإعدادات", re:/إعدادات|كلمة المرور/ }
+    ];
+    var groups = GROUPS.map(function(g){ return { key:g.key, title:g.title, secs:[] }; });
+    groups.push({ key:"other", title:"أخرى", secs:[] });
+    SECS.forEach(function(s){
+      var t = s.title + " " + (s.el.id || "");
+      var g = groups.filter(function(x){ return x.key !== "other" && x.re.test(t); })[0] || groups[groups.length - 1];
+      g.secs.push(s);
+    });
+    window.__HUB_GROUPS = groups;
+    var grid = groups.map(function(g, i){
+      if (!g.secs.length) return "";
+      return '<button type="button" class="hub-card" data-g="' + i + '" style="display:block;width:100%;text-align:right;background:#fff;border:1px solid #dbe6f2;border-radius:16px;padding:16px;margin:0 0 10px;font-family:inherit;box-shadow:0 1px 3px rgba(12,42,72,.06);">' +
+        '<div style="font-size:15px;font-weight:900;color:#0d2f4f;">' + g.title + '</div>' +
+        '<div class="hub-stat" data-g="' + i + '" style="font-size:12px;color:#6b7c93;margin-top:6px;">' + g.secs.length + ' أقسام</div>' +
       '</button>';
     }).join("");
     var extra = '<button type="button" class="hub-card" data-open="1" style="display:block;width:100%;text-align:right;background:#fff;border:1px solid #dbe6f2;border-radius:16px;padding:16px;margin:0 0 10px;font-family:inherit;box-shadow:0 1px 3px rgba(12,42,72,.06);">' +
@@ -1952,9 +1969,9 @@
         if (b.getAttribute("data-open")) {
           showAll(); home.style.display = "none"; back.style.display = "inline-block"; window.scrollTo(0, 0); return;
         }
-        var i = Number(b.getAttribute("data-i"));
+        var gi = Number(b.getAttribute("data-g"));
         hideAll(); home.style.display = "none"; back.style.display = "inline-block";
-        SECS[i].el.style.display = "";
+        (window.__HUB_GROUPS[gi] || { secs: [] }).secs.forEach(function(sec){ sec.el.style.display = ""; });
         window.scrollTo(0, 0);
       };
     });
