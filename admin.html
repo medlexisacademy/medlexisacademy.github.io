@@ -1836,7 +1836,7 @@
       var arr = res.online || [];
       if (cnt) cnt.textContent = "أونلاين دلوقتي: " + res.count;
       if (!arr.length) { list.innerHTML = '<div style="color:#7b8fa6;">مفيش حد داخل محاضرة دلوقتي.</div>'; return; }
-      var hm = function (d) { return ("0" + d.getHours()).slice(-2) + ":" + ("0" + d.getMinutes()).slice(-2); };
+      var hm = function (d) { return arTime_(("0" + d.getHours()).slice(-2) + ":" + ("0" + d.getMinutes()).slice(-2)); };
       var head = arr[0];
       var headHtml = '<div style="background:#f4f9ff;border:1px solid #dbe6f2;border-radius:12px;padding:10px;margin:0 0 10px;">' +
         '<div style="font-size:13.5px;font-weight:900;color:#0d2f4f;">' + (head.subject_name || "") + ' — ' + (head.title || "") + '</div>' +
