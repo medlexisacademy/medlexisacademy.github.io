@@ -1434,3 +1434,11 @@ h2.h2-read .h2-arrow{font-size:15px;line-height:1;color:#1d5fd0;font-weight:900;
   html body .nav.course-row .nav-course .lbl-short,html body .nav.course-row .nav-course span.lbl-short{display:none !important;visibility:hidden !important;width:0 !important;height:0 !important;overflow:hidden !important;}
   html body .nav.course-row .nav-course .lbl-full,html body .nav.course-row .nav-course span.lbl-full{display:inline !important;visibility:visible !important;white-space:normal !important;font-size:clamp(7px,2.05vw,10px) !important;line-height:1.1 !important;}
 }
+
+
+/* mdx-hdr8: شريط الاشتراك في سطر لوحده تحت التابات */
+@media (max-width:560px){
+  .course-tabs{display:flex !important;flex-wrap:wrap !important;align-items:center !important;gap:6px !important;}
+  .course-tabs .book-tab{flex:0 0 100% !important;width:100% !important;order:9 !important;position:static !important;z-index:auto !important;margin:6px 0 0 !important;transform:none !important;}
+  .course-tabs > a:not(.book-tab),.course-tabs > button:not(.book-tab){order:1 !important;flex:1 1 0 !important;min-width:0 !important;}
+}
