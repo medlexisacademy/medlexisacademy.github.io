@@ -1847,12 +1847,31 @@
           '<div style="font-size:13px;font-weight:900;color:#0d2f4f;">' + (x.name || "بدون اسم") +
             (x.online ? ' <span style="color:#0f7a4d;font-size:11px;font-weight:800;">● موجود</span>' : ' <span style="color:#8a5a00;font-size:11px;font-weight:800;">خرج</span>') + '</div>' +
           '<div style="font-size:11.5px;color:#6b7c93;margin:2px 0 6px;">' + (x.city || "") + ' · <span dir="ltr">' + (x.serial || "") + '</span> · دخل ' + hm(f) + (x.online ? '' : ' · خرج ' + hm(l)) + '</div>' +
-          (x.online ? '<button type="button" class="mdx-on-stop" data-c="' + x.code + '" style="border:1px solid #c62828;background:#fdecec;color:#b3261e;font-family:inherit;font-size:12px;font-weight:800;padding:6px 14px;border-radius:9px;">إيقاف</button>' : '') +
+          '<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:4px;">' +
+            '<button type="button" class="mdx-h-hold" data-c="' + x.code + '" data-k="h" style="border:1px solid #8a5a00;background:#fff8e8;color:#8a5a00;font-family:inherit;font-size:11.5px;font-weight:800;padding:6px 10px;border-radius:9px;">إيقاف مؤقت</button>' +
+            '<button type="button" class="mdx-h-hold" data-c="' + x.code + '" data-k="d" style="border:1px solid #8a5a00;background:#fff8e8;color:#8a5a00;font-family:inherit;font-size:11.5px;font-weight:800;padding:6px 10px;border-radius:9px;">إيقاف كامل</button>' +
+            '<button type="button" class="mdx-on-stop" data-c="' + x.code + '" style="border:1px solid #c62828;background:#fdecec;color:#b3261e;font-family:inherit;font-size:11.5px;font-weight:800;padding:6px 10px;border-radius:9px;">إخراجه الآن</button>' +
+            '<button type="button" class="mdx-h-clear" data-c="' + x.code + '" style="border:1px solid #0f7a4d;background:#eefaf3;color:#0f7a4d;font-family:inherit;font-size:11.5px;font-weight:800;padding:6px 10px;border-radius:9px;">فك الإيقاف</button>' +
+          '</div>' +
         '</div>';
       }).join("");
       list.querySelectorAll(".mdx-on-stop").forEach(function(b){ b.onclick = function(){
         b.disabled = true; b.textContent = "بوقف...";
         post("round_set", { code: b.getAttribute("data-c"), status: "off" }).then(function(){ setTimeout(load, 600); });
+      }; });
+      list.querySelectorAll(".mdx-h-hold").forEach(function(b){ b.onclick = function(){
+        var k = b.getAttribute("data-k");
+        var q = k === "h" ? prompt("إيقاف مؤقت — عدد الساعات؟ (من 1 لـ 72)", "24") : prompt("إيقاف كامل — عدد الأيام؟", "7");
+        if (q === null) return;
+        var v = Number(q); if (!v || v < 1) return;
+        b.disabled = true; b.textContent = "بيوقف...";
+        var data = { code: b.getAttribute("data-c"), note: k === "h" ? ("إيقاف مؤقت " + v + " ساعة") : ("إيقاف كامل " + v + " يوم") };
+        if (k === "h") data.hours = v; else data.days = v;
+        post("round_hold", data).then(function(){ setTimeout(load, 600); });
+      }; });
+      list.querySelectorAll(".mdx-h-clear").forEach(function(b){ b.onclick = function(){
+        b.disabled = true; b.textContent = "بيلغي...";
+        post("round_hold", { code: b.getAttribute("data-c"), hours: 0, days: 0, note: "فك الإيقاف" }).then(function(){ setTimeout(load, 600); });
       }; });
     });
   }
