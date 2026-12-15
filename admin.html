@@ -1882,6 +1882,94 @@
   window.addEventListener("pageshow", tick);
 })();
 </script>
+<script id="mdx-hub-js">
+(function(){
+  function api(){ return window.MEDLEXIS_API || ""; }
+  function tok(){ return localStorage.getItem("mdx-admin-token") || localStorage.getItem("mdx-mydrosy-token") || ""; }
+  function post(doWhat, data){ return fetch(api(), { method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, cache:"no-store", body: JSON.stringify({ action:"admin", token: tok(), do: doWhat, data: data || {} }) }).then(function(r){ return r.text(); }).then(function(t){ try { return JSON.parse(t); } catch(e){ return {}; } }); }
+  var SECS = [], built = false;
+  var NICE = { "mdx-online":"الطلاب في المحاضرة الآن", "mdx-free":"أكواد الطوارئ", "mdx-fincard":"شيت الحسابات" };
+  function panel(){ return document.getElementById("panel"); }
+  function collect(){
+    var p = panel(); if (!p) return false;
+    var kids = [].slice.call(p.children).filter(function(el){
+      if (!/^(DIV|SECTION)$/.test(el.tagName)) return false;
+      if (el.id === "mdx-hub-home") return false;
+      return true;
+    });
+    var out = [];
+    kids.forEach(function(el, i){
+      var h = el.querySelector("h2,h3");
+      var title = h ? (h.textContent || "").trim() : "";
+      if (!title && !el.id) return;
+      if (!el.id) el.id = "hub-sec-" + i;
+      out.push({ el: el, title: NICE[el.id] || title || "قسم" });
+    });
+    SECS = out;
+    return SECS.length > 0;
+  }
+  function hideAll(){ SECS.forEach(function(s){ s.el.style.display = "none"; }); }
+  function showAll(){ SECS.forEach(function(s){ s.el.style.display = ""; }); }
+  function build(){
+    if (built || !collect()) return;
+    var p = panel();
+    var home = document.createElement("div");
+    home.id = "mdx-hub-home";
+    home.style.cssText = "margin:0 0 14px;";
+    var grid = SECS.map(function(s, i){
+      return '<button type="button" class="hub-card" data-i="' + i + '" style="display:block;width:100%;text-align:right;background:#fff;border:1px solid #dbe6f2;border-radius:16px;padding:16px;margin:0 0 10px;font-family:inherit;box-shadow:0 1px 3px rgba(12,42,72,.06);">' +
+        '<div style="font-size:15px;font-weight:900;color:#0d2f4f;">' + s.title + '</div>' +
+        '<div class="hub-stat" data-s="' + i + '" style="font-size:12px;color:#6b7c93;margin-top:6px;">…</div>' +
+      '</button>';
+    }).join("");
+    home.innerHTML = '<div style="font-size:13px;font-weight:900;color:#5b7590;margin:0 0 10px;">أقسام اللوحة</div>' + grid;
+    p.insertBefore(home, p.firstChild);
+    var back = document.createElement("button");
+    back.id = "mdx-hub-back";
+    back.type = "button";
+    back.style.cssText = "display:none;margin:0 0 12px;padding:10px 16px;border:1px solid #dbe6f2;background:#fff;border-radius:12px;font-family:inherit;font-size:13px;font-weight:800;color:#12357a;";
+    back.textContent = "← رجوع للأقسام";
+    p.insertBefore(back, home.nextSibling);
+    home.querySelectorAll(".hub-card").forEach(function(b){
+      b.onclick = function(){
+        var i = Number(b.getAttribute("data-i"));
+        hideAll(); home.style.display = "none"; back.style.display = "inline-block";
+        SECS[i].el.style.display = "";
+        window.scrollTo(0, 0);
+      };
+    });
+    back.onclick = function(){
+      showAll(); home.style.display = "block"; back.style.display = "none";
+      window.scrollTo(0, 0);
+    };
+    built = true;
+    stats();
+    setInterval(stats, 30000);
+  }
+  function stats(){
+    post("stats", {}).then(function(res){
+      if (!res || !res.ok) return;
+      var s = res.stats || {};
+      var map = {};
+      SECS.forEach(function(sec, i){
+        var id = sec.el.id;
+        if (id === "mdx-online") map[i] = "أونلاين دلوقتي: " + (s.online || 0);
+        else if (id === "mdx-free") map[i] = "دفعات الأكواد: " + (s.batches || 0) + " · إيقافات شغالة: " + (s.holds || 0);
+        else if (id === "mdx-fincard") map[i] = "حسابات الموقع";
+      });
+      map[0] = "الطلاب: " + (s.students || 0) + " · أونلاين: " + (s.online || 0) + " · دفعات: " + (s.batches || 0) + " · إيقافات: " + (s.holds || 0);
+      document.querySelectorAll("#mdx-hub-home .hub-stat").forEach(function(el){
+        var i = Number(el.getAttribute("data-s"));
+        el.textContent = map[i] || "افتح القسم";
+      });
+    });
+  }
+  function tick(){ build(); }
+  tick();
+  [1200, 3000, 6000, 9000, 13000].forEach(function(ms){ setTimeout(tick, ms); });
+  window.addEventListener("pageshow", tick);
+})();
+</script>
 </body>
 </html>
 
