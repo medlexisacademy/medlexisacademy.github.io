@@ -1,50 +1,109 @@
 /* مكان واحد لأرقام الدفع في الموقع كله.
-   مفيش رقم مكتوب جوه أي صفحة. لو الرقم اتغيّر، بيتغيّر هنا وبس.
-   لاحقًا (مع نشر السيرفر) الأرقام دي هتتقرأ من السيرفر بدل الملف ده. */
+   مفيش رقم مكتوب جوه أي صفحة. لو الرقم اتغيّر، بيتغيّر هنا وبس. */
 (function () {
   var PAY = {
     instapay: "01211616982",
     vodafone: "01289499878",
+    orange: "",
     support: "01289499878",
     whatsapp: "201289499878"
   };
   window.MDX_PAY = PAY;
-  function apply(root) {
-    var host = root || document;
-    var els = host.querySelectorAll("[data-pay]");
-    for (var i = 0; i < els.length; i++) {
-      var v = PAY[els[i].getAttribute("data-pay")];
-      if (v) { els[i].textContent = v; els[i].setAttribute("dir", "ltr"); }
-    }
-    var btns = host.querySelectorAll("[data-copy-pay]");
-    for (var j = 0; j < btns.length; j++) {
-      var p = PAY[btns[j].getAttribute("data-copy-pay")];
-      if (p) btns[j].setAttribute("data-copy", p);
-    }
-  }
-  window.MDX_PAY_APPLY = apply;
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { apply(); });
-  else apply();
-})();
 
-/* ===== أيقونات طرق الدفع: صغيرة، موحدة، في صف واحد ===== */
-(function () {
-  var VF = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" style="flex:0 0 auto;"><circle cx="12" cy="12" r="11" fill="#e60000"/><path d="M7 7.6h3.1c2.6 0 4.3 1.4 4.3 3.6 0 2.1-1.6 3.5-3.9 3.5H8.7v2.1H7V7.6zm1.7 1.5v4.1h1.2c1.4 0 2.3-.8 2.3-2.1 0-1.2-.8-2-2.2-2H8.7z" fill="#fff"/><circle cx="16.6" cy="15.4" r="1.6" fill="#fff"/></svg>';
-  var IP = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" style="flex:0 0 auto;"><rect x="1" y="1" width="22" height="22" rx="6" fill="#12357a"/><path d="M7 17.2V6.8h3.6a3.4 3.4 0 0 1 0 6.8h-1.7v3.6H7zm1.9-5.2h1.5a1.6 1.6 0 0 0 0-3.2h-1.5v3.2z" fill="#fff"/><circle cx="16.6" cy="15.4" r="1.5" fill="#39c6b5"/></svg>';
-  function chip(svg, name, color) {
-    return '<span style="display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px 0 6px;border:1px solid #dde8f5;border-radius:999px;background:#fff;font-size:12px;font-weight:800;color:' + color + ';line-height:1;white-space:nowrap;">' + svg + '<span>' + name + '</span></span>';
+  var LOGOS = {
+    vodafone: '<svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="10" fill="#e60000"/><circle cx="20" cy="21" r="7.5" fill="#fff"/><circle cx="23.5" cy="18.5" r="7.5" fill="#e60000"/><path d="M24.5 12c4 0 7 2.6 7 6.2 0 3.6-2.7 6.1-6.4 6.1h-1.6l-2.6 4.2h-2.6l1.9-4.6a7.6 7.6 0 0 1-2.2-5.4c0-3.7 2.8-6.5 6.5-6.5z" fill="#fff"/><rect x="26" y="30" width="12" height="2.6" rx="1.3" fill="#fff"/><rect x="26" y="34.5" width="8" height="2.6" rx="1.3" fill="#fff"/></svg>',
+    orange: '<svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="10" fill="#ff7900"/><rect x="7" y="7" width="34" height="34" fill="none" stroke="#fff" stroke-width="2.6"/><text x="24" y="29.5" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="700" fill="#fff">orange</text></svg>',
+    instapay: '<svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="10" fill="#12357a"/><text x="24" y="27" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="700" fill="#fff">instapay</text><circle cx="24" cy="33.5" r="2.2" fill="#39c6b5"/></svg>'
+  };
+  var NAMES = { vodafone: "فودافون كاش", orange: "أورانج كاش", instapay: "إنستا باي" };
+
+
+  var CSS = ".pay-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0 6px;}" +
+    ".pay-tile{display:flex;flex-direction:column;align-items:center;gap:6px;background:#fff;border:1px solid #dbe6f2;border-radius:14px;padding:10px 6px 8px;cursor:pointer;font-family:inherit;width:100%;box-sizing:border-box;min-height:104px;justify-content:center;}" +
+    ".pay-tile:active{background:#f4f8fd;}" +
+    ".pay-tile-box{display:flex;align-items:center;justify-content:center;width:48px;height:48px;flex:0 0 48px;}" +
+    ".pay-tile-logo,.pay-tile-logo svg{display:block;width:48px;height:48px;}" +
+    ".pay-tile-num{display:flex;align-items:center;justify-content:center;height:48px;font-size:15px;font-weight:800;color:#0b2b45;letter-spacing:.5px;direction:ltr;}" +
+    ".pay-tile-name{font-size:13px;font-weight:800;color:#0b2b45;line-height:1.2;text-align:center;}" +
+    ".pay-tile-hint{font-size:10.5px;font-weight:600;color:#6b7c93;line-height:1.25;text-align:center;}" +
+    "@media(max-width:360px){.pay-tile{padding:8px 4px 6px;min-height:98px}.pay-tile-name{font-size:12px}.pay-tile-hint{font-size:10px}.pay-tiles{gap:7px}}";
+  function injectCss() {
+    if (document.getElementById("mdx-pay-css")) return;
+    var st = document.createElement("style");
+    st.id = "mdx-pay-css";
+    st.appendChild(document.createTextNode(CSS));
+    (document.head || document.documentElement).appendChild(st);
   }
-  function run() {
-    if (document.querySelector(".mdx-payicons")) return;
-    var host = document.querySelector("[data-pay]");
-    if (!host) return;
-    var num = host.closest(".num") || host;
-    var row = document.createElement("div");
-    row.className = "mdx-payicons";
-    row.style.cssText = "display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0 2px;";
-    row.innerHTML = chip(VF, "فودافون كاش", "#c62828") + chip(IP, "إنستاباي", "#12357a");
-    if (num && num.parentNode) num.parentNode.insertBefore(row, num);
+
+  function toast(msg) {
+    var t = document.getElementById("mdx-toast");
+    if (!t) {
+      t = document.createElement("div");
+      t.id = "mdx-toast";
+      t.style.cssText = "position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(10px);background:#0d2f4f;color:#fff;font-family:inherit;font-size:14px;font-weight:700;padding:11px 18px;border-radius:12px;box-shadow:0 8px 24px rgba(12,42,72,.28);z-index:99999;opacity:0;transition:opacity .18s,transform .18s;pointer-events:none;max-width:88vw;text-align:center;";
+      document.body.appendChild(t);
+    }
+    t.textContent = msg;
+    requestAnimationFrame(function () { t.style.opacity = "1"; t.style.transform = "translateX(-50%) translateY(0)"; });
+    clearTimeout(t.__h);
+    t.__h = setTimeout(function () { t.style.opacity = "0"; t.style.transform = "translateX(-50%) translateY(10px)"; }, 2200);
   }
-  run();
-  [500, 1200, 2500, 4000].forEach(function (ms) { setTimeout(run, ms); });
+  window.MDX_TOAST = toast;
+
+  function copy(text) {
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(text);
+    } catch (e) {}
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.setAttribute("readonly", ""); ta.style.cssText = "position:fixed;top:-1000px;opacity:0";
+      document.body.appendChild(ta); ta.select(); document.execCommand("copy"); document.body.removeChild(ta);
+    } catch (e2) {}
+    return null;
+  }
+
+  function tile(kind) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "pay-tile";
+    b.setAttribute("data-pay-tile", kind);
+    b.setAttribute("aria-label", NAMES[kind] + " — اضغط عشان تنسخ الرقم");
+    b.innerHTML =
+      '<span class="pay-tile-box">' +
+        '<span class="pay-tile-logo">' + LOGOS[kind] + '</span>' +
+        '<span class="pay-tile-num" dir="ltr" hidden></span>' +
+      '</span>' +
+      '<span class="pay-tile-name">' + NAMES[kind] + '</span>' +
+      '<span class="pay-tile-hint">اضغط هنا عشان تنسخ الرقم</span>';
+    b.addEventListener("click", function (ev) {
+      ev.preventDefault();
+      var num = PAY[kind];
+      if (!num) { toast("رقم " + NAMES[kind] + " مش متاح دلوقتي"); return; }
+      var logo = b.querySelector(".pay-tile-logo");
+      var numEl = b.querySelector(".pay-tile-num");
+      logo.hidden = true;
+      numEl.hidden = false;
+      numEl.textContent = num;
+      copy(num);
+      toast("تم نسخ الرقم");
+    });
+    return b;
+  }
+
+  function render() {
+    injectCss();
+    var hosts = document.querySelectorAll("[data-pay-tiles]");
+    for (var i = 0; i < hosts.length; i++) {
+      if (hosts[i].getAttribute("data-done") === "1") continue;
+      hosts[i].setAttribute("data-done", "1");
+      hosts[i].innerHTML = "";
+      ["vodafone", "orange", "instapay"].forEach(function (k) { hosts[i].appendChild(tile(k)); });
+    }
+    var old = document.querySelectorAll(".mdx-payicons");
+    for (var j = 0; j < old.length; j++) { if (old[j].parentNode) old[j].parentNode.removeChild(old[j]); }
+  }
+  window.MDX_PAY_RENDER = render;
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", render);
+  else render();
+  [400, 1200, 2500].forEach(function (ms) { setTimeout(render, ms); });
 })();
