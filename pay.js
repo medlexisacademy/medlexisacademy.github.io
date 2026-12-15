@@ -12,7 +12,7 @@
 
   var LOGOS = {
     vodafone: '<svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="10" fill="#e60000"/><circle cx="20" cy="21" r="7.5" fill="#fff"/><circle cx="23.5" cy="18.5" r="7.5" fill="#e60000"/><path d="M24.5 12c4 0 7 2.6 7 6.2 0 3.6-2.7 6.1-6.4 6.1h-1.6l-2.6 4.2h-2.6l1.9-4.6a7.6 7.6 0 0 1-2.2-5.4c0-3.7 2.8-6.5 6.5-6.5z" fill="#fff"/><rect x="26" y="30" width="12" height="2.6" rx="1.3" fill="#fff"/><rect x="26" y="34.5" width="8" height="2.6" rx="1.3" fill="#fff"/></svg>',
-    orange: '<svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="10" fill="#ff7900"/><rect x="7" y="7" width="34" height="34" fill="none" stroke="#fff" stroke-width="2.6"/><text x="24" y="29.5" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="700" fill="#fff">orange</text></svg>',
+    orange: '<svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="10" fill="#ff7900"/><rect x="7" y="7" width="34" height="34" fill="none" stroke="#fff" stroke-width="2.6"/><text x="24" y="29.5" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="700" fill="#fff">orange</text><text x="24" y="38" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="8.5" font-weight="800" fill="#fff" letter-spacing="0.5">cash</text></svg>',
     instapay: '<svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="10" fill="#12357a"/><text x="24" y="27" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="700" fill="#fff">instapay</text><circle cx="24" cy="33.5" r="2.2" fill="#39c6b5"/></svg>'
   };
   var NAMES = { vodafone: "فودافون كاش", orange: "أورانج كاش", instapay: "إنستا باي" };
@@ -114,3 +114,5 @@
 /* mdx-inlinehide */
 
 /* mdx-showfix */
+
+/* mdx-orangecash */
