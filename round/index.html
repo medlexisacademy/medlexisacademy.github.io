@@ -133,6 +133,14 @@
         }
         $("lec").style.display = "block";
         lastCode = code;
+        (function(){
+          var ser = String(($("rs") || {}).value || "").trim().toUpperCase();
+          if (window.__mdxPing) clearInterval(window.__mdxPing);
+          window.__mdxPing = setInterval(function(){
+            fetch(API, { method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, cache:"no-store",
+              body: JSON.stringify({ action:"roundping", data:{ code: lastCode, serial: ser } }) }).catch(function(){});
+          }, 60000);
+        })();
         var vw = $("views"); if (vw && res.views) { vw.style.display = "block"; vw.textContent = "دخل المحاضرة " + res.views + " مرة"; }
         loadComments();
         msg("المحاضرة اتفتحت — شوفها براحتك.", true);
