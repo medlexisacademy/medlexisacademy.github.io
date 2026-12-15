@@ -1917,7 +1917,15 @@
       var h = el.querySelector("h2,h3");
       out.push({ el: el, id: el.id, title: h ? (h.textContent || "").trim() : "" });
     });
+    var free = document.getElementById("mdx-free");
+    if (free && out.filter(function(x){ return x.el === free; }).length === 0) {
+      out.push({ el: free, id: "mdx-free", title: "أكواد الطوارئ" });
+    }
     return out;
+  }
+  function showEl(el){
+    var n = el, p = panel();
+    while (n && n !== p) { n.style.display = ""; n = n.parentElement; }
   }
   function groupOf(s){
     if (IDMAP[s.id]) return IDMAP[s.id];
@@ -1968,7 +1976,7 @@
         hideAll();
         home.style.display = "none";
         back.style.display = "inline-block";
-        list.forEach(function(s){ s.el.style.display = ""; });
+        list.forEach(function(s){ showEl(s.el); });
         window.scrollTo(0, 0);
       };
     });
