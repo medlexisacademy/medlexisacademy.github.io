@@ -3,17 +3,85 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>شراء الكورسات | أكاديمية ميدليكسيس</title>
-<meta name="description" content="احجز مكانك في كورسات أكاديمية ميدليكسيس: المستوى الأول 20 ساعة أو المستوى الثاني التفصيلي الكامل، أونلاين أو مسجل.">
+<title>أكاديمية ميدليكسيس — ترجمة طبية وفورية وتأهيل الأعاجم</title>
+<meta name="description" content="أكاديمية ميدليكسيس: كورسات ترجمة طبية وترجمة فورية وتأسيس إنجليزي ومحادثة وتأهيل الأعاجم، بمحاضرات مباشرة أو مسجلة.">
 <meta name="theme-color" content="#0d2f4f">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800&family=Amiri:wght@400;700&family=Reem+Kufi:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=158">
+<link rel="stylesheet" href="style.css?v=166">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-9GB6H92V43"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-9GB6H92V43");</script>
+<style>
+  .top-hero{display:flex;flex-direction:row-reverse;gap:var(--s3);align-items:center;margin:var(--s2) 0 var(--s4);}
+  .top-hero .th-slider{flex:1 1 58%;min-width:0;}
+  .top-hero .th-side{flex:1 1 42%;min-width:0;}
+  .top-hero .th-side h1{margin:0 0 var(--s2);font-size:1.9rem;}
+  .th-links{display:flex;flex-wrap:wrap;gap:10px;}
+  .th-links .btn{width:auto;padding:12px 20px;font-size:.95rem;}
+  @media(max-width:760px){.top-hero{flex-direction:column;align-items:stretch;}.top-hero .th-slider,.top-hero .th-side{flex:1 1 auto;}}
+</style>
+<style>
+  .feat{background:linear-gradient(135deg,#0b2b45,#123c63);border-radius:var(--radius);padding:var(--s3) var(--s2);margin:0 0 var(--s3);box-shadow:var(--shadow);}
+  .feat h2{color:#fff;font-size:1.5rem;}
+  .feat .kicker{color:#8fbdf2!important;}
+  .feat-in{display:flex;flex-direction:column;gap:var(--s2);}
+  .feat-acts{display:flex;gap:10px;flex-wrap:wrap;}
+  .feat-acts .btn{width:auto;padding:13px 22px;}
+  .feat-acts .btn-outline{color:#fff;border-color:rgba(255,255,255,.55);background:transparent;}
+  @media(min-width:760px){.feat-in{flex-direction:row;align-items:center;justify-content:space-between;}}
+</style>
+<style>
+  .lec-sec{margin:var(--s2) 0 var(--s4);}
+  .lec-sec > h2{font-size:1.5rem;margin:0 0 var(--s2);}
+  .lec-slider{overflow:hidden;}
+  .lec-track{display:flex;transition:transform .5s ease;will-change:transform;}
+  .lec-slide-wrap{flex:0 0 100%;min-width:0;}
+  .lec-slide{display:flex;flex-direction:column;gap:14px;}
+  .lec-photo{order:-1;width:100%;max-width:260px;height:325px;margin:0 auto;border:2px dashed rgba(29,95,208,.3);
+    border-radius:var(--radius);background:#f4f8fd;display:flex;align-items:center;justify-content:center;
+    text-align:center;color:#7b8fa6;font-size:.9rem;font-weight:800;padding:12px;line-height:1.6;}
+  .lec-photo img{width:100%;height:100%;object-fit:cover;object-position:center 8%;border-radius:calc(var(--radius) - 4px);}
+  .lec-photo:has(img){border:0;background:transparent;padding:0;}
+  .lec-card{flex:1;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);
+    padding:var(--s3) var(--s2);box-shadow:var(--shadow-soft);}
+  .lec-bio{font-size:1.15rem;line-height:1.95;font-weight:600;color:var(--ink);margin:0 0 var(--s2);
+    display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;}
+  .lec-bio.empty{color:var(--muted);font-weight:700;font-size:1rem;-webkit-line-clamp:4;}
+  .lec-name{margin:0 0 var(--s2);font-weight:800;color:var(--navy);}
+  .lec-qual{margin:0 0 var(--s2);font-size:.9rem;font-weight:700;color:var(--navy);background:#f2f7fd;border:1px solid var(--line);border-radius:12px;padding:10px 12px;line-height:1.7;}
+  .lec-btn{width:auto;display:inline-block;padding:13px 22px;}
+  .lec-dots{display:flex;gap:7px;justify-content:center;padding:var(--s2) 0 0;}
+  .lec-dots button{width:9px;height:9px;border-radius:999px;border:0;background:#c9d8ea;padding:0;cursor:pointer;}
+  .lec-dots button.on{background:var(--accent);width:24px;}
+  @media(min-width:760px){
+    .lec-slide{flex-direction:row;align-items:center;gap:var(--s3);}
+    .lec-photo{order:2;flex:0 0 280px;width:280px;height:350px;margin:0;}
+    .lec-card{order:1;}
+  }
+  .lec-h{font-size:1.15rem;margin:0 0 var(--s2);color:var(--navy);}
+  .lec-photo{position:relative;overflow:hidden;}
+  .lec-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 8%;
+    opacity:0;transition:opacity .7s ease;}
+  .lec-photo img.on{opacity:1;}
+  .lec-photo:not([data-photos]){display:none;}
+  .lec-bio.empty{color:var(--muted);font-weight:700;}
+  .lec-btn.is-off{background:#e7eef8;color:#7b8fa6;border:1.5px dashed #b9cbe2;box-shadow:none;cursor:default;}
+  .lec-btn.is-off:hover{background:#e7eef8;color:#7b8fa6;}
+  .home-courses .lec-sec{margin:0 0 var(--s3);}
+</style>
+<style>
+  .home-courses{display:grid;gap:var(--s3);margin:var(--s2) 0 var(--s4);}
+  .home-courses .primary-course{margin:0;}
+</style>
+
+
 </head>
 <body>
+
+<!-- أزرار الحجز والتواصل: أول حاجة في الصفحة، فوق كل حاجة، بعرض كامل ومتراكبة -->
+
+
 <header class="site-head">
   <div class="wrap">
     <div class="head-top"><a class="float-account" href="/my.html" aria-label="تسجيل الدخول" title="تسجيل الدخول"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4.5 20.5c0-4 3.4-6 7.5-6s7.5 2 7.5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>تسجيل الدخول</span></a><a class="brand" href="/">
@@ -33,261 +101,76 @@
     </div>
   </div>
 </header>
-  <section class="primary-course compact">
-    <span class="pc-kicker">المادة الأساسية</span>
-    <h2>كورس الترجمة الطبية</h2>
-    <div class="pc-actions"><a class="btn ok" href="s/medical-translation/course.html"><span class="bi"><span>افتح الكورس</span></span></a></div>
-  </section>
-
 
 <main>
   <div class="wrap">
 
-    <section class="hero">
-      <span class="tag">حجز مكان في الكورس</span>
-      <h1>شراء الكورسات</h1>
-      <p>اختار المستوى ونوع الحضور، اكتب بياناتك، وابعت الحجز. هيرد عليك فريق الأكاديمية على واتساب بتأكيد المكان وطريقة الدفع.</p>
-    </section>
-
-    <style>
-      .pack { position:relative; }
-      .pack .tagline { display:inline-block; font-size:12px; font-weight:800; color:#1d6fd8; background:#e8f0fc; border-radius:99px; padding:3px 10px; margin-bottom:8px; }
-      .pack h3 { margin:6px 0 6px; font-size:19px; }
-      .pack .hrs { font-size:13px; color:#41586e; margin:0 0 10px; }
-      .pack ul { margin:0 0 12px; padding-inline-start:18px; font-size:13.5px; line-height:1.9; color:#33475b; }
-      .pack .price { display:flex; align-items:baseline; gap:8px; margin:0 0 12px; flex-wrap:wrap; }
-      .pack .price b { font-size:24px; color:#0f3d6e; }
-      .pack .price s { color:#8aa0b6; font-size:14px; }
-      .pack .price span { font-size:12.5px; color:#5c7186; }
-      .pack.next { background:#fbfcfe; }
-      .paybox { margin-top:10px; }
-      .modes { display:flex; gap:8px; flex-wrap:wrap; margin:6px 0 14px; }
-      .modes button { font-family:inherit; font-size:13px; font-weight:700; border:1px solid var(--line,#dde8f5); background:#fff; border-radius:10px; padding:9px 12px; cursor:pointer; color:#12263a; }
-      .modes button.on { background:#12263a; color:#fff; border-color:#12263a; }
-      .route { border:1px solid #dde8f5; border-radius:14px; padding:12px; margin-bottom:10px; background:#fff; }
-      .route.on { border-color:#1d6fd8; box-shadow:0 0 0 2px #e3eefb inset; }
-      .route h4 { margin:0 0 4px; font-size:15px; }
-      .route .num { font-family:ui-monospace,monospace; font-size:17px; font-weight:800; letter-spacing:1px; }
-      .route .amt { font-size:13px; color:#41586e; margin-top:2px; }
-      .route .after { font-size:12.5px; color:#5c7186; margin-top:6px; line-height:1.7; }
-      .route .acts { margin-top:8px; }
-    </style>
-
-    <section id="packs">
-      <h2>اختار الباقة</h2>
-      <p class="form-note" style="margin-top:-6px;">السعر بيشمل المحاضرات المباشرة على الزوم والمحاضرات المسجلة. الشهادة اختيارية بـ500 جنيه.</p>
-      <div class="grid two">
-        <div class="card pack" id="pack-1">
-          <span class="tagline">ابدأ من هنا</span>
-          <h3>الباقة الكاملة — المستوى الأول</h3>
-          <p class="hrs">20 ساعة تدريب — أساسيات الترجمة الطبية</p>
-          <ul>
-            <li>20 ساعة محاضرات مباشرة على الزوم</li>
-            <li>تسجيلات كل محاضرة تتفرج عليها وقت ما تحب</li>
-            <li>حضورك وغيابك وساعاتك متسجلة في «حسابي»</li>
-            <li>متابعة على واتساب مع فريق الأكاديمية</li>
-          </ul>
-          <div class="price">
-            <b>1500 جنيه</b><s>2000</s><span>أونلاين · أو <b style="font-size:17px;">1000 جنيه</b> مسجل</span>
-          </div>
-          <button class="btn btn-book" type="button" data-buy="1">شراء المستوى الأول</button>
-        </div>
-
-        <div class="card pack next" id="pack-2">
-          <span class="tagline">الخطوة اللي بعد الأول</span>
-          <h3>المستوى الثاني — التفصيلي الكامل</h3>
-          <p class="hrs"> تدريب — التفصيل الكامل</p>
-          <ul>
-            <li> محاضرات مباشرة على الزوم</li>
-            <li>تسجيلات كل محاضرة</li>
-            <li>حضورك وساعاتك متسجلة في «حسابي»</li>
-            <li>بيفضّل تبدأ بالمستوى الأول الأول</li>
-          </ul>
-          <div class="price">
-            <b>3000 جنيه</b><s>4000</s><span>أونلاين · أو <b style="font-size:17px;">2000 جنيه</b> مسجل</span>
-          </div>
-          <button class="btn btn-outline" type="button" data-buy="2">شراء المستوى الثاني</button>
-        </div>
-      </div>
-    </section>
-
-    <section id="pay-step" hidden>
-      <h2>الدفع</h2>
-      <div class="card paybox">
-        <div id="pay-head"></div>
-        <div class="modes" id="modes">
-          <button type="button" data-mode="online">أونلاين (زوم مباشر)</button>
-          <button type="button" data-mode="recorded">محاضرات مسجلة</button>
-        </div>
-        <div id="routes"></div>
-        <p class="form-note" style="margin:10px 0 0;">بعد التحويل لازم ترفع صورة التحويل في آخر خطوة (أو تبعتها على واتساب). من غير صورة التحويل الطلب بيفضل «بانتظار صورة التحويل» ومش بيتراجع.</p>
-        <button class="btn btn-book" type="button" id="pay-continue" style="margin-top:12px;">كمّل بياناتك وارفع صورة التحويل</button>
-      </div>
-    </section>
-
-    <section id="book">
-      <h2>بيانات الحجز</h2>
-      <div class="grid two">
-        <div class="card">
-          <form id="booking-form" data-mailto data-subject="حجز جديد — أكاديمية ميدليكسيس">
-            <div class="field">
-              <label for="name">الاسم بالكامل</label>
-              <input id="name" name="name" type="text" data-label="الاسم" autocomplete="name" required>
-            </div>
-            <div class="field">
-              <label for="cc">البلد ورقم الموبايل</label>
-              <div style="display:flex;gap:8px;">
-                <select id="cc" name="cc" data-label="البلد" style="max-width:46%;"></select>
-                <input id="phone" name="phone" type="tel" data-label="رقم الموبايل" inputmode="numeric" autocomplete="tel" placeholder="01xxxxxxxxx" required style="flex:1;min-width:0;">
-              </div>
-              <p id="cc-hint" style="margin:6px 0 0;font-size:11.5px;color:#5c7186;"></p>
-            </div>
-            <div class="field">
-              <label for="country">البلد</label>
-              <select id="country" name="country" data-label="البلد">
-                <option value="مصر" selected>مصر</option>
-                <option value="السعودية">السعودية</option>
-                <option value="الإمارات">الإمارات</option>
-                <option value="الكويت">الكويت</option>
-                <option value="قطر">قطر</option>
-                <option value="الأردن">الأردن</option>
-                <option value="أخرى">أخرى</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="governorate">المحافظة / المدينة</label>
-              <input id="governorate" name="governorate" type="text" data-label="المحافظة" placeholder="مثال: القاهرة" autocomplete="address-level1">
-            </div>
-            <div class="field">
-              <label for="level">المستوى</label>
-              <select id="level" name="level" data-label="المستوى">
-                <option value="1">المستوى الأول — 20 ساعة</option>
-                <option value="2">المستوى الثاني — التفصيلي الكامل</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="mode">نوع الحضور</label>
-              <select id="mode" name="mode" data-label="نوع الحضور">
-                <option value="online">أونلاين (زوم مباشر)</option>
-                <option value="recorded">محاضرات مسجلة</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="payment">هتحوّل إزاي؟</label>
-              <select id="payment" name="payment" data-label="طريقة الدفع">
-                <option value="">لسه مش متأكد</option>
-                <option value="instapay">إنستاباي</option>
-                <option value="vodafone">فودافون كاش</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="email">الإيميل (اختياري)</label>
-              <input id="email" name="email" type="email" data-label="الإيميل" autocomplete="email">
-            </div>
-            <div class="field">
-              <label for="certificate-wrap">
-                <input id="certificate" name="certificate" type="checkbox" data-label="شهادة إتمام معتمدة (500 جنيه)" style="width:auto;margin-inline-end:8px;">
-                عايز شهادة إتمام معتمدة (500 جنيه — اختيارية)
-              </label>
-            </div>
-            <div class="field">
-              <label for="code">كود الخصم (لو معاك)</label>
-              <input id="code" name="code" type="text" data-label="كود الخصم">
-            </div>
-            <div class="field">
-              <label for="notes">ملاحظات</label>
-              <textarea id="notes" name="notes" data-label="ملاحظات" placeholder="أي حاجة تحب تقولها قبل الحجز"></textarea>
-            </div>
-            <div class="hp-field" aria-hidden="true">
-              <label for="hp-website">Website</label>
-              <input id="hp-website" name="website" type="text" tabindex="-1" autocomplete="off">
-            </div>
-            <div class="field">
-              <label for="human">تأكيد إنك مش روبوت: كام ٣ + ٤؟</label>
-              <input id="human" name="human" type="text" inputmode="numeric" data-check="7" required>
-            </div>
-            <button class="btn btn-book" type="submit">ابعت الحجز</button>
-            <p class="form-note" style="margin-top:10px;">الحجز بيتبعت على إيميل الأكاديمية medlexisacademy@gmail.com. لو مافتحش عندك برنامج الإيميل، ابعت نفس البيانات على واتساب.</p>
-            <div class="form-status">تم تجهيز الحجز في برنامج الإيميل. لو الرسالة مافتحتش، ابعت البيانات على واتساب على 01289499878.</div>
-            <a class="btn btn-wa btn-sm" href="https://wa.me/201289499878" target="_blank" rel="noopener" style="margin-top:10px;">أو ابعت على واتساب</a>
-          </form>
-
-          <div id="order-received" class="order-received" hidden>
-            <h3>تم استلام طلبك</h3>
-            <p id="recv-serial" hidden></p>
-            <p><strong>طلبك اتسجل، بس لسه ناقص خطوة واحدة:</strong> حوّل المبلغ على إنستاباي أو فودافون كاش، وبعدين ارفع صورة التحويل تحت. لحد ما الصورة توصل، الطلب بيفضل «بانتظار صورة التحويل» ومش بيتحوّل للمراجعة.</p>
-            <div class="pay-numbers">
-              <div class="pay-number">
-                <span class="ph-label">إنستاباي</span>
-                <strong dir="ltr" data-pay="instapay"></strong>
-                <button type="button" class="copy-btn" data-copy-pay="instapay" data-label="انسخ">انسخ</button>
-              </div>
-              <div class="pay-number">
-                <span class="ph-label">فودافون كاش</span>
-                <strong dir="ltr" data-pay="vodafone"></strong>
-                <button type="button" class="copy-btn" data-copy-pay="vodafone" data-label="انسخ">انسخ</button>
-              </div>
-            </div>
-            <div id="proof-upload" class="card" style="margin-top:14px;background:#f7fbff;">
-              <h4 style="margin:0 0 6px;">ارفع صورة التحويل (لازم عشان الطلب يتراجع)</h4>
-              <p class="form-note" style="margin:0 0 10px;">الصورة بتوصل للوحة الأكاديمية مربوطة برقم طلبك، وتفضل مع الطلب لحد ما نفعّله. لو حابب، ابعت واتساب كمان.</p>
-              <input id="proof-file" type="file" accept="image/*">
-              <div style="margin-top:10px;"><button id="proof-send" class="btn btn-book" type="button">ارفع الصورة</button></div>
-              <p id="proof-status" class="form-note"></p>
-            </div>
-            <form id="proof-form" method="post" hidden>
-              <input type="hidden" name="action" value="proof">
-              <input type="hidden" name="serial">
-              <input type="hidden" name="data"><input type="hidden" name="mime">
-            </form>
-            <a id="wa-proof" class="btn btn-wa" href="https://wa.me/201289499878" target="_blank" rel="noopener">ابعت صورة التحويل على واتساب</a>
-            <p class="form-note" style="margin-top:10px;">رقم الأكاديمية: 01289499878 — وأرقام إنستاباي وفودافون كاش في <a href="payment.html">صفحة الدفع</a>.</p>
+    <section class="lec-sec lc" id="lc">
+      <h2>نبذة عن المحاضر</h2>
+      <div class="lc-frame">
+        <button type="button" class="lc-nav lc-prev" aria-label="السابق">‹</button>
+        <button type="button" class="lc-nav lc-next" aria-label="التالي">›</button>
+        <div class="lc-track">
+      <article class="lc-slide on">
+        <div class="lc-role">محاضرة كورس الترجمة الطبية<span class="lc-role-en">Medical Translation Lecturer</span></div>
+        <div class="lc-body">
+          <div class="lc-photo"><img src="img/lecturer-aya-v2.jpg" alt="دكتورة آية عبد الله"></div>
+          <div class="lc-info">
+            <div class="lec-name">دكتورة آية عبد الله</div>
+            <div class="lec-name-en">Dr. Aya Abdallah</div>
+            <p class="lec-bio">أكثر من 3 سنوات خبرة في الترجمة الطبية إنجليزي–عربي. ترجمة تقارير المرضى والروشتات ونماذج الموافقات المستنيرة ووثائق التجارب السريرية والأوراق البحثية الطبية، مع مراجعة وتدقيق الترجمة. ترجمة للمستشفيات والعيادات وشركات الأدوية ودور النشر الطبية، وأدلة الأجهزة الطبية والوثائق التنظيمية.</p>
+            <div class="lec-actions"><a class="btn ok lec-btn" href="lecturer/aya-elnaggar.html"><svg class="lec-btn-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="3.4"/><path d="M4.8 20.4c0-3.9 3.2-5.8 7.2-5.8s7.2 1.9 7.2 5.8"/></svg><span><span>نبذة عن المحاضر</span><small>About the Lecturer</small></span></a></div>
           </div>
         </div>
-
-        <div class="card">
-          <h3>ملخص الطلب</h3>
-          <div class="summary">
-            <dl><dt>المستوى</dt><dd id="sum-level">المستوى الأول</dd></dl>
-            <dl><dt>نوع الحضور</dt><dd id="sum-mode">أونلاين (زوم مباشر)</dd></dl>
-            <dl><dt>سعر الكورس</dt><dd id="sum-price">1500 جنيه</dd></dl>
-            <dl><dt>الشهادة</dt><dd id="sum-cert">بدون</dd></dl>
-            <dl class="total"><dt>الإجمالي</dt><dd id="sum-total">1500 جنيه</dd></dl>
+      </article>
+      <article class="lc-slide">
+        <div class="lc-role">محاضرة كورس الترجمة الفورية<span class="lc-role-en">Simultaneous Interpreting Lecturer</span></div>
+        <div class="lc-body">
+          <div class="lc-photo lc-photo-empty" aria-hidden="true"></div>
+          <div class="lc-info">
+            <div class="lec-name">يُعلن قريبًا<span class="lc-name-en">To be announced</span></div>
+            <p class="lec-bio">بيانات المحاضرة هتتنشر هنا أول ما توصل.</p>
+            <div class="lec-actions"><a class="btn ok lec-btn" href="lecturer/interpreting.html"><svg class="lec-btn-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="3.4"/><path d="M4.8 20.4c0-3.9 3.2-5.8 7.2-5.8s7.2 1.9 7.2 5.8"/></svg><span><span>نبذة عن المحاضر</span><small>About the Lecturer</small></span></a></div>
           </div>
-          <p class="form-note" style="margin-top:12px;">الأسعار: أونلاين خصم 25% — المستوى الأول 1500 بدل 2000، والمستوى الثاني 3000 بدل 4000. مسجل خصم 50% — المستوى الأول 1000 بدل 2000، والمستوى الثاني 2000 بدل 4000.</p>
-          <a class="btn btn-outline btn-sm" href="payment.html" style="margin-top:6px;"><span class="bi"><span>طرق الدفع</span></span></a>
         </div>
+      </article>
+      <article class="lc-slide">
+        <div class="lc-role">محاضرة تأسيس إنجليزي<span class="lc-role-en">English Foundation for Kids Lecturer</span></div>
+        <div class="lc-body">
+          <div class="lc-photo" data-photo="img/lecturers/kids-english.jpg"><img src="img/lecturers/kids-english.jpg" alt="" onerror="this.parentNode.classList.add('lc-photo-empty');this.remove();"></div>
+          <div class="lc-info">
+            <div class="lec-name">يُعلن قريبًا<span class="lc-name-en">To be announced</span></div>
+            <p class="lec-bio">بيانات المحاضرة هتتنشر هنا أول ما توصل.</p>
+            <div class="lec-actions"><a class="btn ok lec-btn" href="lecturer/kids-english.html"><svg class="lec-btn-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="3.4"/><path d="M4.8 20.4c0-3.9 3.2-5.8 7.2-5.8s7.2 1.9 7.2 5.8"/></svg><span><span>نبذة عن المحاضر</span><small>About the Lecturer</small></span></a></div>
+          </div>
+        </div>
+      </article>
+      <article class="lc-slide">
+        <div class="lc-role">محاضرة كورس المحادثة<span class="lc-role-en">Conversation Lecturer</span></div>
+        <div class="lc-body">
+          <div class="lc-photo" data-photo="img/lecturers/conversation.jpg"><img src="img/lecturers/conversation.jpg" alt="" onerror="this.parentNode.classList.add('lc-photo-empty');this.remove();"></div>
+          <div class="lc-info">
+            <div class="lec-name">يُعلن قريبًا<span class="lc-name-en">To be announced</span></div>
+            <p class="lec-bio">بيانات المحاضرة هتتنشر هنا أول ما توصل.</p>
+            <div class="lec-actions"><a class="btn ok lec-btn" href="lecturer/conversation.html"><svg class="lec-btn-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="3.4"/><path d="M4.8 20.4c0-3.9 3.2-5.8 7.2-5.8s7.2 1.9 7.2 5.8"/></svg><span><span>نبذة عن المحاضر</span><small>About the Lecturer</small></span></a></div>
+          </div>
+        </div>
+      </article>
+      <article class="lc-slide">
+        <div class="lc-role">محاضرة تأهيل الأعاجم<span class="lc-role-en">Arabic for Non-Native Speakers Lecturer</span></div>
+        <div class="lc-body">
+          <div class="lc-photo" data-photo="img/lecturers/arabic-foreigners.jpg"><img src="img/lecturers/arabic-foreigners.jpg" alt="" onerror="this.parentNode.classList.add('lc-photo-empty');this.remove();"></div>
+          <div class="lc-info">
+            <div class="lec-name">يُعلن قريبًا<span class="lc-name-en">To be announced</span></div>
+            <p class="lec-bio">بيانات المحاضرة هتتنشر هنا أول ما توصل.</p>
+            <div class="lec-actions"><a class="btn ok lec-btn" href="lecturer/arabic-foreigners.html"><svg class="lec-btn-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="3.4"/><path d="M4.8 20.4c0-3.9 3.2-5.8 7.2-5.8s7.2 1.9 7.2 5.8"/></svg><span><span>نبذة عن المحاضر</span><small>About the Lecturer</small></span></a></div>
+          </div>
+        </div>
+      </article>
+        </div>
+        <div class="lc-dots"><button type="button" aria-label="1" class="on"></button><button type="button" aria-label="2"></button><button type="button" aria-label="3"></button><button type="button" aria-label="4"></button><button type="button" aria-label="5"></button></div>
       </div>
     </section>
-
-    <section>
-      <h2>إزاي الحجز بيتم</h2>
-      <div class="card">
-        <ol class="steps">
-          <li>تبعت بيانات الحجز من الفورم.</li>
-          <li>بنأكدلك المكان على واتساب ونبعتلك تفاصيل الدفع.</li>
-          <li>بعد التحويل، بنبعتلك كود التفعيل.</li>
-          <li>تفعّل الكود وتستلم رابط الزووم أو المحاضرات المسجلة.</li>
-        </ol>
-      </div>
-    </section>
-
-    <section>
-      <h2>أسئلة عن الحجز</h2>
-      <details>
-        <summary>الحجز بيحجز المكان على طول؟</summary>
-        <p>الحجز بيوصلنا وبيتراجع، وبعدها بنأكدلك المكان على واتساب. المكان بيتثبت بعد تأكيد الدفع.</p>
-      </details>
-      <details>
-        <summary>أقدر أغير المستوى بعد الحجز؟</summary>
-        <p>كلمنا على واتساب وهنظبطها معاك قبل بداية المستوى.</p>
-      </details>
-      <details>
-        <summary>محتاج أدفع وأنا بحجز؟</summary>
-        <p>لأ، الحجز الأول، وبعدين بنبعتلك تفاصيل الدفع على واتساب.</p>
-      </details>
-    </section>
-
   </div>
 </main>
 
@@ -316,191 +199,178 @@
         <a class="soc foot-ico" data-mdx="pay" aria-label="الدفع" title="الدفع" href="/payment.html"><svg viewBox="0 0 24 24"><defs><linearGradient id="mpay" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2554f"/><stop offset="1" stop-color="#b81313"/></linearGradient><linearGradient id="mmny" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6ee68f"/><stop offset="1" stop-color="#189c46"/></linearGradient></defs><rect x="2.2" y="7.4" width="19.6" height="12.4" rx="2.8" fill="url(#mpay)"/><path d="M2.2 11h19.6" stroke="#8f0f0f" stroke-width="1.4" opacity=".55"/><rect x="6.4" y="3.2" width="8.2" height="5" rx="1.2" fill="url(#mmny)" transform="rotate(-12 10.5 5.7)"/><rect x="10.2" y="12.6" width="9.2" height="5" rx="1.2" fill="url(#mmny)"/><path d="M12.4 14.4h4.6M12.4 16.2h3.2" stroke="#0c6b30" stroke-width="1" opacity=".7"/></svg></a>
       </div>
     </div>
-    <p class="foot-note">© <span data-year>2026</span> أكاديمية ميدليكسيس. جميع الحقوق محفوظة.</p>
+    <p class="foot-note">© <span data-year>2026</span> أكاديمية ميدليكسيس. جميع الحقوق محفوظة. · <a href="/admin.html" style="font-size:11px;opacity:.75;">لوحة الإدارة</a></p>
   </div>
 </footer>
 
-<script src="config.js?v=30"></script>
+<script src="config.js?v=28"></script>
 <script src="track.js?v=1"></script>
-<script src="app.js?v=10"></script>
-
+<script src="subjects.js?v=1"></script>
 <script>
 (function () {
-  var WA = "201289499878";
-  var PRICES = { "1": { online: 1500, recorded: 1000, was: 2000, name: "المستوى الأول" },
-                 "2": { online: 3000, recorded: 2000, was: 4000, name: "المستوى الثاني — التفصيلي الكامل" } };
-  var ROUTES = [
-    { key: "whatsapp", title: "واتساب", num: (window.MDX_PAY || {}).whatsapp || "", wa: true },
-    { key: "vodafone", title: "فودافون كاش", num: (window.MDX_PAY || {}).vodafone || "" },
-    { key: "instapay", title: "إنستاباي", num: (window.MDX_PAY || {}).instapay || "" }
-  ];
-  var state = { level: "", mode: "online", route: "" };
-  var payStep = document.getElementById("pay-step");
-  if (!payStep) return;
-
-  function money(n) { return Number(n).toLocaleString("en-US") + " جنيه"; }
-  function esc(x) { return String(x == null ? "" : x).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
-  function waText() {
-    var p = PRICES[state.level];
-    var modeTxt = state.mode === "online" ? "أونلاين (زوم مباشر)" : "محاضرات مسجلة";
-    return "عايز أشتري " + p.name + " — " + modeTxt + " — " + money(p[state.mode]) +
-      ". جاهز أحوّل وأبعت صورة التحويل. اسمي: ";
+  var API = window.MEDLEXIS_API || "";
+  var box = document.getElementById("lec");
+  if (!box) return;
+  function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+  function api(a, d) {
+    return fetch(API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({ action: a, data: d || {} }) }).then(function (r) { return r.json(); });
   }
-  function render() {
-    var p = PRICES[state.level];
-    if (!p) return;
-    document.getElementById("pay-head").innerHTML =
-      '<h3 style="margin:0 0 4px;">' + esc(p.name) + '</h3>' +
-      '<p class="form-note" style="margin:0 0 10px;">المبلغ المطلوب: <b>' + money(p[state.mode]) + '</b> ' +
-      (p[state.mode] < p.was ? '(بدل ' + money(p.was) + ')' : '') + '</p>';
-    document.querySelectorAll("#modes button").forEach(function (b) {
-      b.classList.toggle("on", b.getAttribute("data-mode") === state.mode);
-    });
-    var html = ROUTES.map(function (r) {
-      var on = state.route === r.key;
-      var inner = '<h4>' + esc(r.title) + '</h4><div class="num" dir="ltr">' + esc(r.num) + '</div>' +
-        '<div class="amt">حوّل <b>' + money(p[state.mode]) + '</b> على الرقم ده</div>' +
-        '<div class="after">بعد التحويل ارفع صورة التحويل تحت (أو ابعتها واتساب) — من غيرها الطلب مش بيتراجع.</div>' +
-        '<div class="acts">';
-      if (r.wa) {
-        inner += '<a class="btn btn-wa btn-sm" href="https://wa.me/' + WA + '?text=' + encodeURIComponent(waText()) + '" target="_blank" rel="noopener">افتح واتساب الأكاديمية</a>';
-      } else {
-        inner += '<button class="btn btn-sm ' + (on ? "" : "btn-outline") + '" type="button" data-route="' + r.key + '">' + (on ? "اخترت الطريقة دي" : "هحوّل بالطريقة دي") + '</button>' +
-          '<button class="btn btn-sm btn-outline" type="button" data-copy="' + r.num + '" data-label="انسخ الرقم">انسخ الرقم</button>';
-      }
-      inner += '</div>';
-      return '<div class="route' + (on ? " on" : "") + '">' + inner + '</div>';
-    }).join("");
-    document.getElementById("routes").innerHTML = html;
-    document.querySelectorAll("[data-route]").forEach(function (b) {
-      b.addEventListener("click", function () {
-        state.route = b.getAttribute("data-route");
-        render();
-      });
-    });
+  function slide(t) {
+    var photo = t && t.photo ? '<img src="' + esc(t.photo) + '" alt="' + esc(t.name || "المحاضر") + '">'
+      : '';
+    var bio = t && t.bio ? esc(t.bio) : '';
+    var target = t && t.subject ? ("s/" + esc(t.subject) + "/teacher.html") : "subjects.html";
+    return '<div class="lec-slide">' +
+      '<div class="lec-card">' +
+        (bio ? '<p class="lec-bio">' + bio + '</p>' : '') +
+        (t && t.name ? '<p class="lec-name">' + esc(t.name) + '</p>' : '') +
+        '<a class="btn ok lec-btn" href="' + target + '"><svg class="lec-btn-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="3.4"/><path d="M4.8 20.4c0-3.9 3.2-5.8 7.2-5.8s7.2 1.9 7.2 5.8"/></svg><span><span>نبذة عن المحاضر</span><small>About the Lecturer</small></span></a>' +
+      '</div>' +
+      '<div class="lec-photo">' + photo + '</div>' +
+    '</div>';
   }
-  document.querySelectorAll("[data-buy]").forEach(function (b) {
-    b.addEventListener("click", function () {
-      state.level = b.getAttribute("data-buy");
-      state.mode = "online";
-      state.route = "";
-      payStep.hidden = false;
-      render();
-      payStep.scrollIntoView({ behavior: "smooth", block: "start" });
-      if (window.mdxEvent) window.mdxEvent("event", "click_buy", { level: state.level });
+  api("teachers", {}).then(function (res) {
+    var ts = (res && res.teachers) || [];
+    if (!ts.length) { return; }  /* keep the static lecturer card */
+    if (ts.length === 1) { box.innerHTML = '<div class="lec-wrap">' + slide(ts[0]) + '</div>'; return; }
+    var track = ts.map(function (t) { return '<div class="lec-slide-wrap">' + slide(t) + '</div>'; }).join("");
+    var dots = ts.map(function (t, i) { return '<button type="button" data-i="' + i + '"' + (i === 0 ? ' class="on"' : '') + ' aria-label="' + esc(t.name || i) + '"></button>'; }).join("");
+    box.innerHTML = '<div class="lec-slider"><div class="lec-track" id="lec-track">' + track + '</div><div class="lec-dots" id="lec-dots">' + dots + '</div></div>';
+    var tr = document.getElementById("lec-track"), i = 0, timer = null;
+    function go(n) {
+      i = (n + ts.length) % ts.length;
+      tr.style.transform = "translateX(" + (i * 100) + "%)";
+      document.querySelectorAll("#lec-dots button").forEach(function (b, j) { b.classList.toggle("on", j === i); });
+    }
+    function start() { stop(); timer = setInterval(function () { go(i + 1); }, 5000); }
+    function stop() { if (timer) clearInterval(timer); timer = null; }
+    document.getElementById("lec-dots").addEventListener("click", function (e) {
+      var b = e.target.closest("button"); if (!b) return;
+      go(Number(b.getAttribute("data-i"))); start();
     });
-  });
-  document.querySelectorAll("#modes button").forEach(function (b) {
-    b.addEventListener("click", function () {
-      state.mode = b.getAttribute("data-mode");
-      render();
+    box.addEventListener("mouseenter", stop); box.addEventListener("mouseleave", start);
+    start();
+  }).catch(function () { /* keep the static lecturer card */ });
+})();
+</script>
+<script src="app.js?v=10"></script>
+<script src="float.js?v=32"></script>
+<script>
+(function(){
+  document.querySelectorAll(".lec-photo[data-photos]").forEach(function(box){
+    var list=[];
+    try { list=JSON.parse(box.getAttribute("data-photos"))||[]; } catch(e){ list=[]; }
+    if (list.length<2) return;
+    box.innerHTML="";
+    list.forEach(function(src,i){
+      var im=document.createElement("img");
+      im.src=src; if(i===0) im.className="on"; im.alt="";
+      box.appendChild(im);
     });
-  });
-  var cont = document.getElementById("pay-continue");
-  if (cont) cont.addEventListener("click", function () {
-    var form = document.getElementById("booking-form");
-    if (!form) return;
-    var lv = form.querySelector('[name="level"]');
-    var md = form.querySelector('[name="mode"]');
-    var py = form.querySelector('[name="payment"]');
-    if (lv) lv.value = state.level;
-    if (md) md.value = state.mode;
-    if (py) py.value = state.route === "instapay" ? "instapay" : state.route === "vodafone" ? "vodafone" : "";
-    form.dispatchEvent(new Event("change", { bubbles: true }));
-    document.getElementById("book").scrollIntoView({ behavior: "smooth", block: "start" });
-    var nm = form.querySelector('[name="name"]');
-    if (nm) setTimeout(function () { try { nm.focus(); } catch (e) {} }, 400);
+    var i=0, imgs=box.querySelectorAll("img");
+    setInterval(function(){
+      imgs[i].classList.remove("on");
+      i=(i+1)%imgs.length;
+      imgs[i].classList.add("on");
+    },5000);
   });
 })();
 </script>
-<script src="float.js?v=32"></script>
+
+<script>
+(function(){
+  var slides = [].slice.call(document.querySelectorAll('.lc-slide'));
+  var dots = [].slice.call(document.querySelectorAll('.lc-dots button'));
+  if (slides.length < 2) return;
+  var i = 0, timer = null, paused = false;
+  function show(n){
+    slides[i].classList.remove('on'); if (dots[i]) dots[i].classList.remove('on');
+    i = (n + slides.length) % slides.length;
+    slides[i].classList.add('on'); if (dots[i]) dots[i].classList.add('on');
+  }
+  function play(){ stop(); timer = setInterval(function(){ if (!paused) show(i + 1); }, 8000); }
+  function stop(){ if (timer) { clearInterval(timer); timer = null; } }
+  dots.forEach(function(d, n){ d.addEventListener('click', function(){ show(n); play(); }); });
+  var frame = document.querySelector('.lc-frame');
+  if (frame) {
+    frame.addEventListener('mouseenter', function(){ paused = true; });
+    frame.addEventListener('mouseleave', function(){ paused = false; });
+    frame.addEventListener('touchstart', function(){
+      paused = true;
+      clearTimeout(resumeT);
+      resumeT = setTimeout(function(){ paused = false; }, 9000);
+    }, {passive:true});
+    var resumeT = null;
+  }
+  document.addEventListener('visibilitychange', function(){ paused = document.hidden; });
+  /* ثبات ارتفاع الكارت بين الشرائح */
+  function fitHeight(){
+    var track = document.querySelector('.lc-track');
+    if (!track) return;
+    track.style.minHeight = '0px';
+    var max = 0;
+    slides.forEach(function(sl){
+      var was = sl.classList.contains('on');
+      sl.style.display = 'block'; sl.style.visibility = 'hidden';
+      max = Math.max(max, sl.getBoundingClientRect().height);
+      sl.style.display = ''; sl.style.visibility = '';
+    });
+    track.style.minHeight = Math.ceil(max) + 'px';
+  }
+  var prev = document.querySelector('.lc-prev'), next = document.querySelector('.lc-next');
+  function manual(n){ show(n); paused = true; clearTimeout(resumeT); resumeT = setTimeout(function(){ paused = false; }, 12000); }
+  if (prev) prev.addEventListener('click', function(){ manual(i - 1); });
+  if (next) next.addEventListener('click', function(){ manual(i + 1); });
+  var sx = null;
+  var frame2 = document.querySelector('.lc-frame');
+  if (frame2) {
+    frame2.addEventListener('touchstart', function(e){ sx = e.touches[0].clientX; }, {passive:true});
+    frame2.addEventListener('touchend', function(e){
+      if (sx === null) return;
+      var dx = e.changedTouches[0].clientX - sx; sx = null;
+      if (Math.abs(dx) > 40) manual(dx < 0 ? i + 1 : i - 1);
+    }, {passive:true});
+  }
+  window.addEventListener('load', fitHeight);
+  window.addEventListener('resize', fitHeight);
+  fitHeight();
+  play();
+})();
+</script>
 <script src="session.js?v=16"></script>
 <script src="social.js?v=2"></script>
 <script src="paybanner.js?v=4"></script>
+<script src="/stats-toggle.js?v=6" defer></script>
 <script src="/salawat.js?v=9" defer></script>
 <script src="/prayer.js?v=7" defer></script>
 <script src="/live-chip.js?v=3" defer></script>
 <script src="/back.js?v=2" defer></script>
-<script src="/pay.js?v=1" defer></script>
 
 <script>
 (function () {
-  function words(n) {
-    if (n === 1) return 'محاضرة واحدة';
-    if (n === 2) return 'محاضرتين';
-    if (n <= 10) return Number(n).toLocaleString('ar-EG') + ' محاضرات';
-    return Number(n).toLocaleString('ar-EG') + ' محاضرة';
+  function build() {
+    if (document.getElementById('mdx-acctmenu-wrap')) return;
+    var old = document.getElementById('mdx-acct');
+    if (old) old.style.display = 'none';
+    var row0 = document.querySelector('.nav.course-row');
+    var host = row0 ? row0.parentNode : (document.querySelector('.head-top') || document.querySelector('header'));
+    if (!host) return;
+    var wrap = document.createElement('div');
+    wrap.id = 'mdx-acctmenu-wrap';
+    wrap.innerHTML = '<button type="button" id="mdx-acctmenu-btn">حسابي <span class="car">\u25be</span></button><div id="mdx-acctmenu-list" hidden><a href="/admin.html">لوحة التحكم</a><a href="/stats.html">الإحصائيات</a><a href="/finance.html">الحسابات</a></div>';
+    if (row0 && row0.parentNode) row0.parentNode.insertBefore(wrap, row0); else host.appendChild(wrap);
+    wrap.style.position = 'relative';
+    wrap.style.top = 'auto';
+    wrap.style.left = 'auto';
+    var btn = wrap.querySelector('#mdx-acctmenu-btn');
+    var list = wrap.querySelector('#mdx-acctmenu-list');
+    btn.addEventListener('click', function (e) { e.stopPropagation(); list.hidden = !list.hidden; });
+    document.addEventListener('click', function (e) { if (!wrap.contains(e.target)) list.hidden = true; });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') list.hidden = true; });
   }
-  function go() {
-    var api = window.MEDLEXIS_API || '';
-    if (!api) return;
-    var course = (document.body && document.body.getAttribute('data-pcourse')) || 'medical-translation';
-    fetch(api, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, cache: 'no-store', body: JSON.stringify({ action: 'levels', data: {} }) })
-      .then(function (r) { return r.text(); })
-      .then(function (t) {
-        var res; try { res = JSON.parse(t); } catch (e) { return; }
-        var map = {};
-        ((res && res.levels) || []).forEach(function (l) { if (Number(l.lectures || 0) > 0) map[String(l.subject) + '|' + String(l.level)] = Number(l.lectures); });
-        [['pack-1', '1'], ['pack-2', '2']].forEach(function (pair) {
-          var pack = document.getElementById(pair[0]);
-          if (!pack) return;
-          var n = map[course + '|' + pair[1]];
-          if (!n) return;
-          var hrs = pack.querySelector('.hrs');
-          if (!hrs || hrs.querySelector('.mdx-lecbadge')) return;
-          var sp = document.createElement('span');
-          sp.className = 'mdx-lecbadge';
-          sp.style.cssText = 'display:inline-block;margin-inline-start:6px;font-weight:800;color:#1d5fd0;';
-          sp.textContent = ' · ' + words(n);
-          hrs.appendChild(sp);
-        });
-      })
-      .catch(function () {});
-  }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
-})();
-</script>
-<script>
-window.MDX_CC = [["EG","مصر","20",11,1],["SA","السعودية","966",9,0],["AE","الإمارات","971",9,0],["KW","الكويت","965",8,0],["QA","قطر","974",8,0],["BH","البحرين","973",8,0],["OM","عمان","968",8,0],["JO","الأردن","962",9,0],["LB","لبنان","961",8,0],["SY","سوريا","963",9,0],["IQ","العراق","964",10,0],["PS","فلسطين","970",9,0],["YE","اليمن","967",9,0],["SD","السودان","249",9,0],["LY","ليبيا","218",9,0],["TN","تونس","216",8,0],["DZ","الجزائر","213",9,0],["MA","المغرب","212",9,0],["MR","موريتانيا","222",8,0],["TR","تركيا","90",10,0],["US","أمريكا","1",10,0],["CA","كندا","1",10,0],["GB","بريطانيا","44",10,0],["DE","ألمانيا","49",11,0],["FR","فرنسا","33",9,0],["IT","إيطاليا","39",10,0],["ES","إسبانيا","34",9,0],["NL","هولندا","31",9,0],["BE","بلجيكا","32",9,0],["SE","السويد","46",9,0],["NO","النرويج","47",8,0],["DK","الدنمارك","45",8,0],["AT","النمسا","43",10,0],["CH","سويسرا","41",9,0],["GR","اليونان","30",10,0],["RU","روسيا","7",10,0],["UA","أوكرانيا","380",9,0],["IN","الهند","91",10,0],["PK","باكستان","92",10,0],["BD","بنغلاديش","880",10,0],["PH","الفلبين","63",10,0],["ID","إندونيسيا","62",10,0],["MY","ماليزيا","60",9,0],["SG","سنغافورة","65",8,0],["AU","أستراليا","61",9,0],["NZ","نيوزيلندا","64",9,0],["BR","البرازيل","55",11,0],["AR","الأرجنتين","54",10,0],["ZA","جنوب أفريقيا","27",9,0],["NG","نيجيريا","234",10,0],["KE","كينيا","254",9,0],["ET","إثيوبيا","251",9,0],["CN","الصين","86",11,0],["JP","اليابان","81",10,0],["KR","كوريا الجنوبية","82",10,0]];
-(function () {
-  var CC = window.MDX_CC;
-  var sel = document.getElementById('cc');
-  var inp = document.getElementById('phone');
-  var hint = document.getElementById('cc-hint');
-  if (!sel || !inp) return;
-  sel.innerHTML = CC.map(function (c) { return '<option value="' + c[0] + '"' + (c[0] === 'EG' ? ' selected' : '') + '>' + c[1] + ' (+' + c[2] + ')</option>'; }).join('');
-  function cur() { var f = CC.filter(function (c) { return c[0] === sel.value; })[0]; return f || CC[0]; }
-  function sync() {
-    var c = cur();
-    inp.placeholder = c[4] ? '01xxxxxxxxx' : new Array(c[3]).join('x');
-    hint.style.color = '#5c7186';
-    hint.textContent = 'الرقم لازم يكون ' + c[3] + ' رقم' + (c[4] ? ' ويبدأ بـ0' : '') + ' — كود البلد +' + c[2];
-  }
-  sel.onchange = sync; sync();
-  inp.addEventListener('input', function () {
-    if (inp.value.charAt(0) === '+') return;
-    inp.value = inp.value.replace(/[^\d]/g, '');
-  });
-  function digitsOf() {
-    var v = (inp.value || '').trim();
-    if (v.charAt(0) === '+') { var sp = v.indexOf(' '); v = sp > -1 ? v.slice(sp + 1) : v.replace(/\D/g, ''); }
-    return v.replace(/\D/g, '');
-  }
-  var form = document.getElementById('booking-form');
-  if (form) form.addEventListener('submit', function (e) {
-    var c = cur(), v = digitsOf();
-    var ok = v.length === c[3] && (!c[4] || v.charAt(0) === '0');
-    if (!ok) {
-      e.preventDefault(); e.stopImmediatePropagation();
-      hint.style.color = '#b3261e';
-      hint.textContent = 'الرقم مش مظبوط: لازم ' + c[3] + ' رقم' + (c[4] ? ' ويبدأ بـ0' : '') + ' — اللي مكتوب ' + v.length + ' رقم.';
-      inp.focus();
-      return false;
-    }
-    inp.value = '+' + c[2] + ' ' + (c[4] ? v.slice(1) : v);
-    hint.style.color = '#0f5d3c';
-    hint.textContent = 'هيتسجل: ' + inp.value;
-  }, true);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build); else build();
+  setTimeout(build, 1200);
 })();
 </script>
 </body>
