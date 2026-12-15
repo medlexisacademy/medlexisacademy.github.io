@@ -21,9 +21,9 @@
   var CSS = ".pay-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0 6px;}" +
     ".pay-tile{display:flex;flex-direction:column;align-items:center;gap:6px;background:#fff;border:1px solid #dbe6f2;border-radius:14px;padding:10px 6px 8px;cursor:pointer;font-family:inherit;width:100%;box-sizing:border-box;min-height:104px;justify-content:center;}" +
     ".pay-tile:active{background:#f4f8fd;}" +
-    ".pay-tile-box{display:flex;align-items:center;justify-content:center;width:48px;height:48px;flex:0 0 48px;}" +
+    ".pay-tile-box{display:flex;align-items:center;justify-content:center;width:100%;height:48px;flex:0 0 48px;}" +
     ".pay-tile-logo,.pay-tile-logo svg{display:block;width:48px;height:48px;}" +
-    ".pay-tile-num{display:flex;align-items:center;justify-content:center;height:48px;font-size:15px;font-weight:800;color:#0b2b45;letter-spacing:.5px;direction:ltr;}" +
+    ".pay-tile-num{display:flex;align-items:center;justify-content:center;width:100%;height:48px;font-size:12.5px;font-weight:800;color:#0b2b45;letter-spacing:0;direction:ltr;font-variant-numeric:tabular-nums;white-space:nowrap;} /* mdx-numfix */" +
     ".pay-tile-name{font-size:13px;font-weight:800;color:#0b2b45;line-height:1.2;text-align:center;}" +
     ".pay-tile-hint{font-size:10.5px;font-weight:600;color:#6b7c93;line-height:1.25;text-align:center;}" +
     "@media(max-width:360px){.pay-tile{padding:8px 4px 6px;min-height:98px}.pay-tile-name{font-size:12px}.pay-tile-hint{font-size:10px}.pay-tiles{gap:7px}}";
