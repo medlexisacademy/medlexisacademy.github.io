@@ -1424,34 +1424,71 @@
     card.id = "mdx-free";
     card.style.cssText = "background:#fff;border:1px solid #dbe6f2;border-radius:16px;padding:14px;margin:0 0 14px;";
     card.innerHTML = '<h2 style="margin:0 0 4px;font-size:16px;color:#0d2f4f;">أكواد الطوارئ</h2>' +
-      '<p style="margin:0 0 12px;font-size:12px;color:#5b7590;line-height:1.7;">كل كود ليه رقم تسلسلي. الطالب بيدخل اللايف بالرقم التسلسلي والكود مع بعض، والكود بيشتغل مرة واحدة لطالب واحد بس.</p>' +
-      '<label for="mfx-title" style="display:block;font-size:12.5px;font-weight:800;color:#0d2f4f;margin:0 0 6px;">اسم المحاضرة</label>' +
-      '<input id="mfx-title" placeholder="مثال: أساسيات المصطلحات الطبية" style="display:block;width:100%;box-sizing:border-box;padding:11px 12px;border:1px solid #dbe6f2;border-radius:10px;font-size:14px;font-family:inherit;margin:0 0 12px;">' +
-      '<label for="mfx-subject" style="display:block;font-size:12.5px;font-weight:800;color:#0d2f4f;margin:0 0 6px;">اختار الكورس</label>' +
-      '<input id="mfx-subject" list="mfx-courses" placeholder="اكتب أو اختار الكورس" style="display:block;width:100%;box-sizing:border-box;padding:11px 12px;border:1px solid #dbe6f2;border-radius:10px;font-size:14px;font-family:inherit;margin:0 0 12px;">' +
-      '<datalist id="mfx-courses"><option value="الترجمة الطبية"><option value="الترجمة الفورية"><option value="تأسيس إنجليزي"><option value="كورس المحادثة"><option value="تأهيل الأعاجم"></datalist>' +
-      '<label for="mfx-level" style="display:block;font-size:12.5px;font-weight:800;color:#0d2f4f;margin:0 0 6px;">المستوى</label>' +
-      '<select id="mfx-level" style="display:block;width:100%;box-sizing:border-box;padding:11px 12px;border:1px solid #dbe6f2;border-radius:10px;font-size:14px;font-family:inherit;margin:0 0 12px;"><option value="1">المستوى الأول</option><option value="2">المستوى الثاني</option></select>' +
-      '<label for="mfx-url" style="display:block;font-size:12.5px;font-weight:800;color:#0d2f4f;margin:0 0 6px;">المحاضرة (اختياري)</label>' +
-      '<input id="mfx-url" dir="ltr" placeholder="لينك المحاضرة" style="display:block;width:100%;box-sizing:border-box;padding:11px 12px;border:1px solid #dbe6f2;border-radius:10px;font-size:14px;font-family:inherit;margin:0 0 12px;">' +
-      '<div style="display:flex;gap:8px;">' +
-      '<button data-n="10" class="mfx-go" style="flex:1;padding:11px;border:0;border-radius:11px;background:#1d5fd0;color:#fff;font-weight:900;font-size:14px;">١٠ أكواد</button>' +
-      '<button data-n="20" class="mfx-go" style="flex:1;padding:11px;border:0;border-radius:11px;background:#1d5fd0;color:#fff;font-weight:900;font-size:14px;">٢٠ كود</button>' +
-      '<button data-n="50" class="mfx-go" style="flex:1;padding:11px;border:0;border-radius:11px;background:#0d2f4f;color:#fff;font-weight:900;font-size:14px;">٥٠ كود</button></div>' +
+      '<p style="margin:0 0 12px;font-size:12px;color:#5b7590;line-height:1.7;">كل كود مربوط بطالب واحد ببياناته، ومسجل في الشيت زي أي تسجيل. الطالب بيدخل اللايف بالرقم التسلسلي والكود مع بعض، والكود بيشتغل مرة واحدة بس.</p>' +
+      '<label for="mfx-subject" style="display:block;font-size:12.5px;font-weight:800;color:#0d2f4f;margin:0 0 6px;">الكورس</label>' +
+      '<select id="mfx-subject" style="display:block;width:100%;box-sizing:border-box;padding:11px 12px;border:1px solid #dbe6f2;border-radius:10px;font-size:14px;font-family:inherit;margin:0 0 12px;"><option value="medical-translation">الترجمة الطبية</option><option value="interpreting">الترجمة الفورية</option><option value="kids-english">تأسيس إنجليزي</option><option value="conversation">كورس المحادثة</option><option value="arabic-foreigners">تأهيل الأعاجم</option></select>' +
+      '<label for="mfx-title" style="display:block;font-size:12.5px;font-weight:800;color:#0d2f4f;margin:0 0 6px;">المحاضرة</label>' +
+      '<input id="mfx-title" placeholder="اسم المحاضرة" style="display:block;width:100%;box-sizing:border-box;padding:11px 12px;border:1px solid #dbe6f2;border-radius:10px;font-size:14px;font-family:inherit;margin:0 0 12px;">' +
+      '<label for="mfx-date" style="display:block;font-size:12.5px;font-weight:800;color:#0d2f4f;margin:0 0 6px;">التاريخ</label>' +
+      '<input id="mfx-date" type="date" style="display:block;width:100%;box-sizing:border-box;padding:11px 12px;border:1px solid #dbe6f2;border-radius:10px;font-size:14px;font-family:inherit;margin:0 0 12px;">' +
+      '<label for="mfx-time" style="display:block;font-size:12.5px;font-weight:800;color:#0d2f4f;margin:0 0 6px;">الساعة</label>' +
+      '<input id="mfx-time" type="time" style="display:block;width:100%;box-sizing:border-box;padding:11px 12px;border:1px solid #dbe6f2;border-radius:10px;font-size:14px;font-family:inherit;margin:0 0 12px;">' +
+      '<label for="mfx-url" style="display:block;font-size:12.5px;font-weight:800;color:#0d2f4f;margin:0 0 6px;">لينك المحاضرة (اختياري)</label>' +
+      '<input id="mfx-url" dir="ltr" placeholder="https://..." style="display:block;width:100%;box-sizing:border-box;padding:11px 12px;border:1px solid #dbe6f2;border-radius:10px;font-size:14px;font-family:inherit;margin:0 0 12px;">' +
+      '<div style="display:flex;gap:8px;margin:2px 0 10px;">' +
+      '<button type="button" data-add="10" class="mfx-add" style="flex:1;padding:10px;border:1px solid #1d5fd0;border-radius:11px;background:#eef4ff;color:#12357a;font-weight:900;font-size:13px;">١٠ طلاب</button>' +
+      '<button type="button" data-add="20" class="mfx-add" style="flex:1;padding:10px;border:1px solid #1d5fd0;border-radius:11px;background:#eef4ff;color:#12357a;font-weight:900;font-size:13px;">٢٠ طالب</button>' +
+      '<button type="button" data-add="50" class="mfx-add" style="flex:1;padding:10px;border:1px solid #1d5fd0;border-radius:11px;background:#eef4ff;color:#12357a;font-weight:900;font-size:13px;">٥٠ طالب</button></div>' +
+      '<div id="mfx-stu"></div>' +
+      '<button type="button" id="mfx-gen" style="display:block;width:100%;padding:13px;border:0;border-radius:11px;background:#0f5d3c;color:#fff;font-weight:900;font-size:15px;font-family:inherit;margin-top:4px;">ولّد الأكواد</button>' +
       '<div id="mfx-msg" style="margin-top:8px;font-size:12px;color:#5b7590;min-height:16px;"></div>' +
-      '<div id="mfx-out"></div>';
-    var acc = document.getElementById("mdx-acc");
+      '<div id="mfx-out"></div>';    var acc = document.getElementById("mdx-acc");
     var anchor = acc || document.getElementById("mdx-round");
     if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(card, anchor.nextSibling);
     else panel.insertBefore(card, panel.firstElementChild);
-    card.querySelectorAll(".mfx-go").forEach(function(b){ b.onclick = function(){ go(Number(b.getAttribute("data-n"))); }; });
+    var stu = document.getElementById("mfx-stu");
+    function drawStu(){
+      var h = "";
+      for (var k = 0; k < STU.length; k++) {
+        h += '<div style="border:1px solid #eef3fa;border-radius:10px;padding:10px;margin:0 0 10px;background:#fbfdff;">' +
+          '<div style="font-size:12px;font-weight:900;color:#0d2f4f;margin:0 0 8px;">طالب ' + (k+1) + '</div>' +
+          '<input class="mfx-s" data-i="' + k + '" data-f="name" placeholder="اسم الطالب" style="__IN__">' +
+          '<input class="mfx-s" data-i="' + k + '" data-f="mail" dir="ltr" placeholder="الجيميل" style="__IN__">' +
+          '<input class="mfx-s" data-i="' + k + '" data-f="phone" dir="ltr" inputmode="tel" placeholder="رقم الموبايل" style="__IN__">' +
+          '<input class="mfx-s" data-i="' + k + '" data-f="wa" dir="ltr" inputmode="tel" placeholder="رقم الواتساب" style="__IN__margin-bottom:0;">' +
+        '</div>';
+      }
+      stu.innerHTML = h || '<p style="margin:0 0 10px;font-size:12px;color:#7b8fa6;">اختار عدد الطلاب فوق الأول.</p>';
+      stu.querySelectorAll(".mfx-s").forEach(function(inp){
+        inp.value = STU[Number(inp.getAttribute("data-i"))][inp.getAttribute("data-f")] || "";
+        inp.oninput = function(){ STU[Number(inp.getAttribute("data-i"))][inp.getAttribute("data-f")] = inp.value; };
+      });
+    }
+    card.querySelectorAll(".mfx-add").forEach(function(b){ b.onclick = function(){
+      var n = Number(b.getAttribute("data-add"));
+      while (STU.length < n) STU.push({ name:"", mail:"", phone:"", wa:"" });
+      if (STU.length > n) STU.length = n;
+      drawStu();
+    }; });
+    document.getElementById("mfx-gen").onclick = go;
+    drawStu();
   }
-  function go(n){
+  var STU = [];
+  function go(){
     var msg = document.getElementById("mfx-msg");
     var title = (document.getElementById("mfx-title").value || "").trim();
+    var date = (document.getElementById("mfx-date").value || "").trim();
+    var time = (document.getElementById("mfx-time").value || "").trim();
     if (!title) { msg.style.color = "#b3261e"; msg.textContent = "اكتب اسم المحاضرة الأول."; return; }
+    if (!date) { msg.style.color = "#b3261e"; msg.textContent = "اختار تاريخ المحاضرة."; return; }
+    if (!time) { msg.style.color = "#b3261e"; msg.textContent = "اختار ساعة المحاضرة."; return; }
+    if (!STU.length) { msg.style.color = "#b3261e"; msg.textContent = "اختار عدد الطلاب واكتب بياناتهم."; return; }
+    for (var k = 0; k < STU.length; k++) {
+      if (!STU[k].name.trim()) { msg.style.color = "#b3261e"; msg.textContent = "اكتب اسم الطالب رقم " + (k+1) + "."; return; }
+      if (!STU[k].phone.trim()) { msg.style.color = "#b3261e"; msg.textContent = "اكتب موبايل الطالب رقم " + (k+1) + "."; return; }
+    }
     msg.style.color = "#5b7590"; msg.textContent = "بنجهز الأكواد...";
-    post("free_new", { n: n, title: title, subject: (document.getElementById("mfx-subject").value||"").trim(), level: document.getElementById("mfx-level").value, url: (document.getElementById("mfx-url").value||"").trim() }).then(function(res){
+    post("free_new", { n: STU.length, students: STU, title: title, date: date, time: time, subject: document.getElementById("mfx-subject").value, url: (document.getElementById("mfx-url").value||"").trim() }).then(function(res){
       if (!res || !res.ok) { msg.style.color = "#b3261e"; msg.textContent = "مش عارف أعمل الأكواد دلوقتي. جرّب تاني."; return; }
       msg.style.color = "#0f5d3c"; msg.textContent = "تم عمل " + res.codes.length + " كود · دفعة " + res.batch;
       show(res, title);
@@ -1459,30 +1496,49 @@
   }
   var LAST = null;
   function show(res, title){
-    LAST = { codes: res.codes, title: title, batch: res.batch, subject: (document.getElementById("mfx-subject").value||"").trim(), level: document.getElementById("mfx-level").value };
+    LAST = { codes: res.codes, title: title, batch: res.batch, students: STU.map(function(x){return {name:x.name,mail:x.mail,phone:x.phone,wa:x.wa};}), subject: document.getElementById("mfx-subject").value, date: document.getElementById("mfx-date").value, time: document.getElementById("mfx-time").value };
     var out = document.getElementById("mfx-out");
-    var rows = res.codes.map(function(c){ return '<div style="display:grid;grid-template-columns:1fr 1fr auto;gap:8px;align-items:center;padding:7px 0;border-top:1px solid #f1f6fb;">' +
-      '<span style="font-size:11.5px;color:#5b7590;direction:ltr;font-weight:700;">' + c.serial + '</span>' +
-      '<span style="font-family:monospace;font-weight:900;color:#0d2f4f;direction:ltr;">' + c.code + '</span>' +
-      '<button type="button" class="mfx-cp" data-s="' + c.serial + '" data-c="' + c.code + '" style="border:1px solid #1d5fd0;background:#eef4ff;color:#12357a;font-family:inherit;font-size:12px;font-weight:800;padding:6px 12px;border-radius:9px;">نسخ</button></div>'; }).join("");
-    out.innerHTML = '<div style="margin-top:10px;border:1px solid #eef3fa;border-radius:12px;padding:10px;background:#fbfdff;max-height:260px;overflow:auto;">' + rows + '</div>' +
-      '<button id="mfx-pdf" style="margin-top:10px;width:100%;padding:12px;border:0;border-radius:11px;background:#0f5d3c;color:#fff;font-weight:900;font-size:14px;">تحميل PDF</button>';
+    var rows = res.codes.map(function(c, i){
+      var st = LAST.students[i] || {name:"", phone:"", wa:""};
+      var wa = String(st.wa || st.phone || "").replace(/[^0-9]/g, "").replace(/^0/, "");
+      return '<div style="border-top:1px solid #f1f6fb;padding:9px 0;">' +
+        '<div style="font-size:13px;font-weight:900;color:#0d2f4f;margin:0 0 6px;">' + (st.name || ("طالب " + (i+1))) + '</div>' +
+        '<div style="display:grid;grid-template-columns:1fr 1fr auto;gap:8px;align-items:center;">' +
+        '<span style="font-size:11.5px;color:#5b7590;direction:ltr;font-weight:700;">' + c.serial + '</span>' +
+        '<span style="font-family:monospace;font-weight:900;color:#0d2f4f;direction:ltr;">' + c.code + '</span>' +
+        '<button type="button" class="mfx-cp" data-i="' + i + '" style="border:1px solid #1d5fd0;background:#eef4ff;color:#12357a;font-family:inherit;font-size:12px;font-weight:800;padding:6px 12px;border-radius:9px;">نسخ</button></div>' +
+        (wa ? '<a href="https://wa.me/2' + wa + '?text=' + encodeURIComponent(copyText(i)) + '" target="_blank" rel="noopener" style="display:inline-block;margin-top:6px;font-size:11.5px;font-weight:800;color:#0f7a4d;text-decoration:none;">ابعتله على واتساب</a>' : '') +
+      '</div>';
+    }).join("");
+    out.innerHTML = '<div style="margin-top:10px;border:1px solid #eef3fa;border-radius:12px;padding:10px;background:#fbfdff;max-height:320px;overflow:auto;">' + rows + '</div>' +
+      '<button id="mfx-pdf" style="margin-top:10px;width:100%;padding:12px;border:0;border-radius:11px;background:#0f5d3c;color:#fff;font-weight:900;font-size:14px;font-family:inherit;">تحميل PDF</button>';
     out.querySelectorAll(".mfx-cp").forEach(function(b){
       b.onclick = function(){
-        var txt = "الرقم التسلسلي: " + b.getAttribute("data-s") + "\nالكود: " + b.getAttribute("data-c");
-        var done = function(){ var m = document.getElementById("mfx-msg"); if (m) { m.style.color = "#0f5d3c"; m.textContent = "تم نسخ الرقم التسلسلي والكود"; } };
+        var i = Number(b.getAttribute("data-i"));
+        var txt = copyText(i);
+        var done = function(){ var m = document.getElementById("mfx-msg"); if (m) { m.style.color = "#0f5d3c"; m.textContent = "تم نسخ بيانات الطالب والتسلسلي والكود"; } };
         try { if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(txt).then(done, done); } else { throw 0; } }
         catch(e){ try { var ta=document.createElement("textarea"); ta.value=txt; ta.style.cssText="position:fixed;top:-1000px;opacity:0"; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); document.body.removeChild(ta); done(); } catch(e2){} }
       };
     });
     document.getElementById("mfx-pdf").onclick = pdf;
   }
+  function copyText(i){
+    var c = LAST.codes[i], st = LAST.students[i] || {};
+    return "أهلاً " + (st.name||"") + "\n" +
+      "المحاضرة: " + LAST.title + "\n" +
+      "الكورس: " + cname(LAST.subject) + "\n" +
+      "التاريخ: " + LAST.date + " — الساعة: " + LAST.time + "\n" +
+      "الرقم التسلسلي: " + c.serial + "\n" +
+      "الكود: " + c.code + "\n" +
+      "افتح صفحة اللايف واكتب الرقم التسلسلي والكود مع بعض. الكود بيشتغل مرة واحدة.";
+  }
   function pdf(){
     if (!LAST) return;
     var w = window.open("", "_blank");
     if (!w) return;
-    var rows = LAST.codes.map(function(c, i){ return '<tr><td style="padding:6px;border:1px solid #ccc;">' + (i+1) + '</td><td style="padding:6px;border:1px solid #ccc;font-family:monospace;font-size:11px;">' + c.serial + '</td><td style="padding:6px;border:1px solid #ccc;font-family:monospace;font-size:14px;">' + c.code + '</td><td style="padding:6px;border:1px solid #ccc;">☐</td></tr>'; }).join("");
-    w.document.write('<!doctype html><html dir="rtl" lang="ar"><head><meta charset="utf-8"><title>أكواد مجانية — ' + LAST.title + '</title></head><body style="font-family:Arial;padding:18px;"><h2 style="margin:0 0 4px;">أكاديمية ميدليكسيس — أكواد محاضرة مجانية</h2><div style="font-size:13px;color:#444;margin-bottom:10px;">المحاضرة: ' + LAST.title + ' · ' + (cname(LAST.subject)||'') + ' · المستوى ' + LAST.level + ' · دفعة ' + LAST.batch + '</div><table style="width:100%;border-collapse:collapse;font-size:13px;"><thead><tr><th style="padding:6px;border:1px solid #ccc;">#</th><th style="padding:6px;border:1px solid #ccc;">الرقم التسلسلي</th><th style="padding:6px;border:1px solid #ccc;">الكود</th><th style="padding:6px;border:1px solid #ccc;">اتسلّم</th></tr></thead><tbody>' + rows + '</tbody></table><p style="font-size:12px;color:#555;margin-top:12px;">كل كود يفتح المحاضرة مرة واحدة بس، وبيتسلم لطالب واحد. الطالب بيدخل بالرقم التسلسلي والكود مع بعض.</p></body></html>');
+    var rows = LAST.codes.map(function(c, i){ var st = LAST.students[i] || {}; return '<tr><td style="padding:6px;border:1px solid #ccc;">' + (i+1) + '</td><td style="padding:6px;border:1px solid #ccc;">' + (st.name||"") + '</td><td style="padding:6px;border:1px solid #ccc;font-family:monospace;font-size:11px;">' + c.serial + '</td><td style="padding:6px;border:1px solid #ccc;font-family:monospace;font-size:14px;">' + c.code + '</td><td style="padding:6px;border:1px solid #ccc;">☐</td></tr>'; }).join("");
+    w.document.write('<!doctype html><html dir="rtl" lang="ar"><head><meta charset="utf-8"><title>أكواد طوارئ — ' + LAST.title + '</title></head><body style="font-family:Arial;padding:18px;"><h2 style="margin:0 0 4px;">أكاديمية ميدليكسيس — أكواد محاضرة</h2><div style="font-size:13px;color:#444;margin-bottom:10px;">' + (cname(LAST.subject)||'') + ' · ' + LAST.title + ' · ' + LAST.date + ' الساعة ' + LAST.time + ' · دفعة ' + LAST.batch + '</div><table style="width:100%;border-collapse:collapse;font-size:13px;"><thead><tr><th style="padding:6px;border:1px solid #ccc;">#</th><th style="padding:6px;border:1px solid #ccc;">الطالب</th><th style="padding:6px;border:1px solid #ccc;">الرقم التسلسلي</th><th style="padding:6px;border:1px solid #ccc;">الكود</th><th style="padding:6px;border:1px solid #ccc;">اتسلّم</th></tr></thead><tbody>' + rows + '</tbody></table><p style="font-size:12px;color:#555;margin-top:12px;">كل كود لطالب واحد بس، وبيشتغل مرة واحدة. الطالب بيدخل بالرقم التسلسلي والكود مع بعض.</p></body></html>');
     w.document.close();
     setTimeout(function(){ try { w.print(); } catch(e){} }, 500);
   }
