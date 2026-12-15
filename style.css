@@ -1389,3 +1389,10 @@ h2.h2-read .h2-arrow{font-size:15px;line-height:1;color:#1d5fd0;font-weight:900;
   #mdx-acctmenu-wrap #mdx-acctmenu-btn{margin:0 !important;}
   #mdx-acctmenu-list{left:8px !important;right:auto !important;}
 }
+
+
+/* mdx-hdr4: القايمة تتفتح تحت الزرار نفسه */
+@media (max-width:520px){
+  #mdx-acctmenu-wrap{position:relative !important;}
+  #mdx-acctmenu-list{top:calc(100% + 4px) !important;left:0 !important;right:auto !important;}
+}
