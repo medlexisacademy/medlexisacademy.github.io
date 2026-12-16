@@ -361,6 +361,15 @@
   [300, 1200].forEach(function (ms) { setTimeout(run, ms); });
 })();
 
+/* ثبات الهيدر: مفيش أنيميشن، ومفيش تداخل بين القائمة وزر الاشتراك */
+(function () {
+  if (document.getElementById("mdx-stable-css")) return;
+  var st = document.createElement("style");
+  st.id = "mdx-stable-css";
+  st.textContent = ".site-head{height:auto !important;min-height:0 !important;max-height:none !important;overflow:visible !important;position:static !important;transition:none !important;animation:none !important}.site-head *{transition:none !important;animation:none !important}.nav.course-row:not([data-mdx-grid]){visibility:hidden}a.book-tab{position:static !important;display:block !important;width:100% !important;height:48px !important;min-height:48px !important;max-height:48px !important;margin:14px 0 0 !important;transform:none !important;transition:none !important;animation:none !important;box-sizing:border-box !important;line-height:48px !important;text-align:center}.course-tabs{display:block !important;margin:12px 0 0 !important}#mdx-sep{margin:14px 0 0 !important}";
+  document.head.appendChild(st);
+})();
+
 /* تاب الصفحة الحالية: يبقى أخضر عشان يبان إنه هو المفتوح */
 (function () {
   function section(p) {
