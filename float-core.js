@@ -294,6 +294,64 @@
   [200, 900].forEach(function (ms) { setTimeout(run, ms); });
 })();
 
+/* شريط الأقسام: صف واحد بيتحرك بأسهم يمين وشمال + سحب بالإصبع */
+(function () {
+  function setup() {
+    var row = document.querySelector("div.nav.course-row");
+    if (!row || !row.parentNode) return;
+    if (row.parentNode.className === "mdx-navwrap") return;
+    var wrap = document.createElement("div");
+    wrap.className = "mdx-navwrap";
+    wrap.style.cssText = "position:relative;display:flex;align-items:center;";
+    row.parentNode.insertBefore(wrap, row);
+    wrap.appendChild(row);
+    row.style.display = "flex";
+    row.style.flexWrap = "nowrap";
+    row.style.overflowX = "auto";
+    row.style.overflowY = "hidden";
+    row.style.scrollBehavior = "smooth";
+    row.style.webkitOverflowScrolling = "touch";
+    row.style.scrollbarWidth = "none";
+    row.style.msOverflowStyle = "none";
+    row.style.gap = "8px";
+    row.style.padding = "0 2px";
+    var st = document.createElement("style");
+    st.textContent = ".mdx-navwrap .course-row::-webkit-scrollbar{display:none;height:0}.mdx-navwrap a.nav-course{flex:0 0 auto;white-space:nowrap}";
+    document.head.appendChild(st);
+    function mkBtn(dir) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "mdx-navarrow";
+      b.setAttribute("aria-label", dir > 0 ? "الأقسام اللي بعدها" : "الأقسام اللي قبلها");
+      b.textContent = dir > 0 ? "\u2039" : "\u203A";
+      b.style.cssText = "position:absolute;" + (dir > 0 ? "left:-2px;" : "right:-2px;") + "top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:50%;border:1px solid #cfdcea;background:#fff;color:#12357a;font-size:18px;line-height:1;font-weight:900;display:none;align-items:center;justify-content:center;box-shadow:0 2px 8px -4px rgba(12,42,72,.4);z-index:3;cursor:pointer;padding:0;";
+      wrap.appendChild(b);
+      b.addEventListener("click", function (ev) {
+        ev.preventDefault();
+        var step = Math.max(140, Math.round(row.clientWidth * 0.6));
+        if (dir > 0) row.scrollLeft = Math.max(-(row.scrollWidth - row.clientWidth), row.scrollLeft - step);
+        else row.scrollLeft = Math.min(0, row.scrollLeft + step);
+        setTimeout(upd, 350);
+      });
+      return b;
+    }
+    var next = mkBtn(1), prev = mkBtn(-1);
+    function upd() {
+      var max = row.scrollWidth - row.clientWidth;
+      if (max <= 4) { next.style.display = "none"; prev.style.display = "none"; return; }
+      var pos = Math.abs(row.scrollLeft);
+      next.style.display = (pos < max - 2) ? "flex" : "none";
+      prev.style.display = (pos > 2) ? "flex" : "none";
+    }
+    row.addEventListener("scroll", upd);
+    window.addEventListener("resize", upd);
+    upd();
+    [400, 1200, 2500].forEach(function (ms) { setTimeout(upd, ms); });
+  }
+  setup();
+  [300, 1000, 2500].forEach(function (ms) { setTimeout(setup, ms); });
+})();
+
 /* تاب الصفحة الحالية: يبقى أخضر عشان يبان إنه هو المفتوح */
 (function () {
   function section(p) {
