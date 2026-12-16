@@ -308,8 +308,9 @@
     var tabs = [];
     for (var i = 0; i < links.length; i++) {
       var t = (links[i].textContent || "").trim();
-      if (ORDER.indexOf(t) > -1) tabs.push(links[i]);
+      if (ORDER.indexOf(t) > -1 && (!tabs.length || links[i].parentNode === tabs[0].parentNode)) tabs.push(links[i]);
     }
+    if (document.querySelector(".lc-slide")) return;
     if (tabs.length < 2) return;
     var tabsBox = tabs[0].parentNode;
     var buy = null;
