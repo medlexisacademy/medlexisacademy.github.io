@@ -1523,6 +1523,11 @@
       var m2 = document.getElementById("mfx-msg");
       if (m2) { m2.style.color = "#0f5d3c"; m2.textContent = "اتمسحت الصفوف الفاضية · فاضل " + STU.length + " طالب"; }
     };
+    (function(){ var n=new Date();
+      var dEl=document.getElementById("mfx-date"), tEl=document.getElementById("mfx-time");
+      if(dEl && !dEl.value){ dEl.value=("0"+n.getDate()).slice(-2)+"/"+("0"+(n.getMonth()+1)).slice(-2)+"/"+n.getFullYear(); }
+      if(tEl && !tEl.value){ tEl.value=("0"+n.getHours()).slice(-2)+":"+("0"+n.getMinutes()).slice(-2); }
+    })();
     document.getElementById("mfx-gen").onclick = go;
     drawStu();
   }
