@@ -15,6 +15,9 @@ window.MDX_PRICES = {
 
     "interpreting": { "1|online": { was: 5000, now: 5000 } },
     "kids-english": { "1|online": { was: 1500, now: 1500 } },
+    "kids-arabic": { "1|online": { soon: true } },
+    "kids-math": { "1|online": { soon: true } },
+    "quran": { "1|online": { soon: true } },
     "conversation": { "1|online": { was: 1000, now: 1000 } },
     "arabic-foreigners": { "1|online": { was: 7000, now: 7000 } },
 
