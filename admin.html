@@ -1439,6 +1439,7 @@
       '<button type="button" data-add="10" class="mfx-add" style="flex:1;padding:10px;border:1px solid #1d5fd0;border-radius:11px;background:#eef4ff;color:#12357a;font-weight:900;font-size:13px;">١٠ طلاب</button>' +
       '<button type="button" data-add="20" class="mfx-add" style="flex:1;padding:10px;border:1px solid #1d5fd0;border-radius:11px;background:#eef4ff;color:#12357a;font-weight:900;font-size:13px;">٢٠ طالب</button>' +
       '<button type="button" data-add="50" class="mfx-add" style="flex:1;padding:10px;border:1px solid #1d5fd0;border-radius:11px;background:#eef4ff;color:#12357a;font-weight:900;font-size:13px;">٥٠ طالب</button></div>' +
+      '<button type="button" id="mfx-clean" style="display:block;width:100%;margin:0 0 10px;padding:9px;border:1px solid #cfd8e3;border-radius:11px;background:#fff;color:#5b7590;font-family:inherit;font-weight:800;font-size:12.5px;">مسح الصفوف الفاضية</button>' +
       '<div id="mfx-stu"></div>' +
       '<datalist id="mfx-cities"><option value="القاهرة"><option value="الجيزة"><option value="الإسكندرية"><option value="القليوبية"><option value="بنها"><option value="شبرا الخيمة"><option value="المنصورة"><option value="الدقهلية"><option value="الزقازيق"><option value="الشرقية"><option value="طنطا"><option value="الغربية"><option value="المحلة الكبرى"><option value="شبين الكوم"><option value="المنوفية"><option value="دمنهور"><option value="البحيرة"><option value="كفر الشيخ"><option value="دمياط"><option value="بورسعيد"><option value="الإسماعيلية"><option value="السويس"><option value="العريش"><option value="شمال سيناء"><option value="شرم الشيخ"><option value="جنوب سيناء"><option value="الفيوم"><option value="بني سويف"><option value="المنيا"><option value="أسيوط"><option value="سوهاج"><option value="قنا"><option value="الأقصر"><option value="أسوان"><option value="الغردقة"><option value="البحر الأحمر"><option value="الخارجة"><option value="الوادي الجديد"><option value="مرسى مطروح"><option value="مطروح"><option value="6 أكتوبر"><option value="الشيخ زايد"><option value="مدينة نصر"><option value="المعادي"><option value="مصر الجديدة"><option value="حلوان"><option value="العاشر من رمضان"><option value="برج العرب"><option value="العين السخنة"><option value="العاصمة الإدارية"><option value="خارج مصر"></datalist>' +
       '<button type="button" id="mfx-gen" style="display:block;width:100%;padding:13px;border:0;border-radius:11px;background:#0f5d3c;color:#fff;font-weight:900;font-size:15px;font-family:inherit;margin-top:4px;">ولّد الأكواد</button>' +
@@ -1452,7 +1453,10 @@
       var h = "";
       for (var k = 0; k < STU.length; k++) {
         h += '<div style="border:1px solid #eef3fa;border-radius:10px;padding:10px;margin:0 0 10px;background:#fbfdff;">' +
-          '<div style="font-size:12px;font-weight:900;color:#0d2f4f;margin:0 0 8px;">طالب ' + (k+1) + '</div>' +
+          '<div style="display:flex;justify-content:space-between;align-items:center;margin:0 0 8px;">' +
+            '<div style="font-size:12px;font-weight:900;color:#0d2f4f;">طالب ' + (k+1) + '</div>' +
+            '<button type="button" class="mfx-sdel" data-i="' + k + '" style="border:1px solid #c62828;background:#fdecec;color:#b3261e;font-family:inherit;font-size:11px;font-weight:800;padding:4px 10px;border-radius:8px;">حذف</button>' +
+          '</div>' +
           '<input class="mfx-s" data-i="' + k + '" data-f="name" placeholder="اسم الطالب" style="display:block;width:100%;box-sizing:border-box;padding:11px 12px;border:1px solid #dbe6f2;border-radius:10px;font-size:14px;font-family:inherit;margin:0 0 12px;">' +
           '<input class="mfx-s" data-i="' + k + '" data-f="mail" dir="ltr" placeholder="الجيميل" style="display:block;width:100%;box-sizing:border-box;padding:11px 12px;border:1px solid #dbe6f2;border-radius:10px;font-size:14px;font-family:inherit;margin:0 0 12px;">' +
           '<input class="mfx-s" data-i="' + k + '" data-f="phone" dir="ltr" inputmode="tel" placeholder="رقم الموبايل / واتساب" style="display:block;width:100%;box-sizing:border-box;padding:11px 12px;border:1px solid #dbe6f2;border-radius:10px;font-size:14px;font-family:inherit;margin:0 0 12px;">' +
@@ -1467,6 +1471,12 @@
         inp.oninput = function(){ STU[Number(inp.getAttribute("data-i"))][inp.getAttribute("data-f")] = inp.value; };
       });
       stu.querySelectorAll(".mfx-one").forEach(function(b){ b.onclick = function(){ oneGo(Number(b.getAttribute("data-k"))); }; });
+      stu.querySelectorAll(".mfx-sdel").forEach(function(b){ b.onclick = function(){
+        var i2 = Number(b.getAttribute("data-i"));
+        if (!confirm("تحذف بيانات الطالب " + (i2+1) + " من القايمة؟")) return;
+        STU.splice(i2, 1);
+        drawStu();
+      }; });
     }
     card.querySelectorAll(".mfx-add").forEach(function(b){ b.onclick = function(){
       var n = Number(b.getAttribute("data-add"));
@@ -1502,6 +1512,13 @@
         msg.style.color = "#0f5d3c"; msg.textContent = "تم عمل كود للطالب " + (k+1);
       });
     }
+    var cleanBtn = document.getElementById("mfx-clean");
+    if (cleanBtn) cleanBtn.onclick = function(){
+      STU = STU.filter(function(x){ return String(x.name||"").trim() || String(x.phone||"").trim() || String(x.mail||"").trim(); });
+      drawStu();
+      var m2 = document.getElementById("mfx-msg");
+      if (m2) { m2.style.color = "#0f5d3c"; m2.textContent = "اتمسحت الصفوف الفاضية · فاضل " + STU.length + " طالب"; }
+    };
     document.getElementById("mfx-gen").onclick = go;
     drawStu();
   }
@@ -1514,14 +1531,15 @@
     if (!title) { msg.style.color = "#b3261e"; msg.textContent = "اكتب اسم المحاضرة الأول."; return; }
     if (!date) { msg.style.color = "#b3261e"; msg.textContent = "اختار تاريخ المحاضرة."; return; }
     if (!time) { msg.style.color = "#b3261e"; msg.textContent = "اختار ساعة المحاضرة."; return; }
-    if (!STU.length) { msg.style.color = "#b3261e"; msg.textContent = "اختار عدد الطلاب واكتب بياناتهم."; return; }
-    for (var k = 0; k < STU.length; k++) {
-      if (!STU[k].name.trim()) { msg.style.color = "#b3261e"; msg.textContent = "اكتب اسم الطالب رقم " + (k+1) + "."; return; }
-      if (!STU[k].phone.trim()) { msg.style.color = "#b3261e"; msg.textContent = "اكتب موبايل الطالب رقم " + (k+1) + "."; return; }
-      if (!String(STU[k].city||"").trim()) { msg.style.color = "#b3261e"; msg.textContent = "اختار مدينة الطالب رقم " + (k+1) + "."; return; }
+    var full = STU.filter(function(x){ return String(x.name||"").trim() || String(x.phone||"").trim(); });
+    if (!full.length) { msg.style.color = "#b3261e"; msg.textContent = "اكتب بيانات طالب واحد على الأقل."; return; }
+    for (var k = 0; k < full.length; k++) {
+      if (!String(full[k].name||"").trim()) { msg.style.color = "#b3261e"; msg.textContent = "اكتب اسم الطالب رقم " + (k+1) + "."; return; }
+      if (!String(full[k].phone||"").trim()) { msg.style.color = "#b3261e"; msg.textContent = "اكتب موبايل الطالب رقم " + (k+1) + "."; return; }
+      if (!String(full[k].city||"").trim()) { msg.style.color = "#b3261e"; msg.textContent = "اختار مدينة الطالب رقم " + (k+1) + "."; return; }
     }
     msg.style.color = "#5b7590"; msg.textContent = "بنجهز الأكواد...";
-    post("free_new", { n: STU.length, students: STU, title: title, date: date, time: time, subject: document.getElementById("mfx-subject").value, url: (document.getElementById("mfx-url").value||"").trim() }).then(function(res){
+    post("free_new", { n: full.length, students: full, title: title, date: date, time: time, subject: document.getElementById("mfx-subject").value, url: (document.getElementById("mfx-url").value||"").trim() }).then(function(res){
       if (!res || !res.ok) { msg.style.color = "#b3261e"; msg.textContent = "مش عارف أعمل الأكواد دلوقتي. جرّب تاني."; return; }
       msg.style.color = "#0f5d3c"; msg.textContent = "تم عمل " + res.codes.length + " كود · دفعة " + res.batch;
       show(res, title);
