@@ -1485,16 +1485,16 @@
       if (STU.length > n) STU.length = n;
       drawStu();
     }; });
-    function oneGo(k){
+    function oneGo(k){ var box0 = document.querySelector('.mfx-oneout[data-o="' + k + '"]'); function fail(t){ if (box0) { box0.innerHTML = '<div style="margin-top:8px;color:#b3261e;font-size:12.5px;font-weight:800;line-height:1.7;">' + t + '</div>'; try { box0.scrollIntoView({block:"nearest"}); } catch(e){} } var mm = document.getElementById("mfx-msg"); if (mm) { mm.style.color = "#b3261e"; mm.textContent = t; } }
       var msg = document.getElementById("mfx-msg");
       var st = STU[k] || {};
       var title = (document.getElementById("mfx-title").value || "").trim();
       var date = isoDate_(document.getElementById("mfx-date").value);
       var time = (document.getElementById("mfx-time").value || "").trim();
-      if (!st.name || !String(st.name).trim()) { msg.style.color = "#b3261e"; msg.textContent = "اكتب اسم الطالب " + (k+1) + "."; return; }
-      if (!st.phone || !String(st.phone).trim()) { msg.style.color = "#b3261e"; msg.textContent = "اكتب موبايل الطالب " + (k+1) + "."; return; }
-      if (!String(st.city || "").trim()) { msg.style.color = "#b3261e"; msg.textContent = "اختار مدينة الطالب " + (k+1) + "."; return; }
-      if (!title || !date || !time) { msg.style.color = "#b3261e"; msg.textContent = "كمّل المحاضرة والتاريخ والساعة فوق الأول."; return; }
+      if (!st.name || !String(st.name).trim()) { fail("اكتب اسم الطالب " + (k+1) + "."); return; }
+      if (!st.phone || !String(st.phone).trim()) { fail("اكتب موبايل الطالب " + (k+1) + "."); return; }
+      if (!String(st.city || "").trim()) { fail("اختار مدينة الطالب " + (k+1) + "."); return; }
+      if (!title || !date || !time) { fail("كمّل المحاضرة والتاريخ والساعة فوق الأول."); return; }
       var box = document.querySelector('.mfx-oneout[data-o="' + k + '"]');
       if (box) box.innerHTML = '<div style="margin-top:8px;font-size:12px;color:#5b7590;">بنجهز الكود...</div>';
       post("free_new", { n:1, students:[{name:st.name,mail:st.mail,phone:st.phone,wa:st.phone,city:st.city,paid:st.paid}], title:title, date:date, time:time, subject:document.getElementById("mfx-subject").value, url:(document.getElementById("mfx-url").value||"").trim() }).then(function(res){
