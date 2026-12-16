@@ -278,7 +278,7 @@
     for (var i = 0; i < ITEMS.length; i++) {
       var h = ITEMS[i][0], lbl = ITEMS[i][1];
       var ico = (h === "/") ? ICON.home : ICON.book;
-      html += '<a href="' + h + '" class="nav-course">' + ico + '<span class="bi"><span class="lbl-full">' + lbl + '</span><span class="lbl-short">' + lbl + '</span></span></a>';
+      html += '<a href="' + h + '" class="nav-course"><span class="bi"><span class="lbl-full">' + lbl + '</span><span class="lbl-short">' + lbl + '</span></span></a>';
     }
     row.innerHTML = html;
     row.setAttribute("data-mdx-grid", "1");
@@ -292,7 +292,7 @@
     if (!st) {
       st = document.createElement("style");
       st.id = "mdx-navgrid-css";
-      st.textContent = ".nav.course-row{display:grid !important;grid-template-columns:repeat(3,minmax(0,1fr)) !important;gap:8px !important;overflow:visible !important;padding:0 !important}@media (min-width:640px){.nav.course-row{grid-template-columns:repeat(5,minmax(0,1fr)) !important}}.nav.course-row a.nav-course{display:flex !important;flex-direction:column !important;align-items:center;justify-content:center;gap:4px;text-align:center;min-height:66px;padding:8px 6px !important;border-radius:12px !important;box-sizing:border-box;width:auto !important;min-width:0 !important}.nav.course-row a.nav-course .bi{display:block !important;width:100%}.nav.course-row a.nav-course .lbl-full{display:none !important}.nav.course-row a.nav-course .lbl-short{display:block !important;font-size:11.5px;font-weight:800;line-height:1.35;white-space:normal;word-break:break-word}";
+      st.textContent = ".nav.course-row{display:grid !important;grid-template-columns:repeat(3,minmax(0,1fr)) !important;gap:8px !important;overflow:visible !important;padding:0 !important}@media (min-width:640px){.nav.course-row{grid-template-columns:repeat(5,minmax(0,1fr)) !important}}.nav.course-row a.nav-course{display:flex !important;flex-direction:column !important;align-items:center;justify-content:center;gap:4px;text-align:center;min-height:48px !important;padding:10px 6px !important;border-radius:12px !important;box-sizing:border-box;width:auto !important;min-width:0 !important}.nav.course-row a.nav-course .bi{display:block !important;width:100%}.nav.course-row a.nav-course .lbl-full{display:none !important}.nav.course-row a.nav-course .lbl-short{display:block !important;font-size:11.5px;font-weight:800;line-height:1.35;white-space:normal;word-break:break-word}";
       document.head.appendChild(st);
     }
   }
