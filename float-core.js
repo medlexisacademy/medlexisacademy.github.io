@@ -253,6 +253,47 @@
   hide(); /* mdx-fix10: مرة واحدة بدل ٣ مرات متأخرة */
 })();
 
+/* ترتيب الشريط العلوي حسب ترتيب العميل (١ الرئيسية … ٩ تحفيظ) */
+(function () {
+  var ORDER = [
+    "/",
+    "/s/medical-translation/index.html",
+    "/s/interpreting/index.html",
+    "/s/kids-english/index.html",
+    "/s/kids-arabic/index.html",
+    "/s/conversation/index.html",
+    "/s/kids-math/index.html",
+    "/s/arabic-foreigners/index.html",
+    "/s/quran/index.html"
+  ];
+  var NEW = {
+    "/s/kids-arabic/index.html": ["تأسيس لغة عربية للأطفال", "عربي أطفال"],
+    "/s/kids-math/index.html": ["تأسيس الرياضيات للأطفال", "رياضيات أطفال"],
+    "/s/quran/index.html": ["تحفيظ القرآن الكريم", "تحفيظ"]
+  };
+  var BOOK = '<svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 5.5h6a3 3 0 0 1 3 3V20a2.5 2.5 0 0 0-2.5-2.5H4z"/><path d="M20 5.5h-6a3 3 0 0 0-3 3V20a2.5 2.5 0 0 1 2.5-2.5H20z"/></svg>';
+  function run() {
+    var row = document.querySelector("div.nav.course-row");
+    if (!row) return;
+    var as = row.querySelectorAll("a.nav-course");
+    if (as.length < 3) return;
+    if (row.getAttribute("data-mdx-order") === "1") return;
+    var byHref = {};
+    for (var i = 0; i < as.length; i++) { byHref[as[i].getAttribute("href")] = as[i]; }
+    var out = "";
+    for (var k = 0; k < ORDER.length; k++) {
+      var h = ORDER[k];
+      if (byHref[h]) { out += byHref[h].outerHTML; continue; }
+      var lbl = NEW[h] || ["", ""];
+      out += '<a href="' + h + '" class="nav-course">' + BOOK + '<span class="bi"><span class="lbl-full">' + lbl[0] + '</span><span class="lbl-short">' + lbl[1] + '</span></span></a>';
+    }
+    row.innerHTML = out;
+    row.setAttribute("data-mdx-order", "1");
+  }
+  run();
+  [200, 900].forEach(function (ms) { setTimeout(run, ms); });
+})();
+
 /* تاب الصفحة الحالية: يبقى أخضر عشان يبان إنه هو المفتوح */
 (function () {
   function section(p) {
