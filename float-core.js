@@ -335,6 +335,32 @@
   [300, 1200].forEach(function (ms) { setTimeout(run, ms); });
 })();
 
+/* فاصل بين القائمة الرئيسية والصفحة، والصفحة في كارت لوحدها */
+(function () {
+  function run() {
+    var row = document.querySelector("div.nav.course-row");
+    if (row && !document.getElementById("mdx-sep")) {
+      var sep = document.createElement("div");
+      sep.id = "mdx-sep";
+      sep.style.cssText = "height:1px;background:#cfdcea;margin:14px 0 0;box-shadow:0 1px 0 #fff inset;";
+      row.parentNode.insertBefore(sep, row.nextSibling);
+    }
+    var main = document.querySelector("main") || document.querySelector(".page") || document.querySelector("#main");
+    if (main && main.getAttribute("data-mdx-card") !== "1") {
+      main.style.background = "#fff";
+      main.style.border = "1px solid #dbe6f2";
+      main.style.borderRadius = "18px";
+      main.style.boxShadow = "0 6px 22px -18px rgba(12,42,72,.45)";
+      main.style.padding = "14px 12px";
+      main.style.margin = "14px 10px 24px";
+      main.style.boxSizing = "border-box";
+      main.setAttribute("data-mdx-card", "1");
+    }
+  }
+  run();
+  [300, 1200].forEach(function (ms) { setTimeout(run, ms); });
+})();
+
 /* تاب الصفحة الحالية: يبقى أخضر عشان يبان إنه هو المفتوح */
 (function () {
   function section(p) {
