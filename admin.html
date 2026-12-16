@@ -1494,7 +1494,8 @@
       if (!st.name || !String(st.name).trim()) { fail("اكتب اسم الطالب " + (k+1) + "."); return; }
       if (!st.phone || !String(st.phone).trim()) { fail("اكتب موبايل الطالب " + (k+1) + "."); return; }
       if (!String(st.city || "").trim()) { fail("اختار مدينة الطالب " + (k+1) + "."); return; }
-      var noLec = (!title || !date || !time);
+      var miss = []; if (!title) miss.push("اسم المحاضرة"); if (!date) miss.push("التاريخ"); if (!time) miss.push("الساعة"); if (miss.length) { fail("ناقص: " + miss.join(" و ") + " — كمّلها فوق الأول."); return; }
+      var noLec = false;
       var box = document.querySelector('.mfx-oneout[data-o="' + k + '"]');
       if (box) box.innerHTML = '<div style="margin-top:8px;font-size:12px;color:#5b7590;">بنجهز الكود...</div>';
       post("free_new", { n:1, students:[{name:st.name,mail:st.mail,phone:st.phone,wa:st.phone,city:st.city,paid:st.paid}], title:title, date:date, time:time, subject:document.getElementById("mfx-subject").value, url:(document.getElementById("mfx-url").value||"").trim() }).then(function(res){
