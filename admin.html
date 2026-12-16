@@ -1460,7 +1460,8 @@
           '<input class="mfx-s" data-i="' + k + '" data-f="name" placeholder="اسم الطالب" style="display:block;width:100%;box-sizing:border-box;padding:11px 12px;border:1px solid #dbe6f2;border-radius:10px;font-size:14px;font-family:inherit;margin:0 0 12px;">' +
           '<input class="mfx-s" data-i="' + k + '" data-f="mail" dir="ltr" placeholder="الجيميل" style="display:block;width:100%;box-sizing:border-box;padding:11px 12px;border:1px solid #dbe6f2;border-radius:10px;font-size:14px;font-family:inherit;margin:0 0 12px;">' +
           '<input class="mfx-s" data-i="' + k + '" data-f="phone" dir="ltr" inputmode="tel" placeholder="رقم الموبايل / واتساب" style="display:block;width:100%;box-sizing:border-box;padding:11px 12px;border:1px solid #dbe6f2;border-radius:10px;font-size:14px;font-family:inherit;margin:0 0 12px;">' +
-          '<input class="mfx-s" data-i="' + k + '" data-f="city" list="mfx-cities" placeholder="اختار المدينة" style="display:block;width:100%;box-sizing:border-box;padding:11px 12px;border:1px solid #dbe6f2;border-radius:10px;font-size:14px;font-family:inherit;margin:0 0 12px;margin-bottom:0;">' +
+          '<input class="mfx-s" data-i="' + k + '" data-f="city" list="mfx-cities" placeholder="اختار المدينة" style="display:block;width:100%;box-sizing:border-box;padding:11px 12px;border:1px solid #dbe6f2;border-radius:10px;font-size:14px;font-family:inherit;margin:0 0 12px;">' +
+          '<input class="mfx-s" data-i="' + k + '" data-f="paid" inputmode="numeric" placeholder="المبلغ المدفوع (جنيه)" style="display:block;width:100%;box-sizing:border-box;padding:11px 12px;border:1px solid #dbe6f2;border-radius:10px;font-size:14px;font-family:inherit;margin:0 0 0;">' +
           '<button type="button" class="mfx-one" data-k="' + k + '" style="display:block;width:100%;margin-top:12px;padding:11px;border:0;border-radius:10px;background:#1d5fd0;color:#fff;font-family:inherit;font-weight:900;font-size:14px;">توليد الكود</button>' +
           '<div class="mfx-oneout" data-o="' + k + '"></div>' +
         '</div>';
@@ -1480,7 +1481,7 @@
     }
     card.querySelectorAll(".mfx-add").forEach(function(b){ b.onclick = function(){
       var n = Number(b.getAttribute("data-add"));
-      while (STU.length < n) STU.push({ name:"", mail:"", phone:"", city:"" });
+      while (STU.length < n) STU.push({ name:"", mail:"", phone:"", city:"", paid:"" });
       if (STU.length > n) STU.length = n;
       drawStu();
     }; });
@@ -1496,14 +1497,16 @@
       if (!title || !date || !time) { msg.style.color = "#b3261e"; msg.textContent = "كمّل المحاضرة والتاريخ والساعة فوق الأول."; return; }
       var box = document.querySelector('.mfx-oneout[data-o="' + k + '"]');
       if (box) box.innerHTML = '<div style="margin-top:8px;font-size:12px;color:#5b7590;">بنجهز الكود...</div>';
-      post("free_new", { n:1, students:[{name:st.name,mail:st.mail,phone:st.phone,wa:st.phone,city:st.city}], title:title, date:date, time:time, subject:document.getElementById("mfx-subject").value, url:(document.getElementById("mfx-url").value||"").trim() }).then(function(res){
+      post("free_new", { n:1, students:[{name:st.name,mail:st.mail,phone:st.phone,wa:st.phone,city:st.city,paid:st.paid}], title:title, date:date, time:time, subject:document.getElementById("mfx-subject").value, url:(document.getElementById("mfx-url").value||"").trim() }).then(function(res){
         if (!res || !res.ok || !res.codes || !res.codes[0]) { if (box) box.innerHTML = '<div style="margin-top:8px;color:#b3261e;font-size:12px;font-weight:800;">مش عارف أعمل الكود. جرّب تاني.</div>'; return; }
         var c = res.codes[0];
-        var txt = "أهلاً " + st.name + "\n" + "المحاضرة: " + title + "\n" + "الكورس: " + cname(document.getElementById("mfx-subject").value) + "\n" + "التاريخ: " + date + " — الساعة: " + time + "\n" + "المدينة: " + st.city + "\n" + "الموبايل / واتساب: " + st.phone + "\n" + "الرقم التسلسلي: " + c.serial + "\n" + "الكود: " + c.code + "\n" + "افتح صفحة اللايف واكتب الرقم التسلسلي والكود مع بعض. الكود بيشتغل مرة واحدة.";
-        if (box) box.innerHTML = '<div style="margin-top:10px;border:1px solid #dbe6f2;border-radius:12px;padding:12px;background:#f4f9ff;text-align:center;">' +
-          '<div style="font-family:monospace;font-size:20px;font-weight:900;color:#1d5fd0;direction:ltr;letter-spacing:1px;">' + c.code + '</div>' +
-          '<div style="font-size:13px;font-weight:900;color:#0d2f4f;direction:ltr;margin-top:6px;">' + c.serial + '</div>' +
-          '<button type="button" class="mfx-cp1" style="margin-top:10px;border:1px solid #1d5fd0;background:#eef4ff;color:#12357a;font-family:inherit;font-size:13px;font-weight:800;padding:8px 18px;border-radius:10px;">نسخ</button></div>';
+        var txt = "أهلاً " + st.name + "\n" + "المحاضرة: " + title + "\n" + "الكورس: " + cname(document.getElementById("mfx-subject").value) + "\n" + "التاريخ: " + date + " — الساعة: " + time + "\n" + "المدينة: " + st.city + "\n" + "الموبايل / واتساب: " + st.phone + "\n" + (st.paid ? ("المبلغ المدفوع: " + st.paid + " جنيه\n") : "") + "رقم التسلسل: " + c.serial + "\n" + "الكود: " + c.code + "\n" + "افتح صفحة اللايف واكتب رقم التسلسل والكود مع بعض. الكود بيشتغل مرة واحدة.";
+        if (box) box.innerHTML = '<div style="margin-top:10px;border:1px solid #dbe6f2;border-radius:12px;padding:10px;background:#f4f9ff;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;">' +
+          '<span style="font-size:12px;color:#5b7590;">التسلسل</span>' +
+          '<span style="font-family:monospace;font-size:15px;font-weight:900;color:#0d2f4f;direction:ltr;">' + c.serial + '</span>' +
+          '<span style="font-size:12px;color:#5b7590;">· الكود</span>' +
+          '<span style="font-family:monospace;font-size:17px;font-weight:900;color:#1d5fd0;direction:ltr;letter-spacing:1px;">' + c.code + '</span>' +
+          '<button type="button" class="mfx-cp1" style="border:1px solid #1d5fd0;background:#eef4ff;color:#12357a;font-family:inherit;font-size:12.5px;font-weight:800;padding:7px 14px;border-radius:10px;">نسخ</button></div>';
         if (box) { var cb = box.querySelector(".mfx-cp1"); if (cb) cb.onclick = function(){
           var done = function(){ msg.style.color = "#0f5d3c"; msg.textContent = "تم نسخ التسلسلي والكود"; };
           try { if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(txt).then(done, done); } else { throw 0; } }
