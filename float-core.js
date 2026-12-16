@@ -300,6 +300,41 @@
   [200, 900].forEach(function (ms) { setTimeout(build, ms); });
 })();
 
+/* صفحة الكورس: زر الاشتراك فوق التابات التلاتة، والتابات بترتيبها */
+(function () {
+  var ORDER = ["نبذة عن المحاضر", "تفاصيل الكورس", "الجدول والحضور"];
+  function run() {
+    var links = document.querySelectorAll("a");
+    var tabs = [];
+    for (var i = 0; i < links.length; i++) {
+      var t = (links[i].textContent || "").trim();
+      if (ORDER.indexOf(t) > -1) tabs.push(links[i]);
+    }
+    if (tabs.length < 2) return;
+    var tabsBox = tabs[0].parentNode;
+    var buy = null;
+    var all = document.querySelectorAll("a,button,div");
+    for (var k = 0; k < all.length; k++) {
+      var x = all[k];
+      var tx = (x.textContent || "").trim();
+      if (tx.indexOf("من هنا اشترك في الكورس") > -1 && x.children.length < 3) { buy = x; break; }
+    }
+    if (buy && buy.getAttribute("data-mdx-moved") !== "1") {
+      buy.style.margin = "0 0 12px";
+      tabsBox.parentNode.insertBefore(buy, tabsBox);
+      buy.setAttribute("data-mdx-moved", "1");
+    }
+    var map = {};
+    for (var q = 0; q < tabs.length; q++) { map[(tabs[q].textContent || "").trim()] = tabs[q]; }
+    if (tabsBox.getAttribute("data-mdx-tabs") !== "1") {
+      for (var r = 0; r < ORDER.length; r++) { if (map[ORDER[r]]) tabsBox.appendChild(map[ORDER[r]]); }
+      tabsBox.setAttribute("data-mdx-tabs", "1");
+    }
+  }
+  run();
+  [300, 1200].forEach(function (ms) { setTimeout(run, ms); });
+})();
+
 /* تاب الصفحة الحالية: يبقى أخضر عشان يبان إنه هو المفتوح */
 (function () {
   function section(p) {
