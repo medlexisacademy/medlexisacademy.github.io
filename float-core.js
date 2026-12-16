@@ -253,103 +253,51 @@
   hide(); /* mdx-fix10: مرة واحدة بدل ٣ مرات متأخرة */
 })();
 
-/* ترتيب الشريط العلوي حسب ترتيب العميل (١ الرئيسية … ٩ تحفيظ) */
+/* شريط الأقسام: كل الأقسام باينة في شبكة منظمة، والمفتوح أخضر */
 (function () {
-  var ORDER = [
-    "/",
-    "/s/medical-translation/index.html",
-    "/s/interpreting/index.html",
-    "/s/kids-english/index.html",
-    "/s/kids-arabic/index.html",
-    "/s/conversation/index.html",
-    "/s/kids-math/index.html",
-    "/s/arabic-foreigners/index.html",
-    "/s/quran/index.html"
+  var ITEMS = [
+    ["/", "الرئيسية"],
+    ["/s/medical-translation/index.html", "الترجمة الطبية"],
+    ["/s/interpreting/index.html", "الترجمة الفورية"],
+    ["/s/kids-english/index.html", "تأسيس إنجليزي"],
+    ["/s/kids-arabic/index.html", "لغة عربية للأطفال"],
+    ["/s/conversation/index.html", "المحادثة"],
+    ["/s/kids-math/index.html", "تأسيس رياضيات"],
+    ["/s/arabic-foreigners/index.html", "تأهيل الأعاجم"],
+    ["/s/quran/index.html", "تحفيظ القرآن"]
   ];
-  var NEW = {
-    "/s/kids-arabic/index.html": ["تأسيس لغة عربية للأطفال", "عربي أطفال"],
-    "/s/kids-math/index.html": ["تأسيس الرياضيات للأطفال", "رياضيات أطفال"],
-    "/s/quran/index.html": ["تحفيظ القرآن الكريم", "تحفيظ"]
+  var ICON = {
+    home: '<svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V21h13V9.5"/></svg>',
+    book: '<svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 5.5h6a3 3 0 0 1 3 3V20a2.5 2.5 0 0 0-2.5-2.5H4z"/><path d="M20 5.5h-6a3 3 0 0 0-3 3V20a2.5 2.5 0 0 1 2.5-2.5H20z"/></svg>'
   };
-  var BOOK = '<svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 5.5h6a3 3 0 0 1 3 3V20a2.5 2.5 0 0 0-2.5-2.5H4z"/><path d="M20 5.5h-6a3 3 0 0 0-3 3V20a2.5 2.5 0 0 1 2.5-2.5H20z"/></svg>';
-  function run() {
+  function build() {
     var row = document.querySelector("div.nav.course-row");
     if (!row) return;
-    var as = row.querySelectorAll("a.nav-course");
-    if (as.length < 3) return;
-    if (row.getAttribute("data-mdx-order") === "1") return;
-    var byHref = {};
-    for (var i = 0; i < as.length; i++) { byHref[as[i].getAttribute("href")] = as[i]; }
-    var out = "";
-    for (var k = 0; k < ORDER.length; k++) {
-      var h = ORDER[k];
-      if (byHref[h]) { out += byHref[h].outerHTML; continue; }
-      var lbl = NEW[h] || ["", ""];
-      out += '<a href="' + h + '" class="nav-course">' + BOOK + '<span class="bi"><span class="lbl-full">' + lbl[0] + '</span><span class="lbl-short">' + lbl[1] + '</span></span></a>';
+    if (row.getAttribute("data-mdx-grid") === "1") return;
+    var html = "";
+    for (var i = 0; i < ITEMS.length; i++) {
+      var h = ITEMS[i][0], lbl = ITEMS[i][1];
+      var ico = (h === "/") ? ICON.home : ICON.book;
+      html += '<a href="' + h + '" class="nav-course">' + ico + '<span class="bi"><span class="lbl-full">' + lbl + '</span><span class="lbl-short">' + lbl + '</span></span></a>';
     }
-    row.innerHTML = out;
-    row.setAttribute("data-mdx-order", "1");
-  }
-  run();
-  [200, 900].forEach(function (ms) { setTimeout(run, ms); });
-})();
-
-/* شريط الأقسام: صف واحد بيتحرك بأسهم يمين وشمال + سحب بالإصبع */
-(function () {
-  function setup() {
-    var row = document.querySelector("div.nav.course-row");
-    if (!row || !row.parentNode) return;
-    if (row.parentNode.className === "mdx-navwrap") return;
-    var wrap = document.createElement("div");
-    wrap.className = "mdx-navwrap";
-    wrap.style.cssText = "position:relative;display:flex;align-items:center;";
-    row.parentNode.insertBefore(wrap, row);
-    wrap.appendChild(row);
-    row.style.display = "flex";
-    row.style.flexWrap = "nowrap";
-    row.style.overflowX = "auto";
-    row.style.overflowY = "hidden";
-    row.style.scrollBehavior = "smooth";
-    row.style.webkitOverflowScrolling = "touch";
-    row.style.scrollbarWidth = "none";
-    row.style.msOverflowStyle = "none";
+    row.innerHTML = html;
+    row.setAttribute("data-mdx-grid", "1");
+    row.style.display = "grid";
+    row.style.gridTemplateColumns = "repeat(3, minmax(0,1fr))";
     row.style.gap = "8px";
-    row.style.padding = "0 2px";
-    var st = document.createElement("style");
-    st.textContent = ".mdx-navwrap .course-row::-webkit-scrollbar{display:none;height:0}.mdx-navwrap a.nav-course{flex:0 0 auto;white-space:nowrap}";
-    document.head.appendChild(st);
-    function mkBtn(dir) {
-      var b = document.createElement("button");
-      b.type = "button";
-      b.className = "mdx-navarrow";
-      b.setAttribute("aria-label", dir > 0 ? "الأقسام اللي بعدها" : "الأقسام اللي قبلها");
-      b.textContent = dir > 0 ? "\u2039" : "\u203A";
-      b.style.cssText = "position:absolute;" + (dir > 0 ? "left:-2px;" : "right:-2px;") + "top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:50%;border:1px solid #cfdcea;background:#fff;color:#12357a;font-size:18px;line-height:1;font-weight:900;display:none;align-items:center;justify-content:center;box-shadow:0 2px 8px -4px rgba(12,42,72,.4);z-index:3;cursor:pointer;padding:0;";
-      wrap.appendChild(b);
-      b.addEventListener("click", function (ev) {
-        ev.preventDefault();
-        var step = Math.max(140, Math.round(row.clientWidth * 0.6));
-        if (dir > 0) row.scrollLeft = Math.max(-(row.scrollWidth - row.clientWidth), row.scrollLeft - step);
-        else row.scrollLeft = Math.min(0, row.scrollLeft + step);
-        setTimeout(upd, 350);
-      });
-      return b;
+    row.style.flexWrap = "nowrap";
+    row.style.overflow = "visible";
+    if (window.innerWidth >= 640) { row.style.gridTemplateColumns = "repeat(5, minmax(0,1fr))"; }
+    var st = document.getElementById("mdx-navgrid-css");
+    if (!st) {
+      st = document.createElement("style");
+      st.id = "mdx-navgrid-css";
+      st.textContent = ".nav.course-row a.nav-course{display:flex !important;flex-direction:column !important;align-items:center;justify-content:center;gap:4px;text-align:center;min-height:66px;padding:8px 4px !important;border-radius:12px !important;box-sizing:border-box;width:auto !important}.nav.course-row a.nav-course .bi{display:block !important;width:100%}.nav.course-row a.nav-course .lbl-full{display:none !important}.nav.course-row a.nav-course .lbl-short{display:block !important;font-size:11.5px;font-weight:800;line-height:1.35;white-space:normal;word-break:break-word}";
+      document.head.appendChild(st);
     }
-    var next = mkBtn(1), prev = mkBtn(-1);
-    function upd() {
-      var max = row.scrollWidth - row.clientWidth;
-      if (max <= 4) { next.style.display = "none"; prev.style.display = "none"; return; }
-      var pos = Math.abs(row.scrollLeft);
-      next.style.display = (pos < max - 2) ? "flex" : "none";
-      prev.style.display = (pos > 2) ? "flex" : "none";
-    }
-    row.addEventListener("scroll", upd);
-    window.addEventListener("resize", upd);
-    upd();
-    [400, 1200, 2500].forEach(function (ms) { setTimeout(upd, ms); });
   }
-  setup();
-  [300, 1000, 2500].forEach(function (ms) { setTimeout(setup, ms); });
+  build();
+  [200, 900].forEach(function (ms) { setTimeout(build, ms); });
 })();
 
 /* تاب الصفحة الحالية: يبقى أخضر عشان يبان إنه هو المفتوح */
