@@ -1933,12 +1933,13 @@
   function tok(){ return localStorage.getItem("mdx-admin-token") || localStorage.getItem("mdx-mydrosy-token") || ""; }
   function post(doWhat, data){ return fetch(api(), { method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, cache:"no-store", body: JSON.stringify({ action:"admin", token: tok(), do: doWhat, data: data || {} }) }).then(function(r){ return r.text(); }).then(function(t){ try { return JSON.parse(t); } catch(e){ return {}; } }); }
   var GROUPS = [
-    { k:"sessions", t:"الحصص", w:["أكواد الطوارئ","الأكواد","المحاضرة الآن","أونلاين","تحويل","دفع","عدد المحاضرات"] },
+    { k:"sessions", t:"الحصص", w:["الأكواد","المحاضرة الآن","أونلاين","تحويل","دفع","عدد المحاضرات"] },
     { k:"round", t:"الراوند", w:["راوند","الفترة"] },
+    { k:"free", t:"أكواد الطوارئ", w:["أكواد الطوارئ"] },
     { k:"accounts", t:"الحسابات", w:["حساب","مسموح"] },
     { k:"settings", t:"الإعدادات", w:["إعدادات","كلمة المرور"] }
   ];
-  var IDMAP = { "mdx-fincard":"accounts", "mdx-acc":"accounts", "mdx-free":"sessions", "mdx-online":"sessions" };
+  var IDMAP = { "mdx-fincard":"accounts", "mdx-acc":"accounts", "mdx-free":"free", "mdx-online":"sessions" };
   var LAST = { secs: [], map: {} };
   function sections(){
     var p = panel(); if (!p) return [];
