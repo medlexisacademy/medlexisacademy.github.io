@@ -1444,7 +1444,7 @@ input,select,textarea{min-height:44px !important;border-radius:12px !important;b
       '<label for="mfx-date" style="display:block;font-size:12.5px;font-weight:800;color:#0d2f4f;margin:0 0 6px;">التاريخ</label>' +
       '<input id="mfx-date" type="text" inputmode="numeric" placeholder="يوم/شهر/سنة — مثال 16/12/2026" style="display:block;width:100%;box-sizing:border-box;padding:11px 12px;border:1px solid #dbe6f2;border-radius:10px;font-size:14px;font-family:inherit;margin:0 0 12px;">' +
       '<label for="mfx-time" style="display:block;font-size:12.5px;font-weight:800;color:#0d2f4f;margin:0 0 6px;">الساعة</label>' +
-      '<input id="mfx-time" type="text" inputmode="numeric" placeholder="الساعة — مثال ٢٠:٠٠" style="display:block;width:100%;box-sizing:border-box;padding:11px 12px;border:1px solid #dbe6f2;border-radius:10px;font-size:14px;font-family:inherit;margin:0 0 12px;">' +
+      '<input id="mfx-time" type="text" inputmode="numeric" placeholder="الساعة — مثال 20:00" style="display:block;width:100%;box-sizing:border-box;padding:11px 12px;border:1px solid #dbe6f2;border-radius:10px;font-size:14px;font-family:inherit;margin:0 0 12px;">' +
       '<label for="mfx-url" style="display:block;font-size:12.5px;font-weight:800;color:#0d2f4f;margin:0 0 6px;">لينك المحاضرة (اختياري)</label>' +
       '<input id="mfx-url" dir="ltr" placeholder="https://..." style="display:block;width:100%;box-sizing:border-box;padding:11px 12px;border:1px solid #dbe6f2;border-radius:10px;font-size:14px;font-family:inherit;margin:0 0 12px;">' +
       '<div style="display:flex;gap:8px;margin:2px 0 10px;">' +
@@ -1548,9 +1548,8 @@ input,select,textarea{min-height:44px !important;border-radius:12px !important;b
     })();
     (function(){ var n=new Date();
       var dEl=document.getElementById("mfx-date"), tEl=document.getElementById("mfx-time");
-      var ar=function(x){ return String(x).replace(/[0-9]/g, function(d){ return "٠١٢٣٤٥٦٧٨٩".charAt(Number(d)); }); };
-      if(dEl && !dEl.value){ dEl.value=ar(("0"+n.getDate()).slice(-2)+"/"+("0"+(n.getMonth()+1)).slice(-2)+"/"+n.getFullYear()); }
-      if(tEl && !tEl.value){ tEl.value=ar(("0"+n.getHours()).slice(-2)+":"+("0"+n.getMinutes()).slice(-2)); }
+      if(dEl && !dEl.value){ dEl.value=("0"+n.getDate()).slice(-2)+"/"+("0"+(n.getMonth()+1)).slice(-2)+"/"+n.getFullYear(); }
+      if(tEl && !tEl.value){ tEl.value=("0"+n.getHours()).slice(-2)+":"+("0"+n.getMinutes()).slice(-2); }
     })();
     document.getElementById("mfx-gen").onclick = go;
     drawStu();
