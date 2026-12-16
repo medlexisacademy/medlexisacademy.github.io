@@ -1565,7 +1565,8 @@
         '<div style="display:grid;grid-template-columns:1fr 1fr auto;gap:8px;align-items:center;">' +
         '<span style="font-size:11.5px;color:#5b7590;direction:ltr;font-weight:700;">' + c.serial + '</span>' +
         '<span style="font-family:monospace;font-weight:900;color:#0d2f4f;direction:ltr;">' + c.code + '</span>' +
-        '<button type="button" class="mfx-cp" data-i="' + i + '" style="border:1px solid #1d5fd0;background:#eef4ff;color:#12357a;font-family:inherit;font-size:12px;font-weight:800;padding:6px 12px;border-radius:9px;">نسخ</button></div>' +
+        '<button type="button" class="mfx-cp" data-i="' + i + '" style="border:1px solid #1d5fd0;background:#eef4ff;color:#12357a;font-family:inherit;font-size:12px;font-weight:800;padding:6px 12px;border-radius:9px;">نسخ</button>' +
+        '<button type="button" class="mfx-del" data-c="' + c.code + '" style="border:1px solid #c62828;background:#fdecec;color:#b3261e;font-family:inherit;font-size:12px;font-weight:800;padding:6px 10px;border-radius:9px;">حذف</button></div>' +
         (wa ? '<a href="https://wa.me/2' + wa + '?text=' + encodeURIComponent(copyText(i)) + '" target="_blank" rel="noopener" style="display:inline-block;margin-top:6px;font-size:11.5px;font-weight:800;color:#0f7a4d;text-decoration:none;">ابعتله على واتساب</a>' : '') +
       '</div>';
     }).join("");
@@ -1578,6 +1579,16 @@
         var done = function(){ var m = document.getElementById("mfx-msg"); if (m) { m.style.color = "#0f5d3c"; m.textContent = "تم نسخ بيانات الطالب والتسلسلي والكود"; } };
         try { if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(txt).then(done, done); } else { throw 0; } }
         catch(e){ try { var ta=document.createElement("textarea"); ta.value=txt; ta.style.cssText="position:fixed;top:-1000px;opacity:0"; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); document.body.removeChild(ta); done(); } catch(e2){} }
+      };
+    });
+    out.querySelectorAll(".mfx-del").forEach(function(b){
+      b.onclick = function(){
+        if (!confirm("متأكد تحذف الكود " + b.getAttribute("data-c") + "؟ الحذف نهائي.")) return;
+        b.disabled = true; b.textContent = "بيحذف...";
+        post("free_del", { code: b.getAttribute("data-c") }).then(function(r2){
+          if (r2 && r2.ok) { var rowEl = b.parentNode && b.parentNode.parentNode; if (rowEl && rowEl.parentNode) rowEl.parentNode.removeChild(rowEl); }
+          else { b.disabled = false; b.textContent = "حذف"; alert("مش عارف أحذف الكود."); }
+        });
       };
     });
     document.getElementById("mfx-pdf").onclick = pdf;
@@ -1901,14 +1912,12 @@
   function tok(){ return localStorage.getItem("mdx-admin-token") || localStorage.getItem("mdx-mydrosy-token") || ""; }
   function post(doWhat, data){ return fetch(api(), { method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, cache:"no-store", body: JSON.stringify({ action:"admin", token: tok(), do: doWhat, data: data || {} }) }).then(function(r){ return r.text(); }).then(function(t){ try { return JSON.parse(t); } catch(e){ return {}; } }); }
   var GROUPS = [
+    { k:"sessions", t:"الحصص", w:["أكواد الطوارئ","الأكواد","المحاضرة الآن","أونلاين","تحويل","دفع","عدد المحاضرات"] },
+    { k:"round", t:"الراوند", w:["راوند","الفترة"] },
     { k:"accounts", t:"الحسابات", w:["حساب","مسموح"] },
-    { k:"round", t:"الراوند", w:["راوند","محاضرات","الفترة","تحويل"] },
-    { k:"codes", t:"توليد الأكواد", w:["أكواد الطوارئ","الأكواد"] },
-    { k:"live", t:"إدارة اللايف", w:["المحاضرة الآن","أونلاين"] },
-    { k:"pay", t:"الدفع", w:["دفع"] },
     { k:"settings", t:"الإعدادات", w:["إعدادات","كلمة المرور"] }
   ];
-  var IDMAP = { "mdx-fincard":"accounts", "mdx-acc":"accounts", "mdx-free":"codes", "mdx-online":"live" };
+  var IDMAP = { "mdx-fincard":"accounts", "mdx-acc":"accounts", "mdx-free":"sessions", "mdx-online":"sessions" };
   var LAST = { secs: [], map: {} };
   function sections(){
     var p = panel(); if (!p) return [];
@@ -1994,10 +2003,8 @@
       var s = res.stats || {};
       var first = document.querySelector('#mdx-hub-home .hub-stat[data-g="students"]');
       if (first) first.textContent = "الطلاب: " + (s.students || 0);
-      var on = document.querySelector('#mdx-hub-home .hub-stat[data-g="live"]');
-      if (on) on.textContent = "أونلاين دلوقتي: " + (s.online || 0) + " · أقسام: " + (LAST.map["live"] || []).length;
-      var co = document.querySelector('#mdx-hub-home .hub-stat[data-g="codes"]');
-      if (co) co.textContent = "دفعات: " + (s.batches || 0) + " · إيقافات: " + (s.holds || 0);
+      var on = document.querySelector('#mdx-hub-home .hub-stat[data-g="sessions"]');
+      if (on) on.textContent = "أونلاين دلوقتي: " + (s.online || 0) + " · دفعات: " + (s.batches || 0) + " · إيقافات: " + (s.holds || 0);
     });
   }
   function tick(){ try { render(); } catch(e){} }
