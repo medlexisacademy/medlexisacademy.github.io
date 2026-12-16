@@ -1494,7 +1494,7 @@
       if (!st.name || !String(st.name).trim()) { fail("اكتب اسم الطالب " + (k+1) + "."); return; }
       if (!st.phone || !String(st.phone).trim()) { fail("اكتب موبايل الطالب " + (k+1) + "."); return; }
       if (!String(st.city || "").trim()) { fail("اختار مدينة الطالب " + (k+1) + "."); return; }
-      if (!title || !date || !time) { fail("كمّل المحاضرة والتاريخ والساعة فوق الأول."); return; }
+      var noLec = (!title || !date || !time);
       var box = document.querySelector('.mfx-oneout[data-o="' + k + '"]');
       if (box) box.innerHTML = '<div style="margin-top:8px;font-size:12px;color:#5b7590;">بنجهز الكود...</div>';
       post("free_new", { n:1, students:[{name:st.name,mail:st.mail,phone:st.phone,wa:st.phone,city:st.city,paid:st.paid}], title:title, date:date, time:time, subject:document.getElementById("mfx-subject").value, url:(document.getElementById("mfx-url").value||"").trim() }).then(function(res){
@@ -1512,7 +1512,7 @@
           try { if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(txt).then(done, done); } else { throw 0; } }
           catch(e){ try { var ta=document.createElement("textarea"); ta.value=txt; ta.style.cssText="position:fixed;top:-1000px;opacity:0"; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); document.body.removeChild(ta); done(); } catch(e2){} }
         }; }
-        msg.style.color = "#0f5d3c"; msg.textContent = "تم عمل كود للطالب " + (k+1);
+        if (noLec && box) { var nn=document.createElement("div"); nn.style.cssText="margin-top:8px;font-size:11.5px;color:#8a5b00;background:#fff8e6;border:1px solid #f0dfae;border-radius:9px;padding:6px 9px;"; nn.textContent="ملحوظة: المحاضرة والتاريخ والساعة فوق فاضيين — الكود اتعمل عادي، بس سجّل بيانات المحاضرة بعد كده."; box.appendChild(nn); } msg.style.color = "#0f5d3c"; msg.textContent = "تم عمل كود للطالب " + (k+1);
       });
     }
     var cleanBtn = document.getElementById("mfx-clean");
