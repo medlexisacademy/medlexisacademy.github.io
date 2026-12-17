@@ -300,10 +300,10 @@
 
   function sizeFor(t) {
     var n = t.length;
-    if (n <= 60) return "13.5px";
-    if (n <= 140) return "10.6px";
-    if (n <= 260) return "12px";
-    return "9.4px";
+    if (n <= 60) return "11px";
+    if (n <= 140) return "9.6px";
+    if (n <= 260) return "10.2px";
+    return "8.6px";
   }
 
   function show() {
