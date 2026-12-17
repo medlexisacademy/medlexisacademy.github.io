@@ -252,7 +252,7 @@
   "عَنْ عَبْدِ اللَّهِ بْنِ عَمْرٍو رَضِيَ اللَّهُ عَنْهُمَا قَالَ: ((رَأَيْتُ النَّبيَّ - صلى الله عليه وسلم - يَعْقِدُ التَّسْبِيحَ)) وفي زيادةٍ: ((بِيَمِينِهِ)).",
   "قَالَ النَّبِيُّ - صلى الله عليه وسلم -: ((إِذَا كَانَ جُنْحُ اللَّيْلِ – أَوْ أَمْسَيْتُم – فَكُفُّوا صِبْيانَكُم، فَإِنَّ الشَّيَاطِينَ تَنْتَشِرُ حِينَئِذٍ، فَإِذَا ذَهَبَ سَاعَةٌ مِنَ اللَّيلِ فَخَلُّوهُمْ، وَأَغْلِقُوا الأَبْوَابَ وَاذْكُرُوا اسْمَ اللَّهِ؛ فَإِنَّ الشَّيطَانَ لاَ يَفْتَحُ بَاباً مُغلَقاً، وَأَوْكُوا قِرَبَكُمْ، وَاذْكُرُوا اسْمَ اللَّهِ، وَخَمِّرُوا آنِيَتَكُم، وَاذْكُرُوا اسْمَ اللَّهِ، وَلَوْ أَنْ تَعْرُضُوا عَلَيْهَا شَيْئاً، وَأَطْفِئُوا مَصَابِيحَكُمْ)). وَصَلَّى اللَّهُ وَسَلَّمَ وَبَارَكَ عَلَى نَبِيِّنَا مُحَمَّدٍ وَعَلَى آلِهِ وَأَصْحَابِهِ أَجْمَعِينَ."
   ];
-  var SHOW_MS = 4000, EVERY_MS = 180000, SKIP_MS = 600000;
+  var SHOW_MS = 10000, EVERY_MS = 70000, SKIP_MS = 600000;
   var box = null, hideT = null, showT = null, bag = [], pausedUntil = 0;
 
   function skipPage() {
@@ -265,12 +265,12 @@
   function build() {
     if (box) return box;
     var st = document.createElement("style");
-    st.textContent = "#mdx-dhikr{position:fixed;left:10px;bottom:74px;z-index:2147482000;max-width:min(86vw,330px);background:#fff;" +
-      "border:1px solid #cfdcea;border-radius:14px;box-shadow:0 10px 26px -16px rgba(13,47,79,.55);padding:10px 34px 10px 12px;" +
+    st.textContent = "#mdx-dhikr{position:fixed;left:10px;bottom:74px;z-index:2147482000;max-width:min(66vw,230px);background:#fff;" +
+      "border:1px solid #cfdcea;border-radius:14px;box-shadow:0 10px 26px -16px rgba(13,47,79,.55);padding:7px 26px 7px 9px;" +
       "font-family:system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;text-align:right;" +
       "opacity:0;transform:translateY(8px);transition:opacity .4s ease, transform .4s ease;pointer-events:none}" +
       "#mdx-dhikr.on{opacity:1;transform:translateY(0);pointer-events:auto}" +
-      "#mdx-dhikr .d1{display:block;font-weight:800;color:#1d5fd0;line-height:1.85}" +
+      "#mdx-dhikr .d1{display:block;font-weight:800;color:#1d5fd0;line-height:1.8;font-size:10.6px}" +
       "#mdx-dhikr .dx{position:absolute;top:4px;left:6px;width:22px;height:22px;border:0;background:transparent;color:#8aa0b6;" +
       "font-size:16px;line-height:1;font-family:inherit;cursor:pointer;padding:0}" +
       "@media print{#mdx-dhikr{display:none}}";
@@ -301,9 +301,9 @@
   function sizeFor(t) {
     var n = t.length;
     if (n <= 60) return "13.5px";
-    if (n <= 140) return "12.8px";
+    if (n <= 140) return "10.6px";
     if (n <= 260) return "12px";
-    return "11.2px";
+    return "9.4px";
   }
 
   function show() {
