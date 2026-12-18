@@ -50,7 +50,7 @@ button:disabled{opacity:.6}
   <section class="card hide" id="edit-box">
     <h1>لينكات الحصة المباشرة</h1>
     <p class="course" id="course-name"></p>
-    <p class="hint">اللينكات دي بتظهر للطلاب كزرار «افتح الزوم» على صفحة الكورس، وبتظهر للحصة الجاية على الصفحة الرئيسية. محدش بيشوفها هنا غيرك.</p>
+    <p class="hint">اللينكات دي بتتخزن عندك انت بس — الطالب ما بيشوفهاش خالص. الطالب بيشوف اسم المحاضرة والميعاد وحالة الحصة بس.</p>
     <form id="edit-form">
       <label for="lec">اسم المحاضرة (زي: المحاضرة الثالثة)</label>
       <input id="lec" name="lecture" type="text" maxlength="60">
@@ -170,7 +170,7 @@ button:disabled{opacity:.6}
         note($("save-note"), res && res.error === "token" ? "الجلسة خلصت — سجّل دخولك تاني." : "مش اتحفظ. جرّب تاني.", false);
         return;
       }
-      note($("save-note"), "اتحفظ. اللينكات ظهرت على صفحة الكورس.", true);
+      note($("save-note"), "اتحفظ. الحصة ظهرت على صفحة الكورس وعلى الرئيسية.", true);
     }).catch(function () {
       btn.disabled = false; btn.textContent = "حفظ";
       note($("save-note"), "النت مش واصل. جرّب تاني.", false);
