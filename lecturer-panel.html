@@ -281,7 +281,7 @@ button:disabled{opacity:.6}
       if (!res || !res.ok) { note($("login-note"), errText(res && res.error), false); return; }
       token = res.token; try { localStorage.setItem(KEY, token); } catch (e) {}
       $("pw").value = "";
-      if (res.role === "admin") renderAdmin(res.list); else load();
+      load();
     }).catch(function () { btn.disabled = false; btn.textContent = "دخول"; note($("login-note"), "النت مش واصل.", false); });
   });
 
