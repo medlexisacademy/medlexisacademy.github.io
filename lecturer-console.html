@@ -106,10 +106,10 @@ th{background:#eef4ff;color:var(--navy);font-size:12px}
 (function () {
   "use strict";
   var API = "https://script.google.com/macros/s/AKfycbydhYa1sPsYDi89qAohWTzE25PsGriDT4gBvF93twxPm5KmS_RQnrBks9C87ZpeaKXzZA/exec";
-  API = "https://script.google.com/macros/s/AKfycbydhYa1sPsYDi89qAohWTzE25PsGriDT4gBvF93twxPm5KmS_RQmrBks9C87ZpeaKXzZA/exec";
   var KEY = "mdx-console-token";
   var $ = function (id) { return document.getElementById(id); };
   var token = "";
+  var quota = null;
   try { token = localStorage.getItem(KEY) || ""; } catch (e) {}
 
   function post(body) {
@@ -130,7 +130,8 @@ th{background:#eef4ff;color:var(--navy);font-size:12px}
     $("login-box").classList.add("hide");
     $("app").classList.remove("hide");
     $("course").textContent = d.course || "";
-    $("left").textContent = d.left != null ? (ar(d.left) + " من " + ar(d.total || 0)) : "—";
+    var q = (d.left != null) ? { left: d.left, total: d.total } : quota;
+    $("left").textContent = q && q.left != null ? (ar(q.left) + " من " + ar(q.total || 0)) : "—";
     var list = d.sessions || [];
     $("s-count").textContent = ar(list.length);
     $("s-hours").textContent = ar((list.length * 0.5).toString().replace(".5", ".٥"));
@@ -159,6 +160,7 @@ th{background:#eef4ff;color:var(--navy);font-size:12px}
         return;
       }
       token = res.token; try { localStorage.setItem(KEY, token); } catch (e) {}
+      quota = { left: res.left, total: res.total };
       $("cd").value = "";
       load();
     }).catch(function () { note($("note"), "النت مش واصل.", false); });
