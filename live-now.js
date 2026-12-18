@@ -116,9 +116,23 @@
       (st.announce ? '<div class="mdx-live-ann">' + st.announce + "</div>" : "");
   }
 
+
+  /* زر «اشترك في الكورس»: لو ظهر أكتر من واحد، نسيب اللي فوق التابات ونشيل الزيادة */
+  function dedupeCta() {
+    try {
+      var all = Array.prototype.slice.call(document.querySelectorAll("a.book-tab"));
+      var hits = all.filter(function (a) { return (a.textContent || "").indexOf("اشترك") >= 0; });
+      if (hits.length < 2) return;
+      hits.sort(function (a, b) { return a.getBoundingClientRect().top - b.getBoundingClientRect().top; });
+      for (var i = 1; i < hits.length; i++) { if (hits[i].parentNode) hits[i].parentNode.removeChild(hits[i]); }
+    } catch (e) {}
+  }
+
   function start() {
     var key = courseKey();
     if (!key) return;
+    dedupeCta();
+    [400, 1200, 2500, 4000].forEach(function (ms) { setTimeout(dedupeCta, ms); });
     var host = document.querySelector("main");
     if (!host || document.getElementById("mdx-live")) return;
 
