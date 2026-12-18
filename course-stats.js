@@ -6,10 +6,10 @@
   function tile(k) { return box.querySelector('[data-stat="' + k + '"]'); }
   var raw = null;
   try { raw = JSON.parse(localStorage.getItem("mdx_stu") || "null"); } catch (e) {}
-  if (tile("hours")) tile("hours").textContent = "0";
+  if (!raw || !raw.serial || !raw.code) { box.style.display = "none"; return; }
+      if (tile("hours")) tile("hours").textContent = "0";
       if (tile("present")) tile("present").textContent = "0";
       if (tile("absent")) tile("absent").textContent = "0";
-      if (!raw || !raw.serial || !raw.code) return;
   fetch(API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" },
     body: JSON.stringify({ action: "myday", data: { serial: raw.serial, code: raw.code } }) })
     .then(function (r) { return r.json(); })
