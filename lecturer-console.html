@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>لوحة تحكم المحاضر — خاص بالمحاضر فقط</title>
+<meta name="robots" content="noindex,nofollow">
+<style>
+:root{--navy:#0d2f4f;--blue:#1d6fd0;--line:#cfdcea;--bg:#f4f7fb}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;background:var(--bg);color:#12263a}
+header{background:var(--navy);color:#fff;padding:14px;display:flex;align-items:center;justify-content:space-between;gap:10px;position:sticky;top:0;z-index:5}
+header b{font-size:14.5px}
+header span{font-size:11px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);border-radius:99px;padding:2px 8px}
+header a{color:#cfe0f2;font-size:12px;text-decoration:none;border:1px solid rgba(255,255,255,.35);border-radius:9px;padding:6px 10px}
+main{max-width:620px;margin:0 auto;padding:14px 12px 70px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+h1{font-size:17px;margin:0 0 6px;color:var(--navy)}
+h2{font-size:15px;margin:0 0 8px;color:var(--navy)}
+p.hint{font-size:12.5px;color:#5b7591;line-height:1.75;margin:6px 0 0}
+label{display:block;font-size:12.5px;font-weight:800;color:var(--navy);margin:10px 0 5px}
+input,select{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;font-size:14.5px;font-family:inherit;background:#fff}
+button{width:100%;min-height:46px;margin-top:12px;border:0;border-radius:12px;background:var(--blue);color:#fff;font-size:15px;font-weight:800;font-family:inherit}
+button.ghost{background:#eef4ff;color:#0d2f4f;border:1px solid #cfdcea}
+.note{margin:10px 0 0;font-size:13px;line-height:1.8;border-radius:10px;padding:10px;display:none}
+.note.ok{display:block;background:#eafaf0;border:1px solid #b7e6c8;color:#11663a}
+.note.bad{display:block;background:#fdeeee;border:1px solid #f3c3c3;color:#a11414}
+.hide{display:none !important}
+.row{display:flex;gap:8px}
+.row>*{flex:1}
+table{width:100%;border-collapse:collapse;margin-top:8px;font-size:13px}
+th,td{border:1px solid var(--line);padding:7px 6px;text-align:center}
+th{background:#eef4ff;color:var(--navy);font-size:12px}
+.badge{display:inline-block;font-size:11px;font-weight:800;border-radius:99px;padding:2px 8px;background:#eef4ff;border:1px solid #cfdcea;color:#0d2f4f}
+</style>
+</head>
+<body>
+<header>
+  <b>لوحة تحكم المحاضر</b>
+  <span>خاص بالمحاضر فقط</span>
+  <a href="/">الموقع</a>
+</header>
+<main>
+
+  <section class="card" id="login-box">
+    <h1>دخول المحاضر</h1>
+    <p class="hint">اكتب الكود اللي وصلك من الأكاديمية. مفيش باسورد ولا إيميل هنا.</p>
+    <label for="cd">الكود</label>
+    <input id="cd" type="text" autocapitalize="characters" autocomplete="off" placeholder="MDX-XXXX">
+    <button id="go" type="button">دخول</button>
+    <div class="note" id="note"></div>
+  </section>
+
+  <section id="app" class="hide">
+    <div class="card">
+      <h1 id="course">—</h1>
+      <p class="hint">الحصص المتاحة على الكود: <b id="left">—</b></p>
+      <button id="out" type="button" class="ghost">خروج</button>
+    </div>
+
+    <div class="card">
+      <h2>إضافة حصة</h2>
+      <form id="add-form">
+        <div class="row">
+          <div><label for="d">التاريخ</label><input id="d" type="date"></div>
+          <div><label for="t">الساعة</label><input id="t" type="time"></div>
+        </div>
+        <label for="ti">عنوان الحصة</label>
+        <input id="ti" type="text" maxlength="60" placeholder="المحاضرة الرابعة">
+        <div class="row">
+          <div>
+            <label for="brk">البريك بين الأجزاء</label>
+            <select id="brk"><option value="5">٥ دقايق</option><option value="10">١٠ دقايق</option></select>
+          </div>
+          <div>
+            <label for="parts">عدد الأجزاء</label>
+            <select id="parts"><option value="1">جزء واحد</option><option value="2">جزئين</option><option value="3">٣ أجزاء</option></select>
+          </div>
+        </div>
+        <label for="l1">لينك الجزء ١</label><input id="l1" type="url" inputmode="url" placeholder="https://zoom.us/j/...">
+        <div id="p2" class="hide"><label for="l2">لينك الجزء ٢</label><input id="l2" type="url" inputmode="url" placeholder="https://zoom.us/j/..."></div>
+        <div id="p3" class="hide"><label for="l3">لينك الجزء ٣</label><input id="l3" type="url" inputmode="url" placeholder="https://zoom.us/j/..."></div>
+        <button type="submit">إضافة الحصة</button>
+      </form>
+      <p class="hint">كل جزء بيشتغل ٣٠ دقيقة، وبين كل جزء والتاني البريك اللي انت مختاره. آخر الجزء الشاشة بتقفل لوحدها.</p>
+      <div class="note" id="add-note"></div>
+    </div>
+
+    <div class="card">
+      <h2>الحصص</h2>
+      <div id="list"></div>
+    </div>
+
+    <div class="card">
+      <h2>حسابك</h2>
+      <table>
+        <tr><th>عدد الحصص</th><th>عدد الساعات</th><th>حضور</th><th>غياب</th></tr>
+        <tr><td id="s-count">٠</td><td id="s-hours">٠</td><td>لسه</td><td>لسه</td></tr>
+      </table>
+      <p class="hint">الحضور والغياب بيتسجلوا لما الطلاب يبدأوا يدخلوا الحصص.</p>
+    </div>
+  </section>
+
+</main>
+<script>
+(function () {
+  "use strict";
+  var API = "https://script.google.com/macros/s/AKfycbydhYa1sPsYDi89qAohWTzE25PsGriDT4gBvF93twxPm5KmS_RQnrBks9C87ZpeaKXzZA/exec";
+  API = "https://script.google.com/macros/s/AKfycbydhYa1sPsYDi89qAohWTzE25PsGriDT4gBvF93twxPm5KmS_RQmrBks9C87ZpeaKXzZA/exec";
+  var KEY = "mdx-console-token";
+  var $ = function (id) { return document.getElementById(id); };
+  var token = "";
+  try { token = localStorage.getItem(KEY) || ""; } catch (e) {}
+
+  function post(body) {
+    return fetch(API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, cache: "no-store", body: JSON.stringify(body) })
+      .then(function (r) { return r.text(); }).then(function (t) { return JSON.parse(t); });
+  }
+  function note(el, txt, ok) { el.className = "note " + (ok ? "ok" : "bad"); el.textContent = txt; }
+  function ar(n) { return String(n).replace(/[0-9]/g, function (d) { return "٠١٢٣٤٥٦٧٨٩"[+d]; }); }
+  function endTime(start, parts, brk) {
+    var m = /^(\d{1,2}):(\d{2})$/.exec(start || "");
+    if (!m) return "";
+    var mins = (+m[1]) * 60 + (+m[2]) + parts * 30 + (parts - 1) * brk;
+    var h = Math.floor(mins / 60) % 24, mm = mins % 60;
+    return (h < 10 ? "0" + h : h) + ":" + (mm < 10 ? "0" + mm : mm);
+  }
+
+  function render(d) {
+    $("login-box").classList.add("hide");
+    $("app").classList.remove("hide");
+    $("course").textContent = d.course || "";
+    $("left").textContent = d.left != null ? (ar(d.left) + " من " + ar(d.total || 0)) : "—";
+    var list = d.sessions || [];
+    $("s-count").textContent = ar(list.length);
+    $("s-hours").textContent = ar((list.length * 0.5).toString().replace(".5", ".٥"));
+    $("list").innerHTML = list.length
+      ? '<table><tr><th>التاريخ</th><th>الساعة</th><th>تنتهي</th><th>أجزاء</th><th>بريك</th></tr>' +
+        list.map(function (s) {
+          return "<tr><td>" + s.date + "</td><td>" + s.start + "</td><td>" + endTime(s.start, s.parts, s.brk) + "</td><td>" + ar(s.parts) + "</td><td>" + ar(s.brk) + "</td></tr>";
+        }).join("") + "</table>"
+      : '<p class="hint">مفيش حصص لسه. ضيف أول حصة من فوق.</p>';
+  }
+
+  function load() {
+    if (!token) return;
+    post({ action: "mysessions", token: token }).then(function (res) {
+      if (!res || !res.ok) { token = ""; try { localStorage.removeItem(KEY); } catch (e) {} return; }
+      render(res);
+    }).catch(function () {});
+  }
+
+  $("go").addEventListener("click", function () {
+    var code = ($("cd").value || "").trim();
+    if (!code) { note($("note"), "اكتب الكود.", false); return; }
+    post({ action: "codeonly", code: code }).then(function (res) {
+      if (!res || !res.ok) {
+        note($("note"), res && res.error === "exhausted" ? "الكود خلص عدد حصصه. كلّم الأكاديمية." : res && res.error === "off" ? "الحساب موقوف." : "الكود مش مظبوط.", false);
+        return;
+      }
+      token = res.token; try { localStorage.setItem(KEY, token); } catch (e) {}
+      $("cd").value = "";
+      load();
+    }).catch(function () { note($("note"), "النت مش واصل.", false); });
+  });
+
+  $("parts").addEventListener("change", function () {
+    var n = Number($("parts").value);
+    $("p2").classList.toggle("hide", n < 2);
+    $("p3").classList.toggle("hide", n < 3);
+  });
+
+  $("add-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var links = [$("l1").value.trim(), $("l2").value.trim(), $("l3").value.trim()];
+    if (!links[0]) { note($("add-note"), "حط لينك الجزء الأول على الأقل.", false); return; }
+    post({ action: "addsession", token: token, date: $("d").value, start: $("t").value, title: $("ti").value.trim(),
+      brk: Number($("brk").value), parts: Number($("parts").value), links: links }).then(function (res) {
+      if (!res || !res.ok) { note($("add-note"), res && res.error === "when" ? "اكتب التاريخ والساعة." : "مش اتضافت، جرّب تاني.", false); return; }
+      note($("add-note"), "اتضافت.", true);
+      $("ti").value = ""; $("l1").value = ""; $("l2").value = ""; $("l3").value = "";
+      render(res);
+    }).catch(function () { note($("add-note"), "النت مش واصل.", false); });
+  });
+
+  $("out").addEventListener("click", function () {
+    token = ""; try { localStorage.removeItem(KEY); } catch (e) {}
+    $("app").classList.add("hide"); $("login-box").classList.remove("hide");
+  });
+
+  load();
+})();
+</script>
+</body>
+</html>
