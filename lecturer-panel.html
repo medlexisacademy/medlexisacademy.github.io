@@ -291,7 +291,9 @@ button:disabled{opacity:.6}
     post({ action: "login", email: $("em").value.trim(), password: $("pw").value }).then(function (res) {
       btn.disabled = false; btn.textContent = "دخول";
       if (!res || !res.ok) {
-        note($("login-note"), errText(res && res.error), false);
+        var msg = errText(res && res.error);
+        if (res && res.error === "pass") msg += " لو نسيت الباسورد: امسح الخانة B2 في تاب admins وادخل تاني، هتطلعلك خانة تكتب فيها واحد جديد.";
+        note($("login-note"), msg, false);
         if (res && res.error === "nopass") $("setup-box").classList.remove("hide");
         return;
       }
