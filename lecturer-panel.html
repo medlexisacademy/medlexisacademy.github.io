@@ -9,65 +9,138 @@
 :root{--navy:#0d2f4f;--blue:#1d6fd0;--line:#cfdcea;--bg:#f4f7fb}
 *{box-sizing:border-box}
 body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;background:var(--bg);color:#12263a}
-header{background:var(--navy);color:#fff;padding:14px;display:flex;align-items:center;justify-content:space-between;gap:10px}
-header b{font-size:16px}
+header{background:var(--navy);color:#fff;padding:14px;display:flex;align-items:center;justify-content:space-between;gap:10px;position:sticky;top:0;z-index:5}
+header b{font-size:15px}
 header a{color:#cfe0f2;font-size:12.5px;text-decoration:none;border:1px solid rgba(255,255,255,.35);border-radius:9px;padding:6px 10px}
-main{max-width:560px;margin:0 auto;padding:14px 12px 60px}
+main{max-width:620px;margin:0 auto;padding:14px 12px 70px}
 .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
-h1{font-size:18px;margin:0 0 4px;color:var(--navy)}
+h1{font-size:18px;margin:0 0 6px;color:var(--navy)}
+h2{font-size:15px;margin:0 0 8px;color:var(--navy)}
 p.hint{font-size:12.5px;color:#5b7591;line-height:1.7;margin:6px 0 0}
 label{display:block;font-size:13px;font-weight:800;color:var(--navy);margin:12px 0 6px}
-input{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font-size:15px;font-family:inherit;background:#fff}
-input:focus{outline:2px solid #bcd8f7;border-color:var(--blue)}
-button{width:100%;min-height:48px;margin-top:14px;border:0;border-radius:12px;background:var(--blue);color:#fff;font-size:16px;font-weight:800;font-family:inherit}
+input,textarea,select{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font-size:15px;font-family:inherit;background:#fff}
+textarea{min-height:80px;resize:vertical}
+input:focus,textarea:focus{outline:2px solid #bcd8f7;border-color:var(--blue)}
+button{width:100%;min-height:46px;margin-top:12px;border:0;border-radius:12px;background:var(--blue);color:#fff;font-size:15px;font-weight:800;font-family:inherit}
+button.ghost{background:#eef4ff;color:#0d2f4f;border:1px solid #cfdcea}
+button.red{background:#c62828}
 button:disabled{opacity:.6}
 .note{margin:10px 0 0;font-size:13px;line-height:1.8;border-radius:10px;padding:10px;display:none}
 .note.ok{display:block;background:#eafaf0;border:1px solid #b7e6c8;color:#11663a}
 .note.bad{display:block;background:#fdeeee;border:1px solid #f3c3c3;color:#a11414}
-.course{margin:0;font-size:14px;color:var(--navy);font-weight:800}
 .hide{display:none !important}
+.row{display:flex;gap:8px}
+.row>*{flex:1}
+.tag{display:inline-block;font-size:11px;font-weight:800;border-radius:99px;padding:2px 8px;background:#eef4ff;border:1px solid #cfdcea;color:#0d2f4f}
+.tag.on{background:#eafaf0;border-color:#b7e6c8;color:#11663a}
+.tag.off{background:#fdeeee;border-color:#f3c3c3;color:#a11414}
+.item{border:1px solid var(--line);border-radius:10px;padding:10px;margin-top:8px;font-size:13.5px;line-height:1.7}
+.item b{color:var(--navy)}
+.split{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
 </style>
 </head>
 <body>
 <header>
-  <b>لوحة المحاضر — ميدليكسيس</b>
+  <b id="hd">لوحة ميدليكسيس</b>
   <a href="/">الموقع</a>
 </header>
 <main>
   <section class="card" id="login-box">
-    <h1>تسجيل دخول المحاضر</h1>
-    <p class="hint">اكتب الإيميل والباسورد اللي الأكاديمية عملتهم لك.</p>
-    <form id="login-form" autocomplete="on">
+    <h1>تسجيل الدخول</h1>
+    <p class="hint">المحاضر: الإيميل والباسورد اللي الأكاديمية عملتهم لك، أو الكود اللي وصلك.</p>
+    <form id="login-form">
       <label for="em">الإيميل</label>
-      <input id="em" name="email" type="email" inputmode="email" autocomplete="username" required>
+      <input id="em" type="email" inputmode="email" autocomplete="username">
       <label for="pw">الباسورد</label>
-      <input id="pw" name="password" type="password" autocomplete="current-password" required>
+      <input id="pw" type="password" autocomplete="current-password">
       <button id="login-btn" type="submit">دخول</button>
     </form>
     <div class="note" id="login-note"></div>
+    <hr style="border:0;border-top:1px solid #e6eef8;margin:16px 0">
+    <form id="code-form">
+      <label for="cd">أو دخول بكود</label>
+      <input id="cd" type="text" autocapitalize="characters" placeholder="MDX-XXXX">
+      <button id="code-btn" type="submit" class="ghost">دخول بالكود</button>
+    </form>
+    <div class="note" id="code-note"></div>
   </section>
 
-  <section class="card hide" id="edit-box">
-    <h1>لينكات الحصة المباشرة</h1>
-    <p class="course" id="course-name"></p>
-    <p class="hint">اللينكات دي بتتخزن عندك انت بس — الطالب ما بيشوفهاش خالص. الطالب بيشوف اسم المحاضرة والميعاد وحالة الحصة بس.</p>
-    <form id="edit-form">
-      <label for="lec">اسم المحاضرة (زي: المحاضرة الثالثة)</label>
-      <input id="lec" name="lecture" type="text" maxlength="60">
-      <label for="start">وقت بداية الحصة (بتوقيت مصر)</label>
-      <input id="start" name="start" type="datetime-local">
-      <label for="l1">لينك الزوم ١</label>
-      <input id="l1" name="l1" type="url" inputmode="url" placeholder="https://zoom.us/j/...">
-      <label for="l2">لينك الزوم ٢</label>
-      <input id="l2" name="l2" type="url" inputmode="url" placeholder="https://zoom.us/j/...">
-      <label for="l3">لينك الزوم ٣</label>
-      <input id="l3" name="l3" type="url" inputmode="url" placeholder="https://zoom.us/j/...">
-      <label for="l4">لينك الزوم ٤</label>
-      <input id="l4" name="l4" type="url" inputmode="url" placeholder="https://zoom.us/j/...">
-      <button id="save-btn" type="submit">حفظ</button>
-    </form>
-    <div class="note" id="save-note"></div>
-    <button id="out-btn" type="button" style="background:#eef4ff;color:#0d2f4f;border:1px solid #cfdcea">خروج</button>
+  <section id="lect-box" class="hide">
+    <div class="card">
+      <div class="split"><h1 id="lect-title">—</h1><span class="tag" id="lect-count"></span></div>
+      <p class="hint">اللينكات بتتخزن عندك انت بس — الطالب ما بيشوفهاش. الطالب بيشوف اسم المحاضرة والميعاد وحالة الحصة.</p>
+    </div>
+
+    <div class="card">
+      <h2>الحصة المباشرة (لينكات الزوم)</h2>
+      <form id="live-form">
+        <label for="lec">اسم المحاضرة</label>
+        <input id="lec" type="text" maxlength="60">
+        <label for="start">وقت بداية الحصة (بتوقيت مصر)</label>
+        <input id="start" type="datetime-local">
+        <label for="l1">لينك ١</label><input id="l1" type="url" inputmode="url" placeholder="https://zoom.us/j/...">
+        <label for="l2">لينك ٢</label><input id="l2" type="url" inputmode="url" placeholder="https://zoom.us/j/...">
+        <label for="l3">لينك ٣</label><input id="l3" type="url" inputmode="url" placeholder="https://zoom.us/j/...">
+        <label for="l4">لينك ٤</label><input id="l4" type="url" inputmode="url" placeholder="https://zoom.us/j/...">
+        <button type="submit">حفظ اللينكات</button>
+      </form>
+      <div class="note" id="live-note"></div>
+    </div>
+
+    <div class="card">
+      <h2>إعلان على صفحة الكورس</h2>
+      <form id="ann-form">
+        <textarea id="ann" maxlength="600" placeholder="اكتب الإعلان اللي هيظهر على صفحة الكورس"></textarea>
+        <button type="submit">نشر الإعلان</button>
+      </form>
+      <div class="note" id="ann-note"></div>
+    </div>
+
+    <div class="card">
+      <h2>الجدول</h2>
+      <div id="sched-list"></div>
+      <form id="sch-form">
+        <div class="row">
+          <div><label for="sd">التاريخ</label><input id="sd" type="date"></div>
+          <div><label for="st">الساعة</label><input id="st" type="time"></div>
+        </div>
+        <label for="stt">عنوان الحصة</label>
+        <input id="stt" type="text" maxlength="60" placeholder="المحاضرة الرابعة">
+        <button type="submit" class="ghost">إضافة للجدول</button>
+      </form>
+      <div class="note" id="sch-note"></div>
+    </div>
+
+    <div class="card">
+      <h2>ملفات للطلاب</h2>
+      <div id="files-list"></div>
+      <form id="file-form">
+        <label for="ft">عنوان الملف</label><input id="ft" type="text" maxlength="60">
+        <label for="fu">اللينك</label><input id="fu" type="url" inputmode="url" placeholder="https://drive.google.com/...">
+        <button type="submit" class="ghost">إضافة ملف</button>
+      </form>
+      <div class="note" id="file-note"></div>
+    </div>
+
+    <div class="card">
+      <h2>تعليقات الطلاب</h2>
+      <div id="comm-list"></div>
+    </div>
+
+    <div class="card">
+      <h2>حسابك</h2>
+      <div id="hours-box"></div>
+      <button id="out-btn" type="button" class="ghost">خروج</button>
+    </div>
+  </section>
+
+  <section id="admin-box" class="hide">
+    <div class="card">
+      <h1>الإدارة</h1>
+      <p class="hint">كل كورس له محاضر واحد. من هنا بتعمل حسابه، بتحدد عدد الحصص، وبتصدر أو تلغي الكود.</p>
+    </div>
+    <div id="admin-list"></div>
+    <button id="admin-out" type="button" class="ghost">خروج</button>
   </section>
 </main>
 <script>
@@ -75,116 +148,205 @@ button:disabled{opacity:.6}
   "use strict";
   var API = "https://script.google.com/macros/s/AKfycbydhYa1sPsYDi89qAohWTzE25PsGriDT4gBvF93twxPm5KmS_RQmrBks9C87ZpeaKXzZA/exec";
   var KEY = "mdx-teacher-token";
-  var NAMES = {
-    "quran": "تحفيظ القرآن الكريم",
-    "kids-arabic": "تأسيس عربي للأطفال",
-    "kids-english": "تأسيس إنجليزي",
-    "kids-math": "تأسيس رياضيات",
-    "conversation": "كورس المحادثة",
-    "interpreting": "الترجمة الفورية",
-    "arabic-foreigners": "تأهيل الأعاجم",
-    "medical-translation": "الترجمة الطبية"
-  };
   var $ = function (id) { return document.getElementById(id); };
   var token = "";
   try { token = localStorage.getItem(KEY) || ""; } catch (e) {}
 
   function post(body) {
-    return fetch(API, {
-      method: "POST",
-      headers: { "Content-Type": "text/plain;charset=utf-8" },
-      cache: "no-store",
-      body: JSON.stringify(body)
-    }).then(function (r) { return r.text(); }).then(function (t) { return JSON.parse(t); });
+    return fetch(API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, cache: "no-store", body: JSON.stringify(body) })
+      .then(function (r) { return r.text(); }).then(function (t) { return JSON.parse(t); });
   }
-
-  function note(el, txt, ok) {
-    el.className = "note " + (ok ? "ok" : "bad");
-    el.textContent = txt;
-  }
-
+  function note(el, txt, ok) { el.className = "note " + (ok ? "ok" : "bad"); el.textContent = txt; }
+  function esc(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
   function pad2(n) { return n < 10 ? "0" + n : "" + n; }
-
   function toLocalInput(s) {
     var m = /^(\d{4})-(\d{1,2})-(\d{1,2})[ T](\d{1,2}):(\d{2})/.exec(String(s || "").trim());
     if (!m) return "";
     return m[1] + "-" + pad2(+m[2]) + "-" + pad2(+m[3]) + "T" + pad2(+m[4]) + ":" + m[5];
   }
+  function errText(e) {
+    if (e === "pass") return "الباسورد مش مظبوط.";
+    if (e === "noaccount") return "الإيميل ده مش مسجل.";
+    if (e === "off") return "الحساب موقوف. كلّم الأكاديمية.";
+    if (e === "exhausted") return "الكود خلص عدد حصصه. اطلب كود جديد من الأكاديمية.";
+    if (e === "code") return "الكود مش مظبوط.";
+    return "مش قادرين ندخلك دلوقتي. جرّب تاني.";
+  }
 
-  function showEdit(d) {
+  /* ---------- lecturer ---------- */
+  function renderLect(d) {
     $("login-box").classList.add("hide");
-    $("edit-box").classList.remove("hide");
-    $("course-name").textContent = "الكورس: " + (NAMES[d.course] || d.course || "");
+    $("admin-box").classList.add("hide");
+    $("lect-box").classList.remove("hide");
+    $("hd").textContent = "لوحة المحاضر — " + (d.name || d.course || "");
+    $("lect-title").textContent = d.name ? (d.name + " — " + d.course) : d.course;
+    var total = Number(d.sessions_total || 0), used = Number(d.sessions_used || 0);
+    $("lect-count").textContent = total ? ("الحصص: " + used + " من " + total) : "الحصص: مفتوح";
+    $("lect-count").className = "tag " + (total && used >= total ? "off" : "on");
+
     $("lec").value = d.lecture || "";
     $("start").value = toLocalInput(d.start || "");
     var links = d.links || [];
     for (var i = 1; i <= 4; i++) $("l" + i).value = links[i - 1] || "";
+    $("ann").value = d.announce || "";
+
+    var sch = d.schedule || [];
+    $("sched-list").innerHTML = sch.length
+      ? sch.map(function (s) { return '<div class="item"><b>' + esc(s.title || "حصة") + "</b><br>" + esc(s.date) + " — " + esc(s.time) + (s.place ? " · " + esc(s.place) : "") + "</div>"; }).join("")
+      : '<p class="hint">مفيش حصص في الجدول لسه.</p>';
+
+    var files = d.files || [];
+    $("files-list").innerHTML = files.length
+      ? files.map(function (f) { return '<div class="item"><b>' + esc(f.title) + '</b><br><a href="' + esc(f.url) + '" target="_blank" rel="noopener">' + esc(f.url) + "</a></div>"; }).join("")
+      : '<p class="hint">مفيش ملفات لسه.</p>';
+
+    var comm = d.comments || [];
+    $("comm-list").innerHTML = comm.length
+      ? comm.slice(-20).reverse().map(function (c) { return '<div class="item"><b>' + esc(c.student || "طالب") + "</b> — " + esc(c.date) + "<br>" + esc(c.text) + "</div>"; }).join("")
+      : '<p class="hint">مفيش تعليقات لسه.</p>';
+
+    $("hours-box").innerHTML =
+      '<div class="item">آخر دخول: <b>' + esc(d.last_login || "—") + "</b></div>" +
+      '<div class="item">عدد مرات الدخول بالكود: <b>' + used + "</b></div>";
+  }
+
+  function renderAdmin(list) {
+    $("login-box").classList.add("hide");
+    $("lect-box").classList.add("hide");
+    $("admin-box").classList.remove("hide");
+    $("hd").textContent = "لوحة الإدارة";
+    $("admin-list").innerHTML = (list || []).map(function (c) {
+      var id = "c_" + c.course.replace(/[^a-z0-9-]/gi, "");
+      return '<div class="card" data-course="' + esc(c.course) + '">' +
+        '<div class="split"><h2>' + esc(c.name || c.course) + "</h2>" +
+        '<span class="tag ' + (c.active ? "on" : "off") + '">' + (c.active ? "مفعّل" : "موقوف") + "</span></div>" +
+        '<label>إيميل المحاضر</label><input class="a-em" type="email" value="' + esc(c.email) + '">' +
+        '<label>اسم المحاضر</label><input class="a-nm" type="text" value="' + esc(c.tname) + '">' +
+        '<label>باسورد المحاضر (سيبه فاضي عشان ما يتغيرش)</label><input class="a-pw" type="text" placeholder="••••••••">' +
+        '<div class="row"><div><label>عدد الحصص للكود</label><input class="a-tot" type="number" min="0" value="' + (c.total || 0) + '"></div>' +
+        '<div><label>الكود الحالي</label><input class="a-code" type="text" value="' + esc(c.code) + '" readonly></div></div>' +
+        '<div class="item">مستخدم: <b>' + c.used + "</b> من <b>" + (c.total || 0) + "</b> · آخر دخول: " + esc(c.last_login || "—") + "</div>" +
+        '<button type="button" class="a-save">حفظ بيانات المحاضر</button>' +
+        '<button type="button" class="ghost a-issue">إصدار كود جديد</button>' +
+        '<button type="button" class="red a-revoke">إلغاء الكود ووقف الحساب</button>' +
+        '<div class="note a-note"></div>' +
+        "</div>";
+    }).join("");
+
+    Array.prototype.slice.call(document.querySelectorAll("#admin-list .card")).forEach(function (card) {
+      var course = card.getAttribute("data-course");
+      var nt = card.querySelector(".a-note");
+      card.querySelector(".a-save").addEventListener("click", function () {
+        post({ action: "adminset", token: token, course: course,
+          email: card.querySelector(".a-em").value.trim(),
+          tname: card.querySelector(".a-nm").value.trim(),
+          password: card.querySelector(".a-pw").value,
+          total: Number(card.querySelector(".a-tot").value || 0) }).then(function (res) {
+          if (!res || !res.ok) { note(nt, "مش اتحفظ.", false); return; }
+          note(nt, "اتحفظ.", true);
+          renderAdmin(res.list);
+        }).catch(function () { note(nt, "النت مش واصل.", false); });
+      });
+      card.querySelector(".a-issue").addEventListener("click", function () {
+        post({ action: "adminissue", token: token, course: course, total: Number(card.querySelector(".a-tot").value || 0) }).then(function (res) {
+          if (!res || !res.ok) { note(nt, "مش اتعمل.", false); return; }
+          renderAdmin(res.list);
+          alert("الكود الجديد: " + (res.newcode || ""));
+        }).catch(function () { note(nt, "النت مش واصل.", false); });
+      });
+      card.querySelector(".a-revoke").addEventListener("click", function () {
+        if (!confirm("تلغي الكود وتوقف حساب المحاضر؟")) return;
+        post({ action: "adminrevoke", token: token, course: course }).then(function (res) {
+          if (!res || !res.ok) { note(nt, "مش اتعمل.", false); return; }
+          renderAdmin(res.list);
+        }).catch(function () { note(nt, "النت مش واصل.", false); });
+      });
+    });
   }
 
   function load() {
     if (!token) return;
     post({ action: "me", token: token }).then(function (res) {
       if (!res || !res.ok) { token = ""; try { localStorage.removeItem(KEY); } catch (e) {} return; }
-      showEdit(res);
+      if (res.role === "admin") renderAdmin(res.list); else renderLect(res);
     }).catch(function () {});
   }
 
   $("login-form").addEventListener("submit", function (e) {
     e.preventDefault();
-    var em = ($("em").value || "").trim();
-    var pw = $("pw").value || "";
     var btn = $("login-btn");
-    if (!em || !pw) { note($("login-note"), "اكتب الإيميل والباسورد.", false); return; }
     btn.disabled = true; btn.textContent = "بندخل...";
-    post({ action: "login", email: em, password: pw }).then(function (res) {
+    post({ action: "login", email: $("em").value.trim(), password: $("pw").value }).then(function (res) {
       btn.disabled = false; btn.textContent = "دخول";
-      if (!res || !res.ok) {
-        var er = (res && res.error) || "";
-        note($("login-note"), er === "pass" ? "الباسورد مش مظبوط." : er === "noaccount" ? "الإيميل ده مش مسجل عندنا." : "مش قادرين ندخلك دلوقتي. جرّب تاني.", false);
-        return;
-      }
-      token = res.token;
-      try { localStorage.setItem(KEY, token); } catch (e) {}
-      $("login-note").className = "note";
+      if (!res || !res.ok) { note($("login-note"), errText(res && res.error), false); return; }
+      token = res.token; try { localStorage.setItem(KEY, token); } catch (e) {}
       $("pw").value = "";
-      showEdit(res);
-    }).catch(function () {
-      btn.disabled = false; btn.textContent = "دخول";
-      note($("login-note"), "النت مش واصل. جرّب تاني.", false);
-    });
+      if (res.role === "admin") renderAdmin(res.list); else load();
+    }).catch(function () { btn.disabled = false; btn.textContent = "دخول"; note($("login-note"), "النت مش واصل.", false); });
   });
 
-  $("edit-form").addEventListener("submit", function (e) {
+  $("code-form").addEventListener("submit", function (e) {
     e.preventDefault();
-    var btn = $("save-btn");
+    var btn = $("code-btn");
+    btn.disabled = true; btn.textContent = "بنتأكد...";
+    post({ action: "code", code: $("cd").value.trim() }).then(function (res) {
+      btn.disabled = false; btn.textContent = "دخول بالكود";
+      if (!res || !res.ok) { note($("code-note"), errText(res && res.error), false); return; }
+      token = res.token; try { localStorage.setItem(KEY, token); } catch (e) {}
+      $("cd").value = "";
+      load();
+    }).catch(function () { btn.disabled = false; btn.textContent = "دخول بالكود"; note($("code-note"), "النت مش واصل.", false); });
+  });
+
+  $("live-form").addEventListener("submit", function (e) {
+    e.preventDefault();
     var st = $("start").value || "";
     var start = st ? st.replace("T", " ").slice(0, 16) : "";
     var links = [$("l1").value.trim(), $("l2").value.trim(), $("l3").value.trim(), $("l4").value.trim()];
     for (var i = 0; i < links.length; i++) {
-      if (links[i] && !/^https?:\/\//i.test(links[i])) { note($("save-note"), "اللينك لازم يبدأ بـ https://", false); return; }
+      if (links[i] && !/^https?:\/\//i.test(links[i])) { note($("live-note"), "اللينك لازم يبدأ بـ https://", false); return; }
     }
-    btn.disabled = true; btn.textContent = "بنحفظ...";
     post({ action: "save", token: token, start: start, lecture: $("lec").value.trim(), links: links }).then(function (res) {
-      btn.disabled = false; btn.textContent = "حفظ";
-      if (!res || !res.ok) {
-        note($("save-note"), res && res.error === "token" ? "الجلسة خلصت — سجّل دخولك تاني." : "مش اتحفظ. جرّب تاني.", false);
-        return;
-      }
-      note($("save-note"), "اتحفظ. الحصة ظهرت على صفحة الكورس وعلى الرئيسية.", true);
-    }).catch(function () {
-      btn.disabled = false; btn.textContent = "حفظ";
-      note($("save-note"), "النت مش واصل. جرّب تاني.", false);
-    });
+      if (!res || !res.ok) { note($("live-note"), "مش اتحفظ. جرّب تاني.", false); return; }
+      note($("live-note"), "اتحفظ. الحصة ظهرت على صفحة الكورس.", true);
+    }).catch(function () { note($("live-note"), "النت مش واصل.", false); });
   });
 
-  $("out-btn").addEventListener("click", function () {
-    token = "";
-    try { localStorage.removeItem(KEY); } catch (e) {}
-    $("edit-box").classList.add("hide");
-    $("login-box").classList.remove("hide");
-    $("save-note").className = "note";
-    $("login-note").className = "note";
+  $("ann-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    post({ action: "announce", token: token, text: $("ann").value.trim() }).then(function (res) {
+      if (!res || !res.ok) { note($("ann-note"), "مش اتنشر.", false); return; }
+      note($("ann-note"), "اتنشر على صفحة الكورس.", true);
+    }).catch(function () { note($("ann-note"), "النت مش واصل.", false); });
   });
+
+  $("sch-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    post({ action: "addschedule", token: token, date: $("sd").value, time: $("st").value, title: $("stt").value.trim() }).then(function (res) {
+      if (!res || !res.ok) { note($("sch-note"), "مش اتضاف.", false); return; }
+      note($("sch-note"), "اتضاف للجدول.", true);
+      $("stt").value = "";
+      load();
+    }).catch(function () { note($("sch-note"), "النت مش واصل.", false); });
+  });
+
+  $("file-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    post({ action: "addfile", token: token, title: $("ft").value.trim(), url: $("fu").value.trim() }).then(function (res) {
+      if (!res || !res.ok) { note($("file-note"), res && res.error === "url" ? "اللينك مش مظبوط." : "مش اتضاف.", false); return; }
+      note($("file-note"), "اتضاف.", true);
+      $("ft").value = ""; $("fu").value = "";
+      load();
+    }).catch(function () { note($("file-note"), "النت مش واصل.", false); });
+  });
+
+  function out() {
+    token = ""; try { localStorage.removeItem(KEY); } catch (e) {}
+    $("lect-box").classList.add("hide"); $("admin-box").classList.add("hide");
+    $("login-box").classList.remove("hide"); $("hd").textContent = "لوحة ميدليكسيس";
+  }
+  $("out-btn").addEventListener("click", out);
+  $("admin-out").addEventListener("click", out);
 
   load();
 })();
