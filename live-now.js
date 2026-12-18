@@ -131,6 +131,12 @@
 
   /* ===== دخول المحاضر من صفحة الكورس: زر صغير «أدخل» ===== */
   var LTOK = "mdx-lect-token";
+  var COURSE_AR = {
+    "quran": "تحفيظ القرآن الكريم", "kids-arabic": "تأسيس عربي للأطفال",
+    "kids-english": "تأسيس إنجليزي", "kids-math": "تأسيس رياضيات",
+    "conversation": "كورس المحادثة", "interpreting": "الترجمة الفورية",
+    "arabic-foreigners": "تأهيل الأعاجم", "medical-translation": "الترجمة الطبية"
+  };
   function getTok() { try { return sessionStorage.getItem(LTOK) || ""; } catch (e) { return ""; } }
   function setTok(t) { try { sessionStorage.setItem(LTOK, t || ""); } catch (e) {} }
 
@@ -211,7 +217,7 @@
         if (!d || !d.ok || d.role !== "lecturer") { setTok(""); return; }
         var links = d.links || [];
         box.hidden = false;
-        box.innerHTML = '<h4>لوحة المحاضر — ' + (d.course || "") + '</h4>' +
+        box.innerHTML = '<h4>لوحة المحاضر — ' + (COURSE_AR[d.course] || d.course || "") + ' أدمن</h4>' +
           '<input id="mdx-l-lec" type="text" placeholder="اسم المحاضرة" value="' + (d.lecture || "") + '">' +
           '<input id="mdx-l-start" type="text" placeholder="وقت البداية 2026-12-20 19:00" value="' + (d.start || "") + '">' +
           [0, 1, 2, 3].map(function (i) {
