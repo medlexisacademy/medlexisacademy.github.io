@@ -59,7 +59,7 @@ th{background:#eef4ff;color:var(--navy);font-size:12px}
     </div>
 
     <div class="card">
-      <h2>إضافة حصة</h2>
+      <h2>إضافة حصة (يوم)</h2>
       <form id="add-form">
         <div class="row">
           <div><label for="d">التاريخ</label><input id="d" type="date"></div>
@@ -74,15 +74,17 @@ th{background:#eef4ff;color:var(--navy);font-size:12px}
           </div>
           <div>
             <label for="parts">عدد الأجزاء</label>
-            <select id="parts"><option value="1">جزء واحد</option><option value="2">جزئين</option><option value="3">٣ أجزاء</option></select>
+            <select id="parts"><option value="1">جزء واحد</option><option value="2">جزئين</option><option value="3">٣ أجزاء</option><option value="4">٤ أجزاء</option><option value="5">٥ أجزاء</option></select>
           </div>
         </div>
         <label for="l1">لينك الجزء ١</label><input id="l1" type="url" inputmode="url" placeholder="https://zoom.us/j/...">
         <div id="p2" class="hide"><label for="l2">لينك الجزء ٢</label><input id="l2" type="url" inputmode="url" placeholder="https://zoom.us/j/..."></div>
         <div id="p3" class="hide"><label for="l3">لينك الجزء ٣</label><input id="l3" type="url" inputmode="url" placeholder="https://zoom.us/j/..."></div>
+        <div id="p4" class="hide"><label for="l4">لينك الجزء ٤</label><input id="l4" type="url" inputmode="url" placeholder="https://zoom.us/j/..."></div>
+        <div id="p5" class="hide"><label for="l5">لينك الجزء ٥</label><input id="l5" type="url" inputmode="url" placeholder="https://zoom.us/j/..."></div>
         <button type="submit">إضافة الحصة</button>
       </form>
-      <p class="hint">كل جزء بيشتغل ٣٠ دقيقة، وبين كل جزء والتاني البريك اللي انت مختاره. آخر الجزء الشاشة بتقفل لوحدها.</p>
+      <p class="hint">الحصة = يوم واحد. جواها لحد ٥ أجزاء، وكل جزء شاشته لوحده ٣٠ دقيقة، وبين كل جزء والتاني البريك اللي انت مختاره (٥ أو ١٠ دقايق). آخر جزء الشاشة بتقفل لوحدها ٣٠ دقيقة بعد ما يبدأ.</p>
       <div class="note" id="add-note"></div>
     </div>
 
@@ -94,7 +96,7 @@ th{background:#eef4ff;color:var(--navy);font-size:12px}
     <div class="card">
       <h2>حسابك</h2>
       <table>
-        <tr><th>عدد الحصص</th><th>عدد الساعات</th><th>حضور</th><th>غياب</th></tr>
+        <tr><th>عدد الحصص (الأيام)</th><th>عدد الساعات</th><th>حضور</th><th>غياب</th></tr>
         <tr><td id="s-count">٠</td><td id="s-hours">٠</td><td>لسه</td><td>لسه</td></tr>
       </table>
       <p class="hint">الحضور والغياب بيتسجلوا لما الطلاب يبدأوا يدخلوا الحصص.</p>
@@ -105,7 +107,7 @@ th{background:#eef4ff;color:var(--navy);font-size:12px}
 <script>
 (function () {
   "use strict";
-  var API = "https://script.google.com/macros/s/AKfycbydhYa1sPsYDi89qAohWTzE25PsGriDT4gBvF93twxPm5KmS_RQmrBks9C87ZpeaKXzZA/exec";
+  var API = "https://script.google.com/macros/s/AKfycbydhYa1sPsYDi89qAohWTzE25PsGriDT4gBvF93twxPm5KmS_RQnrBks9C87ZpeaKXzZA/exec";
   var KEY = "mdx-console-token";
   var $ = function (id) { return document.getElementById(id); };
   var token = "";
@@ -133,12 +135,14 @@ th{background:#eef4ff;color:var(--navy);font-size:12px}
     var q = (d.left != null) ? { left: d.left, total: d.total } : quota;
     $("left").textContent = q && q.left != null ? (ar(q.left) + " من " + ar(q.total || 0)) : "—";
     var list = d.sessions || [];
+    var totalParts = 0;
+    list.forEach(function (x) { totalParts += Number(x.parts || 1); });
     $("s-count").textContent = ar(list.length);
-    $("s-hours").textContent = ar((list.length * 0.5).toString().replace(".5", ".٥"));
+    $("s-hours").textContent = ar((totalParts * 0.5).toString().replace(".5", ".٥"));
     $("list").innerHTML = list.length
-      ? '<table><tr><th>التاريخ</th><th>الساعة</th><th>تنتهي</th><th>أجزاء</th><th>بريك</th></tr>' +
+      ? '<table><tr><th>التاريخ</th><th>الساعة</th><th>تنتهي</th><th>أجزاء</th><th>بريك</th><th>العنوان</th></tr>' +
         list.map(function (s) {
-          return "<tr><td>" + s.date + "</td><td>" + s.start + "</td><td>" + endTime(s.start, s.parts, s.brk) + "</td><td>" + ar(s.parts) + "</td><td>" + ar(s.brk) + "</td></tr>";
+          return "<tr><td>" + s.date + "</td><td>" + s.start + "</td><td>" + endTime(s.start, s.parts, s.brk) + "</td><td>" + ar(s.parts) + "</td><td>" + ar(s.brk) + "</td><td>" + (s.title || "") + "</td></tr>";
         }).join("") + "</table>"
       : '<p class="hint">مفيش حصص لسه. ضيف أول حصة من فوق.</p>';
   }
@@ -170,17 +174,19 @@ th{background:#eef4ff;color:var(--navy);font-size:12px}
     var n = Number($("parts").value);
     $("p2").classList.toggle("hide", n < 2);
     $("p3").classList.toggle("hide", n < 3);
+    $("p4").classList.toggle("hide", n < 4);
+    $("p5").classList.toggle("hide", n < 5);
   });
 
   $("add-form").addEventListener("submit", function (e) {
     e.preventDefault();
-    var links = [$("l1").value.trim(), $("l2").value.trim(), $("l3").value.trim()];
+    var links = [$("l1").value.trim(), $("l2").value.trim(), $("l3").value.trim(), $("l4").value.trim(), $("l5").value.trim()];
     if (!links[0]) { note($("add-note"), "حط لينك الجزء الأول على الأقل.", false); return; }
     post({ action: "addsession", token: token, date: $("d").value, start: $("t").value, title: $("ti").value.trim(),
       brk: Number($("brk").value), parts: Number($("parts").value), links: links }).then(function (res) {
       if (!res || !res.ok) { note($("add-note"), res && res.error === "when" ? "اكتب التاريخ والساعة." : "مش اتضافت، جرّب تاني.", false); return; }
       note($("add-note"), "اتضافت.", true);
-      $("ti").value = ""; $("l1").value = ""; $("l2").value = ""; $("l3").value = "";
+      $("ti").value = ""; $("l1").value = ""; $("l2").value = ""; $("l3").value = ""; $("l4").value = ""; $("l5").value = "";
       render(res);
     }).catch(function () { note($("add-note"), "النت مش واصل.", false); });
   });
