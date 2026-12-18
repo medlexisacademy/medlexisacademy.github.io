@@ -24,7 +24,9 @@
     ".mdx-live-name{margin:8px 0 0;font-size:15px;font-weight:800;color:#0d2f4f}",
     ".mdx-live-txt{margin:6px 0 0;font-size:15px;line-height:1.8;color:#12263a;font-weight:700}",
     ".mdx-live-cd{margin:10px 0 0;font-size:34px;font-weight:800;color:#0d2f4f;letter-spacing:1px;font-variant-numeric:tabular-nums;text-align:center;background:#eef4ff;border:1px solid #cfdcea;border-radius:12px;padding:10px 0}",
-    ".mdx-live-note{margin:8px 0 0;font-size:12.5px;color:#5b7591;line-height:1.7}"
+    ".mdx-live-note{margin:8px 0 0;font-size:12.5px;color:#5b7591;line-height:1.7}",
+    ".mdx-live-ann{margin:10px 0 0;padding:10px 12px;border-radius:12px;background:#fff8e6;border:1px solid #f0dcae;color:#6b4d00;font-size:13.5px;line-height:1.8}",
+    ".mdx-live-next{margin:8px 0 0;font-size:13px;color:#0d2f4f;font-weight:700}"
   ].join("");
 
   function courseKey() {
@@ -84,7 +86,7 @@
   function stateOf(row, now) {
     if (!row) return null;
     var t0 = cairoMs(row.start);
-    var base = { lecture: String(row.lecture || ""), name: String(row.name || "") };
+    var base = { lecture: String(row.lecture || ""), name: String(row.name || ""), announce: String(row.announce || ""), next: row.next || null };
     if (isNaN(t0)) return null;
     var cycle = LIVE_MS + BREAK_MS;
     for (var i = 0; i < 4; i++) {
@@ -107,9 +109,11 @@
     box.innerHTML =
       '<div class="mdx-live-h"><span class="mdx-live-dot"></span><b>الحصة المباشرة</b><span class="mdx-live-free">مجانية</span></div>' +
       (st.lecture ? '<p class="mdx-live-name">' + st.lecture + "</p>" : "") +
+      (st.next && st.mode !== "live" ? '<p class="mdx-live-next">الحصة الجاية: ' + (st.next.title || "") + " — " + (st.next.date || "") + " " + (st.next.time || "") + "</p>" : "") +
       '<p class="mdx-live-txt">' + txt + "</p>" +
       (cd ? '<div class="mdx-live-cd">' + cd + "</div>" : "") +
-      (note ? '<p class="mdx-live-note">' + note + "</p>" : "");
+      (note ? '<p class="mdx-live-note">' + note + "</p>" : "") +
+      (st.announce ? '<div class="mdx-live-ann">' + st.announce + "</div>" : "");
   }
 
   function start() {
