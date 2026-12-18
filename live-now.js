@@ -129,7 +129,7 @@
   }
 
 
-  /* ===== دخول المحاضر من صفحة الكورس: زر صغير «أدخل» ===== */
+  /* ===== مفتاح دخول المحاضر: يظهر بس لو فيه إيميل محاضر محفوظ للكورس ===== */
   var LTOK = "mdx-lect-token";
   var COURSE_AR = {
     "quran": "تحفيظ القرآن الكريم", "kids-arabic": "تأسيس عربي للأطفال",
@@ -146,8 +146,8 @@
     var st = document.createElement("style");
     st.id = id;
     st.textContent =
-      "#mdx-entry{display:flex;justify-content:flex-end;margin:6px 2px 0}" +
-      "#mdx-entry button{background:#fff;border:1px solid #cfdcea;color:#0d2f4f;font-weight:800;font-size:12.5px;padding:6px 16px;border-radius:999px;font-family:inherit}" +
+      ".mdx-back-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}" +
+      "#mdx-key{margin-inline-start:auto;background:#fff;border:1px solid #cfdcea;color:#0d2f4f;font-weight:800;font-size:11.5px;padding:5px 12px;border-radius:999px;font-family:inherit;white-space:nowrap}" +
       "#mdx-entry-box{margin:8px 0 4px;background:#fff;border:1px solid #cfdcea;border-radius:14px;padding:12px}" +
       "#mdx-entry-box input{width:100%;padding:10px;border:1px solid #cfdcea;border-radius:10px;font-size:14px;font-family:inherit;margin:6px 0}" +
       "#mdx-entry-box .eb-go{width:100%;min-height:42px;border:0;border-radius:10px;background:#1d6fd0;color:#fff;font-weight:800;font-family:inherit;font-size:14px;margin-top:4px}" +
@@ -158,45 +158,40 @@
   }
 
   function buildEntry() {
+    if (document.getElementById("mdx-key")) return;
+    var row = document.querySelector(".mdx-back-row");
+    if (!row) return;
     entryCss();
-    if (document.getElementById("mdx-entry")) return;
-    var cta = null, i;
-    var list = document.querySelectorAll("a.book-tab");
-    for (i = 0; i < list.length; i++) {
-      if ((list[i].textContent || "").indexOf("اشترك") >= 0) { cta = list[i]; break; }
-    }
-    if (!cta || !cta.parentNode) return;
-    var bar = document.createElement("div");
-    bar.id = "mdx-entry";
     var btn = document.createElement("button");
+    btn.id = "mdx-key";
     btn.type = "button";
-    btn.textContent = "أدخل";
-    bar.appendChild(btn);
+    btn.textContent = "مفتاح دخول المحاضر — للمحاضر فقط";
+    row.appendChild(btn);
+
     var box = document.createElement("div");
     box.id = "mdx-entry-box";
     box.hidden = true;
     box.innerHTML = '<h4>دخول المحاضر</h4>' +
-      '<input id="mdx-en-serial" type="text" inputmode="numeric" autocomplete="off" placeholder="الرقم التسلسلي">' +
+      '<input id="mdx-en-mail" type="email" inputmode="email" autocomplete="off" placeholder="إيميل المحاضر">' +
       '<input id="mdx-en-code" type="text" autocomplete="off" placeholder="الكود">' +
       '<button class="eb-go" id="mdx-en-go" type="button">دخول</button>' +
       '<p class="eb-note" id="mdx-en-note"></p>';
-    cta.insertAdjacentElement("afterend", bar);
-    bar.insertAdjacentElement("afterend", box);
+    row.insertAdjacentElement("afterend", box);
 
     btn.addEventListener("click", function () { box.hidden = !box.hidden; });
     box.querySelector("#mdx-en-go").addEventListener("click", function () {
-      var serial = (box.querySelector("#mdx-en-serial").value || "").trim();
+      var em = (box.querySelector("#mdx-en-mail").value || "").trim();
       var code = (box.querySelector("#mdx-en-code").value || "").trim();
       var nt = box.querySelector("#mdx-en-note");
       nt.className = "eb-note";
-      if (!serial || !code) { nt.textContent = "اكتب الرقم التسلسلي والكود."; return; }
+      if (!em || !code) { nt.textContent = "اكتب الإيميل والكود."; return; }
       nt.textContent = "بنتأكد...";
       fetch(API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, cache: "no-store",
-        body: JSON.stringify({ action: "code", code: code, secret: serial }) })
+        body: JSON.stringify({ action: "lectlogin", email: em, code: code }) })
         .then(function (r) { return r.json(); })
         .then(function (res) {
           if (!res || !res.ok) {
-            nt.textContent = res && res.error === "secret" ? "الرقم التسلسلي مش مظبوط." :
+            nt.textContent = res && res.error === "email" ? "الإيميل مش مسجل عندنا." :
               res && res.error === "exhausted" ? "الكود خلص عدد حصصه." :
               res && res.error === "off" ? "الحساب موقوف." : "الكود مش مظبوط.";
             return;
@@ -244,7 +239,7 @@
     var key = courseKey();
     if (!key) return;
     dedupeCta();
-    [400, 1200, 2500, 4000].forEach(function (ms) { setTimeout(function () { dedupeCta(); try { buildEntry(); } catch (e) {} }, ms); });
+    [400, 1200, 2500, 4000].forEach(function (ms) { setTimeout(function () { dedupeCta(); }, ms); });
     var host = document.querySelector("main");
     if (!host || document.getElementById("mdx-live")) return;
 
@@ -260,6 +255,10 @@
       var row = null, i;
       for (i = 0; i < rows.length; i++) {
         if (String(rows[i].course || "").trim().toLowerCase() === key) { row = rows[i]; break; }
+      }
+      if (row && row.hasLecturer) {
+        buildEntry();
+        [600, 1600, 3000].forEach(function (ms) { setTimeout(function () { try { buildEntry(); } catch (e) {} }, ms); });
       }
       var st = stateOf(row, Date.now());
       if (!st) return;
