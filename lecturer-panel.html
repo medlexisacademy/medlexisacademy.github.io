@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>لوحة المحاضر — أكاديمية ميدليكسيس</title>
+<title>لوحة تحكم المحاضر — أكاديمية ميدليكسيس</title>
 <meta name="robots" content="noindex,nofollow">
 <style>
 :root{--navy:#0d2f4f;--blue:#1d6fd0;--line:#cfdcea;--bg:#f4f7fb}
@@ -199,7 +199,7 @@ button:disabled{opacity:.6}
     $("login-box").classList.add("hide");
     $("admin-box").classList.add("hide");
     $("lect-box").classList.remove("hide");
-    $("hd").textContent = "لوحة المحاضر — " + (d.name || d.course || "");
+    $("hd").textContent = "لوحة تحكم المحاضر — " + (d.name || d.course || "");
     var cn = COURSE_AR[d.course] || d.course;
     $("lect-title").textContent = (d.name ? (d.name + " — ") : "") + cn + " أدمن";
     var total = Number(d.sessions_total || 0), used = Number(d.sessions_used || 0);
