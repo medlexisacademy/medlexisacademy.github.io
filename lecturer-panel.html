@@ -242,9 +242,7 @@ button:disabled{opacity:.6}
       return '<div class="card" data-course="' + esc(c.course) + '">' +
         '<div class="split"><h2>' + esc(c.label || ((c.name || c.course) + " أدمن")) + "</h2>" +
         '<span class="tag ' + (c.active ? "on" : "off") + '">' + (c.active ? "مفعّل" : "موقوف") + "</span></div>" +
-        '<label>إيميل المحاضر</label><input class="a-em" type="email" value="' + esc(c.email) + '">' +
-        '<label>اسم المحاضر</label><input class="a-nm" type="text" value="' + esc(c.tname) + '">' +
-        '<label>باسورد المحاضر (سيبه فاضي عشان ما يتغيرش)</label><input class="a-pw" type="text" placeholder="••••••••">' +
+        '<label>اسم المحاضر (اختياري)</label><input class="a-nm" type="text" value="' + esc(c.tname) + '">' +
         '<div class="row"><div><label>عدد الحصص للكود</label><input class="a-tot" type="number" min="0" value="' + (c.total || 0) + '"></div>' +
         '<div><label>الكود الحالي</label><input class="a-code" type="text" value="' + esc(c.code) + '" readonly></div></div>' +
         '<label>الرقم السري للمحاضر</label><input class="a-sec" type="text" value="' + esc(c.secret) + '" readonly placeholder="يظهر مع الكود">' +
@@ -261,9 +259,9 @@ button:disabled{opacity:.6}
       var nt = card.querySelector(".a-note");
       card.querySelector(".a-save").addEventListener("click", function () {
         post({ action: "adminset", token: token, course: course,
-          email: card.querySelector(".a-em").value.trim(),
+          email: '',
           tname: card.querySelector(".a-nm").value.trim(),
-          password: card.querySelector(".a-pw").value,
+          password: '',
           total: Number(card.querySelector(".a-tot").value || 0) }).then(function (res) {
           if (!res || !res.ok) { note(nt, "مش اتحفظ.", false); return; }
           adminMsg = "اتحفظ. بيانات المحاضر اتخزنت.";
