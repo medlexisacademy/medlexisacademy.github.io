@@ -46,23 +46,32 @@ button:disabled{opacity:.6}
 </header>
 <main>
   <section class="card" id="login-box">
-    <h1>تسجيل الدخول</h1>
-    <p class="hint">المحاضر: الإيميل والباسورد اللي الأكاديمية عملتهم لك، أو الكود اللي وصلك.</p>
+    <h1>دخول المحاضر</h1>
+    <p class="hint">اكتب الكود والرقم السري اللي الأكاديمية عملتهم لك.</p>
+    <form id="code-form">
+      <label for="cd">الكود</label>
+      <input id="cd" type="text" autocapitalize="characters" placeholder="MDX-XXXX">
+      <label for="sc">الرقم السري</label>
+      <input id="sc" type="text" inputmode="numeric" autocomplete="one-time-code" placeholder="٦ أرقام">
+      <button id="code-btn" type="submit">دخول</button>
+    </form>
+    <div class="note" id="code-note"></div>
+    <hr style="border:0;border-top:1px solid #e6eef8;margin:16px 0">
+    <h2 style="margin-bottom:6px">دخول الإدارة</h2>
     <form id="login-form">
-      <label for="em">الإيميل</label>
+      <label for="em">إيميل الأكاديمية</label>
       <input id="em" type="email" inputmode="email" autocomplete="username">
       <label for="pw">الباسورد</label>
       <input id="pw" type="password" autocomplete="current-password">
-      <button id="login-btn" type="submit">دخول</button>
+      <button id="login-btn" type="submit" class="ghost">دخول الإدارة</button>
     </form>
     <div class="note" id="login-note"></div>
-    <hr style="border:0;border-top:1px solid #e6eef8;margin:16px 0">
-    <form id="code-form">
-      <label for="cd">أو دخول بكود</label>
-      <input id="cd" type="text" autocapitalize="characters" placeholder="MDX-XXXX">
-      <button id="code-btn" type="submit" class="ghost">دخول بالكود</button>
-    </form>
-    <div class="note" id="code-note"></div>
+    <div id="setup-box" class="hide">
+      <label for="sp">أول مرة: اكتب باسورد الإدارة اللي تحبه</label>
+      <input id="sp" type="password" autocomplete="new-password">
+      <button id="setup-btn" type="button">حفظ الباسورد والدخول</button>
+      <div class="note" id="setup-note"></div>
+    </div>
   </section>
 
   <section id="lect-box" class="hide">
@@ -165,6 +174,10 @@ button:disabled{opacity:.6}
     return m[1] + "-" + pad2(+m[2]) + "-" + pad2(+m[3]) + "T" + pad2(+m[4]) + ":" + m[5];
   }
   function errText(e) {
+    if (e === "noadmin") return "الإيميل ده مش موجود في تاب admins في الشيت.";
+    if (e === "secret") return "الرقم السري مش مظبوط.";
+    if (e === "taken") return "الباسورد متسجل بالفعل.";
+    if (e === "nopass") return "مفيش باسورد متسجل للإيميل ده — اكتبه في تاب admins في الخانة اللي جنب الإيميل (B2).";
     if (e === "pass") return "الباسورد مش مظبوط.";
     if (e === "noaccount") return "الإيميل ده مش مسجل.";
     if (e === "off") return "الحساب موقوف. كلّم الأكاديمية.";
@@ -220,13 +233,14 @@ button:disabled{opacity:.6}
     $("admin-list").innerHTML = (adminMsg ? '<div class="admin-msg note ok" style="display:block">' + esc(adminMsg) + "</div>" : "") + (list || []).map(function (c) {
       var id = "c_" + c.course.replace(/[^a-z0-9-]/gi, "");
       return '<div class="card" data-course="' + esc(c.course) + '">' +
-        '<div class="split"><h2>' + esc(c.name || c.course) + "</h2>" +
+        '<div class="split"><h2>' + esc(c.label || ((c.name || c.course) + " أدمن")) + "</h2>" +
         '<span class="tag ' + (c.active ? "on" : "off") + '">' + (c.active ? "مفعّل" : "موقوف") + "</span></div>" +
         '<label>إيميل المحاضر</label><input class="a-em" type="email" value="' + esc(c.email) + '">' +
         '<label>اسم المحاضر</label><input class="a-nm" type="text" value="' + esc(c.tname) + '">' +
         '<label>باسورد المحاضر (سيبه فاضي عشان ما يتغيرش)</label><input class="a-pw" type="text" placeholder="••••••••">' +
         '<div class="row"><div><label>عدد الحصص للكود</label><input class="a-tot" type="number" min="0" value="' + (c.total || 0) + '"></div>' +
         '<div><label>الكود الحالي</label><input class="a-code" type="text" value="' + esc(c.code) + '" readonly></div></div>' +
+        '<label>الرقم السري للمحاضر</label><input class="a-sec" type="text" value="' + esc(c.secret) + '" readonly placeholder="يظهر مع الكود">' +
         '<div class="item">مستخدم: <b>' + c.used + "</b> من <b>" + (c.total || 0) + "</b> · آخر دخول: " + esc(c.last_login || "—") + "</div>" +
         '<button type="button" class="a-save">حفظ بيانات المحاضر</button>' +
         '<button type="button" class="ghost a-issue">إصدار كود جديد</button>' +
@@ -252,7 +266,7 @@ button:disabled{opacity:.6}
       card.querySelector(".a-issue").addEventListener("click", function () {
         post({ action: "adminissue", token: token, course: course, total: Number(card.querySelector(".a-tot").value || 0) }).then(function (res) {
           if (!res || !res.ok) { note(nt, "مش اتعمل.", false); return; }
-          adminMsg = "الكود الجديد: " + (res.newcode || "") + " — ابعته للمحاضر.";
+          adminMsg = "الكود الجديد: " + (res.newcode || "") + " — الرقم السري: " + (res.newsecret || "") + " — ابعته للمحاضر.";
           renderAdmin(res.list);
         }).catch(function () { note(nt, "النت مش واصل.", false); });
       });
@@ -282,7 +296,11 @@ button:disabled{opacity:.6}
     btn.disabled = true; btn.textContent = "بندخل...";
     post({ action: "login", email: $("em").value.trim(), password: $("pw").value }).then(function (res) {
       btn.disabled = false; btn.textContent = "دخول";
-      if (!res || !res.ok) { note($("login-note"), errText(res && res.error), false); return; }
+      if (!res || !res.ok) {
+        note($("login-note"), errText(res && res.error), false);
+        if (res && res.error === "nopass") $("setup-box").classList.remove("hide");
+        return;
+      }
       token = res.token; try { localStorage.setItem(KEY, token); } catch (e) {}
       $("pw").value = "";
       load();
@@ -293,11 +311,11 @@ button:disabled{opacity:.6}
     e.preventDefault();
     var btn = $("code-btn");
     btn.disabled = true; btn.textContent = "بنتأكد...";
-    post({ action: "code", code: $("cd").value.trim() }).then(function (res) {
+    post({ action: "code", code: $("cd").value.trim(), secret: $("sc").value.trim() }).then(function (res) {
       btn.disabled = false; btn.textContent = "دخول بالكود";
       if (!res || !res.ok) { note($("code-note"), errText(res && res.error), false); return; }
       token = res.token; try { localStorage.setItem(KEY, token); } catch (e) {}
-      $("cd").value = "";
+      $("cd").value = ""; $("sc").value = "";
       load();
     }).catch(function () { btn.disabled = false; btn.textContent = "دخول بالكود"; note($("code-note"), "النت مش واصل.", false); });
   });
@@ -342,6 +360,17 @@ button:disabled{opacity:.6}
       $("ft").value = ""; $("fu").value = "";
       load();
     }).catch(function () { note($("file-note"), "النت مش واصل.", false); });
+  });
+
+  $("setup-btn").addEventListener("click", function () {
+    var pv = $("sp").value.trim();
+    if (pv.length < 6) { note($("setup-note"), "خلي الباسورد ٦ حروف على الأقل.", false); return; }
+    post({ action: "adminsetup", email: $("em").value.trim(), password: pv }).then(function (res) {
+      if (!res || !res.ok) { note($("setup-note"), errText(res && res.error), false); return; }
+      token = res.token; try { localStorage.setItem(KEY, token); } catch (e) {}
+      $("sp").value = ""; $("setup-box").classList.add("hide");
+      load();
+    }).catch(function () { note($("setup-note"), "النت مش واصل.", false); });
   });
 
   function out() {
