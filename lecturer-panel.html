@@ -217,7 +217,7 @@ button:disabled{opacity:.6}
     $("lect-box").classList.add("hide");
     $("admin-box").classList.remove("hide");
     $("hd").textContent = "لوحة الإدارة";
-    $("admin-list").innerHTML = (adminMsg ? '<div class="card"><div class="note ok" style="display:block">' + esc(adminMsg) + "</div></div>" : "") + (list || []).map(function (c) {
+    $("admin-list").innerHTML = (adminMsg ? '<div class="admin-msg note ok" style="display:block">' + esc(adminMsg) + "</div>" : "") + (list || []).map(function (c) {
       var id = "c_" + c.course.replace(/[^a-z0-9-]/gi, "");
       return '<div class="card" data-course="' + esc(c.course) + '">' +
         '<div class="split"><h2>' + esc(c.name || c.course) + "</h2>" +
