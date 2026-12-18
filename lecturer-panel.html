@@ -173,6 +173,8 @@ button:disabled{opacity:.6}
     return "مش قادرين ندخلك دلوقتي. جرّب تاني.";
   }
 
+  var adminMsg = "";
+
   /* ---------- lecturer ---------- */
   function renderLect(d) {
     $("login-box").classList.add("hide");
@@ -215,7 +217,7 @@ button:disabled{opacity:.6}
     $("lect-box").classList.add("hide");
     $("admin-box").classList.remove("hide");
     $("hd").textContent = "لوحة الإدارة";
-    $("admin-list").innerHTML = (list || []).map(function (c) {
+    $("admin-list").innerHTML = (adminMsg ? '<div class="card"><div class="note ok" style="display:block">' + esc(adminMsg) + "</div></div>" : "") + (list || []).map(function (c) {
       var id = "c_" + c.course.replace(/[^a-z0-9-]/gi, "");
       return '<div class="card" data-course="' + esc(c.course) + '">' +
         '<div class="split"><h2>' + esc(c.name || c.course) + "</h2>" +
@@ -243,21 +245,22 @@ button:disabled{opacity:.6}
           password: card.querySelector(".a-pw").value,
           total: Number(card.querySelector(".a-tot").value || 0) }).then(function (res) {
           if (!res || !res.ok) { note(nt, "مش اتحفظ.", false); return; }
-          note(nt, "اتحفظ.", true);
+          adminMsg = "اتحفظ. بيانات المحاضر اتخزنت.";
           renderAdmin(res.list);
         }).catch(function () { note(nt, "النت مش واصل.", false); });
       });
       card.querySelector(".a-issue").addEventListener("click", function () {
         post({ action: "adminissue", token: token, course: course, total: Number(card.querySelector(".a-tot").value || 0) }).then(function (res) {
           if (!res || !res.ok) { note(nt, "مش اتعمل.", false); return; }
+          adminMsg = "الكود الجديد: " + (res.newcode || "") + " — ابعته للمحاضر.";
           renderAdmin(res.list);
-          alert("الكود الجديد: " + (res.newcode || ""));
         }).catch(function () { note(nt, "النت مش واصل.", false); });
       });
       card.querySelector(".a-revoke").addEventListener("click", function () {
         if (!confirm("تلغي الكود وتوقف حساب المحاضر؟")) return;
         post({ action: "adminrevoke", token: token, course: course }).then(function (res) {
           if (!res || !res.ok) { note(nt, "مش اتعمل.", false); return; }
+          adminMsg = "اتلغى الكود واتوقف الحساب.";
           renderAdmin(res.list);
         }).catch(function () { note(nt, "النت مش واصل.", false); });
       });
@@ -265,6 +268,7 @@ button:disabled{opacity:.6}
   }
 
   function load() {
+    adminMsg = "";
     if (!token) return;
     post({ action: "me", token: token }).then(function (res) {
       if (!res || !res.ok) { token = ""; try { localStorage.removeItem(KEY); } catch (e) {} return; }
