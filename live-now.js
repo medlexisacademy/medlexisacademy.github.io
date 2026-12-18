@@ -165,7 +165,7 @@
     var btn = document.createElement("button");
     btn.id = "mdx-key";
     btn.type = "button";
-    btn.textContent = "مفتاح دخول المحاضر — للمحاضر فقط";
+    btn.textContent = "لوحة تحكم المحاضر — للمحاضر فقط";
     row.appendChild(btn);
 
     var box = document.createElement("div");
@@ -212,7 +212,7 @@
         if (!d || !d.ok || d.role !== "lecturer") { setTok(""); return; }
         var links = d.links || [];
         box.hidden = false;
-        box.innerHTML = '<h4>لوحة المحاضر — ' + (COURSE_AR[d.course] || d.course || "") + ' أدمن</h4>' +
+        box.innerHTML = '<h4>لوحة تحكم المحاضر — ' + (COURSE_AR[d.course] || d.course || "") + ' أدمن</h4>' +
           '<input id="mdx-l-lec" type="text" placeholder="اسم المحاضرة" value="' + (d.lecture || "") + '">' +
           '<input id="mdx-l-start" type="text" placeholder="وقت البداية 2026-12-20 19:00" value="' + (d.start || "") + '">' +
           [0, 1, 2, 3].map(function (i) {
