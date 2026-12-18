@@ -128,11 +128,117 @@
     } catch (e) {}
   }
 
+
+  /* ===== دخول المحاضر من صفحة الكورس: زر صغير «أدخل» ===== */
+  var LTOK = "mdx-lect-token";
+  function getTok() { try { return sessionStorage.getItem(LTOK) || ""; } catch (e) { return ""; } }
+  function setTok(t) { try { sessionStorage.setItem(LTOK, t || ""); } catch (e) {} }
+
+  function entryCss() {
+    var id = "mdx-entry-css";
+    if (document.getElementById(id)) return;
+    var st = document.createElement("style");
+    st.id = id;
+    st.textContent =
+      "#mdx-entry{display:flex;justify-content:flex-end;margin:6px 2px 0}" +
+      "#mdx-entry button{background:#fff;border:1px solid #cfdcea;color:#0d2f4f;font-weight:800;font-size:12.5px;padding:6px 16px;border-radius:999px;font-family:inherit}" +
+      "#mdx-entry-box{margin:8px 0 4px;background:#fff;border:1px solid #cfdcea;border-radius:14px;padding:12px}" +
+      "#mdx-entry-box input{width:100%;padding:10px;border:1px solid #cfdcea;border-radius:10px;font-size:14px;font-family:inherit;margin:6px 0}" +
+      "#mdx-entry-box .eb-go{width:100%;min-height:42px;border:0;border-radius:10px;background:#1d6fd0;color:#fff;font-weight:800;font-family:inherit;font-size:14px;margin-top:4px}" +
+      "#mdx-entry-box .eb-note{margin:8px 0 0;font-size:12.5px;line-height:1.7;color:#a11414}" +
+      "#mdx-entry-box .eb-note.ok{color:#11663a}" +
+      "#mdx-entry-box h4{margin:0 0 6px;font-size:13.5px;color:#0d2f4f}";
+    document.head.appendChild(st);
+  }
+
+  function buildEntry() {
+    entryCss();
+    if (document.getElementById("mdx-entry")) return;
+    var cta = null, i;
+    var list = document.querySelectorAll("a.book-tab");
+    for (i = 0; i < list.length; i++) {
+      if ((list[i].textContent || "").indexOf("اشترك") >= 0) { cta = list[i]; break; }
+    }
+    if (!cta || !cta.parentNode) return;
+    var bar = document.createElement("div");
+    bar.id = "mdx-entry";
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.textContent = "أدخل";
+    bar.appendChild(btn);
+    var box = document.createElement("div");
+    box.id = "mdx-entry-box";
+    box.hidden = true;
+    box.innerHTML = '<h4>دخول المحاضر</h4>' +
+      '<input id="mdx-en-serial" type="text" inputmode="numeric" autocomplete="off" placeholder="الرقم التسلسلي">' +
+      '<input id="mdx-en-code" type="text" autocomplete="off" placeholder="الكود">' +
+      '<button class="eb-go" id="mdx-en-go" type="button">دخول</button>' +
+      '<p class="eb-note" id="mdx-en-note"></p>';
+    cta.insertAdjacentElement("afterend", bar);
+    bar.insertAdjacentElement("afterend", box);
+
+    btn.addEventListener("click", function () { box.hidden = !box.hidden; });
+    box.querySelector("#mdx-en-go").addEventListener("click", function () {
+      var serial = (box.querySelector("#mdx-en-serial").value || "").trim();
+      var code = (box.querySelector("#mdx-en-code").value || "").trim();
+      var nt = box.querySelector("#mdx-en-note");
+      nt.className = "eb-note";
+      if (!serial || !code) { nt.textContent = "اكتب الرقم التسلسلي والكود."; return; }
+      nt.textContent = "بنتأكد...";
+      fetch(API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, cache: "no-store",
+        body: JSON.stringify({ action: "code", code: code, secret: serial }) })
+        .then(function (r) { return r.json(); })
+        .then(function (res) {
+          if (!res || !res.ok) {
+            nt.textContent = res && res.error === "secret" ? "الرقم التسلسلي مش مظبوط." :
+              res && res.error === "exhausted" ? "الكود خلص عدد حصصه." :
+              res && res.error === "off" ? "الحساب موقوف." : "الكود مش مظبوط.";
+            return;
+          }
+          setTok(res.token);
+          renderLinks(box);
+        }).catch(function () { nt.textContent = "النت مش واصل."; });
+    });
+
+    if (getTok()) renderLinks(box);
+  }
+
+  function renderLinks(box) {
+    fetch(API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, cache: "no-store",
+      body: JSON.stringify({ action: "me", token: getTok() }) })
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        if (!d || !d.ok || d.role !== "lecturer") { setTok(""); return; }
+        var links = d.links || [];
+        box.hidden = false;
+        box.innerHTML = '<h4>لوحة المحاضر — ' + (d.course || "") + '</h4>' +
+          '<input id="mdx-l-lec" type="text" placeholder="اسم المحاضرة" value="' + (d.lecture || "") + '">' +
+          '<input id="mdx-l-start" type="text" placeholder="وقت البداية 2026-12-20 19:00" value="' + (d.start || "") + '">' +
+          [0, 1, 2, 3].map(function (i) {
+            return '<input id="mdx-l-' + i + '" type="url" inputmode="url" placeholder="لينك زوم ' + (i + 1) + '" value="' + (links[i] || "") + '">';
+          }).join("") +
+          '<button class="eb-go" id="mdx-l-save" type="button">حفظ اللينكات</button>' +
+          '<p class="eb-note" id="mdx-l-note"></p>';
+        box.querySelector("#mdx-l-save").addEventListener("click", function () {
+          var nt = box.querySelector("#mdx-l-note");
+          nt.className = "eb-note";
+          var arr = [0, 1, 2, 3].map(function (i) { return (box.querySelector("#mdx-l-" + i).value || "").trim(); });
+          fetch(API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, cache: "no-store",
+            body: JSON.stringify({ action: "save", token: getTok(), start: (box.querySelector("#mdx-l-start").value || "").trim(), lecture: (box.querySelector("#mdx-l-lec").value || "").trim(), links: arr }) })
+            .then(function (r) { return r.json(); })
+            .then(function (res) {
+              nt.className = "eb-note ok";
+              nt.textContent = res && res.ok ? "اتحفظ." : "مش اتحفظ، جرّب تاني.";
+            }).catch(function () { nt.textContent = "النت مش واصل."; });
+        });
+      }).catch(function () {});
+  }
+
   function start() {
     var key = courseKey();
     if (!key) return;
     dedupeCta();
-    [400, 1200, 2500, 4000].forEach(function (ms) { setTimeout(dedupeCta, ms); });
+    [400, 1200, 2500, 4000].forEach(function (ms) { setTimeout(function () { dedupeCta(); try { buildEntry(); } catch (e) {} }, ms); });
     var host = document.querySelector("main");
     if (!host || document.getElementById("mdx-live")) return;
 
