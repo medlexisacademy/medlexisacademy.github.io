@@ -87,7 +87,7 @@
     if (!row) return null;
     var t0 = cairoMs(row.start);
     var base = { lecture: String(row.lecture || ""), name: String(row.name || ""), announce: String(row.announce || ""), next: row.next || null };
-    if (isNaN(t0)) return null;
+    if (isNaN(t0)) { if (base.announce || base.next) { base.mode = "idle"; return base; } return null; }
     var cycle = LIVE_MS + BREAK_MS;
     for (var i = 0; i < 4; i++) {
       var s = t0 + i * cycle, e = s + LIVE_MS, b = e + BREAK_MS;
@@ -104,13 +104,13 @@
     if (st.mode === "live") { txt = "الحصة شغالة دلوقتي"; note = "الدخول للطلاب المسجلين في الكورس."; }
     else if (st.mode === "break") { txt = "بريك — استنى ٥ دقايق وهنرجع"; cd = "05:00"; note = "الحصة هتكمل بعد البريك."; }
     else if (st.mode === "soon") { txt = "الحصة الجاية تبدأ الساعة " + clockText(st.at); note = "الميعاد بتوقيت مصر."; }
-    else { txt = "الحصة خلصت"; note = "الحصة الجاية هتعلن هنا."; }
+    else if (st.mode === "done") { txt = "الحصة خلصت"; note = "الحصة الجاية هتعلن هنا."; }
     box.setAttribute("data-state", st.mode);
     box.innerHTML =
       '<div class="mdx-live-h"><span class="mdx-live-dot"></span><b>الحصة المباشرة</b><span class="mdx-live-free">مجانية</span></div>' +
       (st.lecture ? '<p class="mdx-live-name">' + st.lecture + "</p>" : "") +
       (st.next && st.mode !== "live" ? '<p class="mdx-live-next">الحصة الجاية: ' + (st.next.title || "") + " — " + (st.next.date || "") + " " + (st.next.time || "") + "</p>" : "") +
-      '<p class="mdx-live-txt">' + txt + "</p>" +
+      (txt ? '<p class="mdx-live-txt">' + txt + "</p>" : "") +
       (cd ? '<div class="mdx-live-cd">' + cd + "</div>" : "") +
       (note ? '<p class="mdx-live-note">' + note + "</p>" : "") +
       (st.announce ? '<div class="mdx-live-ann">' + st.announce + "</div>" : "");
