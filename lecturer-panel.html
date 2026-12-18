@@ -46,18 +46,7 @@ button:disabled{opacity:.6}
 </header>
 <main>
   <section class="card" id="login-box">
-    <h1>دخول المحاضر</h1>
-    <p class="hint">اكتب الكود والرقم السري اللي الأكاديمية عملتهم لك.</p>
-    <form id="code-form">
-      <label for="cd">الكود</label>
-      <input id="cd" type="text" autocapitalize="characters" placeholder="MDX-XXXX">
-      <label for="sc">الرقم السري</label>
-      <input id="sc" type="text" inputmode="numeric" autocomplete="one-time-code" placeholder="٦ أرقام">
-      <button id="code-btn" type="submit">دخول</button>
-    </form>
-    <div class="note" id="code-note"></div>
-    <hr style="border:0;border-top:1px solid #e6eef8;margin:16px 0">
-    <h2 style="margin-bottom:6px">دخول الإدارة</h2>
+    <h1>دخول الإدارة</h1>
     <form id="login-form">
       <label for="em">إيميل الأكاديمية</label>
       <input id="em" type="email" inputmode="email" autocomplete="username">
@@ -310,19 +299,6 @@ button:disabled{opacity:.6}
       $("pw").value = "";
       load();
     }).catch(function () { btn.disabled = false; btn.textContent = "دخول"; note($("login-note"), "النت مش واصل.", false); });
-  });
-
-  $("code-form").addEventListener("submit", function (e) {
-    e.preventDefault();
-    var btn = $("code-btn");
-    btn.disabled = true; btn.textContent = "بنتأكد...";
-    post({ action: "code", code: $("cd").value.trim(), secret: $("sc").value.trim() }).then(function (res) {
-      btn.disabled = false; btn.textContent = "دخول بالكود";
-      if (!res || !res.ok) { note($("code-note"), errText(res && res.error), false); return; }
-      token = res.token; try { localStorage.setItem(KEY, token); } catch (e) {}
-      $("cd").value = ""; $("sc").value = "";
-      load();
-    }).catch(function () { btn.disabled = false; btn.textContent = "دخول بالكود"; note($("code-note"), "النت مش واصل.", false); });
   });
 
   $("live-form").addEventListener("submit", function (e) {
