@@ -186,6 +186,12 @@ button:disabled{opacity:.6}
     return "مش قادرين ندخلك دلوقتي. جرّب تاني.";
   }
 
+  var COURSE_AR = {
+    "quran": "تحفيظ القرآن الكريم", "kids-arabic": "تأسيس عربي للأطفال",
+    "kids-english": "تأسيس إنجليزي", "kids-math": "تأسيس رياضيات",
+    "conversation": "كورس المحادثة", "interpreting": "الترجمة الفورية",
+    "arabic-foreigners": "تأهيل الأعاجم", "medical-translation": "الترجمة الطبية"
+  };
   var adminMsg = "";
 
   /* ---------- lecturer ---------- */
@@ -194,7 +200,8 @@ button:disabled{opacity:.6}
     $("admin-box").classList.add("hide");
     $("lect-box").classList.remove("hide");
     $("hd").textContent = "لوحة المحاضر — " + (d.name || d.course || "");
-    $("lect-title").textContent = d.name ? (d.name + " — " + d.course) : d.course;
+    var cn = COURSE_AR[d.course] || d.course;
+    $("lect-title").textContent = (d.name ? (d.name + " — ") : "") + cn + " أدمن";
     var total = Number(d.sessions_total || 0), used = Number(d.sessions_used || 0);
     $("lect-count").textContent = total ? ("الحصص: " + used + " من " + total) : "الحصص: مفتوح";
     $("lect-count").className = "tag " + (total && used >= total ? "off" : "on");
