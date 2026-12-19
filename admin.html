@@ -333,7 +333,7 @@ input,select,textarea{min-height:44px !important;border-radius:12px !important;b
       return d.toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' }) + ' · ' + d.toLocaleDateString('ar-EG', { day: '2-digit', month: '2-digit' });
     } catch (e) { return ''; }
   }
-  function payLabel(p) { return p === "instapay" ? "إنستاباي" : p === "vodafone" ? "فودافون كاش" : "—"; }
+  function payLabel(p) { return p === "instapay" ? "إنستاباي" : p === "vodafone" ? "محفظة كاش" : "—"; }
   function modeLabel(m2) { return m2 === "recorded" ? "محاضرات مسجلة" : m2 === "online" ? "أونلاين" : "—"; }
 
   function renderList() {
@@ -372,7 +372,7 @@ input,select,textarea{min-height:44px !important;border-radius:12px !important;b
         '<br><span class="alw">الحصص: <input type="number" min="0" max="999" step="1" value="' + Number(r.allow || 0) + '" data-allow="' + esc(r.serial) + '" style="width:62px;padding:4px 6px;border:1px solid #dde8f5;border-radius:8px;font-family:inherit;font-size:13px;"> مسموح · اتستخدم <b>' + Number(r.used || 0) + '</b>' + (String(r.closed || '').toLowerCase() === 'yes' ? ' · <b style="color:#a3231b">مخرج من الكورس</b>' : '') + '</span>' +
         '<br><span class="devline">' + fmtDevice(String(r.serial || '').toUpperCase()) + '</span></div>' +
         proofHtml +
-        '<div class="pays">اتحوّل على: ' + (String(r.pay || '').toLowerCase().indexOf('insta') > -1 ? 'إنستاباي <b dir="ltr">' + ((window.MDX_PAY || {}).instapay || '') + '</b>' : 'فودافون كاش <b dir="ltr">' + ((window.MDX_PAY || {}).vodafone || '') + '</b>') +
+        '<div class="pays">اتحوّل على: ' + (String(r.pay || '').toLowerCase().indexOf('insta') > -1 ? 'إنستاباي <b dir="ltr">' + ((window.MDX_PAY || {}).instapay || '') + '</b>' : 'محفظة كاش <b dir="ltr">' + ((window.MDX_PAY || {}).vodafone || '') + '</b>') +
         (r.notes ? '<br>ملاحظات: ' + esc(r.notes) : '') + '</div>' +
         '<div class="acts">' +
         (st !== "approved" || !hasCode
@@ -1400,7 +1400,7 @@ input,select,textarea{min-height:44px !important;border-radius:12px !important;b
           var th = pid ? '<a href="https://drive.google.com/file/d/' + pid + '/view" target="_blank" rel="noopener"><img src="' + String(r.proof) + '" style="width:34px;height:34px;object-fit:cover;border-radius:8px;border:1px solid #dbe6f2"></a>' : '<span style="display:inline-block;width:34px;height:34px;border-radius:8px;background:#f4f7fb;border:1px solid #e6eff9"></span>';
           return '<div style="display:flex;align-items:center;gap:8px;padding:6px 0;border-top:1px solid #f1f6fb;">' + th +
             '<div style="flex:1;min-width:0"><div style="font-weight:800;color:#12263a;">' + String(r.name||'') + '</div>' +
-            '<div style="font-size:11px;color:#7b8fa6;">' + String(r.serial||'') + ' · ' + (r.payment === 'instapay' ? 'إنستاباي' : 'فودافون كاش') + ' · ' + d2(r.paid_at || r.date) + '</div></div>' +
+            '<div style="font-size:11px;color:#7b8fa6;">' + String(r.serial||'') + ' · ' + (r.payment === 'instapay' ? 'إنستاباي' : 'محفظة كاش') + ' · ' + d2(r.paid_at || r.date) + '</div></div>' +
             '<div style="font-weight:900;color:#0f5d3c;white-space:nowrap;">' + money(amt) + '</div></div>';
         }).join('');
         grand += tot;
