@@ -146,6 +146,7 @@ a.open-lk{display:flex;align-items:center;justify-content:center;gap:6px;margin-
 
   function $(id) { return document.getElementById(id); }
   function ar(v) { return String(v == null ? "" : v).replace(/[0-9]/g, function (d) { return AR[+d]; }); }
+  function esc(v) { return String(v == null ? "" : v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
   function toMin(t) {
     var m = /^(\d{1,2}):(\d{2})/.exec(String(t || ""));
     return m ? (+m[1]) * 60 + (+m[2]) : null;
