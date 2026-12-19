@@ -113,19 +113,9 @@ a.open-lk{display:flex;align-items:center;justify-content:center;gap:6px;margin-
 
     <div class="card">
       <h2>إضافة حصة</h2>
-      <p class="sub">العنوان والوقت والبريك ولينك الزوم. لحد ١٠ حصص في اليوم.</p>
-      <label for="nv-title">عنوان الحصة</label>
-      <input id="nv-title" type="text" maxlength="60" placeholder="السيكشن الأول">
-      <div class="row2">
-        <div><label for="nv-start">من</label><input id="nv-start" type="time"></div>
-        <div><label for="nv-end">إلى</label><input id="nv-end" type="time"></div>
-      </div>
-      <label for="nv-brk">البريك بعدها</label>
-      <input id="nv-brk" type="number" min="0" max="60" step="5" value="10" inputmode="numeric">
-      <label for="nv-link">لينك الزوم</label>
-      <input id="nv-link" type="url" inputmode="url" placeholder="https://zoom.us/j/...">
-      <button id="nv-save" type="button">حفظ الحصة</button>
-      <button id="nv-next" type="button" class="ghost">إضافة حصة</button>
+      <p class="sub">اضغط الزرار، وتتحط لك حصة برقمها وبيناتها لوحدها. لحد ١٠ حصص في اليوم.</p>
+      <button id="nv-next" type="button">إضافة حصة (١ من ١٠)</button>
+      <div id="nv-list"></div>
       <div class="note" id="nv-note"></div>
     </div>
 
@@ -259,7 +249,7 @@ a.open-lk{display:flex;align-items:center;justify-content:center;gap:6px;margin-
     var box = $("all-sessions");
     if (!box) return;
     var nx = $("nv-next");
-    if (nx) { nx.disabled = lects.length >= 10; nx.textContent = lects.length >= 10 ? "وصلت للحد — ١٠ حصص" : ("إضافة حصة (" + ar(lects.length + 1) + " من ١٠)"); }
+    renderDrafts();
     if (!lects.length) { box.innerHTML = '<p class="hint">مفيش حصص لسه. ضيف أول حصة من تحت.</p>'; return; }
     box.innerHTML = lects.map(function (x) {
       var st = toMin(x.start), en = toMin(x.end);
@@ -339,7 +329,7 @@ a.open-lk{display:flex;align-items:center;justify-content:center;gap:6px;margin-
       box.innerHTML = '<div style="margin-top:10px;border-top:1px dashed #dbe6f2;padding-top:10px">' +
         '<div class="row2"><div><label>من</label><input id="sc-s-' + idx + '" type="time" value="' + (x.start || "") + '"></div>' +
         '<div><label>إلى</label><input id="sc-e-' + idx + '" type="time" value="' + (x.end || "") + '"></div></div>' +
-        '<label>البريك بعدها</label><input id="sc-b-' + idx + '" type="number" min="0" max="60" step="5" value="' + (x.brk || 10) + '">' +
+        '<label>البريك بعدها</label><select id="sc-b-' + idx + '">' + brkOptions(x.brk || 10) + '</select>' +
         '<button type="button" class="save-sched" data-idx="' + idx + '">حفظ الجدول</button>' +
         '<div class="note" id="sc-note-' + idx + '"></div></div>';
     } else {
@@ -364,34 +354,123 @@ a.open-lk{display:flex;align-items:center;justify-content:center;gap:6px;margin-
     }
   });
 
-  var nvSave = $("nv-save");
-  if (nvSave) nvSave.addEventListener("click", function () {
-    var body = { action: "saddlive", token: token,
-      title: ($("nv-title").value || "").trim(),
-      start: ($("nv-start").value || "").trim(),
-      end: ($("nv-end").value || "").trim(),
-      brk: Number($("nv-brk").value || 10),
-      link: ($("nv-link").value || "").trim() };
-    if (!body.start || !body.end) { note($("nv-note"), "اكتب من وإلى.", false); return; }
-    post(body).then(function (res) {
+  /* ===== إضافة حصص بالترتيب: زرار فوق، وكل حصة برقمها وبيناتها ===== */
+  var DRAFTS = [], DSEQ = 1;
+  function brkOptions(sel) {
+    var vals = [5, 10, 15, 20, 30, 60], out = '';
+    for (var i = 0; i < vals.length; i++) {
+      out += '<option value="' + vals[i] + '"' + (Number(sel) === vals[i] ? ' selected' : '') + '>' +
+        (vals[i] === 60 ? 'ساعة' : ar(vals[i]) + ' دقيقة') + '</option>';
+    }
+    return out;
+  }
+  function savedLects() {
+    return ((data && data.lectures) || []).slice().sort(function (a, b) { return (Number(a.idx) || 0) - (Number(b.idx) || 0); });
+  }
+  function durOf(x) {
+    var a = toMin(x.start), b = toMin(x.end);
+    if (a === null || b === null || b <= a) return 45;
+    return b - a;
+  }
+  function nextTimes() {
+    var lects = savedLects();
+    var base = null, brk = 10;
+    if (DRAFTS.length) {
+      var d = DRAFTS[DRAFTS.length - 1];
+      if (d.start && d.end) { base = d.end; brk = Number(d.brk || 10); }
+    }
+    if (base === null && lects.length) {
+      var last = lects[lects.length - 1];
+      if (last.end) { base = last.end; brk = Number(last.brk || data.brk || 10); }
+    }
+    if (base === null) return { start: "", end: "" };
+    var st = addMin(base, brk);
+    var dur = lects.length ? durOf(lects[lects.length - 1]) : 45;
+    if (!dur || dur <= 0) dur = 45;
+    return { start: st, end: addMin(st, dur) };
+  }
+  function renderDrafts() {
+    var box = $("nv-list");
+    if (!box) return;
+    var saved = savedLects().length;
+    var nx = $("nv-next");
+    var total = saved + DRAFTS.length;
+    if (nx) {
+      nx.disabled = total >= 10;
+      nx.textContent = total >= 10 ? "وصلت للحد — ١٠ حصص" : ("إضافة حصة (" + ar(total + 1) + " من ١٠)");
+    }
+    box.innerHTML = DRAFTS.map(function (d, i) {
+      var num = saved + i + 1;
+      return '<div class="ses draft" data-d="' + d.id + '" style="margin-top:10px">' +
+        '<div class="stop"><span class="nm">الحصة ' + ar(num) + '</span>' +
+        '<button type="button" class="ghost mini" data-del-d="' + d.id + '">حذف</button></div>' +
+        '<label>عنوان الحصة</label><input class="d-title" type="text" maxlength="60" placeholder="السيكشن ' + ar(num) + '" value="' + (d.title || '') + '">' +
+        '<div class="row2"><div><label>من</label><input class="d-start" type="time" value="' + (d.start || '') + '"></div>' +
+        '<div><label>إلى</label><input class="d-end" type="time" value="' + (d.end || '') + '"></div></div>' +
+        '<label>البريك بعدها</label><select class="d-brk">' + brkOptions(d.brk || 10) + '</select>' +
+        '<label>لينك الزوم</label><input class="d-link" type="url" inputmode="url" placeholder="https://zoom.us/j/..." value="' + (d.link || '') + '">' +
+        '<button type="button" class="d-save">حفظ الحصة</button>' +
+        '<div class="note d-note"></div></div>';
+    }).join("");
+  }
+  function addDraft() {
+    var t = nextTimes();
+    DRAFTS.push({ id: "d" + (DSEQ++), title: "", start: t.start, end: t.end, brk: 10, link: "" });
+    renderDrafts();
+    var box = $("nv-list");
+    var last = box ? box.querySelector('.draft:last-child .d-title') : null;
+    if (last) last.focus();
+    if (window.scrollTo && box) { var r = box.getBoundingClientRect(); }
+  }
+  var nvNext = $("nv-next");
+  if (nvNext) nvNext.addEventListener("click", addDraft);
+
+  document.addEventListener("input", function (e) {
+    var d = e.target && e.target.closest ? e.target.closest(".draft") : null;
+    if (!d) return;
+    var id = d.getAttribute("data-d"), rec = null;
+    for (var i = 0; i < DRAFTS.length; i++) if (DRAFTS[i].id === id) rec = DRAFTS[i];
+    if (!rec) return;
+    rec.title = (d.querySelector(".d-title") || {}).value || "";
+    rec.start = (d.querySelector(".d-start") || {}).value || "";
+    rec.end = (d.querySelector(".d-end") || {}).value || "";
+    rec.brk = Number((d.querySelector(".d-brk") || {}).value || 10);
+    rec.link = (d.querySelector(".d-link") || {}).value || "";
+  });
+
+  document.addEventListener("click", function (e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+    var del = t.closest("[data-del-d]");
+    if (del) {
+      var did = del.getAttribute("data-del-d");
+      DRAFTS = DRAFTS.filter(function (x) { return x.id !== did; });
+      renderDrafts();
+      return;
+    }
+    var sv = t.closest(".d-save");
+    if (!sv) return;
+    var box = sv.closest(".draft"), id2 = box.getAttribute("data-d"), rec2 = null;
+    for (var j = 0; j < DRAFTS.length; j++) if (DRAFTS[j].id === id2) rec2 = DRAFTS[j];
+    if (!rec2) return;
+    if (!rec2.start || !rec2.end) { note(box.querySelector(".d-note"), "اكتب من وإلى.", false); return; }
+    if (toMin(rec2.end) !== null && toMin(rec2.start) !== null && toMin(rec2.end) <= toMin(rec2.start)) {
+      note(box.querySelector(".d-note"), "وقت النهاية لازم يكون بعد البداية.", false); return;
+    }
+    sv.disabled = true; sv.textContent = "بيتحفظ...";
+    post({ action: "saddlive", token: token, title: rec2.title, start: rec2.start, end: rec2.end, brk: Number(rec2.brk || 10), link: rec2.link }).then(function (res) {
+      sv.disabled = false; sv.textContent = "حفظ الحصة";
       if (!res || !res.ok) {
-        note($("nv-note"), res && res.error === "limit10" ? "وصلت للحد — ١٠ حصص." : res && res.error === "link" ? "اللينك مش صحيح." : "مش اتحفظ، جرّب تاني.", false);
+        note(box.querySelector(".d-note"), res && res.error === "limit10" ? "وصلت للحد — ١٠ حصص." : res && res.error === "link" ? "اللينك مش صحيح." : "مش اتحفظ، جرّب تاني.", false);
         return;
       }
-      note($("nv-note"), "الحصة اتضافت. وقت اللي بعدها اتحسب لوحده.", true);
-      var nextStart = addMin(body.end, body.brk || 10);
-      var nextEnd = nextStart ? addMin(nextStart, (toMin(body.end) - toMin(body.start)) || 45) : "";
+      DRAFTS = DRAFTS.filter(function (x) { return x.id !== id2; });
       render(res);
-      if ($("nv-title")) $("nv-title").value = "";
-      if ($("nv-start")) $("nv-start").value = nextStart;
-      if ($("nv-end")) $("nv-end").value = nextEnd;
-      if ($("nv-link")) $("nv-link").value = "";
-    }).catch(function () { note($("nv-note"), "النت مش واصل.", false); });
-  });
-  var nvNext = $("nv-next");
-  if (nvNext) nvNext.addEventListener("click", function () {
-    ["nv-title","nv-link"].forEach(function (id) { var e = $(id); if (e) e.value = ""; });
-    var e2 = $("nv-title"); if (e2) e2.focus();
+      note($("nv-note"), "الحصة اتحفظت.", true);
+    }).catch(function () {
+      sv.disabled = false; sv.textContent = "حفظ الحصة";
+      note(box.querySelector(".d-note"), "النت مش واصل.", false);
+    });
   });
 
   document.addEventListener("input", function (e) {
