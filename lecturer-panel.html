@@ -271,6 +271,18 @@ button:disabled{opacity:.6}
       }).catch(function () {});
       return;
     }
+    var nx = e.target && e.target.closest ? e.target.closest(".l-next") : null;
+    if (nx) {
+      var b3 = nx.closest(".item") || nx.closest(".card");
+      if (b3) {
+        var t3 = b3.querySelector(".l-t"), s3 = b3.querySelector(".l-s"), e3 = b3.querySelector(".l-e");
+        if (t3) { t3.value = ""; }
+        if (s3) { s3.value = ""; }
+        if (e3) { e3.value = ""; }
+        if (t3) t3.focus();
+      }
+      return;
+    }
     var delL = e.target && e.target.closest ? e.target.closest(".l-del") : null;
     if (delL) {
       if (!confirm("تحذف الحصة دي؟")) return;
@@ -331,7 +343,8 @@ button:disabled{opacity:.6}
         '<div class="row" style="margin-top:8px"><div><label>عنوان الحصة</label><input class="l-t" type="text" maxlength="60" placeholder="سيكشن جديد"></div>' +
         '<div><label>البريك بعدها</label><select class="l-b"><option value="0">زي إعدادات اليوم</option><option value="5">٥ دقايق</option><option value="10">١٠ دقايق</option><option value="15">ربع ساعة</option><option value="30">نص ساعة</option></select></div></div>' +
         '<div class="row"><div><label>من</label><input class="l-s" type="time"></div><div><label>إلى</label><input class="l-e" type="time"></div></div>' +
-        '<button type="button" class="ghost l-add" data-serial="' + esc(s.serial) + '">إضافة سيكشن</button></div>';
+        '<button type="button" class="l-add" data-serial="' + esc(s.serial) + '">حفظ السيكشن</button>' +
+        '<button type="button" class="ghost l-next" data-serial="' + esc(s.serial) + '">إضافة سيكشن (' + ar(Math.min((s.lectures || []).length + 1, 10)) + ' من ١٠)</button></div>';
     }).join("");
   }
   function loadSessions() {
