@@ -163,8 +163,22 @@ tr.tot td{background:#f5f9ff;font-weight:900;color:var(--navy)}
   function ar(n) { return String(n).replace(/[0-9]/g, function (d) { return "٠١٢٣٤٥٦٧٨٩"[+d]; }); }
   function hm(mins) {
     mins = ((mins % 1440) + 1440) % 1440;
-    var h = Math.floor(mins / 60), m = mins % 60;
-    return (h < 10 ? "0" + h : h) + ":" + (m < 10 ? "0" + m : m);
+    var h = Math.floor(mins / 60), m = mins % 60, ap = mins < 720 ? "ص" : "م", hh = h % 12;
+    if (hh === 0) hh = 12;
+    return ar(hh) + ":" + ar(("0" + m).slice(-2)) + " " + ap;
+  }
+  var MONTHS = ["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+  function dateText(d) {
+    var p = String(d || "").split("-");
+    if (p.length !== 3) return String(d || "");
+    return ar(Number(p[2])) + " " + (MONTHS[Number(p[1]) - 1] || "") + " " + ar(p[0]);
+  }
+  function hoursShort(parts) {
+    var h = Number(parts || 1) * 0.5, whole = Math.floor(h), half = (h % 1) === 0.5;
+    if (h === 0.5) return "نص";
+    if (whole === 1) return half ? "ساعة ونص" : "ساعة";
+    if (whole === 2) return half ? "ساعتين ونص" : "ساعتين";
+    return ar(whole) + (half ? " ونص" : "");
   }
   function toMin(s) { var m = /^(\d{1,2}):(\d{2})$/.exec(s || ""); return m ? (+m[1]) * 60 + (+m[2]) : null; }
   function nowMin() { var d = new Date(); return d.getHours() * 60 + d.getMinutes(); }
@@ -193,7 +207,7 @@ tr.tot td{background:#f5f9ff;font-weight:900;color:var(--navy)}
     for (var i = 1; i <= parts; i++) {
       var from = cur, to = cur + 30;
       var locked = (i >= 5);
-      out += '<div class="part' + (locked ? ' locked' : '') + '"><span><b>الجزء ' + ar(i) + '</b> <span class="t">من ' + ar(hm(from)) + ' إلى ' + ar(hm(to)) + '</span></span>' +
+      out += '<div class="part' + (locked ? ' locked' : '') + '"><span><b>الجزء ' + ar(i) + '</b> <span class="t">من ' + hm(from) + ' إلى ' + hm(to) + '</span></span>' +
         (locked ? '<span class="badge wait">في انتظار موافقة الإدارة</span>' : '<span class="lk">اللينك متسجل</span>') + '</div>';
       cur = to + brk;
       if (i < parts) out += '<div class="brk">بريك ' + ar(brk) + ' دقايق</div>';
@@ -211,7 +225,7 @@ tr.tot td{background:#f5f9ff;font-weight:900;color:var(--navy)}
     var totalParts = 0;
     list.forEach(function (x) { totalParts += Number(x.parts || 1); });
     $("s-count").textContent = ar(list.length);
-    $("s-hours").textContent = totalParts ? hoursText(totalParts) : "٠";
+    $("s-hours").textContent = totalParts ? hoursShort(totalParts) : "٠";
 
     if (!list.length) {
       $("list").innerHTML = '<p class="hint">مفيش حصص لسه. ضيف أول حصة من فوق.</p>';
@@ -219,7 +233,8 @@ tr.tot td{background:#f5f9ff;font-weight:900;color:var(--navy)}
       $("list").innerHTML = list.map(function (s) {
         var stt = statusOf(s), end = sessionEnd(s);
         var badge = stt === "done" ? '<span class="badge done">خلصت</span>' : stt === "live" ? '<span class="badge live">شغالة دلوقتي</span>' : '<span class="badge next">قادمة</span>';
-        var when = s.date + ' · من ' + ar(s.start) + ' إلى ' + (end === null ? '' : ar(hm(end)));
+        var st0 = toMin(s.start);
+        var when = dateText(s.date) + ' · من ' + (st0 === null ? '' : hm(st0)) + ' إلى ' + (end === null ? '' : hm(end));
         return '<div class="ses"><div class="stop"><span class="nm">' + (s.title || 'حصة') + '</span>' + badge + '</div>' +
           '<p class="when">' + when + '</p>' + partsHtml(s) +
           '<div class="chips"><span class="chip">ساعات الحصة: ' + hoursText(s.parts) + '</span><span class="chip">أجزاء: ' + ar(s.parts || 1) + '</span></div></div>';
@@ -234,9 +249,9 @@ tr.tot td{background:#f5f9ff;font-weight:900;color:var(--navy)}
       done.forEach(function (s) { tParts += Number(s.parts || 1); });
       $("summary").innerHTML = '<table><tr><th>الحصة</th><th>التاريخ</th><th>حضور</th><th>غياب</th><th>ساعات</th><th>أجزاء</th></tr>' +
         done.map(function (s) {
-          return '<tr><td>' + (s.title || 'حصة') + '</td><td>' + s.date + '</td><td>—</td><td>—</td><td>' + hoursText(s.parts) + '</td><td>' + ar(s.parts || 1) + '</td></tr>';
+          return '<tr><td>' + (s.title || 'حصة') + '</td><td>' + dateText(s.date) + '</td><td>—</td><td>—</td><td>' + hoursShort(s.parts) + '</td><td>' + ar(s.parts || 1) + '</td></tr>';
         }).join("") +
-        '<tr class="tot"><td>الإجمالي</td><td>' + ar(done.length) + ' حصص</td><td>—</td><td>—</td><td>' + hoursText(tParts) + '</td><td>' + ar(tParts) + '</td></tr></table>';
+        '<tr class="tot"><td>الإجمالي</td><td>' + ar(done.length) + ' حصص</td><td>—</td><td>—</td><td>' + hoursShort(tParts) + '</td><td>' + ar(tParts) + '</td></tr></table>';
     }
   }
 
