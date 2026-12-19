@@ -258,6 +258,26 @@ button:disabled{opacity:.6}
     }
   }
   document.addEventListener("click", function (e) {
+    var addL = e.target && e.target.closest ? e.target.closest(".l-add") : null;
+    if (addL) {
+      var box2 = addL.closest(".card");
+      var body = { action: "adminaddlect", token: token, serial: addL.getAttribute("data-serial"),
+        title: box2.querySelector(".l-t").value.trim(), start: box2.querySelector(".l-s").value,
+        end: box2.querySelector(".l-e").value, brk: Number(box2.querySelector(".l-b").value || 0) };
+      post(body).then(function (res) {
+        if (!res || !res.ok) { alert(res && res.error === "limit" ? "وصلت للحد الأقصى لليوم. افتح الحد الأول." : res && res.error === "when" ? "اكتب من وإلى." : "مش اتعملت."); return; }
+        renderSessions(res.sessions);
+      }).catch(function () {});
+      return;
+    }
+    var delL = e.target && e.target.closest ? e.target.closest(".l-del") : null;
+    if (delL) {
+      if (!confirm("تحذف الحصة دي؟")) return;
+      post({ action: "admindellect", token: token, serial: delL.getAttribute("data-serial"), idx: Number(delL.getAttribute("data-idx")) }).then(function (res) {
+        if (res && res.ok) renderSessions(res.sessions);
+      }).catch(function () {});
+      return;
+    }
     var g = e.target && e.target.closest ? e.target.closest(".s-grant") : null;
     if (g) {
       var box = g.closest(".item");
@@ -281,6 +301,15 @@ button:disabled{opacity:.6}
     }).join("");
     if (cur) sel.value = cur;
   }
+  function lecHtml(s) {
+    var ls = s.lectures || [];
+    if (!ls.length) return '<p class="hint">مفيش حصص لسه على اليوم ده.</p>';
+    return ls.map(function (x) {
+      return '<div class="item" style="margin-top:6px"><b>' + esc(String(x.idx)) + '. ' + esc(x.title || "حصة") + '</b> · ' + esc(x.start) + ' — ' + esc(x.end) +
+        ' · ' + (x.brk ? ('بريك ' + esc(String(x.brk))) : 'بريك إعدادات اليوم') + ' · ' + (x.link ? 'اللينك متسجل' : 'من غير لينك') +
+        ' <button type="button" class="red l-del" data-serial="' + esc(s.serial) + '" data-idx="' + esc(String(x.idx)) + '" style="width:auto;margin:0;min-height:30px;padding:3px 10px;font-size:11px">حذف</button></div>';
+    }).join("");
+  }
   function renderSessions(list) {
     var box = $("sess-list");
     if (!box) return;
@@ -292,7 +321,12 @@ button:disabled{opacity:.6}
         esc(s.date) + ' — ' + esc(s.start) + ' · ' + esc(String(s.parts)) + ' أجزاء · بريك ' + esc(String(s.brk)) + ' دقيقة' +
         '<br><button type="button" class="ghost cpy" data-copy="' + esc(cp) + '" style="margin-top:8px">نسخ السيريال والكود</button>' +
         '<div class="row" style="margin-top:8px"><div><label>أقصى عدد حصص في اليوم</label><input class="s-max" type="number" min="1" max="200" value="' + esc(String(s.max || 6)) + '"></div>' +
-        '<div><label>&nbsp;</label><button type="button" class="ghost s-grant" data-serial="' + esc(s.serial) + '">موافقة على الزيادة</button></div></div></div>';
+        '<div><label>&nbsp;</label><button type="button" class="ghost s-grant" data-serial="' + esc(s.serial) + '">موافقة على الزيادة</button></div></div>' +
+        '<div style="margin-top:10px"><b>حصص اليوم:</b>' + lecHtml(s) + '</div>' +
+        '<div class="row" style="margin-top:8px"><div><label>عنوان الحصة</label><input class="l-t" type="text" maxlength="60" placeholder="السيكشن الأول"></div>' +
+        '<div><label>البريك بعدها</label><select class="l-b"><option value="0">زي إعدادات اليوم</option><option value="5">٥ دقايق</option><option value="10">١٠ دقايق</option><option value="15">ربع ساعة</option><option value="30">نص ساعة</option></select></div></div>' +
+        '<div class="row"><div><label>من</label><input class="l-s" type="time"></div><div><label>إلى</label><input class="l-e" type="time"></div></div>' +
+        '<button type="button" class="ghost l-add" data-serial="' + esc(s.serial) + '">إضافة حصة لليوم</button></div>';
     }).join("");
   }
   function loadSessions() {
