@@ -354,14 +354,18 @@ tr.tot td{background:#f5f9ff;font-weight:900;color:var(--navy)}
     if (!el || !when) return;
     if (!data || !(data.lectures || []).length) { el.style.display = "none"; return; }
     var now = new Date(), mins = now.getHours() * 60 + now.getMinutes();
+    var todayStr = now.getFullYear() + "-" + ("0" + (now.getMonth() + 1)).slice(-2) + "-" + ("0" + now.getDate()).slice(-2);
+    var dstr = String(data.date || "").slice(0, 10);
+    if (dstr && dstr < todayStr) { el.style.display = "none"; return; }
+    var isToday = (!dstr || dstr === todayStr);
     var lects = data.lectures.slice().sort(function (a, b) { return (toMin(a.start) || 0) - (toMin(b.start) || 0); });
     var pick = null, liveNow = null;
     for (var i = 0; i < lects.length; i++) {
       var st = toMin(lects[i].start), en = toMin(lects[i].end);
       if (st === null) continue;
       if (en === null || en <= st) en = st + 45;
-      if (mins >= st && mins < en) { liveNow = lects[i]; break; }
-      if (st > mins) { pick = lects[i]; break; }
+      if (isToday && mins >= st && mins < en) { liveNow = lects[i]; break; }
+      if (!isToday || st > mins) { pick = lects[i]; break; }
     }
     if (!pick && !liveNow) { el.style.display = "none"; return; }
     var target = liveNow || pick;
