@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>لوحة اللايف</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0d2f4f;--navy2:#12406b;--blue:#1d6fd0;--blue2:#155bb0;--green:#0f7d4f;--line:#dbe6f2;--bg:#f2f6fb;--ink:#12263a;--mut:#5d7893;--ok:#11663a}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:"Cairo",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+header{background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 100%);color:#fff;padding:14px 16px 16px;position:sticky;top:0;z-index:9;box-shadow:0 2px 14px rgba(13,47,79,.18)}
+.hrow{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header b{font-size:15px;font-weight:800}
+header a{color:#cfe0f2;font-size:11.5px;text-decoration:none;border:1px solid rgba(255,255,255,.3);border-radius:10px;padding:5px 10px}
+main{max-width:640px;margin:0 auto;padding:14px 12px 64px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:15px;margin-bottom:12px;box-shadow:0 1px 3px rgba(13,47,79,.04)}
+h1{font-size:19px;margin:0 0 4px;color:var(--navy);font-weight:900}
+h2{font-size:14.5px;margin:0 0 10px;color:var(--navy);font-weight:800}
+.sub{font-size:12px;color:var(--mut);margin:0}
+label{display:block;font-size:12px;font-weight:800;color:var(--navy);margin:11px 0 5px}
+input{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:11px;font-size:14px;font-family:inherit;background:#fbfdff;color:var(--ink)}
+input:focus{outline:none;border-color:var(--blue);background:#fff}
+button{width:100%;min-height:47px;margin-top:12px;border:0;border-radius:12px;background:var(--blue);color:#fff;font-size:15px;font-weight:800;font-family:inherit;box-shadow:0 2px 8px rgba(29,111,208,.25)}
+button:active{background:var(--blue2)}
+button.ghost{background:#eef4ff;color:var(--navy);border:1px solid var(--line);box-shadow:none}
+button.live{background:var(--green);box-shadow:0 2px 10px rgba(15,125,79,.3)}
+.note{margin:11px 0 0;font-size:12.5px;border-radius:11px;padding:10px 11px;display:none}
+.note.ok{display:block;background:#eafaf0;border:1px solid #b7e6c8;color:var(--ok)}
+.note.bad{display:block;background:#fdeeee;border:1px solid #f3c3c3;color:#a11414}
+.hide{display:none!important}
+.hint{font-size:12px;color:var(--mut);margin:6px 0 0}
+.state{background:#f5f9ff;border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center}
+.state .lbl{font-size:12px;font-weight:800;color:var(--mut);margin-bottom:4px}
+.state .big{font-size:22px;font-weight:900;color:var(--blue);line-height:1.35}
+.state.liveon{background:#eafaf0;border-color:#b7e6c8}
+.state.liveon .big{color:var(--green)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.stat{background:#f5f9ff;border:1px solid var(--line);border-radius:12px;padding:9px 6px;text-align:center}
+.stat span{display:block;font-size:10.5px;color:var(--mut);font-weight:700;margin-bottom:2px}
+.stat b{font-size:15px;color:var(--navy);font-weight:900}
+.ses{border:1px solid var(--line);border-radius:14px;padding:13px;background:#fbfdff}
+.stop{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:3px}
+.stop .nm{font-size:14px;font-weight:800;color:var(--blue)}
+.badge{display:inline-block;font-size:10.5px;font-weight:800;border-radius:99px;padding:3px 9px}
+.badge.next{background:#eef4ff;color:var(--blue)}
+.badge.live{background:#eafaf0;color:var(--ok);border:1px solid #b7e6c8}
+.badge.done{background:#eef1f5;color:#4a5d70}
+.when{font-size:11.5px;color:var(--mut);margin:0 0 10px}
+a.open-lk{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:10px;padding:12px;border-radius:12px;background:var(--green);color:#fff;font-size:14px;font-weight:800;text-decoration:none}
+</style>
+</head>
+<body>
+<header>
+  <div class="hrow">
+    <b>لوحة اللايف</b>
+    <a href="/lecturer-console.html">لوحة تحكم المحاضر</a>
+  </div>
+</header>
+<main>
+
+  <section id="login-box">
+    <div class="card">
+      <h1>دخول المحاضر</h1>
+      <p class="sub">اكتب السيريال وكود التفعيل بتاع اليوم.</p>
+      <label for="sn">السيريال</label>
+      <input id="sn" type="text" inputmode="numeric" autocomplete="off" placeholder="12345">
+      <label for="ac">كود التفعيل</label>
+      <input id="ac" type="text" inputmode="text" autocomplete="off" placeholder="XXXXXX">
+      <button id="go" type="button">دخول</button>
+      <div class="note" id="note"></div>
+    </div>
+  </section>
+
+  <section id="app" class="hide">
+    <div class="card">
+      <h1 id="course">—</h1>
+      <p class="sub" id="who">—</p>
+      <div class="stats">
+        <div class="stat"><span>حصص اليوم</span><b id="s-count">٠</b></div>
+        <div class="stat"><span>تاريخ اليوم</span><b id="s-date">—</b></div>
+        <div class="stat"><span>السيريال</span><b id="s-serial">—</b></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>حالة اللايف</h2>
+      <div class="state" id="state-box">
+        <div class="lbl" id="st-lbl">—</div>
+        <div class="big" id="st-big">—</div>
+        <p class="hint" id="st-sub"></p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>الحصة</h2>
+      <div id="links"></div>
+      <div class="note" id="link-note"></div>
+    </div>
+
+    <div class="card">
+      <button id="out" type="button" class="ghost">خروج</button>
+    </div>
+  </section>
+
+</main>
+<script>
+(function () {
+  "use strict";
+  var API = "https://script.google.com/macros/s/AKfycbydhYa1sPsYDi89qAohWTzE25PsGriDT4gBvF93twxPm5KmS_RQmrBks9C87ZpeaKXzZA/exec";
+  var KEY = "mdx-day-token";
+  var AR = "٠١٢٣٤٥٦٧٨٩";
+  var token = "";
+  var data = null, ticker = null, draft = {};
+
+  function $(id) { return document.getElementById(id); }
+  function ar(v) { return String(v == null ? "" : v).replace(/[0-9]/g, function (d) { return AR[+d]; }); }
+  function toMin(t) {
+    var m = /^(\d{1,2}):(\d{2})/.exec(String(t || ""));
+    return m ? (+m[1]) * 60 + (+m[2]) : null;
+  }
+  function hm(mins) {
+    var h = Math.floor(mins / 60), m = mins % 60, ap = h < 12 ? "ص" : "م", hh = h % 12;
+    if (hh === 0) hh = 12;
+    return ar(hh) + ":" + ar(("0" + m).slice(-2)) + " " + ap;
+  }
+  function mmss(sec) {
+    if (sec < 0) sec = 0;
+    var m = Math.floor(sec / 60), s = sec % 60;
+    return ar(("0" + m).slice(-2)) + ":" + ar(("0" + s).slice(-2));
+  }
+  function leftTxt(sec) {
+    if (sec < 0) sec = 0;
+    var m = Math.floor(sec / 60);
+    if (m >= 60) { var h = Math.floor(m / 60), mm = m % 60; return ar(h) + " ساعة" + (mm ? (" و" + ar(mm) + " دقيقة") : ""); }
+    return mmss(sec);
+  }
+  var MONTHS = ["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+  function dateText(d) {
+    var p = String(d || "").split("-");
+    if (p.length !== 3) return String(d || "—");
+    return ar(Number(p[2])) + " " + (MONTHS[Number(p[1]) - 1] || "") + " " + ar(p[0]);
+  }
+  function note(el, txt, ok) { if (!el) return; el.textContent = txt; el.className = "note " + (ok ? "ok" : "bad"); }
+  function post(body) {
+    return fetch(API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(body) })
+      .then(function (r) { return r.json(); });
+  }
+
+  function paintState() {
+    if (!data) return;
+    var box = $("state-box");
+    box.className = "state";
+    var lects = (data.lectures || []).slice().sort(function (a, b) { return (Number(a.idx) || 0) - (Number(b.idx) || 0); });
+    if (!lects.length) {
+      $("st-lbl").textContent = "مفيش حصص";
+      $("st-big").textContent = "—";
+      $("st-sub").textContent = "الأكاديمية لسه ما عملتش حصص النهاردة.";
+      return;
+    }
+    var now = new Date(), nowMin = now.getHours() * 60 + now.getMinutes(), nowSec = nowMin * 60 + now.getSeconds();
+    var brk = Number(data.brk || 10);
+    for (var i = 0; i < lects.length; i++) {
+      var st = toMin(lects[i].start), en = toMin(lects[i].end);
+      if (st === null) continue;
+      if (en === null || en <= st) en = st + 45;
+      var lb = Number(lects[i].brk || 0) || brk;
+      if (nowMin >= st && nowMin < en) {
+        box.className = "state liveon";
+        $("st-lbl").textContent = "الحصة شغالة: " + (lects[i].title || "");
+        $("st-big").textContent = "باقي على نهاية الحصة " + leftTxt(en * 60 - nowSec);
+        $("st-sub").textContent = "خلصت " + hm(en) + "، وبعدها بريك " + ar(lb) + " دقيقة.";
+        return;
+      }
+      if (nowMin >= en && nowMin < en + lb) {
+        $("st-lbl").textContent = "بريك";
+        $("st-big").textContent = "باقي على البريك " + leftTxt((en + lb) * 60 - nowSec);
+        $("st-sub").textContent = "الحصة اللي بعدها بتبدأ بعد " + ar(lb) + " دقيقة.";
+        return;
+      }
+      if (st > nowMin) {
+        $("st-lbl").textContent = "الحصة الجاية: " + (lects[i].title || "");
+        $("st-big").textContent = "باقي عليها " + leftTxt(st * 60 - nowSec);
+        $("st-sub").textContent = "بتبدأ " + hm(st) + ".";
+        return;
+      }
+    }
+    $("st-lbl").textContent = "خلص اليوم";
+    $("st-big").textContent = "—";
+    $("st-sub").textContent = "كل حصص النهاردة خلصت.";
+  }
+
+  function pickNow(lects) {
+    var now = new Date(), mins = now.getHours() * 60 + now.getMinutes(), next = null;
+    for (var i = 0; i < lects.length; i++) {
+      var st = toMin(lects[i].start), en = toMin(lects[i].end);
+      if (st === null) continue;
+      if (en === null || en <= st) en = st + 45;
+      if (mins >= st && mins < en) return { i: i, state: "live" };
+      if (st > mins && next === null) next = { i: i, state: "next" };
+    }
+    return next || { i: lects.length - 1, state: "past" };
+  }
+
+  function renderLinks() {
+    var lects = (data.lectures || []).slice().sort(function (a, b) { return (Number(a.idx) || 0) - (Number(b.idx) || 0); });
+    if (!lects.length) { $("links").innerHTML = '<p class="hint">مفيش حصص لسه. الأكاديمية هي اللي بتضيف حصص اليوم.</p>'; return; }
+    var p = pickNow(lects), x = lects[p.i];
+    var st = toMin(x.start), en = toMin(x.end);
+    var when = "";
+    if (x.start || x.end) when = (st === null ? x.start : hm(st)) + ' إلى ' + (en === null ? x.end : hm(en));
+    var val = (draft[x.idx] !== undefined) ? draft[x.idx] : (x.link || '');
+    var tag = p.state === "live" ? '<span class="badge live">شغال دلوقتي</span>'
+      : p.state === "next" ? '<span class="badge next">اللي جاي</span>' : '<span class="badge done">خلص</span>';
+    var open = (x.link && /^https?:/i.test(x.link)) ? '<a class="open-lk" href="' + x.link + '" target="_blank" rel="noopener">افتح اللايف على الزوم ↗</a>' : '';
+    $("links").innerHTML = '<p class="when" style="margin:0 0 8px">السيكشن ' + ar(p.i + 1) + ' من ' + ar(lects.length) + '</p>' +
+      '<div class="ses lkrow" data-idx="' + x.idx + '">' +
+      '<div class="stop"><span class="nm">' + ar(x.idx) + '. ' + ar(x.title || 'حصة') + '</span>' + tag + '</div>' +
+      (when ? '<p class="when">' + when + '</p>' : '') +
+      '<p class="when">' + (x.brk ? ('البريك بعدها: ' + ar(x.brk) + ' دقيقة') : 'البريك حسب إعدادات اليوم') + '</p>' +
+      '<label>لينك الزوم</label>' +
+      '<input class="lk" type="url" inputmode="url" placeholder="https://zoom.us/j/..." value="' + val + '">' +
+      '<button type="button" class="save-lk" data-idx="' + x.idx + '">حفظ اللينك</button>' + open +
+      '</div>';
+  }
+
+  function render(d) {
+    data = d;
+    $("login-box").classList.add("hide");
+    $("app").classList.remove("hide");
+    $("course").textContent = d.courseName || d.course || "";
+    var who = [];
+    if (d.name) who.push(d.name);
+    if (d.title) who.push(d.title);
+    $("who").textContent = who.length ? who.join(" · ") : "منطقتك انت لوحدك.";
+    $("s-count").textContent = ar((d.lectures || []).length);
+    $("s-date").textContent = dateText(d.date);
+    $("s-serial").textContent = d.serial ? ar(d.serial) : "—";
+    renderLinks();
+    paintState();
+    if (ticker) clearInterval(ticker);
+    ticker = setInterval(paintState, 1000);
+  }
+
+  function load() {
+    if (!token) return;
+    post({ action: "sdata", token: token }).then(function (res) {
+      if (!res || !res.ok) { token = ""; try { localStorage.removeItem(KEY); } catch (e) {} $("login-box").classList.remove("hide"); $("app").classList.add("hide"); return; }
+      render(res);
+    }).catch(function () {});
+  }
+
+  $("go").addEventListener("click", function () {
+    var sn = ($("sn").value || "").trim(), ac = ($("ac").value || "").trim();
+    if (!sn || !ac) { note($("note"), "اكتب السيريال وكود التفعيل.", false); return; }
+    post({ action: "slogin", serial: sn, code: ac }).then(function (res) {
+      if (!res || !res.ok) {
+        note($("note"), res && res.error === "serial" ? "السيريال مش موجود. راجع الرقم اللي وصلك." : res && res.error === "code" ? "كود التفعيل مش مظبوط." : "مش عارفين ندخلك، جرّب تاني.", false);
+        return;
+      }
+      token = res.token; try { localStorage.setItem(KEY, token); } catch (e) {}
+      $("ac").value = "";
+      render(res);
+    }).catch(function () { note($("note"), "النت مش واصل، جرّب تاني.", false); });
+  });
+
+  document.addEventListener("input", function (e) {
+    var i = e.target && e.target.closest ? e.target.closest(".lk") : null;
+    if (!i) return;
+    var box = i.closest(".lkrow");
+    if (box) draft[Number(box.getAttribute("data-idx"))] = i.value;
+  });
+
+  document.addEventListener("click", function (e) {
+    var b = e.target && e.target.closest ? e.target.closest(".save-lk") : null;
+    if (!b) return;
+    var box = b.closest(".lkrow");
+    var link = box.querySelector(".lk").value.trim();
+    post({ action: "ssetlink", token: token, idx: Number(b.getAttribute("data-idx")), link: link }).then(function (res) {
+      if (!res || !res.ok) { note($("link-note"), res && res.error === "link" ? "اللينك مش صحيح." : "مش اتحفظ، جرّب تاني.", false); return; }
+      delete draft[Number(b.getAttribute("data-idx"))];
+      note($("link-note"), "اللينك اتحفظ.", true);
+      render(res);
+    }).catch(function () { note($("link-note"), "النت مش واصل.", false); });
+  });
+
+  $("out").addEventListener("click", function () {
+    token = ""; try { localStorage.removeItem(KEY); } catch (e) {}
+    if (ticker) clearInterval(ticker);
+    $("app").classList.add("hide"); $("login-box").classList.remove("hide");
+  });
+
+  try { token = localStorage.getItem(KEY) || ""; } catch (e) {}
+  load();
+})();
+</script>
+</body>
+</html>
