@@ -161,6 +161,11 @@ button:disabled{opacity:.6}
       <div id="course-sessions"></div>
 
       <div style="margin-top:14px;border-top:1px dashed #dbe6f2;padding-top:12px">
+        <h2>محاضر الكورس</h2>
+        <div id="course-lecturer"></div>
+      </div>
+
+      <div style="margin-top:14px;border-top:1px dashed #dbe6f2;padding-top:12px">
         <h2>سيريال وكود الكورس</h2>
         <p class="hint">الجيل هنا للكورس ده بس. كل كورس ليه سيرياله وكوده.</p>
         <div class="row"><div><label>التاريخ</label><input id="ci-date" type="date"></div>
@@ -217,6 +222,7 @@ button:disabled{opacity:.6}
   function ar(v) { return String(v == null ? "" : v).replace(/[0-9]/g, function (d) { return "٠١٢٣٤٥٦٧٨٩"[+d]; }); }
   var SESSIONS = [];
   var COURSES = [];
+  var ADMIN_LIST = [];
   function esc(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
   function pad2(n) { return n < 10 ? "0" + n : "" + n; }
   function toLocalInput(s) {
@@ -431,8 +437,56 @@ button:disabled{opacity:.6}
     var t = $("course-title");
     if (t) t.textContent = courseName(course);
     renderCourseSessions();
+    renderCourseLecturer();
     renderCiList();
   }
+  function renderCourseLecturer() {
+    var box = $("course-lecturer");
+    if (!box) return;
+    var c = null;
+    (ADMIN_LIST || []).forEach(function (x) { if (x && x.course === CUR) c = x; });
+    if (!c) {
+      box.innerHTML = '<p class="hint">مفيش حساب محاضر للكورس ده لسه. الكود بيتصدر من تحت.</p>';
+      return;
+    }
+    box.innerHTML = '<div class="item"><b>' + esc(c.tname || "من غير اسم") + '</b>' +
+      '<div style="font-size:12px;color:#5d7893">مستخدم: ' + esc(String(c.used || 0)) + ' من ' + esc(String(c.total || 0)) + ' · ' + (c.active ? "مفعّل" : "موقوف") + '</div></div>' +
+      '<label>اسم المحاضر</label><input id="cl-nm" type="text" value="' + esc(c.tname || "") + '">' +
+      '<div class="row"><div><label>عدد الحصص للكود</label><input id="cl-tot" type="number" min="0" value="' + esc(String(c.total || 0)) + '"></div>' +
+      '<div><label>الكود الحالي</label><input id="cl-code" type="text" value="' + esc(c.code || "") + '" readonly></div></div>' +
+      '<label>الرقم السري للمحاضر</label><input id="cl-sec" type="text" value="' + esc(c.secret || "") + '" readonly>' +
+      '<button type="button" id="cl-save">حفظ بيانات المحاضر</button>' +
+      '<button type="button" id="cl-issue" class="ghost">إصدار كود جديد</button>' +
+      '<button type="button" id="cl-revoke" class="ghost">إلغاء الكود ووقف الحساب</button>' +
+      '<div class="note" id="cl-note"></div>';
+    var sv = $("cl-save");
+    if (sv) sv.addEventListener("click", function () {
+      post({ action: "adminset", token: token, course: CUR, email: "", password: "",
+        tname: ($("cl-nm").value || "").trim(), total: Number($("cl-tot").value || 0) }).then(function (res) {
+          if (!res || !res.ok) { note($("cl-note"), "مش اتحفظ.", false); return; }
+          note($("cl-note"), "اتحفظ.", true);
+          ADMIN_LIST = res.list || ADMIN_LIST; renderCourseLecturer();
+        }).catch(function () { note($("cl-note"), "النت مش واصل.", false); });
+    });
+    var is = $("cl-issue");
+    if (is) is.addEventListener("click", function () {
+      post({ action: "adminissue", token: token, course: CUR, total: Number($("cl-tot").value || 0) }).then(function (res) {
+        if (!res || !res.ok) { note($("cl-note"), "مش اتعمل.", false); return; }
+        note($("cl-note"), "الكود الجديد: " + (res.newcode || "") + " — الرقم السري: " + (res.newsecret || ""), true);
+        ADMIN_LIST = res.list || ADMIN_LIST; renderCourseLecturer();
+      }).catch(function () { note($("cl-note"), "النت مش واصل.", false); });
+    });
+    var rv = $("cl-revoke");
+    if (rv) rv.addEventListener("click", function () {
+      if (!confirm("تلغي الكود وتوقف حساب المحاضر؟")) return;
+      post({ action: "adminrevoke", token: token, course: CUR }).then(function (res) {
+        if (!res || !res.ok) { note($("cl-note"), "مش اتعمل.", false); return; }
+        note($("cl-note"), "اتلغى الكود واتوقف الحساب.", true);
+        ADMIN_LIST = res.list || ADMIN_LIST; renderCourseLecturer();
+      }).catch(function () { note($("cl-note"), "النت مش واصل.", false); });
+    });
+  }
+
   function renderCiList() {
     var box = $("ci-list");
     if (!box) return;
@@ -624,6 +678,7 @@ button:disabled{opacity:.6}
   }
 
   function renderAdmin(list) {
+    ADMIN_LIST = list || [];
     $("login-box").classList.add("hide");
     $("lect-box").classList.add("hide");
     $("admin-box").classList.remove("hide");
