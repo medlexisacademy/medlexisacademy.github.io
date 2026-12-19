@@ -59,7 +59,11 @@ button.ghost{background:#eef4ff;color:var(--navy);border:1px solid var(--line);b
 .brk:before{content:"";position:absolute;right:50%;top:-6px;height:6px;border-right:1px dashed #c8d7e6}
 .brk:after{content:"";position:absolute;right:50%;bottom:-6px;height:6px;border-right:1px dashed #c8d7e6}
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
-.topbtns{display:flex;gap:8px}
+.navlist{display:grid;gap:9px;margin-top:6px}
+.nb{width:100%;min-height:46px;margin:0;background:var(--blue);color:#fff;font-size:15px;font-weight:800}
+.nb.on{background:#0f7d4f}
+.back{width:auto;min-height:34px;padding:4px 14px;font-size:12.5px;margin:0 0 10px;background:#eef4ff;color:var(--navy)}
+
 .tb{width:auto;flex:1;margin:0;min-height:42px;background:var(--blue);color:#fff;font-size:14px}
 .tb.on{background:#0f7d4f}
 
@@ -130,32 +134,27 @@ tr.tot td{background:#f5f9ff;font-weight:900;color:var(--navy)}
       </div>
     </div>
 
-    <div class="card">
-      <h2>لينكات الزوم</h2>
+    <div class="card" id="home-nav">
+      <h2>لوحة اليوم</h2>
+      <div class="navlist">
+        <button type="button" class="nb" data-view="links">الحصص</button>
+        <button type="button" class="nb" data-view="exam">الامتحان</button>
+        <button type="button" class="nb" data-view="sched">الجدول</button>
+        <button type="button" class="nb" data-view="review">عناصر المراجعة</button>
+        <button type="button" class="nb" data-view="results">النتايج</button>
+      </div>
+    </div>
+
+    <div class="card view" id="view-links" style="display:none">
+      <button type="button" class="back ghost" data-home="1">رجوع</button>
+      <h2>الحصص ولينكات الزوم</h2>
       <p class="sub">حط لينك كل حصة وخلاص. المواعيد والبريك والإعدادات كلها متظبطة من الأكاديمية.</p>
       <div id="links"></div>
       <div class="note" id="link-note"></div>
     </div>
 
-    <div class="card">
-      <div class="topbtns">
-        <button type="button" class="tb" id="tb-exam">الامتحان</button>
-        <button type="button" class="tb" id="tb-sched">الجدول</button>
-      </div>
-    </div>
-
-    <div class="card" id="sched-panel" style="display:none">
-      <h2>الجدول</h2>
-      <p class="sub">تاريخ اليوم وبداية الحصص والبريك. اللي تحفظه هنا هو اللي الطالب هيشوفه.</p>
-      <div class="row"><div><label>تاريخ اليوم</label><input id="sd-date" type="date"></div></div>
-      <div class="row"><div><label>بداية اليوم</label><input id="sd-start" type="time"></div>
-      <div><label>البريك</label><select id="sd-brk"><option value="5">٥ دقايق</option><option value="10">١٠ دقايق</option><option value="15">ربع ساعة</option><option value="30">نص ساعة</option></select></div></div>
-      <button type="button" id="sd-save">حفظ الجدول</button>
-      <div class="note" id="sd-note"></div>
-    </div>
-
-    <div id="exam-panel" style="display:none">
-    <div class="card">
+    <div class="card view" id="view-exam" style="display:none">
+      <button type="button" class="back ghost" data-home="1">رجوع</button>
       <h2>الامتحان</h2>
       <p class="sub">اكتب السؤال، والإجابة الصح، وتلات إجابات غلط من نفس الموضوع. لحد ١٠ أسئلة.</p>
       <div id="exam-list"></div>
@@ -173,6 +172,28 @@ tr.tot td{background:#f5f9ff;font-weight:900;color:var(--navy)}
       <button id="ex-next" type="button" class="ghost">إضافة سؤال</button>
       <div class="note" id="ex-note"></div>
     </div>
+
+    <div class="card view" id="view-sched" style="display:none">
+      <button type="button" class="back ghost" data-home="1">رجوع</button>
+      <h2>الجدول</h2>
+      <p class="sub">تاريخ اليوم والبريك. اللي تحفظه هنا هو اللي الطالب هيشوفه.</p>
+      <div class="row"><div><label>تاريخ اليوم</label><input id="sd-date" type="date"></div></div>
+      <div class="row"><div><label>البريك</label><select id="sd-brk"><option value="5">٥ دقايق</option><option value="10">١٠ دقايق</option><option value="15">ربع ساعة</option><option value="30">نص ساعة</option></select></div></div>
+      <button type="button" id="sd-save">حفظ الجدول</button>
+      <div class="note" id="sd-note"></div>
+    </div>
+
+    <div class="card view" id="view-review" style="display:none">
+      <button type="button" class="back ghost" data-home="1">رجوع</button>
+      <h2>عناصر المراجعة</h2>
+      <p class="sub">٤–٥ نقط بتكتبها قبل كل حصة، والطالب بيشوفها قبل ما الحصة تبدأ، وبتشيّك عليها أثناء الحصة. دي لسه بتتبني وهتبقى هنا.</p>
+    </div>
+
+    <div class="card view" id="view-results" style="display:none">
+      <button type="button" class="back ghost" data-home="1">رجوع</button>
+      <h2>النتايج</h2>
+      <p class="sub">درجات الطلبة في الامتحان.</p>
+      <div id="res-list"><p class="hint">لسه مفيش نتايج.</p></div>
     </div>
 
     <div class="card">
@@ -453,25 +474,43 @@ tr.tot td{background:#f5f9ff;font-weight:900;color:var(--navy)}
     }
   });
 
-  function sel(id, on) { var e = $(id); if (!e) return; if (on) e.classList.add("on"); else e.classList.remove("on"); }
-  var exBtn = $("tb-exam"), scBtn = $("tb-sched");
-  if (exBtn) exBtn.addEventListener("click", function () {
-    var pnl = $("exam-panel"); var show = pnl.style.display === "none";
-    pnl.style.display = show ? "block" : "none";
-    sel("tb-exam", show);
-    if (show) loadExam();
-    if (show) pnl.scrollIntoView({ block: "start" });
-  });
-  if (scBtn) scBtn.addEventListener("click", function () {
-    var pnl = $("sched-panel"); var show = pnl.style.display === "none";
-    pnl.style.display = show ? "block" : "none";
-    sel("tb-sched", show);
-    if (show) {
-      if ($("sd-date") && data && data.date) $("sd-date").value = String(data.date).slice(0, 10);
-      if ($("sd-brk") && data && data.brk) $("sd-brk").value = String(data.brk);
-      pnl.scrollIntoView({ block: "start" });
+  function showView(name) {
+    ["links","exam","sched","review","results"].forEach(function (v) {
+      var p = $("view-" + v); if (p) p.style.display = (v === name) ? "block" : "none";
+    });
+    var home = $("home-nav"); if (home) home.style.display = name ? "none" : "block";
+    Array.prototype.forEach.call(document.querySelectorAll(".nb"), function (b) {
+      if (b.getAttribute("data-view") === name) b.classList.add("on"); else b.classList.remove("on");
+    });
+    if (name === "exam") loadExam();
+    if (name === "results") loadResults();
+    if (name === "sched" && data) {
+      if ($("sd-date") && data.date) $("sd-date").value = String(data.date).slice(0, 10);
+      if ($("sd-brk") && data.brk) $("sd-brk").value = String(data.brk);
     }
+    var p2 = name ? $("view-" + name) : null;
+    if (p2) p2.scrollIntoView({ block: "start" });
+    else if (home) home.scrollIntoView({ block: "start" });
+  }
+  document.addEventListener("click", function (e) {
+    var nb = e.target && e.target.closest ? e.target.closest(".nb") : null;
+    if (nb) { showView(nb.getAttribute("data-view")); return; }
+    var hb = e.target && e.target.closest ? e.target.closest("[data-home]") : null;
+    if (hb) { showView(""); return; }
   });
+  function loadResults() {
+    var box = $("res-list");
+    if (!box || !token) return;
+    post({ action: "sexamresults", token: token }).then(function (res) {
+      if (!res || !res.ok) return;
+      var rs = res.results || [];
+      if (!rs.length) { box.innerHTML = '<p class="hint">لسه مفيش نتايج.</p>'; return; }
+      box.innerHTML = rs.map(function (r) {
+        return '<div class="lkrow" style="margin-bottom:8px"><div class="stop"><span class="nm">' + ar(r.name || r.code) + '</span>' +
+          '<span class="badge live">' + ar(r.score) + '%</span></div><p class="t">كود: ' + ar(r.code) + '</p></div>';
+      }).join("");
+    }).catch(function () {});
+  }
   var sdSave = $("sd-save");
   if (sdSave) sdSave.addEventListener("click", function () {
     var body = { action: "sdaysave", token: token };
