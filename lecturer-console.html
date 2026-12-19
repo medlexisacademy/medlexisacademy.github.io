@@ -166,6 +166,12 @@ tr.tot td{background:#f5f9ff;font-weight:900;color:var(--navy)}
     var m = Math.floor(sec / 60), s = sec % 60;
     return ar(("0" + m).slice(-2)) + ":" + ar(("0" + s).slice(-2));
   }
+  function leftTxt(sec) {
+    if (sec < 0) sec = 0;
+    var m = Math.floor(sec / 60), s2 = sec % 60;
+    if (m >= 60) { var h = Math.floor(m / 60), mm = m % 60; return ar(h) + " ساعة" + (mm ? (" و" + ar(mm) + " دقيقة") : ""); }
+    return mmss(sec);
+  }
   var MONTHS = ["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
   function dateText(d) {
     var p = String(d || "").split("-");
@@ -199,13 +205,13 @@ tr.tot td{background:#f5f9ff;font-weight:900;color:var(--navy)}
       var brk = Number(lects[i].brk || dbrk || 10);
       if (now >= st * 60 && now < en * 60) {
         box.className = "state run"; lbl.textContent = "الحصة شغالة دلوقتي: " + (lects[i].title || "");
-        big.textContent = "باقي على نهاية الحصة " + mmss(en * 60 - now);
+        big.textContent = "باقي على نهاية الحصة " + leftTxt(en * 60 - now);
         sub.textContent = "تبدأ " + hm(st) + " وتنتهي " + hm(en) + " · بعدها بريك " + ar(brk) + " دقيقة.";
         return;
       }
       if (now >= en * 60 && now < (en + brk) * 60) {
         box.className = "state brk"; lbl.textContent = "بريك بعد " + (lects[i].title || "");
-        big.textContent = "باقي على البريك " + mmss((en + brk) * 60 - now);
+        big.textContent = "باقي على البريك " + leftTxt((en + brk) * 60 - now);
         sub.textContent = "البريك " + ar(brk) + " دقيقة، ويخلص " + hm(en + brk) + ".";
         return;
       }
@@ -214,7 +220,7 @@ tr.tot td{background:#f5f9ff;font-weight:900;color:var(--navy)}
       var s2 = toMin(lects[k].start);
       if (s2 !== null && now < s2 * 60) {
         box.className = "state"; lbl.textContent = "الحصة الجاية: " + (lects[k].title || "");
-        big.textContent = "باقي عليها " + mmss(s2 * 60 - now);
+        big.textContent = "باقي عليها " + leftTxt(s2 * 60 - now);
         sub.textContent = "بتبدأ " + hm(s2) + ".";
         return;
       }
