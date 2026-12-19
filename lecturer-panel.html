@@ -258,6 +258,16 @@ button:disabled{opacity:.6}
     }
   }
   document.addEventListener("click", function (e) {
+    var g = e.target && e.target.closest ? e.target.closest(".s-grant") : null;
+    if (g) {
+      var box = g.closest(".item");
+      var mx = Number(box.querySelector(".s-max").value || 6);
+      post({ action: "adminsetmax", token: token, serial: g.getAttribute("data-serial"), max: mx }).then(function (res) {
+        if (!res || !res.ok) return;
+        renderSessions(res.sessions);
+      }).catch(function () {});
+      return;
+    }
     var b = e.target && e.target.closest ? e.target.closest("[data-copy]") : null;
     if (!b) return;
     copyText(b.getAttribute("data-copy") || "", b);
@@ -280,7 +290,9 @@ button:disabled{opacity:.6}
       return '<div class="item"><b>' + esc(s.title || "حصة") + '</b> · ' + esc(s.course) + '<br>' +
         'السيريال: <b>' + esc(s.serial) + '</b> · الكود: <b>' + esc(s.code) + '</b><br>' +
         esc(s.date) + ' — ' + esc(s.start) + ' · ' + esc(String(s.parts)) + ' أجزاء · بريك ' + esc(String(s.brk)) + ' دقيقة' +
-        '<br><button type="button" class="ghost cpy" data-copy="' + esc(cp) + '" style="margin-top:8px">نسخ السيريال والكود</button></div>';
+        '<br><button type="button" class="ghost cpy" data-copy="' + esc(cp) + '" style="margin-top:8px">نسخ السيريال والكود</button>' +
+        '<div class="row" style="margin-top:8px"><div><label>أقصى عدد حصص في اليوم</label><input class="s-max" type="number" min="1" max="200" value="' + esc(String(s.max || 6)) + '"></div>' +
+        '<div><label>&nbsp;</label><button type="button" class="ghost s-grant" data-serial="' + esc(s.serial) + '">موافقة على الزيادة</button></div></div></div>';
     }).join("");
   }
   function loadSessions() {
