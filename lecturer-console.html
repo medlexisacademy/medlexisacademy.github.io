@@ -141,8 +141,6 @@ tr.tot td{background:#f5f9ff;font-weight:900;color:var(--navy)}
       <h2>لوحة اليوم</h2>
       <div class="navlist">
         <a class="nb nblink" href="/lecturer-live.html">اللايف</a>
-        <button type="button" class="nb" data-view="examhub">الامتحان</button>
-        <a class="nb nblink" id="att-link" href="#">الحضوري</a>
         <button type="button" class="nb" data-view="zoom">زووم المحاضرة القادمة</button>
       </div>
     </div>
@@ -155,6 +153,10 @@ tr.tot td{background:#f5f9ff;font-weight:900;color:var(--navy)}
         <div id="zn-lbl" style="font-size:12.5px;font-weight:800;color:#37536f;">—</div>
         <div id="zn-cd" style="font-size:26px;font-weight:900;color:#0d2f4f;margin:6px 0 2px;">—</div>
         <div id="zn-when" style="font-size:12px;color:#5d7893;">—</div>
+      </div>
+      <div style="display:flex;gap:8px;margin:10px 0 4px">
+        <button type="button" id="zn-exam" style="flex:1;padding:9px 8px;border:1px solid #cfe0f5;border-radius:11px;background:#eef4fd;color:#1d5fd0;font-family:inherit;font-size:12px;font-weight:900">الامتحان</button>
+        <a id="zn-att" href="#" target="_blank" rel="noopener" style="flex:1;text-align:center;padding:9px 8px;border:1px solid #cfe0f5;border-radius:11px;background:#eef4fd;color:#1d5fd0;font-family:inherit;font-size:12px;font-weight:900;text-decoration:none">حضور الطلاب</a>
       </div>
       <div id="zoom-form">
         <label for="zn-time">وقت المحاضرة</label>
@@ -464,6 +466,12 @@ tr.tot td{background:#f5f9ff;font-weight:900;color:var(--navy)}
     if (tEl && !tEl.value) tEl.value = String(p.lect.start || "");
     if (lEl && !lEl.value) lEl.value = String(p.lect.link || "");
   }
+  var znExam = $("zn-exam");
+  if (znExam) znExam.addEventListener("click", function () { showView("exam"); });
+  function znAttLink() {
+    var a = $("zn-att");
+    if (a && data) a.href = "/s/" + (data.course || "") + "/attendance.html";
+  }
   var znSave = $("zn-save");
   if (znSave) znSave.addEventListener("click", function () {
     var p = pickNext();
@@ -650,7 +658,7 @@ tr.tot td{background:#f5f9ff;font-weight:900;color:var(--navy)}
     });
     if (name === "exam") loadExam();
     if (name === "results") loadResults();
-    if (name === "zoom") { paintZoomView(); bindZoomForm(); if (ZTICK) clearInterval(ZTICK); ZTICK = setInterval(paintZoomView, 1000); }
+    if (name === "zoom") { paintZoomView(); bindZoomForm(); znAttLink(); if (ZTICK) clearInterval(ZTICK); ZTICK = setInterval(paintZoomView, 1000); }
     if (name === "sched" && data) {
       if ($("sd-date") && data.date) $("sd-date").value = String(data.date).slice(0, 10);
       if ($("sd-brk") && data.brk) $("sd-brk").value = String(data.brk);
