@@ -159,6 +159,8 @@ tr.tot td{background:#f5f9ff;font-weight:900;color:var(--navy)}
         <a id="zn-att" href="#" target="_blank" rel="noopener" style="flex:1;text-align:center;padding:9px 8px;border:1px solid #cfe0f5;border-radius:11px;background:#eef4fd;color:#1d5fd0;font-family:inherit;font-size:12px;font-weight:900;text-decoration:none">حضور الطلاب</a>
       </div>
       <div id="zoom-form">
+        <label for="zn-date">تاريخ المحاضرة</label>
+        <input id="zn-date" type="date">
         <label for="zn-time">وقت المحاضرة</label>
         <input id="zn-time" type="time">
         <label for="zn-brk">البريك بعدها</label>
@@ -454,7 +456,7 @@ tr.tot td{background:#f5f9ff;font-weight:900;color:var(--navy)}
     if (!p) return;
     var tEl = $("zn-time"), lEl = $("zn-link"), bEl = $("zn-brk");
     if (bEl && !bEl.options.length) {
-      var vals = [5, 10, 15, 20, 30, 60];
+      var vals = [5, 10, 15, 30];
       for (var bi = 0; bi < vals.length; bi++) {
         var op = document.createElement("option");
         op.value = String(vals[bi]);
@@ -463,6 +465,8 @@ tr.tot td{background:#f5f9ff;font-weight:900;color:var(--navy)}
       }
     }
     if (bEl && !bEl.value) bEl.value = String(p.lect.brk || data.brk || 10);
+    var dEl = $("zn-date");
+    if (dEl && !dEl.value) dEl.value = String((data && data.date) || "").slice(0, 10);
     if (tEl && !tEl.value) tEl.value = String(p.lect.start || "");
     if (lEl && !lEl.value) lEl.value = String(p.lect.link || "");
   }
@@ -480,7 +484,13 @@ tr.tot td{background:#f5f9ff;font-weight:900;color:var(--navy)}
     if (!t) { note($("zn-note"), "اكتب وقت المحاضرة.", false); return; }
     var en = addMinT(t, 45);
     znSave.disabled = true; znSave.textContent = "بيتحفظ...";
-    post({ action: "ssetlect", token: token, idx: Number(p.lect.idx), start: t, end: (p.lect.end || en), brk: Number(($("zn-brk") || {}).value || p.lect.brk || data.brk || 10) })
+    var brkV = Number(($("zn-brk") || {}).value || p.lect.brk || data.brk || 10);
+    var dtV = ($("zn-date") || {}).value || "";
+    post({ action: "sdaysave", token: token, date: dtV, brk: brkV })
+      .then(function (r0) {
+        if (!r0 || !r0.ok) throw new Error("day");
+        return post({ action: "ssetlect", token: token, idx: Number(p.lect.idx), start: t, end: (p.lect.end || en), brk: brkV });
+      })
       .then(function (r1) {
         if (!r1 || !r1.ok) throw new Error("lect");
         return post({ action: "ssetlink", token: token, idx: Number(p.lect.idx), link: lk });
