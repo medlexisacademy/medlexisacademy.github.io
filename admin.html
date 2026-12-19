@@ -114,7 +114,7 @@ input,select,textarea{min-height:44px !important;border-radius:12px !important;b
     <strong>لوحة ميدليكسيس</strong>
     <div style="font-size:11px;color:#bcd3ea;margin-top:2px;">اللهم صل على محمد</div>
     <div class="who" id="who">—</div>
-    <div class="who" id="ver" style="background:#1d6fd8;color:#fff;display:inline-block;padding:2px 8px;border-radius:99px;font-weight:700;margin-top:4px;">نسخة v27</div>
+    <div class="who" id="ver" style="background:#1d6fd8;color:#fff;display:inline-block;padding:2px 8px;border-radius:99px;font-weight:700;margin-top:4px;">نسخة v28</div>
   </div>
   <div style="display:flex;gap:6px;">
     <button id="out" hidden style="background:transparent;color:#fff;border-color:#2f5678;white-space:nowrap;font-size:11.5px;padding:6px 10px;">خروج</button>
@@ -140,13 +140,29 @@ input,select,textarea{min-height:44px !important;border-radius:12px !important;b
         </div>
         <div class="acts" style="margin-top:12px;"><button class="btn ok wide" type="button" id="l-code-btn">ابعتلي كود على الإيميل</button></div>
         <p class="muted" style="margin-top:10px;">الكود بيوصل على إيميل الأكاديمية بس. مفيش كود على الموبايل ولا واتساب.</p>
-        <p class="muted" id="stamp" style="margin-top:6px;font-size:11px;color:#7f96ad;">نسخة v27</p>
+        <p class="muted" id="stamp" style="margin-top:6px;font-size:11px;color:#7f96ad;">نسخة v28</p>
       </form>
 
     </div>
   </div>
 
   <div id="panel" hidden>
+<section id="mdx-courses" style="display:none">
+  <h2 style="margin:0 0 6px;font-size:16px;color:#0d2f4f;">كورسات</h2>
+  <p style="margin:0 0 10px;font-size:12px;color:#6b7c93;line-height:1.7;">كل كورس جواه كل حاجة بتاعته لوحده: المحاضر، السيريال والكود، الحصص والجدول، الامتحان، النتايج.</p>
+  <div id="co-home"></div>
+  <div id="co-view" style="display:none">
+    <button type="button" id="co-back" style="display:inline-block;padding:9px 14px;border:1px solid #dbe6f2;border-radius:11px;background:#fff;color:#12357a;font-family:inherit;font-size:13px;font-weight:800;margin:0 0 10px;">← رجوع للكورسات</button>
+    <div id="co-title" style="font-size:16px;font-weight:900;color:#0d2f4f;margin:2px 0 10px;"></div>
+    <div id="co-menu"></div>
+    <div id="co-pane" style="display:none">
+      <button type="button" id="co-pane-back" style="display:inline-block;padding:9px 14px;border:1px solid #dbe6f2;border-radius:11px;background:#fff;color:#12357a;font-family:inherit;font-size:13px;font-weight:800;margin:0 0 10px;">← رجوع</button>
+      <div id="co-pane-title" style="font-size:15px;font-weight:900;color:#0d2f4f;margin:0 0 10px;"></div>
+      <div id="co-pane-body"></div>
+    </div>
+  </div>
+</section>
+
     <div class="stats">
       <div class="stat"><b id="s-total">0</b><span>إجمالي</span></div>
       <div class="stat"><b id="s-pending">0</b><span>تحت المراجعة</span></div>
@@ -255,7 +271,7 @@ input,select,textarea{min-height:44px !important;border-radius:12px !important;b
     var e = document.getElementById("err");
     if (e) { e.textContent = "خطأ في الصفحة: " + msg; }
     var st = document.getElementById("stamp");
-    if (st) { st.textContent = "نسخة v27 · خطأ"; }
+    if (st) { st.textContent = "نسخة v28 · خطأ"; }
   }
   window.onerror = function (m, src, line, col) { showFatal(String(m) + " @" + (line || 0)); };
   window.addEventListener("unhandledrejection", function (ev) {
@@ -1963,6 +1979,7 @@ input,select,textarea{min-height:44px !important;border-radius:12px !important;b
   function tok(){ return localStorage.getItem("mdx-admin-token") || localStorage.getItem("mdx-mydrosy-token") || ""; }
   function post(doWhat, data){ return fetch(api(), { method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, cache:"no-store", body: JSON.stringify({ action:"admin", token: tok(), do: doWhat, data: data || {} }) }).then(function(r){ return r.text(); }).then(function(t){ try { return JSON.parse(t); } catch(e){ return {}; } }); }
   var GROUPS = [
+    { k:"courses", t:"كورسات", w:["كورسات"] },
     { k:"sessions", t:"الحصص", w:["الأكواد","المحاضرة الآن","أونلاين","تحويل","دفع","عدد المحاضرات"] },
     { k:"round", t:"الراوند", w:["راوند","الفترة"] },
     { k:"free", t:"أكواد الطوارئ", w:["أكواد الطوارئ"] },
@@ -2066,6 +2083,244 @@ input,select,textarea{min-height:44px !important;border-radius:12px !important;b
   window.addEventListener("pageshow", tick);
 })();
 </script>
+<script id="mdx-courses-js">
+(function(){
+  var B2 = "https://script.google.com/macros/s/AKfycbydhYa1sPsYDi89qAohWTzE25PsGriDT4gBvF93twxPm5KmS_RQmrBks9C87ZpeaKXzZA/exec";
+  var T = "", SESS = [], LECS = [], CUR = "", PANE = "", EXAM = {}, RES = {};
+  var AR = {"medical-translation":"الترجمة الطبية","interpreting":"الترجمة الفورية","kids-english":"تأسيس إنجليزي","conversation":"كورس المحادثة","arabic-foreigners":"تأهيل الأعاجم","kids-arabic":"تأسيس لغة عربية","kids-math":"تأسيس الرياضيات","quran":"تحفيظ القرآن الكريم"};
+  var SB = "display:block;width:100%;text-align:right;background:#fff;border:1px solid #dbe6f2;border-radius:14px;padding:14px;margin:0 0 10px;font-family:inherit;font-size:14px;font-weight:900;color:#0d2f4f;";
+  var SC = "background:#fff;border:1px solid #dbe6f2;border-radius:14px;padding:12px;margin:0 0 10px;";
+  var SI = "width:100%;box-sizing:border-box;padding:9px 10px;border:1px solid #dde8f5;border-radius:10px;font-family:inherit;font-size:13px;margin:0 0 8px;";
+  var SL = "display:block;font-size:12px;font-weight:800;color:#37536f;margin:6px 0 4px;";
+  var SG = "display:block;width:100%;padding:11px;border:0;border-radius:11px;background:#1d5fd0;color:#fff;font-family:inherit;font-size:14px;font-weight:900;margin:8px 0 0;";
+  var SH = "display:inline-block;width:auto;padding:8px 12px;border:1px solid #cfe0f5;border-radius:10px;background:#eef4fd;color:#1d5fd0;font-family:inherit;font-size:12px;font-weight:800;margin:6px 6px 0 0;";
+  var SR = "display:inline-block;width:auto;padding:6px 10px;border:1px solid #f0cfcc;border-radius:9px;background:#fdf1f0;color:#a3231b;font-family:inherit;font-size:11px;font-weight:800;margin:6px 6px 0 0;";
+  var SM = "font-size:12px;color:#5d7893;margin-top:3px;line-height:1.6;";
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+  function ar(v){ return String(v==null?"":v).replace(/[0-9]/g,function(d){ return "٠١٢٣٤٥٦٧٨٩"[+d]; }); }
+  function b2(body){
+    return fetch(B2,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},cache:"no-store",body:JSON.stringify(body)})
+      .then(function(r){ return r.text(); }).then(function(t){ try { return JSON.parse(t); } catch(e){ return {}; } });
+  }
+  function msg(id,txt,ok){ var b=$(id); if(!b) return; b.style.display="block"; b.style.color = ok ? "#0a6b3d" : "#a3231b"; b.style.fontSize="12px"; b.style.fontWeight="800"; b.style.marginTop="8px"; b.textContent=txt; }
+  function copyTxt(txt,btn){
+    var done=function(){ if(btn){ var o=btn.textContent; btn.textContent="اتنسخ"; setTimeout(function(){ btn.textContent=o; },1400); } };
+    if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(done,function(){}); return; }
+    var ta=document.createElement("textarea"); ta.value=txt; document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); } catch(e){} document.body.removeChild(ta); done();
+  }
+  function nameOf(c){ return AR[c] || c; }
+  function sessionsOf(c){ return (SESS||[]).filter(function(s){ return s && s.course === c; }); }
+  function lecOf(c){ var out=null; (LECS||[]).forEach(function(x){ if(x && x.course===c) out=x; }); return out; }
+
+  function renderHome(){
+    var box=$("co-home"); if(!box) return;
+    var keys=Object.keys(AR);
+    box.innerHTML = keys.map(function(c){
+      var n=sessionsOf(c).length;
+      return '<button type="button" data-course="'+esc(c)+'" style="'+SB+'"><div>'+esc(nameOf(c))+'</div>'+
+        '<div style="font-size:12px;color:#6b7c93;margin-top:6px;font-weight:700;">'+ar(n)+' حصة · المحاضر · الكود · الامتحان · النتايج</div></button>';
+    }).join("");
+  }
+  function openCourse(c){
+    CUR=c; PANE="";
+    $("co-home").style.display="none";
+    $("co-view").style.display="block";
+    $("co-pane").style.display="none";
+    $("co-menu").style.display="block";
+    $("co-title").textContent=nameOf(c);
+    renderMenu();
+    window.scrollTo(0,0);
+  }
+  function renderMenu(){
+    var m=$("co-menu"); if(!m) return;
+    var items=[["lect","المحاضر"],["code","السيريال وكود الكورس"],["sess","الحصص والجدول"],["exam","الامتحان"],["res","النتايج"]];
+    m.innerHTML = items.map(function(it){
+      return '<button type="button" data-pane="'+it[0]+'" style="'+SB+'">'+it[1]+'</button>';
+    }).join("");
+  }
+  function openPane(k){
+    PANE=k;
+    $("co-menu").style.display="none";
+    $("co-pane").style.display="block";
+    var t={lect:"المحاضر",code:"السيريال وكود الكورس",sess:"الحصص والجدول",exam:"الامتحان",res:"النتايج"}[k]||"";
+    $("co-pane-title").textContent = nameOf(CUR)+" · "+t;
+    renderPane();
+    window.scrollTo(0,0);
+  }
+  function renderPane(){
+    var box=$("co-pane-body"); if(!box) return;
+    if(PANE==="lect") return renderLect(box);
+    if(PANE==="code") return renderCode(box);
+    if(PANE==="sess") return renderSess(box);
+    if(PANE==="exam") return renderExam(box);
+    if(PANE==="res") return renderRes(box);
+  }
+
+  function renderLect(box){
+    var c=lecOf(CUR);
+    if(!c){ box.innerHTML='<p style="'+SM+'">مفيش حساب محاضر للكورس ده لسه. الكود بيتصدر من «السيريال وكود الكورس».</p>'; return; }
+    box.innerHTML='<div style="'+SC+'">'+
+      '<div style="font-size:14px;font-weight:900;color:#0d2f4f;">'+esc(c.tname||"من غير اسم")+'</div>'+
+      '<div style="'+SM+'">مستخدم '+ar(c.used||0)+' من '+ar(c.total||0)+' · '+(c.active?"مفعّل":"موقوف")+'</div>'+
+      '<label style="'+SL+'">اسم المحاضر</label><input id="co-nm" type="text" style="'+SI+'" value="'+esc(c.tname||"")+'">'+
+      '<label style="'+SL+'">عدد الحصص للكود</label><input id="co-tot" type="number" min="0" style="'+SI+'" value="'+esc(String(c.total||0))+'">'+
+      '<label style="'+SL+'">الكود الحالي</label><input type="text" style="'+SI+'" value="'+esc(c.code||"")+'" readonly>'+
+      '<label style="'+SL+'">الرقم السري</label><input type="text" style="'+SI+'" value="'+esc(c.secret||"")+'" readonly>'+
+      '<button type="button" data-act="lect-save" style="'+SG+'">حفظ بيانات المحاضر</button>'+
+      '<button type="button" data-act="lect-issue" style="'+SH+'">إصدار كود جديد</button>'+
+      '<button type="button" data-act="lect-revoke" style="'+SR+'">إلغاء الكود ووقف الحساب</button>'+
+      '<div id="co-note"></div></div>';
+  }
+  function renderCode(box){
+    var list=sessionsOf(CUR);
+    box.innerHTML='<div style="'+SC+'"><div style="font-size:13px;font-weight:900;color:#0d2f4f;">توليد سيريال وكود جديد للكورس</div>'+
+      '<label style="'+SL+'">التاريخ</label><input id="co-date" type="date" style="'+SI+'">'+
+      '<label style="'+SL+'">الساعة</label><input id="co-time" type="time" style="'+SI+'">'+
+      '<label style="'+SL+'">عنوان الحصة</label><input id="co-ttl" type="text" maxlength="60" style="'+SI+'" placeholder="محاضرة ١">'+
+      '<label style="'+SL+'">البريك (دقايق)</label><input id="co-brk" type="number" min="0" max="60" step="5" value="10" style="'+SI+'">'+
+      '<button type="button" data-act="code-go" style="'+SG+'">اعمل السيريال والكود</button>'+
+      '<div id="co-note"></div></div>'+
+      (list.length ? list.map(function(s){
+        return '<div style="'+SC+'"><div style="font-size:13px;font-weight:900;color:#0d2f4f;">'+esc(s.title||"حصة")+'</div>'+
+          '<div style="'+SM+'">'+esc(s.date||"")+' · سيريال <b>'+esc(s.serial)+'</b> · كود <b>'+esc(s.code)+'</b> · '+ar(s.total||0)+' حصة</div>'+
+          '<button type="button" data-copy="'+esc("السيريال: "+s.serial+" — الكود: "+s.code)+'" style="'+SH+'">نسخ السيريال والكود</button></div>';
+      }).join("") : '<p style="'+SM+'">مفيش حصص للكورس ده لسه.</p>');
+  }
+  function lectHtml(s){
+    var ls=s.lectures||[];
+    if(!ls.length) return '<p style="'+SM+'">مفيش حصص على اليوم ده لسه.</p>';
+    return ls.map(function(x){
+      return '<div style="border-top:1px dashed #e6eef8;padding-top:8px;margin-top:8px;">'+
+        '<div style="font-size:13px;font-weight:800;color:#12357a;">'+ar(x.idx)+'. '+esc(x.title||"سيكشن")+'</div>'+
+        '<div style="'+SM+'">'+esc(ar(x.start||""))+' — '+esc(ar(x.end||""))+' · '+(x.brk?("بريك "+esc(ar(x.brk))+" دقيقة"):"بريك إعدادات اليوم")+' · '+(x.link?"لينك الزوم متسجل":"من غير لينك")+'</div>'+
+        (x.link?'<button type="button" data-copy="'+esc(x.link)+'" style="'+SH+'">نسخ لينك الزوم</button>':'')+
+        '<button type="button" data-act="lec-del" data-serial="'+esc(s.serial)+'" data-idx="'+esc(String(x.idx))+'" style="'+SR+'">حذف</button></div>';
+    }).join("");
+  }
+  function renderSess(box){
+    var list=sessionsOf(CUR);
+    if(!list.length){ box.innerHTML='<p style="'+SM+'">مفيش حصص للكورس ده. اعمل سيريال وكود الأول من «السيريال وكود الكورس».</p>'; return; }
+    box.innerHTML=list.map(function(s){
+      return '<div style="'+SC+'"><div style="font-size:13px;font-weight:900;color:#0d2f4f;">'+esc(s.title||"حصة")+' · '+esc(s.date||"")+'</div>'+
+        '<div style="'+SM+'">سيريال <b>'+esc(s.serial)+'</b> · كود <b>'+esc(s.code)+'</b> · أقصى عدد حصص '+ar(s.max||6)+'</div>'+
+        lectHtml(s)+
+        '<label style="'+SL+'">عنوان الحصة</label><input class="co-lt" type="text" maxlength="60" style="'+SI+'" placeholder="سيكشن جديد">'+
+        '<label style="'+SL+'">من</label><input class="co-ls" type="time" style="'+SI+'">'+
+        '<label style="'+SL+'">إلى</label><input class="co-le" type="time" style="'+SI+'">'+
+        '<label style="'+SL+'">البريك بعدها (دقايق)</label><input class="co-lb" type="number" min="0" max="60" step="5" value="10" style="'+SI+'">'+
+        '<label style="'+SL+'">لينك الزوم</label><input class="co-ll" type="url" style="'+SI+'" placeholder="https://zoom.us/j/...">'+
+        '<button type="button" data-act="lec-add" data-serial="'+esc(s.serial)+'" style="'+SG+'">إضافة حصة</button></div>';
+    }).join("");
+  }
+  function renderExam(box){
+    var list=sessionsOf(CUR);
+    if(!list.length){ box.innerHTML='<p style="'+SM+'">مفيش حصص للكورس ده لسه.</p>'; return; }
+    box.innerHTML=list.map(function(s){
+      var qs=(EXAM[s.serial]||{}).questions||[];
+      return '<div style="'+SC+'"><div style="font-size:13px;font-weight:900;color:#0d2f4f;">'+esc(s.title||"حصة")+' · سيريال '+esc(s.serial)+'</div>'+
+        (qs.length?qs.map(function(x){ return '<div style="border-top:1px dashed #e6eef8;padding-top:6px;margin-top:6px;"><div style="font-size:13px;font-weight:800;color:#12357a;">'+ar(x.idx)+'. '+esc(x.q)+'</div><div style="'+SM+'">الصح: '+esc(x.ok)+'</div><button type="button" data-act="ex-del" data-serial="'+esc(s.serial)+'" data-idx="'+esc(String(x.idx))+'" style="'+SR+'">حذف</button></div>'; }).join(""):'<p style="'+SM+'">مفيش أسئلة لسه.</p>')+
+        '<label style="'+SL+'">السؤال</label><input class="co-eq" type="text" maxlength="200" style="'+SI+'">'+
+        '<label style="'+SL+'">الإجابة الصح</label><input class="co-eo" type="text" maxlength="80" style="'+SI+'">'+
+        '<label style="'+SL+'">غلط ١</label><input class="co-e1" type="text" maxlength="80" style="'+SI+'">'+
+        '<label style="'+SL+'">غلط ٢</label><input class="co-e2" type="text" maxlength="80" style="'+SI+'">'+
+        '<label style="'+SL+'">غلط ٣</label><input class="co-e3" type="text" maxlength="80" style="'+SI+'">'+
+        '<button type="button" data-act="ex-add" data-serial="'+esc(s.serial)+'" style="'+SG+'">حفظ السؤال</button></div>';
+    }).join("");
+    list.forEach(function(s){ if(!EXAM[s.serial]){ b2({action:"adminexam",token:T,serial:s.serial}).then(function(r){ if(r&&r.ok){ EXAM[s.serial]=r; if(PANE==="exam") renderExam(box); } }); } });
+  }
+  function renderRes(box){
+    var list=sessionsOf(CUR);
+    if(!list.length){ box.innerHTML='<p style="'+SM+'">مفيش حصص للكورس ده لسه.</p>'; return; }
+    box.innerHTML=list.map(function(s){
+      var rs=(RES[s.serial]||{}).results||[];
+      return '<div style="'+SC+'"><div style="font-size:13px;font-weight:900;color:#0d2f4f;">'+esc(s.title||"حصة")+' · سيريال '+esc(s.serial)+'</div>'+
+        (rs.length?rs.map(function(r){ return '<div style="border-top:1px dashed #e6eef8;padding-top:6px;margin-top:6px;"><div style="font-size:13px;font-weight:800;color:#12357a;">'+esc(r.name||"طالب")+' — '+ar(r.score)+'%</div><div style="'+SM+'">كود: '+esc(ar(r.code))+(r.at?(' · '+esc(ar(String(r.at).slice(0,16)))):'')+'</div></div>'; }).join(""):'<p style="'+SM+'">لسه مفيش نتايج.</p>')+'</div>';
+    }).join("");
+    list.forEach(function(s){ if(!RES[s.serial]){ b2({action:"adminexam",token:T,serial:s.serial,mode:"results"}).then(function(r){ if(r&&r.ok){ RES[s.serial]=r; if(PANE==="res") renderRes(box); } }); } });
+  }
+
+  function loadAll(){
+    b2({action:"adminsess",token:T}).then(function(res){ if(res&&res.ok){ SESS=res.sessions||[]; } renderHome(); if(PANE) renderPane(); });
+    b2({action:"adminlist",token:T}).then(function(res){ if(res&&res.ok){ LECS=res.list||[]; } if(PANE==="lect") renderPane(); });
+  }
+  function boot(){
+    var saved=""; try { saved=localStorage.getItem("mdx-b2-token")||""; } catch(e){}
+    if(saved){ T=saved; loadAll(); }
+    b2({action:"admindev"}).then(function(res){ if(res&&res.ok&&res.token){ T=res.token; try { localStorage.setItem("mdx-b2-token",T); } catch(e){} LECS=res.list||LECS; loadAll(); } else if(!saved){ var h=$("co-home"); if(h) h.innerHTML='<p style="'+SM+'">مش قادرين نوصل للبيانات دلوقتي.</p>'; } }).catch(function(){});
+  }
+
+  document.addEventListener("click", function(e){
+    var t=e.target; if(!t||!t.closest) return;
+    var cp=t.closest("[data-copy]"); if(cp){ copyTxt(cp.getAttribute("data-copy"),cp); return; }
+    var cc=t.closest("[data-course]"); if(cc){ openCourse(cc.getAttribute("data-course")); return; }
+    var pp=t.closest("[data-pane]"); if(pp){ openPane(pp.getAttribute("data-pane")); return; }
+    var a=t.closest("[data-act]"); if(!a) return;
+    var act=a.getAttribute("data-act"), sn=a.getAttribute("data-serial");
+    if(act==="lect-save"){
+      b2({action:"adminset",token:T,course:CUR,email:"",password:"",tname:($("co-nm").value||"").trim(),total:Number($("co-tot").value||0)}).then(function(r){
+        if(!r||!r.ok){ msg("co-note","مش اتحفظ.",false); return; } LECS=r.list||LECS; msg("co-note","اتحفظ.",true); renderLect($("co-pane-body"));
+      });
+      return;
+    }
+    if(act==="lect-issue"){
+      b2({action:"adminissue",token:T,course:CUR,total:Number($("co-tot").value||0)}).then(function(r){
+        if(!r||!r.ok){ msg("co-note","مش اتعمل.",false); return; } LECS=r.list||LECS; renderLect($("co-pane-body")); msg("co-note","الكود الجديد: "+(r.newcode||"")+" — الرقم السري: "+(r.newsecret||""),true);
+      });
+      return;
+    }
+    if(act==="lect-revoke"){
+      if(!confirm("تلغي الكود وتوقف حساب المحاضر؟")) return;
+      b2({action:"adminrevoke",token:T,course:CUR}).then(function(r){
+        if(!r||!r.ok){ msg("co-note","مش اتعمل.",false); return; } LECS=r.list||LECS; renderLect($("co-pane-body")); msg("co-note","اتلغى الكود واتوقف الحساب.",true);
+      });
+      return;
+    }
+    if(act==="code-go"){
+      var d=$("co-date").value, tm=$("co-time").value;
+      if(!d||!tm){ msg("co-note","اكتب التاريخ والساعة.",false); return; }
+      b2({action:"adminaddsess",token:T,course:CUR,date:d,start:tm,title:($("co-ttl").value||"").trim(),parts:1,brk:Number($("co-brk").value||10)}).then(function(r){
+        if(!r||!r.ok){ msg("co-note","مش اتعملت، جرّب تاني.",false); return; }
+        SESS=r.sessions||SESS; renderCode($("co-pane-body")); renderHome();
+        msg("co-note","اتعملت. السيريال: "+r.newserial+" — الكود: "+r.newcode,true);
+      });
+      return;
+    }
+    if(act==="lec-add"){
+      var card=a.parentElement;
+      b2({action:"adminlect",token:T,serial:sn,mode:"add",title:card.querySelector(".co-lt").value,start:card.querySelector(".co-ls").value,end:card.querySelector(".co-le").value,brk:Number(card.querySelector(".co-lb").value||10),link:card.querySelector(".co-ll").value}).then(function(r){
+        if(!r||!r.ok){ alert(r&&r.error==="limit10"?"وصلت للحد — ١٠ حصص.":"مش اتعملت."); return; }
+        b2({action:"adminsess",token:T}).then(function(x){ if(x&&x.ok){ SESS=x.sessions||SESS; } renderSess($("co-pane-body")); });
+      });
+      return;
+    }
+    if(act==="lec-del"){
+      b2({action:"adminlect",token:T,serial:sn,mode:"del",idx:Number(a.getAttribute("data-idx"))}).then(function(){
+        b2({action:"adminsess",token:T}).then(function(x){ if(x&&x.ok){ SESS=x.sessions||SESS; } renderSess($("co-pane-body")); });
+      });
+      return;
+    }
+    if(act==="ex-add"){
+      var c2=a.parentElement;
+      b2({action:"adminexamadd",token:T,serial:sn,q:c2.querySelector(".co-eq").value,ok:c2.querySelector(".co-eo").value,w1:c2.querySelector(".co-e1").value,w2:c2.querySelector(".co-e2").value,w3:c2.querySelector(".co-e3").value}).then(function(r){
+        if(!r||!r.ok){ alert(r&&r.error==="opts"?"اكتب التلات إجابات الغلط.":(r&&r.error==="limit10"?"وصلت للحد — ١٠ أسئلة.":"مش اتحفظ.")); return; }
+        delete EXAM[sn]; renderExam($("co-pane-body"));
+      });
+      return;
+    }
+    if(act==="ex-del"){
+      b2({action:"adminexamdel",token:T,serial:sn,idx:Number(a.getAttribute("data-idx"))}).then(function(){ delete EXAM[sn]; renderExam($("co-pane-body")); });
+      return;
+    }
+  });
+  var bk=$("co-back"); if(bk) bk.onclick=function(){ CUR=""; PANE=""; $("co-view").style.display="none"; $("co-home").style.display="block"; window.scrollTo(0,0); };
+  var pb=$("co-pane-back"); if(pb) pb.onclick=function(){ PANE=""; $("co-pane").style.display="none"; $("co-menu").style.display="block"; window.scrollTo(0,0); };
+  boot();
+  document.addEventListener("click", function(e){ var t=e.target; if(t && t.id==="co-back"){ loadAll(); } });
+})();
+</script>
+
 </body>
 </html>
 
