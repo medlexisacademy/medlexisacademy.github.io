@@ -176,7 +176,7 @@ a.open-lk{display:flex;align-items:center;justify-content:center;gap:6px;margin-
     if (!lects.length) {
       $("st-lbl").textContent = "مفيش حصص";
       $("st-big").textContent = "—";
-      $("st-sub").textContent = "الأكاديمية لسه ما عملتش حصص النهاردة.";
+      $("st-sub").textContent = "مفيش حصص على اليوم ده لسه.";
       return;
     }
     var now = new Date(), nowMin = now.getHours() * 60 + now.getMinutes(), nowSec = nowMin * 60 + now.getSeconds();
@@ -225,7 +225,7 @@ a.open-lk{display:flex;align-items:center;justify-content:center;gap:6px;margin-
 
   function renderLinks() {
     var lects = (data.lectures || []).slice().sort(function (a, b) { return (Number(a.idx) || 0) - (Number(b.idx) || 0); });
-    if (!lects.length) { $("links").innerHTML = '<p class="hint">مفيش حصص لسه. الأكاديمية هي اللي بتضيف حصص اليوم.</p>'; return; }
+    if (!lects.length) { $("links").innerHTML = '<p class="hint">مفيش حصص لسه على اليوم ده.</p>'; return; }
     var p = pickNow(lects), x = lects[p.i];
     var st = toMin(x.start), en = toMin(x.end);
     var when = "";
@@ -250,7 +250,7 @@ a.open-lk{display:flex;align-items:center;justify-content:center;gap:6px;margin-
     if (!box) return;
     var nx = $("nv-next");
     renderDrafts();
-    if (!lects.length) { box.innerHTML = '<p class="hint">مفيش حصص لسه. ضيف أول حصة من تحت.</p>'; return; }
+    if (!lects.length) { box.innerHTML = '<p class="hint">مفيش حصص لسه. اضغط «إضافة حصة» فوق واملا بيناتها.</p>'; return; }
     box.innerHTML = lects.map(function (x) {
       var st = toMin(x.start), en = toMin(x.end);
       var when = (x.start || x.end) ? ((st === null ? x.start : hm(st)) + ' إلى ' + (en === null ? x.end : hm(en))) : 'من غير وقت';
