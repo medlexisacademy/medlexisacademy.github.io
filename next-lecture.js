@@ -99,7 +99,7 @@
     var a = document.createElement("a");
     a.id = "mdx-lect-btn";
     a.href = "/lecturer-console.html";
-    a.textContent = "دخول المحاضر";
+    a.textContent = "لوحة تحكم المحاضر";
     a.style.cssText = "display:inline-flex;align-items:center;gap:6px;margin:0;padding:6px 12px;border-radius:999px;background:#0d2f4f;color:#fff;font-weight:800;font-size:13px;text-decoration:none;white-space:nowrap;box-shadow:0 2px 6px rgba(13,47,79,.18)";
     row.appendChild(a);
     return true;
