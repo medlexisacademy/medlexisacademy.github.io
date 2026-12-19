@@ -67,6 +67,20 @@ tr.tot td{background:#f5f9ff;font-weight:900;color:var(--navy)}
 .hint{font-size:11.5px;color:var(--mut);line-height:1.8;margin:9px 0 0}
 .demo{background:#fff6e5;border:1px solid #f2d59a;color:var(--warn);font-size:11.5px;font-weight:800;text-align:center;padding:7px;border-radius:10px;margin-bottom:11px}
 </style>
+<style>
+.state{border-radius:14px;padding:14px;text-align:center;border:1px solid var(--line);background:#f5f9ff}
+.state .big{font-size:22px;font-weight:900;color:var(--navy);letter-spacing:.5px}
+.state .lbl{font-size:12px;color:var(--mut);font-weight:700;margin-bottom:2px}
+.state.run{background:#eafaf0;border-color:#b7e6c8}
+.state.run .big{color:#11663a}
+.state.brk{background:#fff6e5;border-color:#f2d59a}
+.state.brk .big{color:#8a5a00}
+.lkrow{background:#fff;border:1px solid var(--line);border-radius:12px;padding:11px;margin-bottom:10px}
+.lkrow .t{font-size:12px;color:var(--mut);margin:0 0 7px}
+.lkrow b{font-size:13px;color:var(--navy)}
+.lkrow input{margin-bottom:7px}
+.lkrow button{margin-top:0}
+</style>
 </head>
 <body>
 <header>
@@ -80,7 +94,7 @@ tr.tot td{background:#f5f9ff;font-weight:900;color:var(--navy)}
 
   <section class="card" id="login-box">
     <h1>دخول المحاضر</h1>
-    <p class="sub">اكتب رقم اليوم (السيريال) وكود التفعيل اللي وصلك من الأكاديمية. تدخل مرة واحدة وتظبط يومك كله.</p>
+    <p class="sub">اكتب رقم اليوم (السيريال) وكود التفعيل اللي وصلك من الأكاديمية.</p>
     <label for="sn">رقم اليوم (السيريال)</label>
     <input id="sn" type="text" inputmode="numeric" autocomplete="off" placeholder="مثال: 10432">
     <label for="ac">كود التفعيل</label>
@@ -94,63 +108,32 @@ tr.tot td{background:#f5f9ff;font-weight:900;color:var(--navy)}
 
     <div class="card">
       <h1 id="course">—</h1>
-      <p class="sub" id="who">منطقتك انت لوحدك. مش بتشوف شغل محاضر تاني، والطلاب مش بيشوفوا اللينكات ولا الأكواد.</p>
+      <p class="sub" id="who">—</p>
       <div class="stats">
         <div class="stat"><span>حصص اليوم</span><b id="s-count">٠</b></div>
-        <div class="stat"><span>ساعات اليوم</span><b id="s-hours">٠</b></div>
+        <div class="stat"><span>تاريخ اليوم</span><b id="s-date">—</b></div>
         <div class="stat"><span>السيريال</span><b id="s-serial">—</b></div>
       </div>
-      <button id="out" type="button" class="ghost">خروج</button>
     </div>
 
     <div class="card">
-      <h2>إعدادات اليوم</h2>
-      <p class="sub">البريك اللي بين كل حصة والتانية. لو حصة معينة ليها بريك مختلف، تحدده وقت إضافتها.</p>
-      <div class="row">
-        <div>
-          <label for="dbrk">البريك بين الحصص</label>
-          <select id="dbrk"><option value="5">٥ دقايق</option><option value="10">١٠ دقايق</option><option value="15">ربع ساعة</option><option value="30">نص ساعة</option></select>
-        </div>
-        <div>
-          <label for="ddate">تاريخ اليوم</label>
-          <input id="ddate" type="date">
-        </div>
+      <h2>حالة اليوم</h2>
+      <div class="state" id="state-box">
+        <div class="lbl" id="st-lbl">—</div>
+        <div class="big" id="st-big">—</div>
+        <p class="hint" id="st-sub"></p>
       </div>
-      <button id="save-day" type="button" class="ghost">حفظ الإعدادات</button>
-      <div class="note" id="day-note"></div>
     </div>
 
     <div class="card">
-      <h2>إضافة حصة</h2>
-      <p class="sub">كل حصة ليها عنوانها ووقتها ولينك الزوم بتاعها.</p>
-      <form id="lect-form">
-        <label for="lt">عنوان الحصة / السيكشن</label>
-        <input id="lt" type="text" maxlength="60" placeholder="السيكشن الأول">
-        <div class="row">
-          <div><label for="ls">من</label><input id="ls" type="time"></div>
-          <div><label for="le">إلى</label><input id="le" type="time"></div>
-        </div>
-        <label for="ll">لينك الزوم</label>
-        <input id="ll" type="url" inputmode="url" placeholder="https://zoom.us/j/...">
-        <label for="lbrk">بريك مختلف بعد الحصة (اختياري)</label>
-        <select id="lbrk"><option value="">زي إعدادات اليوم</option><option value="5">٥ دقايق</option><option value="10">١٠ دقايق</option><option value="15">ربع ساعة</option><option value="30">نص ساعة</option></select>
-        <button type="submit">إضافة حصة</button>
-      </form>
-      <div class="note" id="lect-note"></div>
+      <h2>لينكات الزوم</h2>
+      <p class="sub">حط لينك كل حصة وخلاص. المواعيد والبريك والإعدادات كلها متظبطة من الأكاديمية.</p>
+      <div id="links"></div>
+      <div class="note" id="link-note"></div>
     </div>
 
     <div class="card">
-      <h2>حصص اليوم</h2>
-      <div id="list"></div>
-    </div>
-
-    <div class="card" id="limit-card">
-      <h2>طلب من الإدارة</h2>
-      <p class="sub">لو محتاج حصص أكتر من المسموح، ابعت طلب. الطلب بيوصل للأكاديمية على واتساب على طول.</p>
-      <label for="rq">ملاحظة (اختياري)</label>
-      <input id="rq" type="text" maxlength="120" placeholder="مثال: محتاج أزود حصتين النهاردة">
-      <button id="req-btn" type="button">اطلب من الإدارة</button>
-      <div class="note" id="req-note"></div>
+      <button id="out" type="button" class="ghost">خروج</button>
     </div>
   </section>
 
@@ -161,7 +144,7 @@ tr.tot td{background:#f5f9ff;font-weight:900;color:var(--navy)}
   var API = "https://script.google.com/macros/s/AKfycbydhYa1sPsYDi89qAohWTzE25PsGriDT4gBvF93twxPm5KmS_RQmrBks9C87ZpeaKXzZA/exec";
   var KEY = "mdx-day-token";
   var $ = function (id) { return document.getElementById(id); };
-  var token = "", data = null;
+  var token = "", data = null, ticker = null;
   var DEMO = (location.search || "").indexOf("demo") >= 0;
   try { token = localStorage.getItem(KEY) || ""; } catch (e) {}
 
@@ -177,6 +160,11 @@ tr.tot td{background:#f5f9ff;font-weight:900;color:var(--navy)}
     if (hh === 0) hh = 12;
     return ar(hh) + ":" + ar(("0" + m).slice(-2)) + " " + ap;
   }
+  function mmss(sec) {
+    if (sec < 0) sec = 0;
+    var m = Math.floor(sec / 60), s = sec % 60;
+    return ar(("0" + m).slice(-2)) + ":" + ar(("0" + s).slice(-2));
+  }
   var MONTHS = ["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
   function dateText(d) {
     var p = String(d || "").split("-");
@@ -184,58 +172,95 @@ tr.tot td{background:#f5f9ff;font-weight:900;color:var(--navy)}
     return ar(Number(p[2])) + " " + (MONTHS[Number(p[1]) - 1] || "") + " " + ar(p[0]);
   }
   function toMin(s) { var m = /^(\d{1,2}):(\d{2})$/.exec(s || ""); return m ? (+m[1]) * 60 + (+m[2]) : null; }
-  function hoursOf(lects) {
-    var mins = 0;
-    lects.forEach(function (x) { var a = toMin(x.start), b = toMin(x.end); if (a !== null && b !== null && b > a) mins += (b - a); });
-    var h = Math.round(mins / 30) / 2;
-    if (h === 0) return "٠";
-    if (h === 0.5) return "نص";
-    if (h === 1) return "ساعة";
-    if (h === 2) return "ساعتين";
-    return ar(Math.floor(h)) + ((h % 1) ? " ونص" : "");
+  function nowSec() { var d = new Date(); return d.getHours() * 3600 + d.getMinutes() * 60 + d.getSeconds(); }
+  function todayStr() { var d = new Date(); return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
+
+  function paintState() {
+    if (!data) return;
+    var box = $("state-box"), lbl = $("st-lbl"), big = $("st-big"), sub = $("st-sub");
+    var lects = (data.lectures || []).slice().sort(function (a, b) { return (toMin(a.start) || 0) - (toMin(b.start) || 0); });
+    var dbrk = Number(data.brk || 10);
+    if (!lects.length) {
+      box.className = "state"; lbl.textContent = "مفيش حصص"; big.textContent = "—";
+      sub.textContent = "الأكاديمية لسه مضافتش حصص اليوم.";
+      return;
+    }
+    if (data.date && data.date !== todayStr()) {
+      box.className = "state"; lbl.textContent = "اليوم مش النهاردة";
+      big.textContent = dateText(data.date);
+      sub.textContent = "الحصص معروضة بمواعيدها. العداد بيشتغل يوم الحصة.";
+      return;
+    }
+    var now = nowSec();
+    for (var i = 0; i < lects.length; i++) {
+      var st = toMin(lects[i].start), en = toMin(lects[i].end);
+      if (st === null || en === null) continue;
+      var brk = Number(lects[i].brk || dbrk || 10);
+      if (now >= st * 60 && now < en * 60) {
+        box.className = "state run"; lbl.textContent = "الحصة شغالة دلوقتي: " + (lects[i].title || "");
+        big.textContent = "باقي على نهاية الحصة " + mmss(en * 60 - now);
+        sub.textContent = "تبدأ " + hm(st) + " وتنتهي " + hm(en) + " · بعدها بريك " + ar(brk) + " دقيقة.";
+        return;
+      }
+      if (now >= en * 60 && now < (en + brk) * 60) {
+        box.className = "state brk"; lbl.textContent = "بريك بعد " + (lects[i].title || "");
+        big.textContent = "باقي على البريك " + mmss((en + brk) * 60 - now);
+        sub.textContent = "البريك " + ar(brk) + " دقيقة، ويخلص " + hm(en + brk) + ".";
+        return;
+      }
+    }
+    for (var k = 0; k < lects.length; k++) {
+      var s2 = toMin(lects[k].start);
+      if (s2 !== null && now < s2 * 60) {
+        box.className = "state"; lbl.textContent = "الحصة الجاية: " + (lects[k].title || "");
+        big.textContent = "باقي عليها " + mmss(s2 * 60 - now);
+        sub.textContent = "بتبدأ " + hm(s2) + ".";
+        return;
+      }
+    }
+    box.className = "state"; lbl.textContent = "خلص اليوم"; big.textContent = "—";
+    sub.textContent = "كل حصص النهاردة خلصت.";
   }
+
+  function renderLinks() {
+    var lects = (data.lectures || []).slice().sort(function (a, b) { return (toInt(a.idx) - toInt(b.idx)); });
+    if (!lects.length) { $("links").innerHTML = '<p class="hint">مفيش حصص لسه. الأكاديمية هي اللي بتضيف حصص اليوم.</p>'; return; }
+    $("links").innerHTML = lects.map(function (x) {
+      var st = toMin(x.start), en = toMin(x.end);
+      var when = (st === null ? x.start : hm(st)) + ' إلى ' + (en === null ? x.end : hm(en));
+      return '<div class="lkrow" data-idx="' + x.idx + '">' +
+        '<div class="stop"><span class="nm">' + ar(x.idx) + '. ' + (x.title || 'حصة') + '</span><span class="badge next">' + when + '</span></div>' +
+        '<p class="t">لينك الزوم</p>' +
+        '<input class="lk" type="url" inputmode="url" placeholder="https://zoom.us/j/..." value="' + (x.link || '') + '">' +
+        '<button type="button" class="save-lk" data-idx="' + x.idx + '">حفظ اللينك</button>' +
+        '</div>';
+    }).join("");
+  }
+  function toInt(v) { return Number(v || 0); }
 
   function render(d) {
     data = d;
     $("login-box").classList.add("hide");
     $("app").classList.remove("hide");
     $("course").textContent = d.courseName || d.course || "";
-    if (d.name) $("who").textContent = d.name + " · منطقتك انت لوحدك، والطلاب مش بيشوفوا اللينكات ولا الأكواد.";
-    var lects = d.lectures || [];
-    $("s-count").textContent = ar(lects.length) + " من " + ar(d.max || 6);
-    $("s-hours").textContent = hoursOf(lects);
+    var who = [];
+    if (d.name) who.push(d.name);
+    if (d.title) who.push(d.title);
+    $("who").textContent = who.length ? who.join(" · ") : "منطقتك انت لوحدك.";
+    $("s-count").textContent = ar((d.lectures || []).length);
+    $("s-date").textContent = dateText(d.date);
     $("s-serial").textContent = d.serial ? ar(d.serial) : "—";
-    $("dbrk").value = String(d.brk || 10);
-    $("ddate").value = d.date || "";
-
-    if (!lects.length) {
-      $("list").innerHTML = '<p class="hint">مفيش حصص لسه. ضيف أول حصة من فوق.</p>';
-    } else {
-      $("list").innerHTML = lects.map(function (x) {
-        var a = toMin(x.start), b = toMin(x.end);
-        var when = (a === null ? x.start : hm(a)) + ' إلى ' + (b === null ? x.end : hm(b));
-        var brk = x.brk ? ('بريك ' + ar(x.brk) + ' دقيقة') : ('بريك ' + ar(d.brk || 10) + ' دقيقة زي إعدادات اليوم');
-        return '<div class="ses"><div class="stop"><span class="nm">' + ar(x.idx) + '. ' + (x.title || 'حصة') + '</span>' +
-          '<span class="badge next">' + when + '</span></div>' +
-          '<div class="part"><span><b>لينك الزوم</b> <span class="t">متسجل</span></span><span class="lk">جاهز</span></div>' +
-          '<div class="chips"><span class="chip">' + brk + '</span><button type="button" class="ghost del" data-idx="' + x.idx + '" style="width:auto;margin:0;min-height:32px;padding:4px 12px;font-size:11.5px">حذف</button></div></div>';
-      }).join("");
-    }
-
-    var full = lects.length >= (d.max || 6);
-    $("lect-note").className = "note";
-    $("lect-note").textContent = "";
-    var form = $("lect-form");
-    form.querySelector("button[type=submit]").disabled = full;
-    form.querySelector("button[type=submit]").textContent = full ? ("وصلت للحد (" + ar(d.max || 6) + " حصص) — اطلب إذن الإدارة") : "إضافة حصة";
-    if (full) note($("limit-card").querySelector(".note") || $("req-note"), "", true);
+    renderLinks();
+    paintState();
+    if (ticker) clearInterval(ticker);
+    ticker = setInterval(paintState, 1000);
   }
 
   function demoData() {
-    return { demo: true, course: "quran", courseName: "تحفيظ القرآن الكريم", name: "أ. أحمد", serial: "10432", date: "2026-12-19", brk: 10, max: 6,
+    return { demo: true, course: "quran", courseName: "تحفيظ القرآن الكريم", name: "أ. أحمد", serial: "10432", date: (function(){ var d=new Date(); return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2); })(), brk: 10, max: 6,
       lectures: [
-        { idx: 1, title: "السيكشن الأول", start: "17:00", end: "17:45", link: "u", brk: 0 },
-        { idx: 2, title: "السيكشن الثاني", start: "17:55", end: "18:40", link: "u", brk: 15 }
+        { idx: 1, title: "السيكشن الأول", start: "17:00", end: "17:45", link: "https://zoom.us/j/90000001", brk: 15 },
+        { idx: 2, title: "السيكشن الثاني", start: "18:00", end: "18:45", link: "", brk: 0 }
       ] };
   }
 
@@ -263,63 +288,21 @@ tr.tot td{background:#f5f9ff;font-weight:900;color:var(--navy)}
     }).catch(function () { note($("note"), "النت مش واصل، جرّب تاني.", false); });
   });
 
-  $("save-day").addEventListener("click", function () {
-    post({ action: "sdaysave", token: token, brk: Number($("dbrk").value), date: $("ddate").value }).then(function (res) {
-      if (!res || !res.ok) { note($("day-note"), "مش اتحفظ، جرّب تاني.", false); return; }
-      note($("day-note"), "اتحفظ.", true);
-      render(res);
-    }).catch(function () { note($("day-note"), "النت مش واصل.", false); });
-  });
-
-  $("lect-form").addEventListener("submit", function (e) {
-    e.preventDefault();
-    var brk = $("lbrk").value;
-    post({ action: "saddlect", token: token, title: $("lt").value.trim(), start: $("ls").value, end: $("le").value,
-      link: $("ll").value.trim(), brk: brk === "" ? "" : Number(brk) }).then(function (res) {
-      if (!res || !res.ok) {
-        var msg = res && res.error === "limit" ? ("وصلت للحد المسموح (" + ar(res.max) + " حصص). اطلب إذن الإدارة.") :
-          res && res.error === "link" ? "حط لينك زوم صحيح." : res && res.error === "when" ? "اكتب وقت البداية والنهاية." :
-          res && res.error === "title" ? "اكتب عنوان الحصة." : "مش اتضافت، جرّب تاني.";
-        note($("lect-note"), msg, false);
-        return;
-      }
-      note($("lect-note"), "اتضافت.", true);
-      $("lt").value = ""; $("ll").value = ""; $("ls").value = ""; $("le").value = ""; $("lbrk").value = "";
-      render(res);
-    }).catch(function () { note($("lect-note"), "النت مش واصل.", false); });
-  });
-
   document.addEventListener("click", function (e) {
-    var b = e.target && e.target.closest ? e.target.closest(".del") : null;
+    var b = e.target && e.target.closest ? e.target.closest(".save-lk") : null;
     if (!b) return;
-    if (!confirm("تحذف الحصة دي؟")) return;
-    post({ action: "sdellect", token: token, idx: Number(b.getAttribute("data-idx")) }).then(function (res) {
-      if (!res || !res.ok) return;
+    var box = b.closest(".lkrow");
+    var link = box.querySelector(".lk").value.trim();
+    post({ action: "ssetlink", token: token, idx: Number(b.getAttribute("data-idx")), link: link }).then(function (res) {
+      if (!res || !res.ok) { note($("link-note"), res && res.error === "link" ? "اللينك مش صحيح." : "مش اتحفظ، جرّب تاني.", false); return; }
+      note($("link-note"), "اللينك اتحفظ.", true);
       render(res);
-    }).catch(function () {});
-  });
-
-  $("req-btn").addEventListener("click", function () {
-    var nt = $("req-note");
-    var noteTxt = ($("rq").value || "").trim();
-    var who = (data && data.name) ? data.name : "";
-    var crs = (data && (data.courseName || data.course)) ? (data.courseName || data.course) : "";
-    var sn = (data && data.serial) ? data.serial : "";
-    var cnt = (data && data.lectures) ? data.lectures.length : 0;
-    var msg = "طلب من محاضر" + "\n" + "الكورس: " + crs + (who ? ("\nالمحاضر: " + who) : "") + (sn ? ("\nالسيريال: " + sn) : "") +
-      "\nعدد الحصص المسجلة: " + cnt + (noteTxt ? ("\nملاحظة: " + noteTxt) : "");
-    post({ action: "srequest", course: crs, name: who, serial: sn, note: noteTxt }).then(function () {
-      note(nt, "الطلب اتبعت. لو الواتساب مفتحش لوحده، اضغط على الزرار تاني.", true);
-      try { window.open("https://wa.me/201289499878?text=" + encodeURIComponent(msg), "_blank"); } catch (e) {}
-      $("rq").value = "";
-    }).catch(function () {
-      try { window.open("https://wa.me/201289499878?text=" + encodeURIComponent(msg), "_blank"); } catch (e) {}
-      note(nt, "الطلب مش واصل للنت، بس الواتساب اتفتح.", false);
-    });
+    }).catch(function () { note($("link-note"), "النت مش واصل.", false); });
   });
 
   $("out").addEventListener("click", function () {
     token = ""; try { localStorage.removeItem(KEY); } catch (e) {}
+    if (ticker) clearInterval(ticker);
     $("app").classList.add("hide"); $("login-box").classList.remove("hide");
   });
 
