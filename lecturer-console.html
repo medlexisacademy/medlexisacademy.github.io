@@ -59,6 +59,10 @@ button.ghost{background:#eef4ff;color:var(--navy);border:1px solid var(--line);b
 .brk:before{content:"";position:absolute;right:50%;top:-6px;height:6px;border-right:1px dashed #c8d7e6}
 .brk:after{content:"";position:absolute;right:50%;bottom:-6px;height:6px;border-right:1px dashed #c8d7e6}
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.topbtns{display:flex;gap:8px}
+.tb{width:auto;flex:1;margin:0;min-height:42px;background:var(--blue);color:#fff;font-size:14px}
+.tb.on{background:#0f7d4f}
+
 .chip{font-size:11px;background:#eef4ff;border:1px solid var(--line);border-radius:9px;padding:4px 9px;color:var(--navy);font-weight:700}
 table{width:100%;border-collapse:separate;border-spacing:0;margin-top:6px;font-size:12px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
 th,td{padding:8px 4px;text-align:center;border-bottom:1px solid var(--line)}
@@ -134,6 +138,24 @@ tr.tot td{background:#f5f9ff;font-weight:900;color:var(--navy)}
     </div>
 
     <div class="card">
+      <div class="topbtns">
+        <button type="button" class="tb" id="tb-exam">الامتحان</button>
+        <button type="button" class="tb" id="tb-sched">الجدول</button>
+      </div>
+    </div>
+
+    <div class="card" id="sched-panel" style="display:none">
+      <h2>الجدول</h2>
+      <p class="sub">تاريخ اليوم وبداية الحصص والبريك. اللي تحفظه هنا هو اللي الطالب هيشوفه.</p>
+      <div class="row"><div><label>تاريخ اليوم</label><input id="sd-date" type="date"></div></div>
+      <div class="row"><div><label>بداية اليوم</label><input id="sd-start" type="time"></div>
+      <div><label>البريك</label><select id="sd-brk"><option value="5">٥ دقايق</option><option value="10">١٠ دقايق</option><option value="15">ربع ساعة</option><option value="30">نص ساعة</option></select></div></div>
+      <button type="button" id="sd-save">حفظ الجدول</button>
+      <div class="note" id="sd-note"></div>
+    </div>
+
+    <div id="exam-panel" style="display:none">
+    <div class="card">
       <h2>الامتحان</h2>
       <p class="sub">اكتب السؤال، والإجابة الصح، وتلات إجابات غلط من نفس الموضوع. لحد ١٠ أسئلة.</p>
       <div id="exam-list"></div>
@@ -150,6 +172,7 @@ tr.tot td{background:#f5f9ff;font-weight:900;color:var(--navy)}
       <button id="ex-save" type="button">حفظ السؤال</button>
       <button id="ex-next" type="button" class="ghost">إضافة سؤال</button>
       <div class="note" id="ex-note"></div>
+    </div>
     </div>
 
     <div class="card">
@@ -428,6 +451,37 @@ tr.tot td{background:#f5f9ff;font-weight:900;color:var(--navy)}
       }).catch(function () {});
       return;
     }
+  });
+
+  function sel(id, on) { var e = $(id); if (!e) return; if (on) e.classList.add("on"); else e.classList.remove("on"); }
+  var exBtn = $("tb-exam"), scBtn = $("tb-sched");
+  if (exBtn) exBtn.addEventListener("click", function () {
+    var pnl = $("exam-panel"); var show = pnl.style.display === "none";
+    pnl.style.display = show ? "block" : "none";
+    sel("tb-exam", show);
+    if (show) loadExam();
+    if (show) pnl.scrollIntoView({ block: "start" });
+  });
+  if (scBtn) scBtn.addEventListener("click", function () {
+    var pnl = $("sched-panel"); var show = pnl.style.display === "none";
+    pnl.style.display = show ? "block" : "none";
+    sel("tb-sched", show);
+    if (show) {
+      if ($("sd-date") && data && data.date) $("sd-date").value = String(data.date).slice(0, 10);
+      if ($("sd-brk") && data && data.brk) $("sd-brk").value = String(data.brk);
+      pnl.scrollIntoView({ block: "start" });
+    }
+  });
+  var sdSave = $("sd-save");
+  if (sdSave) sdSave.addEventListener("click", function () {
+    var body = { action: "sdaysave", token: token };
+    if ($("sd-date") && $("sd-date").value) body.date = $("sd-date").value;
+    if ($("sd-brk")) body.brk = Number($("sd-brk").value || 10);
+    post(body).then(function (res) {
+      if (!res || !res.ok) { note($("sd-note"), "مش اتحفظ، جرّب تاني.", false); return; }
+      note($("sd-note"), "الجدول اتحفظ.", true);
+      render(res);
+    }).catch(function () { note($("sd-note"), "النت مش واصل.", false); });
   });
 
   $("out").addEventListener("click", function () {
