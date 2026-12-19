@@ -41,13 +41,14 @@ button.ghost{background:#eef4ff;color:var(--navy);border:1px solid var(--line);b
 .badge{display:inline-block;font-size:10.5px;font-weight:800;border-radius:99px;padding:3px 9px;vertical-align:middle}
 .badge.done{background:#eef1f5;color:#4a5d70}
 .badge.live{background:#eafaf0;color:var(--ok);border:1px solid #b7e6c8}
-.badge.next{background:#eef4ff;color:var(--navy)}
+.badge.next{background:#eef4ff;color:var(--blue)}
 .badge.wait{background:#fff6e5;border:1px solid #f2d59a;color:var(--warn)}
 .ses{border:1px solid var(--line);border-radius:14px;padding:13px;margin-bottom:11px;background:#fbfdff}
 .ses:last-child{margin-bottom:0}
 .stop{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:3px}
-.stop .nm{font-size:13.5px;font-weight:800;color:var(--navy)}
+.stop .nm{font-size:13.5px;font-weight:800;color:var(--blue)}
 .when{font-size:11.5px;color:var(--mut);margin:0 0 10px}
+.open-lk{display:inline-flex;align-items:center;gap:6px;margin-top:8px;padding:8px 12px;border-radius:10px;background:#eef4ff;color:var(--blue);border:1px solid #cfe0f5;font-size:12.5px;font-weight:800;text-decoration:none}
 .part{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#fff;border:1px solid var(--line);border-radius:11px;padding:9px 11px;font-size:12.5px}
 .part b{color:var(--navy);font-size:12.5px;font-weight:800}
 .part .t{color:var(--mut);font-size:11.5px}
@@ -129,6 +130,7 @@ tr.tot td{background:#f5f9ff;font-weight:900;color:var(--navy)}
       <h2>لينكات الزوم</h2>
       <p class="sub">حط لينك كل حصة وخلاص. المواعيد والبريك والإعدادات كلها متظبطة من الأكاديمية.</p>
       <div id="links"></div>
+      <button id="add-slot" type="button" class="ghost">إضافة سيكشن تاني</button>
       <div class="note" id="link-note"></div>
     </div>
 
@@ -222,17 +224,26 @@ tr.tot td{background:#f5f9ff;font-weight:900;color:var(--navy)}
     sub.textContent = "كل حصص النهاردة خلصت.";
   }
 
+  var draft = {};
   function renderLinks() {
     var lects = (data.lectures || []).slice().sort(function (a, b) { return (toInt(a.idx) - toInt(b.idx)); });
-    if (!lects.length) { $("links").innerHTML = '<p class="hint">مفيش حصص لسه. الأكاديمية هي اللي بتضيف حصص اليوم.</p>'; return; }
+    var addBtn = $("add-slot");
+    if (addBtn) {
+      if (lects.length >= 10) { addBtn.disabled = true; addBtn.textContent = "وصلت للحد — ١٠ سيكشن"; addBtn.style.opacity = ".6"; }
+      else { addBtn.disabled = false; addBtn.textContent = "إضافة سيكشن تاني (" + ar(lects.length) + " من ١٠)"; addBtn.style.opacity = "1"; }
+    }
+    if (!lects.length) { $("links").innerHTML = '<p class="hint">مفيش حصص لسه. اضغط «إضافة سيكشن تاني» وحط لينك الزوم.</p>'; return; }
     $("links").innerHTML = lects.map(function (x) {
       var st = toMin(x.start), en = toMin(x.end);
-      var when = (st === null ? x.start : hm(st)) + ' إلى ' + (en === null ? x.end : hm(en));
+      var when = "";
+      if (x.start || x.end) when = (st === null ? x.start : hm(st)) + ' إلى ' + (en === null ? x.end : hm(en));
+      var val = (draft[x.idx] !== undefined) ? draft[x.idx] : (x.link || '');
+      var open = (x.link && /^https?:/i.test(x.link)) ? '<a class="open-lk" href="' + x.link + '" target="_blank" rel="noopener">افتح الزوم ↗</a>' : '';
       return '<div class="lkrow" data-idx="' + x.idx + '">' +
-        '<div class="stop"><span class="nm">' + ar(x.idx) + '. ' + (x.title || 'حصة') + '</span><span class="badge next">' + when + '</span></div>' +
+        '<div class="stop"><span class="nm">' + ar(x.idx) + '. ' + (x.title || 'حصة') + '</span>' + (when ? '<span class="badge next">' + when + '</span>' : '') + '</div>' +
         '<p class="t">لينك الزوم</p>' +
-        '<input class="lk" type="url" inputmode="url" placeholder="https://zoom.us/j/..." value="' + (x.link || '') + '">' +
-        '<button type="button" class="save-lk" data-idx="' + x.idx + '">حفظ اللينك</button>' +
+        '<input class="lk" type="url" inputmode="url" placeholder="https://zoom.us/j/..." value="' + val + '">' +
+        '<button type="button" class="save-lk" data-idx="' + x.idx + '">حفظ اللينك</button>' + open +
         '</div>';
     }).join("");
   }
@@ -288,13 +299,35 @@ tr.tot td{background:#f5f9ff;font-weight:900;color:var(--navy)}
     }).catch(function () { note($("note"), "النت مش واصل، جرّب تاني.", false); });
   });
 
+  document.addEventListener("input", function (e) {
+    var i = e.target && e.target.closest ? e.target.closest(".lk") : null;
+    if (!i) return;
+    var box = i.closest(".lkrow");
+    if (box) draft[Number(box.getAttribute("data-idx"))] = i.value;
+  });
+
   document.addEventListener("click", function (e) {
+    var add = e.target && e.target.closest ? e.target.closest("#add-slot") : null;
+    if (add) {
+      add.disabled = true;
+      post({ action: "saddslot", token: token }).then(function (res) {
+        if (!res || !res.ok) {
+          add.disabled = false;
+          note($("link-note"), res && res.error === "limit10" ? "وصلت للحد — ١٠ سيكشن في اليوم." : "مش اتعمل، جرّب تاني.", false);
+          return;
+        }
+        note($("link-note"), "اتضاف سيكشن جديد. حط اللينك بتاعه.", true);
+        render(res);
+      }).catch(function () { add.disabled = false; note($("link-note"), "النت مش واصل.", false); });
+      return;
+    }
     var b = e.target && e.target.closest ? e.target.closest(".save-lk") : null;
     if (!b) return;
     var box = b.closest(".lkrow");
     var link = box.querySelector(".lk").value.trim();
     post({ action: "ssetlink", token: token, idx: Number(b.getAttribute("data-idx")), link: link }).then(function (res) {
       if (!res || !res.ok) { note($("link-note"), res && res.error === "link" ? "اللينك مش صحيح." : "مش اتحفظ، جرّب تاني.", false); return; }
+      delete draft[Number(b.getAttribute("data-idx"))];
       note($("link-note"), "اللينك اتحفظ.", true);
       render(res);
     }).catch(function () { note($("link-note"), "النت مش واصل.", false); });
