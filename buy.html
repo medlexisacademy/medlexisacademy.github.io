@@ -177,7 +177,7 @@
               <select id="payment" name="payment" data-label="طريقة الدفع">
                 <option value="">لسه مش متأكد</option>
                 <option value="instapay">إنستاباي</option>
-                <option value="vodafone">فودافون كاش</option>
+                <option value="vodafone">محفظة كاش</option>
               </select>
             </div>
             <div class="field">
@@ -215,7 +215,7 @@
           <div id="order-received" class="order-received" hidden>
             <h3>تم استلام طلبك</h3>
             <p id="recv-serial" hidden></p>
-            <p><strong>طلبك اتسجل، بس لسه ناقص خطوة واحدة:</strong> حوّل المبلغ على إنستاباي أو فودافون كاش، وبعدين ارفع صورة التحويل تحت. لحد ما الصورة توصل، الطلب بيفضل «بانتظار صورة التحويل» ومش بيتحوّل للمراجعة.</p>
+            <p><strong>طلبك اتسجل، بس لسه ناقص خطوة واحدة:</strong> حوّل المبلغ على إنستاباي أو محفظة كاش، وبعدين ارفع صورة التحويل تحت. لحد ما الصورة توصل، الطلب بيفضل «بانتظار صورة التحويل» ومش بيتحوّل للمراجعة.</p>
             <div class="pay-numbers">
               <div class="pay-number">
                 <span class="ph-label">إنستاباي</span>
@@ -223,7 +223,7 @@
                 <button type="button" class="copy-btn" data-copy-pay="instapay" data-label="انسخ">انسخ</button>
               </div>
               <div class="pay-number">
-                <span class="ph-label">فودافون كاش</span>
+                <span class="ph-label">محفظة كاش</span>
                 <strong dir="ltr" data-pay="vodafone"></strong>
                 <button type="button" class="copy-btn" data-copy-pay="vodafone" data-label="انسخ">انسخ</button>
               </div>
@@ -241,7 +241,7 @@
               <input type="hidden" name="data"><input type="hidden" name="mime">
             </form>
             <a id="wa-proof" class="btn btn-wa" href="https://wa.me/201289499878" target="_blank" rel="noopener">ابعت صورة التحويل على واتساب</a>
-            <p class="form-note" style="margin-top:10px;">أرقام إنستاباي وفودافون كاش في <a href="payment.html">صفحة الدفع</a>.</p>
+            <p class="form-note" style="margin-top:10px;">أرقام إنستاباي ومحفظة كاش في <a href="payment.html">صفحة الدفع</a>.</p>
           </div>
         </div>
 
@@ -331,7 +331,7 @@
                  "2": { online: 3000, recorded: 2000, was: 4000, name: "المستوى الثاني — التفصيلي الكامل" } };
   var ROUTES = [
     { key: "whatsapp", title: "واتساب", num: (window.MDX_PAY || {}).whatsapp || "", wa: true },
-    { key: "vodafone", title: "فودافون كاش", num: (window.MDX_PAY || {}).vodafone || "" },
+    { key: "vodafone", title: "محفظة كاش", num: (window.MDX_PAY || {}).vodafone || "" },
     { key: "instapay", title: "إنستاباي", num: (window.MDX_PAY || {}).instapay || "" }
   ];
   var state = { level: "", mode: "online", route: "" };
