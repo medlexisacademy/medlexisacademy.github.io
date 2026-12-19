@@ -91,6 +91,16 @@ a.open-lk{display:flex;align-items:center;justify-content:center;gap:6px;margin-
       </div>
     </div>
 
+    <div class="card" style="padding:10px">
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button type="button" class="mini" data-lv="exam" style="flex:1;min-width:88px;padding:10px 8px;border:1px solid #cfe0f5;border-radius:12px;background:#eef4fd;color:#1d5fd0;font-family:inherit;font-size:12.5px;font-weight:900;">الامتحان</button>
+        <button type="button" class="mini" data-lv="att" style="flex:1;min-width:88px;padding:10px 8px;border:1px solid #cfe0f5;border-radius:12px;background:#eef4fd;color:#1d5fd0;font-family:inherit;font-size:12.5px;font-weight:900;">حضور الطلاب</button>
+        <button type="button" class="mini" data-lv="sched" style="flex:1;min-width:88px;padding:10px 8px;border:1px solid #cfe0f5;border-radius:12px;background:#eef4fd;color:#1d5fd0;font-family:inherit;font-size:12.5px;font-weight:900;">الجدول</button>
+        <button type="button" class="mini" data-lv="files" style="flex:1;min-width:88px;padding:10px 8px;border:1px solid #cfe0f5;border-radius:12px;background:#eef4fd;color:#1d5fd0;font-family:inherit;font-size:12.5px;font-weight:900;">رفع ملفات</button>
+      </div>
+      <div id="lv-panel" style="display:none;margin-top:10px;border-top:1px dashed #dbe6f2;padding-top:10px"></div>
+    </div>
+
     <div class="card">
       <h2>حالة اللايف</h2>
       <div class="state" id="state-box">
@@ -350,6 +360,92 @@ a.open-lk{display:flex;align-items:center;justify-content:center;gap:6px;margin-
         if (!res || !res.ok) { note($("sc-note-" + i2), "مش اتحفظ، جرّب تاني.", false); return; }
         render(res);
       }).catch(function () { note($("sc-note-" + i2), "النت مش واصل.", false); });
+      return;
+    }
+  });
+
+  /* ===== أزرار صغيرة جوه اللايف: الامتحان / الحضور / الجدول / الملفات ===== */
+  function lvPanel(html) {
+    var p = $("lv-panel");
+    if (!p) return;
+    p.innerHTML = html;
+    p.style.display = "block";
+  }
+  function lvClose() { var p = $("lv-panel"); if (p) { p.style.display = "none"; p.innerHTML = ""; } }
+  function lvExam() {
+    lvPanel('<div class="hint">بنجيب الأسئلة…</div>');
+    post({ action: "sexamlist", token: token }).then(function (res) {
+      if (!res || !res.ok) { lvPanel('<p class="hint">مش قادرين نجيب الأسئلة.</p>'); return; }
+      var qs = res.questions || [];
+      var html = '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><b style="font-size:13px;color:#0d2f4f">امتحان المحاضرة</b><button type="button" class="ghost mini" data-lv-close="1" style="width:auto;padding:4px 10px;font-size:11px">اقفل</button></div>';
+      html += qs.length ? qs.map(function (x) {
+        return '<div class="ses" style="margin-bottom:8px"><div class="stop"><span class="nm">' + ar(x.idx) + '. ' + esc(ar(x.q)) + '</span></div>' +
+          '<p class="when">الصح: ' + esc(ar(x.ok)) + '</p>' +
+          '<button type="button" class="ghost mini lv-exdel" data-idx="' + esc(String(x.idx)) + '" style="width:auto;padding:4px 10px;font-size:11px">حذف</button></div>';
+      }).join("") : '<p class="hint">مفيش أسئلة لسه.</p>';
+      html += '<label>السؤال</label><input id="lv-q" type="text" maxlength="200">' +
+        '<label>الإجابة الصح</label><input id="lv-ok" type="text" maxlength="80">' +
+        '<label>غلط ١</label><input id="lv-w1" type="text" maxlength="80">' +
+        '<label>غلط ٢</label><input id="lv-w2" type="text" maxlength="80">' +
+        '<label>غلط ٣</label><input id="lv-w3" type="text" maxlength="80">' +
+        '<button type="button" id="lv-exsave">حفظ السؤال</button><div class="note" id="lv-note"></div>';
+      lvPanel(html);
+    }).catch(function () { lvPanel('<p class="hint">النت مش واصل.</p>'); });
+  }
+  function lvAtt() {
+    var c = (data && data.course) || "";
+    lvPanel('<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><b style="font-size:13px;color:#0d2f4f">حضور الطلاب</b>' +
+      '<button type="button" class="ghost mini" data-lv-close="1" style="width:auto;padding:4px 10px;font-size:11px">اقفل</button></div>' +
+      '<p class="hint" style="margin:0 0 8px">الحضور بيتسجل من صفحة الحضور بتاعة الكورس، والعدد بيظهر فيها.</p>' +
+      '<a class="open-lk" href="/s/' + c + '/attendance.html" target="_blank" rel="noopener">افتح حضور الطلاب ↗</a>');
+  }
+  function lvSched() {
+    var lects = savedLects();
+    var html = '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><b style="font-size:13px;color:#0d2f4f">الجدول</b>' +
+      '<button type="button" class="ghost mini" data-lv-close="1" style="width:auto;padding:4px 10px;font-size:11px">اقفل</button></div>';
+    html += lects.length ? lects.map(function (x) {
+      var st = toMin(x.start), en = toMin(x.end);
+      var when = (x.start || x.end) ? ((st === null ? x.start : hm(st)) + ' إلى ' + (en === null ? x.end : hm(en))) : 'من غير وقت';
+      return '<div class="ses" style="margin-bottom:8px"><b style="font-size:12.5px">' + ar(x.idx) + '. ' + ar(x.title || 'حصة') + '</b>' +
+        '<p class="when">' + when + ' · ' + (x.brk ? ('بريك ' + ar(x.brk) + ' دقيقة') : 'بريك إعدادات اليوم') + '</p></div>';
+    }).join("") : '<p class="hint">مفيش حصص لسه.</p>';
+    html += '<p class="hint">تعديل وقت أي حصة من زرار «الجدول» اللي جوه كارت الحصة تحت.</p>';
+    lvPanel(html);
+  }
+  function lvFiles() {
+    lvPanel('<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><b style="font-size:13px;color:#0d2f4f">ملفات المحاضرة</b>' +
+      '<button type="button" class="ghost mini" data-lv-close="1" style="width:auto;padding:4px 10px;font-size:11px">اقفل</button></div>' +
+      '<label>اسم الملف</label><input id="lv-ft" type="text" maxlength="60">' +
+      '<label>لينك الملف (دريڤ أو أي لينك)</label><input id="lv-fu" type="url" inputmode="url" placeholder="https://drive.google.com/...">' +
+      '<button type="button" id="lv-fsave">حفظ الملف</button><div class="note" id="lv-fnote"></div>');
+  }
+  document.addEventListener("click", function (e) {
+    var t = e.target; if (!t || !t.closest) return;
+    var b = t.closest("[data-lv]");
+    if (b) {
+      var k = b.getAttribute("data-lv");
+      if (k === "exam") lvExam(); else if (k === "att") lvAtt(); else if (k === "sched") lvSched(); else lvFiles();
+      return;
+    }
+    if (t.closest("[data-lv-close]")) { lvClose(); return; }
+    var del = t.closest(".lv-exdel");
+    if (del) {
+      post({ action: "sexamdel", token: token, idx: Number(del.getAttribute("data-idx")) }).then(function () { lvExam(); }).catch(function () {});
+      return;
+    }
+    if (t.id === "lv-exsave") {
+      post({ action: "saddexam", token: token, q: $("lv-q").value, ok: $("lv-ok").value, w1: $("lv-w1").value, w2: $("lv-w2").value, w3: $("lv-w3").value }).then(function (res) {
+        if (!res || !res.ok) { note($("lv-note"), res && res.error === "opts" ? "اكتب التلات إجابات الغلط." : res && res.error === "limit10" ? "وصلت للحد — ١٠ أسئلة." : "مش اتحفظ.", false); return; }
+        lvExam();
+      }).catch(function () { note($("lv-note"), "النت مش واصل.", false); });
+      return;
+    }
+    if (t.id === "lv-fsave") {
+      post({ action: "addfile", token: token, title: $("lv-ft").value, url: $("lv-fu").value }).then(function (res) {
+        if (!res || !res.ok) { note($("lv-fnote"), "مش اتحفظ، اتأكد من اللينك.", false); return; }
+        note($("lv-fnote"), "اتحفظ.", true);
+        $("lv-ft").value = ""; $("lv-fu").value = "";
+      }).catch(function () { note($("lv-fnote"), "النت مش واصل.", false); });
       return;
     }
   });
