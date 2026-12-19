@@ -80,9 +80,11 @@ tr.tot td{background:#f5f9ff;font-weight:900;color:var(--navy)}
 
   <section class="card" id="login-box">
     <h1>دخول المحاضر</h1>
-    <p class="sub">اكتب الكود اللي وصلك من الأكاديمية. مفيش إيميل ولا باسورد هنا.</p>
-    <label for="cd">الكود</label>
-    <input id="cd" type="text" autocapitalize="characters" autocomplete="off" placeholder="MDX-XXXXXXXX">
+    <p class="sub">اكتب رقم الحصة (السيريال) وكود التفعيل اللي وصلك من الأكاديمية. مفيش إيميل ولا باسورد.</p>
+    <label for="sn">رقم الحصة (السيريال)</label>
+    <input id="sn" type="text" inputmode="numeric" autocomplete="off" placeholder="مثال: 10432">
+    <label for="ac">كود التفعيل</label>
+    <input id="ac" type="text" inputmode="numeric" autocomplete="off" placeholder="مثال: 583910">
     <button id="go" type="button">دخول</button>
     <div class="note" id="note"></div>
   </section>
@@ -92,19 +94,19 @@ tr.tot td{background:#f5f9ff;font-weight:900;color:var(--navy)}
 
     <div class="card">
       <h1 id="course">—</h1>
-      <p class="sub">منطقتك انت لوحدك. مش بتشوف شغل محاضر تاني، والطلاب مش بيشوفوا اللينكات ولا الأكواد.</p>
+      <p class="sub" id="who">منطقتك انت لوحدك. مش بتشوف شغل محاضر تاني، والطلاب مش بيشوفوا اللينكات ولا الأكواد.</p>
       <div class="stats">
-        <div class="stat"><span>المتبقي على الكود</span><b id="left">—</b></div>
         <div class="stat"><span>عدد الحصص</span><b id="s-count">٠</b></div>
         <div class="stat"><span>ساعات الكورس</span><b id="s-hours">٠</b></div>
+        <div class="stat"><span>السيريال اللي فتحته</span><b id="s-serial">—</b></div>
       </div>
       <button id="out" type="button" class="ghost">خروج</button>
     </div>
 
     <div class="card">
-      <h2>إضافة حصة</h2>
-      <p class="sub">الحصة = يوم واحد. جواها لحد ٥ أجزاء، كل جزء ٣٠ دقيقة وليه شاشته.</p>
-      <form id="add-form">
+      <h2>حصتك</h2>
+      <p class="sub" id="mine-sub">دي الحصة اللي فتحتها بسيريالك. حط لينكات الأجزاء وسيب الباقي زي ما هو.</p>
+      <form id="mine-form">
         <div class="row">
           <div><label for="d">التاريخ</label><input id="d" type="date"></div>
           <div><label for="t">الساعة</label><input id="t" type="time"></div>
@@ -118,7 +120,7 @@ tr.tot td{background:#f5f9ff;font-weight:900;color:var(--navy)}
           </div>
           <div>
             <label for="brk">البريك بين الأجزاء</label>
-            <select id="brk"><option value="5">٥ دقايق</option><option value="10">١٠ دقايق</option></select>
+            <select id="brk"><option value="5">٥ دقايق</option><option value="10">١٠ دقايق</option><option value="15">ربع ساعة</option><option value="30">نص ساعة</option></select>
           </div>
         </div>
         <label for="l1">لينك الجزء ١</label><input id="l1" type="url" inputmode="url" placeholder="https://zoom.us/j/...">
@@ -126,9 +128,9 @@ tr.tot td{background:#f5f9ff;font-weight:900;color:var(--navy)}
         <div id="p3" class="hide"><label for="l3">لينك الجزء ٣</label><input id="l3" type="url" inputmode="url" placeholder="https://zoom.us/j/..."></div>
         <div id="p4" class="hide"><label for="l4">لينك الجزء ٤</label><input id="l4" type="url" inputmode="url" placeholder="https://zoom.us/j/..."></div>
         <div id="p5" class="hide"><label for="l5">لينك الجزء ٥</label><input id="l5" type="url" inputmode="url" placeholder="https://zoom.us/j/..."><p class="hint">الجزء الخامس محتاج موافقة الإدارة.</p></div>
-        <button type="submit">إضافة الحصة</button>
+        <button type="submit">حفظ الحصة</button>
       </form>
-      <div class="note" id="add-note"></div>
+      <div class="note" id="mine-note"></div>
       <p class="hint">كل جزء شاشته لوحدها ٣٠ دقيقة، وبين كل جزء والتاني البريك اللي انت مختاره. آخر جزء الشاشة بتقفل لوحدها ٣٠ دقيقة بعد ما يبدأ.</p>
     </div>
 
@@ -149,9 +151,9 @@ tr.tot td{background:#f5f9ff;font-weight:900;color:var(--navy)}
 (function () {
   "use strict";
   var API = "https://script.google.com/macros/s/AKfycbydhYa1sPsYDi89qAohWTzE25PsGriDT4gBvF93twxPm5KmS_RQmrBks9C87ZpeaKXzZA/exec";
-  var KEY = "mdx-console-token";
+  var KEY = "mdx-sess-token";
   var $ = function (id) { return document.getElementById(id); };
-  var token = "", quota = null, last = null;
+  var token = "", data = null;
   var DEMO = (location.search || "").indexOf("demo") >= 0;
   try { token = localStorage.getItem(KEY) || ""; } catch (e) {}
 
@@ -173,6 +175,9 @@ tr.tot td{background:#f5f9ff;font-weight:900;color:var(--navy)}
     if (p.length !== 3) return String(d || "");
     return ar(Number(p[2])) + " " + (MONTHS[Number(p[1]) - 1] || "") + " " + ar(p[0]);
   }
+  function toMin(s) { var m = /^(\d{1,2}):(\d{2})$/.exec(s || ""); return m ? (+m[1]) * 60 + (+m[2]) : null; }
+  function nowMin() { var d = new Date(); return d.getHours() * 60 + d.getMinutes(); }
+  function todayStr() { var d = new Date(); return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
   function hoursShort(parts) {
     var h = Number(parts || 1) * 0.5, whole = Math.floor(h), half = (h % 1) === 0.5;
     if (h === 0.5) return "نص";
@@ -180,10 +185,8 @@ tr.tot td{background:#f5f9ff;font-weight:900;color:var(--navy)}
     if (whole === 2) return half ? "ساعتين ونص" : "ساعتين";
     return ar(whole) + (half ? " ونص" : "");
   }
-  function toMin(s) { var m = /^(\d{1,2}):(\d{2})$/.exec(s || ""); return m ? (+m[1]) * 60 + (+m[2]) : null; }
-  function nowMin() { var d = new Date(); return d.getHours() * 60 + d.getMinutes(); }
-  function todayStr() { var d = new Date(); return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
-  function sessionEnd(s) { var st = toMin(s.start); if (st === null) return null; return st + Number(s.parts || 1) * 30 + (Number(s.parts || 1) - 1) * Number(s.brk || 5); }
+  function hoursText(parts) { var h = Number(parts || 1) * 0.5; return h === 0.5 ? "نص ساعة" : hoursShort(parts); }
+  function sessionEnd(s) { var st = toMin(s.start); if (st === null) return null; return st + Number(s.parts || 1) * 30 + (Number(s.parts || 1) - 1) * Number(s.brk || 10); }
   function statusOf(s) {
     var end = sessionEnd(s);
     if (end === null) return "next";
@@ -193,51 +196,66 @@ tr.tot td{background:#f5f9ff;font-weight:900;color:var(--navy)}
     if (nowMin() >= toMin(s.start)) return "live";
     return "next";
   }
-  function hoursText(parts) {
-    var h = Number(parts || 1) * 0.5, whole = Math.floor(h), half = (h % 1) === 0.5;
-    if (h === 0.5) return "نص ساعة";
-    if (whole === 1) return half ? "ساعة ونص" : "ساعة";
-    if (whole === 2) return half ? "ساعتين ونص" : "ساعتين";
-    if (whole === 0) return "٠";
-    return ar(whole) + (half ? " ساعات ونص" : " ساعات");
-  }
   function partsHtml(s) {
-    var st = toMin(s.start), brk = Number(s.brk || 5), parts = Number(s.parts || 1), out = "", cur = st;
+    var st = toMin(s.start), brk = Number(s.brk || 10), parts = Number(s.parts || 1), out = "", cur = st;
     if (st === null) return "";
     for (var i = 1; i <= parts; i++) {
       var from = cur, to = cur + 30;
-      var locked = (i >= 5);
+      var locked = (i >= 5) && !s.approved;
       out += '<div class="part' + (locked ? ' locked' : '') + '"><span><b>الجزء ' + ar(i) + '</b> <span class="t">من ' + hm(from) + ' إلى ' + hm(to) + '</span></span>' +
-        (locked ? '<span class="badge wait">في انتظار موافقة الإدارة</span>' : '<span class="lk">اللينك متسجل</span>') + '</div>';
+        (locked ? '<span class="badge wait">في انتظار موافقة الإدارة</span>' : (s.links && s.links[i - 1] ? '<span class="lk">اللينك متسجل</span>' : '<span class="badge next">من غير لينك</span>')) + '</div>';
       cur = to + brk;
-      if (i < parts) out += '<div class="brk">بريك ' + ar(brk) + ' دقايق</div>';
+      if (i < parts) out += '<div class="brk">بريك ' + ar(brk) + ' دقيقة</div>';
     }
     return out;
   }
+
+  function fillMine(s) {
+    if (!s) return;
+    $("d").value = s.date || "";
+    $("t").value = s.start || "";
+    $("ti").value = s.title || "";
+    $("parts").value = String(s.parts || 1);
+    $("brk").value = String(s.brk || 10);
+    for (var i = 1; i <= 5; i++) $("l" + i).value = (s.links && s.links[i - 1]) || "";
+    toggleParts();
+    $("mine-sub").textContent = "دي حصتك انت: سيريال " + ar(s.serial) + ". حط لينكات الأجزاء وسيب الباقي زي ما هو.";
+  }
+  function toggleParts() {
+    var n = Number($("parts").value);
+    $("p2").classList.toggle("hide", n < 2);
+    $("p3").classList.toggle("hide", n < 3);
+    $("p4").classList.toggle("hide", n < 4);
+    $("p5").classList.toggle("hide", n < 5);
+  }
+
   function render(d) {
-    last = d;
+    data = d;
     $("login-box").classList.add("hide");
     $("app").classList.remove("hide");
     $("course").textContent = d.courseName || d.course || "";
-    var q = (d.left != null) ? { left: d.left, total: d.total } : quota;
-    $("left").textContent = q && q.left != null ? (ar(q.left) + " من " + ar(q.total || 0)) : "—";
-    var list = (d.sessions || []).slice();
-    var totalParts = 0;
+    if (d.name) $("who").textContent = d.name + " · منطقتك انت لوحدك، والطلاب مش بيشوفوا اللينكات ولا الأكواد.";
+    var list = (d.sessions || []).slice(), totalParts = 0;
     list.forEach(function (x) { totalParts += Number(x.parts || 1); });
     $("s-count").textContent = ar(list.length);
     $("s-hours").textContent = totalParts ? hoursShort(totalParts) : "٠";
+    $("s-serial").textContent = d.serial ? ar(d.serial) : "—";
+
+    var mine = null;
+    list.forEach(function (x) { if (x.serial === d.mine) mine = x; });
+    fillMine(mine);
 
     if (!list.length) {
-      $("list").innerHTML = '<p class="hint">مفيش حصص لسه. ضيف أول حصة من فوق.</p>';
+      $("list").innerHTML = '<p class="hint">مفيش حصص لسه على الكورس ده.</p>';
     } else {
       $("list").innerHTML = list.map(function (s) {
-        var stt = statusOf(s), end = sessionEnd(s);
+        var stt = statusOf(s), end = sessionEnd(s), st0 = toMin(s.start);
         var badge = stt === "done" ? '<span class="badge done">خلصت</span>' : stt === "live" ? '<span class="badge live">شغالة دلوقتي</span>' : '<span class="badge next">قادمة</span>';
-        var st0 = toMin(s.start);
+        var mineTag = (s.serial === d.mine) ? ' <span class="badge next">حصتك</span>' : '';
         var when = dateText(s.date) + ' · من ' + (st0 === null ? '' : hm(st0)) + ' إلى ' + (end === null ? '' : hm(end));
-        return '<div class="ses"><div class="stop"><span class="nm">' + (s.title || 'حصة') + '</span>' + badge + '</div>' +
+        return '<div class="ses"><div class="stop"><span class="nm">' + (s.title || 'حصة') + mineTag + '</span>' + badge + '</div>' +
           '<p class="when">' + when + '</p>' + partsHtml(s) +
-          '<div class="chips"><span class="chip">ساعات الحصة: ' + hoursText(s.parts) + '</span><span class="chip">أجزاء: ' + ar(s.parts || 1) + '</span></div></div>';
+          '<div class="chips"><span class="chip">ساعات الحصة: ' + hoursText(s.parts) + '</span><span class="chip">أجزاء: ' + ar(s.parts || 1) + '</span><span class="chip">سيريال: ' + ar(s.serial) + '</span></div></div>';
       }).join("");
     }
 
@@ -256,17 +274,17 @@ tr.tot td{background:#f5f9ff;font-weight:900;color:var(--navy)}
   }
 
   function demoData() {
-    return { demo: true, course: "quran", courseName: "تحفيظ القرآن الكريم", left: 7, total: 10, count: 3, hours: 4.5,
+    return { demo: true, course: "quran", courseName: "تحفيظ القرآن الكريم", name: "أ. أحمد", serial: "10432", mine: "10432", count: 3, hours: 4.5,
       sessions: [
-        { date: "2026-12-15", start: "17:00", brk: 10, parts: 2, title: "المحاضرة الأولى", links: ["u", "u", "", "", ""] },
-        { date: "2026-12-19", start: "19:00", brk: 10, parts: 2, title: "المحاضرة الثانية", links: ["u", "u", "", "", ""] },
-        { date: "2026-12-21", start: "17:00", brk: 10, parts: 5, title: "المحاضرة الثالثة", links: ["u", "u", "u", "u", ""] }
+        { serial: "10430", date: "2026-12-15", start: "17:00", brk: 10, parts: 2, title: "المحاضرة الأولى", links: ["u", "u", "", "", ""], approved: false },
+        { serial: "10431", date: "2026-12-19", start: "19:00", brk: 15, parts: 2, title: "المحاضرة الثانية", links: ["u", "u", "", "", ""], approved: false },
+        { serial: "10432", date: "2026-12-21", start: "17:00", brk: 30, parts: 5, title: "المحاضرة الثالثة", links: ["u", "u", "u", "u", ""], approved: false }
       ] };
   }
 
   function load() {
     if (!token) return;
-    post({ action: "mysessions", token: token }).then(function (res) {
+    post({ action: "sdata", token: token }).then(function (res) {
       if (!res || !res.ok) { token = ""; try { localStorage.removeItem(KEY); } catch (e) {} return; }
       render(res);
     }).catch(function () {});
@@ -275,42 +293,34 @@ tr.tot td{background:#f5f9ff;font-weight:900;color:var(--navy)}
   if (DEMO) { $("demo-strip").classList.remove("hide"); render(demoData()); return; }
 
   $("go").addEventListener("click", function () {
-    var code = ($("cd").value || "").trim();
-    if (!code) { note($("note"), "اكتب الكود.", false); return; }
-    post({ action: "codeonly", code: code }).then(function (res) {
+    var sn = ($("sn").value || "").trim(), ac = ($("ac").value || "").trim();
+    if (!sn || !ac) { note($("note"), "اكتب السيريال وكود التفعيل.", false); return; }
+    post({ action: "slogin", serial: sn, code: ac }).then(function (res) {
       if (!res || !res.ok) {
-        note($("note"), res && res.error === "exhausted" ? "الكود خلص عدد حصصه. كلّم الأكاديمية." : res && res.error === "off" ? "الحساب موقوف." : "الكود مش مظبوط.", false);
+        note($("note"), res && res.error === "serial" ? "السيريال مش موجود. راجع الرقم اللي وصلك." : res && res.error === "code" ? "كود التفعيل مش مظبوط." : res && res.error === "nocode" ? "الحصة دي لسه من غير كود. كلّم الأكاديمية." : "مش عارفين ندخلك، جرّب تاني.", false);
         return;
       }
       token = res.token; try { localStorage.setItem(KEY, token); } catch (e) {}
-      quota = { left: res.left, total: res.total };
-      $("cd").value = "";
-      load();
+      $("ac").value = "";
+      render(res);
     }).catch(function () { note($("note"), "النت مش واصل، جرّب تاني.", false); });
   });
 
-  $("parts").addEventListener("change", function () {
-    var n = Number($("parts").value);
-    $("p2").classList.toggle("hide", n < 2);
-    $("p3").classList.toggle("hide", n < 3);
-    $("p4").classList.toggle("hide", n < 4);
-    $("p5").classList.toggle("hide", n < 5);
-  });
+  $("parts").addEventListener("change", toggleParts);
 
-  $("add-form").addEventListener("submit", function (e) {
+  $("mine-form").addEventListener("submit", function (e) {
     e.preventDefault();
     var links = [$("l1").value.trim(), $("l2").value.trim(), $("l3").value.trim(), $("l4").value.trim(), $("l5").value.trim()];
-    if (!links[0]) { note($("add-note"), "حط لينك الجزء الأول على الأقل.", false); return; }
-    post({ action: "addsession", token: token, date: $("d").value, start: $("t").value, title: $("ti").value.trim(),
+    if (!links[0]) { note($("mine-note"), "حط لينك الجزء الأول على الأقل.", false); return; }
+    post({ action: "ssave", token: token, date: $("d").value, start: $("t").value, title: $("ti").value.trim(),
       brk: Number($("brk").value), parts: Number($("parts").value), links: links }).then(function (res) {
       if (!res || !res.ok) {
-        note($("add-note"), res && res.error === "when" ? "اكتب التاريخ والساعة." : res && res.error === "exhausted" ? "الكود خلص عدد حصصه." : "مش اتضافت، جرّب تاني.", false);
+        note($("mine-note"), res && res.error === "when" ? "اكتب التاريخ والساعة." : "مش اتحفظت، جرّب تاني.", false);
         return;
       }
-      note($("add-note"), "اتضافت.", true);
-      $("ti").value = ""; ["l1","l2","l3","l4","l5"].forEach(function (k) { $(k).value = ""; });
+      note($("mine-note"), "اتحفظت.", true);
       render(res);
-    }).catch(function () { note($("add-note"), "النت مش واصل، جرّب تاني.", false); });
+    }).catch(function () { note($("mine-note"), "النت مش واصل، جرّب تاني.", false); });
   });
 
   $("out").addEventListener("click", function () {
