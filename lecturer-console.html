@@ -260,6 +260,7 @@ tr.tot td{background:#f5f9ff;font-weight:900;color:var(--navy)}
       '<div class="lkrow" data-idx="' + x.idx + '">' +
       '<div class="stop"><span class="nm">' + ar(x.idx) + '. ' + ar(x.title || 'حصة') + '</span>' + tag + '</div>' +
       (when ? '<p class="when">' + when + '</p>' : '') +
+      '<p class="when">' + (x.brk ? ('البريك بعدها: ' + ar(x.brk) + ' دقيقة') : 'البريك حسب إعدادات اليوم') + '</p>' +
       '<p class="t">لينك الزوم</p>' +
       '<input class="lk" type="url" inputmode="url" placeholder="https://zoom.us/j/..." value="' + val + '">' +
       '<button type="button" class="save-lk" data-idx="' + x.idx + '">حفظ اللينك</button>' + open +
