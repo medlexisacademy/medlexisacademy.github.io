@@ -267,6 +267,7 @@ tr.tot td{background:#f5f9ff;font-weight:900;color:var(--navy)}
   }
   function note(el, txt, ok) { el.className = "note " + (ok ? "ok" : "bad"); el.textContent = txt; }
   function ar(n) { return String(n).replace(/[0-9]/g, function (d) { return "٠١٢٣٤٥٦٧٨٩"[+d]; }); }
+  function esc(v) { return String(v == null ? "" : v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
   function hm(mins) {
     mins = ((mins % 1440) + 1440) % 1440;
     var h = Math.floor(mins / 60), m = mins % 60, ap = mins < 720 ? "ص" : "م", hh = h % 12;
