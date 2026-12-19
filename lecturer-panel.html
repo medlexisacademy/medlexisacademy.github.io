@@ -154,6 +154,7 @@ button:disabled{opacity:.6}
         </div>
         <button type="submit">إنشاء الحصة وإصدار السيريال</button>
       </form>
+      <button type="button" id="copy-last" class="ghost hide">نسخ السيريال والكود</button>
       <div class="note" id="sess-note"></div>
       <div id="sess-list"></div>
     </div>
@@ -242,7 +243,25 @@ button:disabled{opacity:.6}
   }
 
 
-  var sessBound = false;
+  var sessBound = false, lastIssued = "";
+  function copyText(txt, btn) {
+    var done = function () { if (btn) { var o = btn.textContent; btn.textContent = "اتنسخ"; setTimeout(function () { btn.textContent = o; }, 1400); } };
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(txt).then(done, function () { fallback(); }); return; }
+    } catch (e) {}
+    fallback();
+    function fallback() {
+      var ta = document.createElement("textarea");
+      ta.value = txt; document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); } catch (e) {}
+      document.body.removeChild(ta); done();
+    }
+  }
+  document.addEventListener("click", function (e) {
+    var b = e.target && e.target.closest ? e.target.closest("[data-copy]") : null;
+    if (!b) return;
+    copyText(b.getAttribute("data-copy") || "", b);
+  });
   function fillCourses(list) {
     var sel = $("sc");
     if (!sel) return;
@@ -257,9 +276,11 @@ button:disabled{opacity:.6}
     if (!box) return;
     if (!list || !list.length) { box.innerHTML = '<p class="hint">مفيش حصص متسجلة لسه.</p>'; return; }
     box.innerHTML = list.map(function (s) {
+      var cp = "السيريال: " + s.serial + "\nالكود: " + s.code;
       return '<div class="item"><b>' + esc(s.title || "حصة") + '</b> · ' + esc(s.course) + '<br>' +
         'السيريال: <b>' + esc(s.serial) + '</b> · الكود: <b>' + esc(s.code) + '</b><br>' +
-        esc(s.date) + ' — ' + esc(s.start) + ' · ' + esc(String(s.parts)) + ' أجزاء · بريك ' + esc(String(s.brk)) + ' دقيقة</div>';
+        esc(s.date) + ' — ' + esc(s.start) + ' · ' + esc(String(s.parts)) + ' أجزاء · بريك ' + esc(String(s.brk)) + ' دقيقة' +
+        '<br><button type="button" class="ghost cpy" data-copy="' + esc(cp) + '" style="margin-top:8px">نسخ السيريال والكود</button></div>';
     }).join("");
   }
   function loadSessions() {
@@ -284,6 +305,9 @@ button:disabled{opacity:.6}
           return;
         }
         note(nt, "اتعملت. السيريال: " + res.newserial + " — الكود: " + res.newcode + " — ابعته للمحاضر.", true);
+        lastIssued = "السيريال: " + res.newserial + "\nالكود: " + res.newcode;
+        var cb = $("copy-last");
+        if (cb) { cb.classList.remove("hide"); cb.setAttribute("data-copy", lastIssued); }
         $("stt2").value = "";
         renderSessions(res.sessions);
       }).catch(function () { note(nt, "النت مش واصل.", false); });
