@@ -46,7 +46,7 @@
     <h2>حجز مكانك — الترجمة الفورية</h2>
     <ol style="margin:0 0 6px;">
       <li>اكتب بياناتك واختار المحافظة ونوع الحضور.</li>
-      <li>حوّل المبلغ على فودافون كاش أو إنستاباي (زرار النسخ جوه الصفحة).</li>
+      <li>حوّل المبلغ على محفظة كاش أو إنستاباي (زرار النسخ جوه الصفحة).</li>
       <li>ارفع صورة التحويل، وبعدها دوس «ابعت بياناتي».</li>
       <li>بعد المراجعة بيوصلك كود التفعيل على واتساب، وتكتبه هنا مع رقم طلبك، والكورس يفتح.</li>
     </ol>
@@ -95,9 +95,9 @@
 
 
     <label for="b-pay" style="margin-top:14px;">هتحوّل على</label>
-    <select id="b-pay"><option value="vodafone">فودافون كاش</option><option value="instapay">إنستاباي</option></select>
-    <div class="num" style="margin-top:10px;"><div><b data-pay="vodafone"></b><span class="muted">فودافون كاش</span></div>
-      <button class="btn" type="button" data-copy-pay="vodafone">تحويل فودافون كاش · نسخ</button></div>
+    <select id="b-pay"><option value="vodafone">محفظة كاش</option><option value="instapay">إنستاباي</option></select>
+    <div class="num" style="margin-top:10px;"><div><b data-pay="vodafone"></b><span class="muted">محفظة كاش</span></div>
+      <button class="btn" type="button" data-copy-pay="vodafone">تحويل كاش · نسخ</button></div>
     <div class="num"><div><b data-pay="instapay"></b><span class="muted">إنستاباي (رقم الموبايل)</span></div>
       <button class="btn" type="button" data-copy-pay="instapay">تحويل إنستا · نسخ</button></div>
 
@@ -459,7 +459,7 @@
     var em = document.getElementById("b-email").value.trim();
     var gov = document.getElementById("b-gov").value;
     var mode = document.getElementById("b-mode").value === "recorded" ? "محاضرات مسجلة" : "أونلاين (زوم مباشر)";
-    var pay = document.getElementById("b-pay").value === "instapay" ? "إنستا" : "فودافون كاش";
+    var pay = document.getElementById("b-pay").value === "instapay" ? "إنستا" : "محفظة كاش";
     var wtxt = "السلام عليكم، أنا " + nm + "\n" +
       "رقم الطلب (الرقم التسلسلي): " + serial + "\n" +
       "من كورس " + SUBJNAME + " – أكاديمية ميدليكسيس\n" +
@@ -496,7 +496,7 @@
     var v=sel.value, nums=document.querySelectorAll(".num");
     for(var i=0;i<nums.length;i++){
       var t=nums[i].textContent||"";
-      var isV=t.indexOf("فودافون")>-1, isI=t.indexOf("إنستا")>-1;
+      var isV=t.indexOf("محفظة كاش")>-1, isI=t.indexOf("إنستا")>-1;
       nums[i].style.display = (v==="instapay") ? (isI?"":"none") : (isV?"":"none");
     }
   }
