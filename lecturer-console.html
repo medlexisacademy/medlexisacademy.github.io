@@ -134,6 +134,25 @@ tr.tot td{background:#f5f9ff;font-weight:900;color:var(--navy)}
     </div>
 
     <div class="card">
+      <h2>الامتحان</h2>
+      <p class="sub">اكتب السؤال، والإجابة الصح، وتلات إجابات غلط من نفس الموضوع. لحد ١٠ أسئلة.</p>
+      <div id="exam-list"></div>
+      <label>السؤال</label>
+      <input id="ex-q" type="text" maxlength="200" placeholder="اكتب السؤال هنا">
+      <label>الإجابة الصح</label>
+      <input id="ex-ok" type="text" maxlength="80">
+      <label>إجابة غلط ١</label>
+      <input id="ex-w1" type="text" maxlength="80">
+      <label>إجابة غلط ٢</label>
+      <input id="ex-w2" type="text" maxlength="80">
+      <label>إجابة غلط ٣</label>
+      <input id="ex-w3" type="text" maxlength="80">
+      <button id="ex-save" type="button">حفظ السؤال</button>
+      <button id="ex-next" type="button" class="ghost">إضافة سؤال</button>
+      <div class="note" id="ex-note"></div>
+    </div>
+
+    <div class="card">
       <button id="out" type="button" class="ghost">خروج</button>
     </div>
   </section>
@@ -287,6 +306,7 @@ tr.tot td{background:#f5f9ff;font-weight:900;color:var(--navy)}
     $("s-date").textContent = dateText(d.date);
     $("s-serial").textContent = d.serial ? ar(d.serial) : "—";
     renderLinks();
+    loadExam();
     paintState();
     if (ticker) clearInterval(ticker);
     ticker = setInterval(paintState, 1000);
@@ -356,6 +376,58 @@ tr.tot td{background:#f5f9ff;font-weight:900;color:var(--navy)}
       note($("link-note"), "اللينك اتحفظ.", true);
       render(res);
     }).catch(function () { note($("link-note"), "النت مش واصل.", false); });
+  });
+
+  function renderExam(list) {
+    var box = $("exam-list");
+    if (!box) return;
+    var qs = list || [];
+    var nx = $("ex-next");
+    if (nx) nx.textContent = qs.length >= 10 ? "وصلت للحد — ١٠ أسئلة" : ("إضافة سؤال (" + ar(qs.length + 1) + " من ١٠)");
+    if (nx) nx.disabled = qs.length >= 10;
+    if (!qs.length) { box.innerHTML = '<p class="hint">مفيش أسئلة لسه.</p>'; return; }
+    box.innerHTML = qs.map(function (x) {
+      return '<div class="lkrow" style="margin-bottom:9px">' +
+        '<div class="stop"><span class="nm">' + ar(x.idx) + '. ' + ar(x.q) + '</span></div>' +
+        '<p class="t">الصح: ' + ar(x.ok) + '</p>' +
+        '<button type="button" class="ex-del ghost" data-idx="' + x.idx + '" style="margin-top:6px">حذف السؤال</button></div>';
+    }).join("");
+  }
+  function loadExam() {
+    if (!token) return;
+    post({ action: "sexamlist", token: token }).then(function (res) {
+      if (res && res.ok) renderExam(res.questions || []);
+    }).catch(function () {});
+  }
+  function examForm() {
+    return { q: ($("ex-q").value || "").trim(), ok: ($("ex-ok").value || "").trim(),
+      w1: ($("ex-w1").value || "").trim(), w2: ($("ex-w2").value || "").trim(), w3: ($("ex-w3").value || "").trim() };
+  }
+  function examClear() { ["ex-q","ex-ok","ex-w1","ex-w2","ex-w3"].forEach(function (id) { var e = $(id); if (e) e.value = ""; }); var e2 = $("ex-q"); if (e2) e2.focus(); }
+  document.addEventListener("click", function (e) {
+    var sv = e.target && e.target.closest ? e.target.closest("#ex-save") : null;
+    if (sv) {
+      var f = examForm();
+      if (!f.q || !f.ok) { note($("ex-note"), "اكتب السؤال والإجابة الصح.", false); return; }
+      if (!f.w1 || !f.w2 || !f.w3) { note($("ex-note"), "اكتب التلات إجابات الغلط كمان.", false); return; }
+      var body = { action: "saddexam", token: token, q: f.q, ok: f.ok, w1: f.w1, w2: f.w2, w3: f.w3 };
+      post(body).then(function (res) {
+        if (!res || !res.ok) { note($("ex-note"), res && res.error === "limit10" ? "وصلت للحد — ١٠ أسئلة." : "مش اتحفظ، جرّب تاني.", false); return; }
+        note($("ex-note"), "السؤال اتحفظ.", true);
+        renderExam(res.questions || []);
+        examClear();
+      }).catch(function () { note($("ex-note"), "النت مش واصل.", false); });
+      return;
+    }
+    var nx = e.target && e.target.closest ? e.target.closest("#ex-next") : null;
+    if (nx) { examClear(); return; }
+    var dl = e.target && e.target.closest ? e.target.closest(".ex-del") : null;
+    if (dl) {
+      post({ action: "sexamdel", token: token, idx: Number(dl.getAttribute("data-idx")) }).then(function (res) {
+        if (res && res.ok) renderExam(res.questions || []);
+      }).catch(function () {});
+      return;
+    }
   });
 
   $("out").addEventListener("click", function () {
