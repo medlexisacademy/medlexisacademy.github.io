@@ -176,6 +176,7 @@ button:disabled{opacity:.6}
       .then(function (r) { return r.text(); }).then(function (t) { return JSON.parse(t); });
   }
   function note(el, txt, ok) { el.className = "note " + (ok ? "ok" : "bad"); el.textContent = txt; }
+  function ar(v) { return String(v == null ? "" : v).replace(/[0-9]/g, function (d) { return "٠١٢٣٤٥٦٧٨٩"[+d]; }); }
   function esc(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
   function pad2(n) { return n < 10 ? "0" + n : "" + n; }
   function toLocalInput(s) {
@@ -303,11 +304,15 @@ button:disabled{opacity:.6}
   }
   function lecHtml(s) {
     var ls = s.lectures || [];
-    if (!ls.length) return '<p class="hint">مفيش حصص لسه على اليوم ده.</p>';
+    if (!ls.length) return '<p class="hint">مفيش حصص لسه على اليوم ده. حط وقت السيكشن الأول تحت واضغط «إضافة سيكشن».</p>';
     return ls.map(function (x) {
-      return '<div class="item" style="margin-top:6px"><b>' + esc(String(x.idx)) + '. ' + esc(x.title || "حصة") + '</b> · ' + esc(x.start) + ' — ' + esc(x.end) +
-        ' · ' + (x.brk ? ('بريك ' + esc(String(x.brk))) : 'بريك إعدادات اليوم') + ' · ' + (x.link ? 'اللينك متسجل' : 'من غير لينك') +
-        ' <button type="button" class="red l-del" data-serial="' + esc(s.serial) + '" data-idx="' + esc(String(x.idx)) + '" style="width:auto;margin:0;min-height:30px;padding:3px 10px;font-size:11px">حذف</button></div>';
+      return '<div class="item" style="margin-top:8px">' +
+        '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px">' +
+        '<b style="font-size:13px">' + ar(x.idx) + '. ' + esc(ar(x.title || "سيكشن")) + '</b>' +
+        '<button type="button" class="red l-del" data-serial="' + esc(s.serial) + '" data-idx="' + esc(String(x.idx)) + '" style="width:auto;margin:0;min-height:30px;padding:3px 10px;font-size:11px">حذف</button></div>' +
+        '<div style="font-size:12px;color:#5d7893;margin-top:3px">' + esc(ar(x.start)) + ' — ' + esc(ar(x.end)) + ' · ' +
+        (x.brk ? ('بريك ' + esc(ar(x.brk)) + ' دقيقة بعده') : 'بريك إعدادات اليوم') + ' · ' +
+        (x.link ? 'اللينك متسجل' : 'من غير لينك') + '</div></div>';
     }).join("");
   }
   function renderSessions(list) {
@@ -323,10 +328,10 @@ button:disabled{opacity:.6}
         '<div class="row" style="margin-top:8px"><div><label>أقصى عدد حصص في اليوم</label><input class="s-max" type="number" min="1" max="200" value="' + esc(String(s.max || 6)) + '"></div>' +
         '<div><label>&nbsp;</label><button type="button" class="ghost s-grant" data-serial="' + esc(s.serial) + '">موافقة على الزيادة</button></div></div>' +
         '<div style="margin-top:10px"><b>حصص اليوم:</b>' + lecHtml(s) + '</div>' +
-        '<div class="row" style="margin-top:8px"><div><label>عنوان الحصة</label><input class="l-t" type="text" maxlength="60" placeholder="السيكشن الأول"></div>' +
+        '<div class="row" style="margin-top:8px"><div><label>عنوان الحصة</label><input class="l-t" type="text" maxlength="60" placeholder="سيكشن جديد"></div>' +
         '<div><label>البريك بعدها</label><select class="l-b"><option value="0">زي إعدادات اليوم</option><option value="5">٥ دقايق</option><option value="10">١٠ دقايق</option><option value="15">ربع ساعة</option><option value="30">نص ساعة</option></select></div></div>' +
         '<div class="row"><div><label>من</label><input class="l-s" type="time"></div><div><label>إلى</label><input class="l-e" type="time"></div></div>' +
-        '<button type="button" class="ghost l-add" data-serial="' + esc(s.serial) + '">إضافة حصة لليوم</button></div>';
+        '<button type="button" class="ghost l-add" data-serial="' + esc(s.serial) + '">إضافة سيكشن</button></div>';
     }).join("");
   }
   function loadSessions() {
