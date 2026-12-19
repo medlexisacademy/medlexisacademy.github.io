@@ -137,6 +137,26 @@ button:disabled{opacity:.6}
       <h1>الإدارة</h1>
       <p class="hint">كل كورس له محاضر واحد. من هنا بتعمل حسابه، بتحدد عدد الحصص، وبتصدر أو تلغي الكود.</p>
     </div>
+    <div class="card" id="hub-card">
+      <h2>أقسام لوحة التحكم</h2>
+      <p class="hint">من هنا بتدخل على كورس وتشوف كل حاجة زي ما المحاضر شايفها، وبزيادة.</p>
+      <div class="navlist" id="hub-nav">
+        <button type="button" class="nb" id="hub-courses">كورسات</button>
+      </div>
+    </div>
+
+    <div class="card" id="view-courses" style="display:none">
+      <button type="button" class="back ghost" data-home="1">رجوع</button>
+      <h2>الكورسات</h2>
+      <div class="navlist" id="course-list"></div>
+    </div>
+
+    <div class="card" id="view-course" style="display:none">
+      <button type="button" class="back ghost" data-home="courses">رجوع</button>
+      <h2 id="course-title">—</h2>
+      <div id="course-sessions"></div>
+    </div>
+
     <div class="card" id="sess-card">
       <h2>حصص المحاضر — سيريال وكود</h2>
       <p class="hint">اعمل الحصة هنا، وخد السيريال والكود وابعتهم للمحاضر قبل الحصة. المحاضر بيدخل بالسيريال والكود وبس.</p>
@@ -177,6 +197,11 @@ button:disabled{opacity:.6}
   }
   function note(el, txt, ok) { el.className = "note " + (ok ? "ok" : "bad"); el.textContent = txt; }
   function ar(v) { return String(v == null ? "" : v).replace(/[0-9]/g, function (d) { return "٠١٢٣٤٥٦٧٨٩"[+d]; }); }
+.navlist{display:grid;gap:9px;margin-top:6px}
+.nb{width:100%;min-height:46px;margin:0;background:#1d6fd0;color:#fff;font-size:15px;font-weight:800;border:0;border-radius:12px;font-family:inherit}
+.nb.on{background:#0f7d4f}
+.back{width:auto;min-height:34px;padding:4px 14px;font-size:12.5px;margin:0 0 10px;background:#eef4ff;color:#0d2f4f;border:1px solid #dbe6f2;border-radius:10px;font-family:inherit;font-weight:800}
+  var SESSIONS = [];
   function esc(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
   function pad2(n) { return n < 10 ? "0" + n : "" + n; }
   function toLocalInput(s) {
@@ -328,6 +353,7 @@ button:disabled{opacity:.6}
     }).join("");
   }
   function renderSessions(list) {
+    SESSIONS = list || [];
     var box = $("sess-list");
     if (!box) return;
     if (!list || !list.length) { box.innerHTML = '<p class="hint">مفيش حصص متسجلة لسه.</p>'; return; }
@@ -347,6 +373,167 @@ button:disabled{opacity:.6}
         '<button type="button" class="ghost l-next" data-serial="' + esc(s.serial) + '">إضافة سيكشن (' + ar(Math.min((s.lectures || []).length + 1, 10)) + ' من ١٠)</button></div>';
     }).join("");
   }
+  /* ===== أقسام لوحة التحكم: كورسات ← كورس ← لوحة المحاضر ===== */
+  var CUR = null;
+  function showBox(id, on) { var e = $(id); if (e) e.style.display = on ? "block" : "none"; }
+  function hubShow(which) {
+    showBox("hub-card", which === "home");
+    showBox("view-courses", which === "courses");
+    showBox("view-course", which === "course");
+  }
+  function courseList() {
+    var box = $("course-list");
+    if (!box) return;
+    var seen = {}, out = [];
+    (SESSIONS || []).forEach(function (s) {
+      if (!s || !s.course) return;
+      if (!seen[s.course]) { seen[s.course] = 1; out.push({ course: s.course, label: s.title || s.course }); }
+    });
+    if (!out.length) { box.innerHTML = '<p class="hint">مفيش كورسات لسه.</p>'; return; }
+    box.innerHTML = out.map(function (c) {
+      return '<button type="button" class="nb" data-course="' + esc(c.course) + '">' + esc(c.courseName || c.course) + '</button>';
+    }).join("");
+  }
+  function courseName(c) {
+    var n = c;
+    (SESSIONS || []).forEach(function (s) { if (s && s.course === c && s.title) n = s.title; });
+    return n;
+  }
+  function openCourse(course) {
+    CUR = course;
+    hubShow("course");
+    var t = $("course-title");
+    if (t) t.textContent = courseName(course);
+    renderCourseSessions();
+  }
+  function renderCourseSessions() {
+    var box = $("course-sessions");
+    if (!box) return;
+    var list = (SESSIONS || []).filter(function (s) { return s && s.course === CUR; });
+    if (!list.length) { box.innerHTML = '<p class="hint">مفيش حصص للكورس ده.</p>'; return; }
+    box.innerHTML = list.map(function (s) {
+      return '<div class="item" style="margin-bottom:10px">' +
+        '<b>' + esc(s.title || "حصة") + '</b> · ' + esc(s.date || "") + '<br>' +
+        'سيريال: <b>' + esc(s.serial) + '</b> · كود: <b>' + esc(s.code) + '</b>' +
+        '<div class="navlist" style="margin-top:8px">' +
+        '<button type="button" class="nb adm-sec" data-serial="' + esc(s.serial) + '" data-sec="lect">الحصص والجدول</button>' +
+        '<button type="button" class="nb adm-sec" data-serial="' + esc(s.serial) + '" data-sec="exam">الامتحان</button>' +
+        '<button type="button" class="nb adm-sec" data-serial="' + esc(s.serial) + '" data-sec="res">النتايج</button>' +
+        '</div><div id="adm-body-' + esc(s.serial) + '" style="margin-top:10px"></div></div>';
+    }).join("");
+  }
+  function admBody(serial) { return $("adm-body-" + serial); }
+  function admLectures(serial) {
+    var box = admBody(serial);
+    if (!box) return;
+    box.innerHTML = '<p class="hint">جاري التحميل…</p>';
+    post({ action: "adminexam", token: token, serial: serial }).then(function () {});
+    post({ action: "adminlect", token: token, serial: serial, mode: "set", idx: 0 }).catch(function () {});
+    post({ action: "adminsess", token: token }).then(function (res) {
+      if (!res || !res.ok) return;
+      var s = null;
+      (res.sessions || []).forEach(function (x) { if (String(x.serial) === String(serial)) s = x; });
+      if (!s) { box.innerHTML = '<p class="hint">مش لاقي الحصة.</p>'; return; }
+      var ls = s.lectures || [];
+      box.innerHTML = '<div style="font-size:12px;color:#5d7893;margin-bottom:8px">' + esc(s.date || "") + ' · أقصى عدد ' + esc(String(s.max || 6)) + '</div>' +
+        (ls.length ? ls.map(function (x) {
+          return '<div class="item" style="margin-top:6px"><b>' + ar(x.idx) + '. ' + esc(ar(x.title || "سيكشن")) + '</b>' +
+            '<div style="font-size:12px;color:#5d7893">' + esc(ar(x.start)) + ' — ' + esc(ar(x.end)) + ' · بريك ' + esc(ar(x.brk || 0)) + ' · ' + (x.link ? 'لينك متسجل' : 'من غير لينك') + '</div>' +
+            '<button type="button" class="ghost adm-del" data-serial="' + esc(serial) + '" data-idx="' + esc(String(x.idx)) + '" style="width:auto;margin-top:6px;min-height:32px;padding:3px 10px;font-size:11px">حذف</button></div>';
+        }).join("") : '<p class="hint">مفيش حصص لسه.</p>') +
+        '<div class="row" style="margin-top:10px"><div><label>عنوان الحصة</label><input class="ad-t" type="text" maxlength="60" placeholder="سيكشن جديد"></div>' +
+        '<div><label>البريك</label><input class="ad-b" type="number" min="0" max="60" step="5" value="10"></div></div>' +
+        '<div class="row"><div><label>من</label><input class="ad-s" type="time"></div><div><label>إلى</label><input class="ad-e" type="time"></div></div>' +
+        '<label>لينك الزوم</label><input class="ad-l" type="url" placeholder="https://zoom.us/j/...">' +
+        '<button type="button" class="adm-add" data-serial="' + esc(serial) + '">إضافة سيكشن</button>' +
+        '<div class="note adm-note"></div>';
+    }).catch(function () {});
+  }
+  function admExam(serial) {
+    var box = admBody(serial);
+    if (!box) return;
+    box.innerHTML = '<p class="hint">جاري التحميل…</p>';
+    post({ action: "adminexam", token: token, serial: serial }).then(function (res) {
+      if (!res || !res.ok) { box.innerHTML = '<p class="hint">مش عارفين نجيب الأسئلة.</p>'; return; }
+      var qs = res.questions || [];
+      box.innerHTML = (qs.length ? qs.map(function (x) {
+        return '<div class="item" style="margin-top:6px"><b>' + ar(x.idx) + '. ' + esc(ar(x.q)) + '</b>' +
+          '<div style="font-size:12px;color:#5d7893">الصح: ' + esc(ar(x.ok)) + '</div>' +
+          '<button type="button" class="ghost adm-exdel" data-serial="' + esc(serial) + '" data-idx="' + esc(String(x.idx)) + '" style="width:auto;margin-top:6px;min-height:32px;padding:3px 10px;font-size:11px">حذف</button></div>';
+      }).join("") : '<p class="hint">مفيش أسئلة لسه.</p>') +
+        '<label>السؤال</label><input class="ae-q" type="text" maxlength="200">' +
+        '<label>الإجابة الصح</label><input class="ae-ok" type="text" maxlength="80">' +
+        '<label>غلط ١</label><input class="ae-w1" type="text" maxlength="80">' +
+        '<label>غلط ٢</label><input class="ae-w2" type="text" maxlength="80">' +
+        '<label>غلط ٣</label><input class="ae-w3" type="text" maxlength="80">' +
+        '<button type="button" class="adm-exadd" data-serial="' + esc(serial) + '">حفظ السؤال</button>' +
+        '<div class="note adm-note"></div>';
+    }).catch(function () {});
+  }
+  function admResults(serial) {
+    var box = admBody(serial);
+    if (!box) return;
+    box.innerHTML = '<p class="hint">جاري التحميل…</p>';
+    post({ action: "adminexam", token: token, serial: serial, mode: "results" }).then(function (res) {
+      if (!res || !res.ok) { box.innerHTML = '<p class="hint">مش عارفين نجيب النتايج.</p>'; return; }
+      var rs = res.results || [];
+      box.innerHTML = rs.length ? rs.map(function (r) {
+        return '<div class="item" style="margin-top:6px"><b>' + esc(ar(r.name || "طالب")) + '</b> — ' + esc(ar(r.score)) + '%' +
+          '<div style="font-size:12px;color:#5d7893">كود: ' + esc(ar(r.code)) + (r.at ? (' · ' + esc(ar(String(r.at).slice(0, 16)))) : '') + '</div></div>';
+      }).join("") : '<p class="hint">لسه مفيش نتايج.</p>';
+    }).catch(function () {});
+  }
+  document.addEventListener("click", function (e) {
+    var hc = e.target && e.target.closest ? e.target.closest("#hub-courses") : null;
+    if (hc) { hubShow("courses"); courseList(); return; }
+    var hb = e.target && e.target.closest ? e.target.closest("[data-home]") : null;
+    if (hb) { hubShow(hb.getAttribute("data-home") === "courses" ? "courses" : "home"); if (hb.getAttribute("data-home") === "courses") courseList(); return; }
+    var cc = e.target && e.target.closest ? e.target.closest("[data-course]") : null;
+    if (cc) { openCourse(cc.getAttribute("data-course")); return; }
+    var sec = e.target && e.target.closest ? e.target.closest(".adm-sec") : null;
+    if (sec) {
+      var sr = sec.getAttribute("data-serial"), k = sec.getAttribute("data-sec");
+      if (k === "lect") admLectures(sr); else if (k === "exam") admExam(sr); else admResults(sr);
+      return;
+    }
+    var add = e.target && e.target.closest ? e.target.closest(".adm-add") : null;
+    if (add) {
+      var s2 = add.getAttribute("data-serial"), bx = admBody(s2);
+      post({ action: "adminlect", token: token, serial: s2, mode: "add",
+        title: bx.querySelector(".ad-t").value, start: bx.querySelector(".ad-s").value,
+        end: bx.querySelector(".ad-e").value, brk: Number(bx.querySelector(".ad-b").value || 10),
+        link: bx.querySelector(".ad-l").value }).then(function (res) {
+          if (!res || !res.ok) { alert(res && res.error === "limit10" ? "وصلت للحد — ١٠ حصص." : "مش اتعملت."); return; }
+          admLectures(s2);
+        }).catch(function () {});
+      return;
+    }
+    var dl = e.target && e.target.closest ? e.target.closest(".adm-del") : null;
+    if (dl) {
+      var s3 = dl.getAttribute("data-serial");
+      post({ action: "adminlect", token: token, serial: s3, mode: "del", idx: Number(dl.getAttribute("data-idx")) }).then(function () { admLectures(s3); }).catch(function () {});
+      return;
+    }
+    var exa = e.target && e.target.closest ? e.target.closest(".adm-exadd") : null;
+    if (exa) {
+      var s4 = exa.getAttribute("data-serial"), b4 = admBody(s4);
+      post({ action: "adminexamadd", token: token, serial: s4,
+        q: b4.querySelector(".ae-q").value, ok: b4.querySelector(".ae-ok").value,
+        w1: b4.querySelector(".ae-w1").value, w2: b4.querySelector(".ae-w2").value, w3: b4.querySelector(".ae-w3").value
+      }).then(function (res) {
+        if (!res || !res.ok) { alert(res && res.error === "opts" ? "اكتب التلات إجابات الغلط." : res && res.error === "limit10" ? "وصلت للحد — ١٠ أسئلة." : "مش اتحفظ."); return; }
+        admExam(s4);
+      }).catch(function () {});
+      return;
+    }
+    var exd = e.target && e.target.closest ? e.target.closest(".adm-exdel") : null;
+    if (exd) {
+      var s5 = exd.getAttribute("data-serial");
+      post({ action: "adminexamdel", token: token, serial: s5, idx: Number(exd.getAttribute("data-idx")) }).then(function () { admExam(s5); }).catch(function () {});
+      return;
+    }
+  });
+
   function loadSessions() {
     if (!token) return;
     post({ action: "adminsess", token: token }).then(function (res) {
