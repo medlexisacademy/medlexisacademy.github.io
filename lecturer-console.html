@@ -141,6 +141,9 @@ tr.tot td{background:#f5f9ff;font-weight:900;color:var(--navy)}
       <h2>لوحة اليوم</h2>
       <div class="navlist">
         <a class="nb nblink" href="/lecturer-live.html">اللايف</a>
+        <button type="button" class="nb" data-view="exam">الامتحان</button>
+        <button type="button" class="nb" data-view="att">حضور الطلاب</button>
+        <button type="button" class="nb" data-view="sched">الجدول</button>
         <button type="button" class="nb" data-view="zoom">زووم المحاضرة القادمة</button>
       </div>
     </div>
@@ -183,6 +186,13 @@ tr.tot td{background:#f5f9ff;font-weight:900;color:var(--navy)}
       </div>
     </div>
 
+    <div class="card view" id="view-att" style="display:none">
+      <button type="button" class="back ghost" data-home="1">→ رجوع</button>
+      <h2>حضور الطلاب</h2>
+      <p class="sub">مين حضر النهاردة، وعدد الحاضرين، وكود الحضور اللي تقوله للطلاب.</p>
+      <div id="att-box"></div>
+    </div>
+
     <div class="card view" id="view-links" style="display:none">
       <button type="button" class="back ghost" data-home="1">رجوع</button>
       <h2>الحصص ولينكات الزوم</h2>
@@ -194,7 +204,8 @@ tr.tot td{background:#f5f9ff;font-weight:900;color:var(--navy)}
     <div class="card view" id="view-exam" style="display:none">
       <button type="button" class="back ghost" data-home="1">رجوع</button>
       <h2>الامتحان</h2>
-      <p class="sub">اكتب السؤال، والإجابة الصح، وتلات إجابات غلط من نفس الموضوع. لحد ١٠ أسئلة.</p>
+      <p class="sub">اكتب السؤال، والإجابة الصح، واتنين إجابات غلط من نفس الموضوع. لحد ١٠ أسئلة.</p>
+      <p class="hint" id="ex-count" style="margin:0 0 8px"></p>
       <div id="exam-list"></div>
       <label>السؤال</label>
       <input id="ex-q" type="text" maxlength="200" placeholder="اكتب السؤال هنا">
@@ -204,8 +215,6 @@ tr.tot td{background:#f5f9ff;font-weight:900;color:var(--navy)}
       <input id="ex-w1" type="text" maxlength="80">
       <label>إجابة غلط ٢</label>
       <input id="ex-w2" type="text" maxlength="80">
-      <label>إجابة غلط ٣</label>
-      <input id="ex-w3" type="text" maxlength="80">
       <button id="ex-save" type="button">حفظ السؤال</button>
       <button id="ex-next" type="button" class="ghost">إضافة سؤال</button>
       <div class="note" id="ex-note"></div>
@@ -219,6 +228,8 @@ tr.tot td{background:#f5f9ff;font-weight:900;color:var(--navy)}
       <div class="row"><div><label>البريك</label><select id="sd-brk"><option value="5">٥ دقايق</option><option value="10">١٠ دقايق</option><option value="15">ربع ساعة</option><option value="30">نص ساعة</option></select></div></div>
       <button type="button" id="sd-save">حفظ الجدول</button>
       <div class="note" id="sd-note"></div>
+      <div id="sd-files"></div>
+      <div id="sched-lects" style="margin-top:12px"></div>
     </div>
 
     <div class="card view" id="view-review" style="display:none">
@@ -614,13 +625,16 @@ tr.tot td{background:#f5f9ff;font-weight:900;color:var(--navy)}
     if (!box) return;
     var qs = list || [];
     var nx = $("ex-next");
-    if (nx) nx.textContent = qs.length >= 10 ? "وصلت للحد — ١٠ أسئلة" : ("إضافة سؤال (" + ar(qs.length + 1) + " من ١٠)");
-    if (nx) nx.disabled = qs.length >= 10;
-    if (!qs.length) { box.innerHTML = '<p class="hint">مفيش أسئلة لسه.</p>'; return; }
+    if (nx) { nx.textContent = qs.length >= 10 ? "وصلت للحد — ١٠ أسئلة" : ("إضافة سؤال (" + ar(qs.length + 1) + " من ١٠)"); nx.disabled = qs.length >= 10; }
+    var cnt = $("ex-count");
+    if (cnt) cnt.textContent = "عدد الأسئلة: " + ar(qs.length) + " من ١٠";
+    if (!qs.length) { box.innerHTML = '<p class="hint">مفيش أسئلة محفوظة لسه — اكتب أول سؤال تحت.</p>'; return; }
     box.innerHTML = qs.map(function (x) {
+      var w = (x.w || []).filter(function (v) { return String(v || "").trim(); });
       return '<div class="lkrow" style="margin-bottom:9px">' +
-        '<div class="stop"><span class="nm">' + ar(x.idx) + '. ' + ar(x.q) + '</span></div>' +
-        '<p class="t">الصح: ' + ar(x.ok) + '</p>' +
+        '<div class="stop"><span class="nm">' + ar(x.idx) + ". " + ar(x.q) + "</span></div>" +
+        '<p class="t" style="color:#0f7d4f;font-weight:800">✓ ' + ar(x.ok) + "</p>" +
+        w.map(function (v) { return '<p class="t" style="color:#8a3b3b">✕ ' + ar(v) + "</p>"; }).join("") +
         '<button type="button" class="ex-del ghost" data-idx="' + x.idx + '" style="margin-top:6px">حذف السؤال</button></div>';
     }).join("");
   }
@@ -628,20 +642,73 @@ tr.tot td{background:#f5f9ff;font-weight:900;color:var(--navy)}
     if (!token) return;
     post({ action: "sexamlist", token: token }).then(function (res) {
       if (res && res.ok) renderExam(res.questions || []);
-    }).catch(function () {});
+      else renderExam([]);
+    }).catch(function () { var b = $("exam-list"); if (b) b.innerHTML = '<p class="hint">النت مش واصل.</p>'; });
   }
   function examForm() {
     return { q: ($("ex-q").value || "").trim(), ok: ($("ex-ok").value || "").trim(),
-      w1: ($("ex-w1").value || "").trim(), w2: ($("ex-w2").value || "").trim(), w3: ($("ex-w3").value || "").trim() };
+      w1: ($("ex-w1").value || "").trim(), w2: ($("ex-w2").value || "").trim() };
   }
-  function examClear() { ["ex-q","ex-ok","ex-w1","ex-w2","ex-w3"].forEach(function (id) { var e = $(id); if (e) e.value = ""; }); var e2 = $("ex-q"); if (e2) e2.focus(); }
+  function examClear() { ["ex-q","ex-ok","ex-w1","ex-w2"].forEach(function (id) { var e = $(id); if (e) e.value = ""; }); var e2 = $("ex-q"); if (e2) e2.focus(); }
+  function loadAtt() {
+    var box = $("att-box");
+    if (!box || !token) return;
+    box.innerHTML = '<p class="hint">بنجيب الحضور…</p>';
+    post({ action: "attlist", token: token }).then(function (res) {
+      if (!res || !res.ok) { box.innerHTML = '<p class="hint">مش قادرين نجيب الحضور.</p>'; return; }
+      var list = res.list || [], c = (data && data.course) || "";
+      var html = '<div class="row"><div class="stat"><span>حاضر النهاردة</span><b>' + ar(res.today || 0) + '</b></div>' +
+        '<div class="stat"><span>إجمالي المسجلين</span><b>' + ar(res.count || 0) + '</b></div></div>' +
+        '<p class="hint" style="margin:8px 0 6px">كود الحضور النهاردة: <b style="color:#0d2f4f;font-size:15px">' + esc(String(res.pin || "")) + '</b></p>' +
+        '<a class="open-lk" href="/att.html?c=' + esc(c) + '" target="_blank" rel="noopener">افتح صفحة تسجيل الحضور للطلاب ↗</a>';
+      html += list.length ? '<div style="margin-top:10px">' + list.map(function (x) {
+        return '<div class="lkrow"><b>' + ar(x.name) + '</b><span class="when">' + esc(String(x.phone || "")) + " · " + esc(String(x.at || "").slice(11)) + "</span></div>";
+      }).join("") + "</div>" : '<p class="hint" style="margin-top:10px">مفيش حد سجل حضور لسه.</p>';
+      box.innerHTML = html;
+    }).catch(function () { box.innerHTML = '<p class="hint">النت مش واصل.</p>'; });
+  }
+  function loadSchedFiles() {
+    var box = $("sd-files");
+    if (!box || !token) return;
+    box.innerHTML = '<p class="hint">بنجيب الجدول…</p>';
+    post({ action: "filelist", token: token }).then(function (res) {
+      var files = (res && res.files) || [], sched = null, i;
+      for (i = 0; i < files.length; i++) { if (/^image\//.test(files[i].mime) && /جدول/.test(files[i].title || "")) { sched = files[i]; break; } }
+      if (!sched) { for (i = 0; i < files.length; i++) { if (/^image\//.test(files[i].mime)) { sched = files[i]; break; } } }
+      var html = "";
+      if (sched) html += '<div style="border:1px solid #dbe6f2;border-radius:12px;overflow:hidden;margin:10px 0;background:#f6faff"><img src="' + esc(sched.view) + '" alt="جدول الحصص" style="display:block;width:100%;height:auto;max-height:62vh;object-fit:contain"></div>';
+      else html += '<p class="hint" style="margin:10px 0">مفيش صورة جدول مرفوعة لسه.</p>';
+      html += '<label>ارفع صورة الجدول</label><input id="sd-file" type="file" accept="image/*,application/pdf">' +
+        '<button type="button" id="sd-up">ارفع الجدول</button><div class="note" id="sd-fnote"></div>';
+      box.innerHTML = html;
+    }).catch(function () { box.innerHTML = '<p class="hint">النت مش واصل.</p>'; });
+  }
+  function readB64(file, cb) {
+    var fr = new FileReader();
+    fr.onload = function () { var s = String(fr.result || ""); var i = s.indexOf(","); cb(s.slice(i + 1)); };
+    fr.readAsDataURL(file);
+  }
+  function upNow(inputId, title, noteId, after) {
+    var inp = $(inputId), n = $(noteId);
+    if (!inp || !inp.files || !inp.files[0]) { note(n, "اختار ملف الأول.", false); return; }
+    var f = inp.files[0];
+    if (f.size > 12 * 1024 * 1024) { note(n, "الملف كبير — أقصى ١٢ ميجا.", false); return; }
+    note(n, "بنرفع…", true);
+    readB64(f, function (b64) {
+      post({ action: "upfile", token: token, name: (title ? title + " — " : "") + f.name, mime: f.type || "application/octet-stream", data: b64 }).then(function (res) {
+        if (!res || !res.ok) { note(n, "مش اترفع، جرّب تاني.", false); return; }
+        note(n, "اترفع.", true);
+        if (after) after();
+      }).catch(function () { note(n, "النت مش واصل.", false); });
+    });
+  }
   document.addEventListener("click", function (e) {
     var sv = e.target && e.target.closest ? e.target.closest("#ex-save") : null;
     if (sv) {
       var f = examForm();
       if (!f.q || !f.ok) { note($("ex-note"), "اكتب السؤال والإجابة الصح.", false); return; }
-      if (!f.w1 || !f.w2 || !f.w3) { note($("ex-note"), "اكتب التلات إجابات الغلط كمان.", false); return; }
-      var body = { action: "saddexam", token: token, q: f.q, ok: f.ok, w1: f.w1, w2: f.w2, w3: f.w3 };
+      if (!f.w1 || !f.w2) { note($("ex-note"), "اكتب الإجابتين الغلط كمان.", false); return; }
+      var body = { action: "saddexam", token: token, q: f.q, ok: f.ok, w1: f.w1, w2: f.w2, w3: "" };
       post(body).then(function (res) {
         if (!res || !res.ok) { note($("ex-note"), res && res.error === "limit10" ? "وصلت للحد — ١٠ أسئلة." : "مش اتحفظ، جرّب تاني.", false); return; }
         note($("ex-note"), "السؤال اتحفظ.", true);
@@ -650,6 +717,8 @@ tr.tot td{background:#f5f9ff;font-weight:900;color:var(--navy)}
       }).catch(function () { note($("ex-note"), "النت مش واصل.", false); });
       return;
     }
+    var up1 = e.target && e.target.closest ? e.target.closest("#sd-up") : null;
+    if (up1) { upNow("sd-file", "جدول الحصص", "sd-fnote", loadSchedFiles); return; }
     var nx = e.target && e.target.closest ? e.target.closest("#ex-next") : null;
     if (nx) { examClear(); return; }
     var dl = e.target && e.target.closest ? e.target.closest(".ex-del") : null;
@@ -663,7 +732,7 @@ tr.tot td{background:#f5f9ff;font-weight:900;color:var(--navy)}
 
   function showView(name) {
     if (ZTICK && name !== "zoom") { clearInterval(ZTICK); ZTICK = null; }
-    ["examhub","exam","sched","review","results","zoom"].forEach(function (v) {
+    ["examhub","exam","att","sched","review","results","zoom"].forEach(function (v) {
       var p = $("view-" + v); if (p) p.style.display = (v === name) ? "block" : "none";
     });
     var home = $("home-nav"); if (home) home.style.display = name ? "none" : "block";
@@ -671,6 +740,8 @@ tr.tot td{background:#f5f9ff;font-weight:900;color:var(--navy)}
       if (b.getAttribute("data-view") === name) b.classList.add("on"); else b.classList.remove("on");
     });
     if (name === "exam") loadExam();
+    if (name === "att") loadAtt();
+    if (name === "sched") loadSchedFiles();
     if (name === "results") loadResults();
     if (name === "zoom") { paintZoomView(); bindZoomForm(); znAttLink(); if (ZTICK) clearInterval(ZTICK); ZTICK = setInterval(paintZoomView, 1000); }
     if (name === "sched" && data) {
