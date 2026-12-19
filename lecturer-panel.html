@@ -37,6 +37,10 @@ button:disabled{opacity:.6}
 .item{border:1px solid var(--line);border-radius:10px;padding:10px;margin-top:8px;font-size:13.5px;line-height:1.7}
 .item b{color:var(--navy)}
 .split{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.navlist{display:grid;gap:9px;margin-top:6px}
+.nb{width:100%;min-height:46px;margin:0;background:#1d6fd0;color:#fff;font-size:15px;font-weight:800;border:0;border-radius:12px;font-family:inherit}
+.nb.on{background:#0f7d4f}
+.back{width:auto;min-height:34px;padding:4px 14px;font-size:12.5px;margin:0 0 10px;background:#eef4ff;color:#0d2f4f;border:1px solid #dbe6f2;border-radius:10px;font-family:inherit;font-weight:800}
 </style>
 </head>
 <body>
@@ -197,10 +201,6 @@ button:disabled{opacity:.6}
   }
   function note(el, txt, ok) { el.className = "note " + (ok ? "ok" : "bad"); el.textContent = txt; }
   function ar(v) { return String(v == null ? "" : v).replace(/[0-9]/g, function (d) { return "٠١٢٣٤٥٦٧٨٩"[+d]; }); }
-.navlist{display:grid;gap:9px;margin-top:6px}
-.nb{width:100%;min-height:46px;margin:0;background:#1d6fd0;color:#fff;font-size:15px;font-weight:800;border:0;border-radius:12px;font-family:inherit}
-.nb.on{background:#0f7d4f}
-.back{width:auto;min-height:34px;padding:4px 14px;font-size:12.5px;margin:0 0 10px;background:#eef4ff;color:#0d2f4f;border:1px solid #dbe6f2;border-radius:10px;font-family:inherit;font-weight:800}
   var SESSIONS = [];
   function esc(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
   function pad2(n) { return n < 10 ? "0" + n : "" + n; }
