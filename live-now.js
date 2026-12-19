@@ -350,16 +350,18 @@
     return box;
   }
   function placeInBio(nl) {
-    var heads = document.querySelectorAll("h1,h2,h3,h4,.mdx-bio h2,.mdx-bio h3");
-    var target = null;
-    for (var i = 0; i < heads.length; i++) {
-      if ((heads[i].textContent || "").indexOf("نبذة") >= 0) { target = heads[i]; break; }
-    }
-    if (!target) return;
     if (document.getElementById("mdx-nl-card")) return;
+    var panel = document.getElementById("mig");
+    if (!panel) {
+      var heads = document.querySelectorAll("h1,h2,h3,h4");
+      for (var i = 0; i < heads.length; i++) {
+        if ((heads[i].textContent || "").indexOf("نبذة") >= 0) { panel = heads[i].parentNode; break; }
+      }
+    }
+    if (!panel) return;
     var c = card(nl);
     c.id = "mdx-nl-card";
-    target.insertAdjacentElement("afterend", c);
+    panel.insertBefore(c, panel.firstChild);
   }
   function toast(nl) {
     if (document.getElementById("mdx-nl-toast")) return;
@@ -379,7 +381,8 @@
     var key = courseKey();
     if (!key) return;
     css();
-    fetch(API + "?action=public&t=" + Date.now(), { cache: "no-store" })
+    fetch(API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, cache: "no-store",
+        body: JSON.stringify({ action: "public" }) })
       .then(function (r) { return r.json(); })
       .then(function (res) {
         if (!res || !res.ok) return;
