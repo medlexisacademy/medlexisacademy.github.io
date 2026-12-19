@@ -108,7 +108,7 @@
   function d2(ts){ if(!ts) return "—"; var d=new Date(ts); return d.toLocaleDateString("ar-EG",{day:"2-digit",month:"2-digit",year:"numeric"}); }
   function t2(ts){ if(!ts) return ""; var d=new Date(ts); return d.toLocaleTimeString("ar-EG",{hour:"2-digit",minute:"2-digit"}); }
   var SUBJ = {"medical-translation":"الترجمة الطبية","interpreting":"الترجمة الفورية","kids-english":"تأسيس إنجليزي","conversation":"كورس المحادثة","arabic-foreigners":"تأهيل الأعاجم"};
-  var PAY = {instapay:"إنستاباي", vodafone:"فودافون كاش", cash:"كاش", other:"تاني"};
+  var PAY = {instapay:"إنستاباي", vodafone:"محفظة كاش", cash:"كاش", other:"تاني"};
   function sname(k){ return SUBJ[String(k||"")] || (String(k||"") || "بدون كورس"); }
   function paidRow(r){ return String(r.status||"") === "approved" || String(r.status||"") === "code_sent" || !!Number(r.paid_at||0); }
 
