@@ -453,10 +453,9 @@ a.open-lk{display:flex;align-items:center;justify-content:center;gap:6px;margin-
   /* ===== إضافة حصص بالترتيب: زرار فوق، وكل حصة برقمها وبيناتها ===== */
   var DRAFTS = [], DSEQ = 1;
   function brkOptions(sel) {
-    var vals = [5, 10, 15, 20, 30, 60], out = '';
+    var vals = [5, 10, 15, 30], out = '';
     for (var i = 0; i < vals.length; i++) {
-      out += '<option value="' + vals[i] + '"' + (Number(sel) === vals[i] ? ' selected' : '') + '>' +
-        (vals[i] === 60 ? 'ساعة' : ar(vals[i]) + ' دقيقة') + '</option>';
+      out += '<option value="' + vals[i] + '"' + (Number(sel) === vals[i] ? ' selected' : '') + '>' + ar(vals[i]) + ' دقيقة</option>';
     }
     return out;
   }
