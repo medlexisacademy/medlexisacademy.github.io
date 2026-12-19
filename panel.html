@@ -258,7 +258,7 @@
     if (st === "awaiting_proof") return '<span class="badge b-wait">بانتظار صورة التحويل</span>';
     return '<span class="badge b-pending">تحت المراجعة</span>';
   }
-  function payLabel(p) { return p === "instapay" ? "إنستاباي" : p === "vodafone" ? "فودافون كاش" : "—"; }
+  function payLabel(p) { return p === "instapay" ? "إنستاباي" : p === "vodafone" ? "محفظة كاش" : "—"; }
   function modeLabel(m2) { return m2 === "recorded" ? "محاضرات مسجلة" : m2 === "online" ? "أونلاين" : "—"; }
 
   function renderList() {
@@ -289,7 +289,7 @@
         '<br>' + esc(r.phone) + (r.email ? ' · ' + esc(r.email) : '') + '<br>الدفع: ' + payLabel(String(r.payment)) +
         ' · الكود: <span dir="ltr">' + esc(r.code) + '</span></div>' +
         proofHtml +
-        '<div class="pays">اتحوّل على: فودافون كاش <b dir="ltr">' + ((window.MDX_PAY || {}).vodafone || '') + '</b> · إنستاباي <b dir="ltr">' + ((window.MDX_PAY || {}).instapay || '') + '</b>' +
+        '<div class="pays">اتحوّل على: محفظة كاش <b dir="ltr">' + ((window.MDX_PAY || {}).vodafone || '') + '</b> · إنستاباي <b dir="ltr">' + ((window.MDX_PAY || {}).instapay || '') + '</b>' +
         (r.notes ? '<br>ملاحظات: ' + esc(r.notes) : '') + '</div>' +
         '<div class="acts">' +
         (st !== "approved" || !hasCode
