@@ -1,4 +1,4 @@
-var CACHE = "mdx-v5";
+var CACHE = "mdx-v6";
 self.addEventListener("install", function () { self.skipWaiting(); });
 self.addEventListener("activate", function (e) {
   e.waitUntil(caches.keys().then(function (ks) {
