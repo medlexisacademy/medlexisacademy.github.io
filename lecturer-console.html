@@ -224,6 +224,20 @@ tr.tot td{background:#f5f9ff;font-weight:900;color:var(--navy)}
   }
 
   var draft = {};
+  function pickNow(lects) {
+    var now = new Date(), mins = now.getHours() * 60 + now.getMinutes();
+    var next = null;
+    for (var i = 0; i < lects.length; i++) {
+      var st = toMin(lects[i].start), en = toMin(lects[i].end);
+      if (st === null) continue;
+      if (en === null || en <= st) en = st + 45;
+      if (mins >= st && mins < en) return { i: i, state: "live" };
+      if (st > mins && next === null) next = { i: i, state: "next" };
+    }
+    if (next) return next;
+    return { i: lects.length - 1, state: "past" };
+  }
+
   function renderLinks() {
     var lects = (data.lectures || []).slice().sort(function (a, b) { return (toInt(a.idx) - toInt(b.idx)); });
     var addBtn = $("add-slot");
@@ -232,19 +246,24 @@ tr.tot td{background:#f5f9ff;font-weight:900;color:var(--navy)}
       else { addBtn.disabled = false; addBtn.textContent = "إضافة سيكشن تاني (" + ar(lects.length) + " من ١٠)"; addBtn.style.opacity = "1"; }
     }
     if (!lects.length) { $("links").innerHTML = '<p class="hint">مفيش حصص لسه. الأكاديمية هي اللي بتضيف حصص اليوم.</p>'; return; }
-    $("links").innerHTML = lects.map(function (x) {
-      var st = toMin(x.start), en = toMin(x.end);
-      var when = "";
-      if (x.start || x.end) when = (st === null ? x.start : hm(st)) + ' إلى ' + (en === null ? x.end : hm(en));
-      var val = (draft[x.idx] !== undefined) ? draft[x.idx] : (x.link || '');
-      var open = (x.link && /^https?:/i.test(x.link)) ? '<a class="open-lk" href="' + x.link + '" target="_blank" rel="noopener">افتح الزوم ↗</a>' : '';
-      return '<div class="lkrow" data-idx="' + x.idx + '">' +
-        '<div class="stop"><span class="nm">' + ar(x.idx) + '. ' + (x.title || 'حصة') + '</span>' + (when ? '<span class="badge next">' + when + '</span>' : '') + '</div>' +
-        '<p class="t">لينك الزوم</p>' +
-        '<input class="lk" type="url" inputmode="url" placeholder="https://zoom.us/j/..." value="' + val + '">' +
-        '<button type="button" class="save-lk" data-idx="' + x.idx + '">حفظ اللينك</button>' + open +
-        '</div>';
-    }).join("");
+    var p = pickNow(lects), x = lects[p.i];
+    var st = toMin(x.start), en = toMin(x.end);
+    var when = "";
+    if (x.start || x.end) when = (st === null ? x.start : hm(st)) + ' إلى ' + (en === null ? x.end : hm(en));
+    var val = (draft[x.idx] !== undefined) ? draft[x.idx] : (x.link || '');
+    var open = (x.link && /^https?:/i.test(x.link)) ? '<a class="open-lk" href="' + x.link + '" target="_blank" rel="noopener">افتح الزوم ↗</a>' : '';
+    var tag = p.state === "live" ? '<span class="badge live">شغال دلوقتي</span>'
+      : p.state === "next" ? '<span class="badge next">اللي جاي</span>'
+      : '<span class="badge done">خلص</span>';
+    var of = '<p class="t" style="margin:0 0 8px">السيكشن ' + ar(p.i + 1) + ' من ' + ar(lects.length) + '</p>';
+    $("links").innerHTML = of +
+      '<div class="lkrow" data-idx="' + x.idx + '">' +
+      '<div class="stop"><span class="nm">' + ar(x.idx) + '. ' + ar(x.title || 'حصة') + '</span>' + tag + '</div>' +
+      (when ? '<p class="when">' + when + '</p>' : '') +
+      '<p class="t">لينك الزوم</p>' +
+      '<input class="lk" type="url" inputmode="url" placeholder="https://zoom.us/j/..." value="' + val + '">' +
+      '<button type="button" class="save-lk" data-idx="' + x.idx + '">حفظ اللينك</button>' + open +
+      '</div>';
   }
   function toInt(v) { return Number(v || 0); }
 
