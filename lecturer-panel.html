@@ -202,6 +202,7 @@ button:disabled{opacity:.6}
   function note(el, txt, ok) { el.className = "note " + (ok ? "ok" : "bad"); el.textContent = txt; }
   function ar(v) { return String(v == null ? "" : v).replace(/[0-9]/g, function (d) { return "٠١٢٣٤٥٦٧٨٩"[+d]; }); }
   var SESSIONS = [];
+  var COURSES = [];
   function esc(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
   function pad2(n) { return n < 10 ? "0" + n : "" + n; }
   function toLocalInput(s) {
@@ -331,6 +332,7 @@ button:disabled{opacity:.6}
     copyText(b.getAttribute("data-copy") || "", b);
   });
   function fillCourses(list) {
+    COURSES = list || [];
     var sel = $("sc");
     if (!sel) return;
     var cur = sel.value;
@@ -381,24 +383,32 @@ button:disabled{opacity:.6}
     showBox("view-courses", which === "courses");
     showBox("view-course", which === "course");
   }
+  var COURSE_AR = { "medical-translation": "الترجمة الطبية", "interpreting": "الترجمة الفورية", "kids-english": "تأسيس إنجليزي",
+    "conversation": "كورس المحادثة", "arabic-foreigners": "تأهيل الأعاجم", "kids-arabic": "تأسيس لغة عربية",
+    "kids-math": "تأسيس الرياضيات", "quran": "تحفيظ القرآن الكريم" };
+  function courseAr(c) {
+    var nm = COURSE_AR[c] || c;
+    (COURSES || []).forEach(function (x) { if (x && x.course === c && x.label) nm = String(x.label).replace(/\s*أدمن\s*$/, ""); });
+    return nm;
+  }
   function courseList() {
     var box = $("course-list");
     if (!box) return;
     var seen = {}, out = [];
+    (COURSES || []).forEach(function (c) {
+      if (!c || !c.course || seen[c.course]) return;
+      seen[c.course] = 1; out.push(c.course);
+    });
     (SESSIONS || []).forEach(function (s) {
-      if (!s || !s.course) return;
-      if (!seen[s.course]) { seen[s.course] = 1; out.push({ course: s.course, label: s.title || s.course }); }
+      if (!s || !s.course || seen[s.course]) return;
+      seen[s.course] = 1; out.push(s.course);
     });
     if (!out.length) { box.innerHTML = '<p class="hint">مفيش كورسات لسه.</p>'; return; }
     box.innerHTML = out.map(function (c) {
-      return '<button type="button" class="nb" data-course="' + esc(c.course) + '">' + esc(c.courseName || c.course) + '</button>';
+      return '<button type="button" class="nb" data-course="' + esc(c) + '">' + esc(courseAr(c)) + '</button>';
     }).join("");
   }
-  function courseName(c) {
-    var n = c;
-    (SESSIONS || []).forEach(function (s) { if (s && s.course === c && s.title) n = s.title; });
-    return n;
-  }
+  function courseName(c) { return courseAr(c); }
   function openCourse(course) {
     CUR = course;
     hubShow("course");
