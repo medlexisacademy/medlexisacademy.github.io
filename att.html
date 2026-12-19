@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>تسجيل الحضور — أكاديمية ميدليكسيس</title>
+<meta name="robots" content="noindex,nofollow">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0d2f4f;--blue:#1d6fd0;--line:#dbe6f2;--bg:#f2f6fb;--ok:#0f7d4f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font-family:Cairo,system-ui,sans-serif;color:#12263a}
+header{background:linear-gradient(135deg,#0d2f4f,#12406b);color:#fff;padding:16px}
+header b{font-size:17px;font-weight:900}
+main{padding:14px;max-width:520px;margin:0 auto}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px;box-shadow:0 8px 22px -20px rgba(10,27,43,.5)}
+h1{font-size:18px;margin:0 0 6px;color:var(--navy);font-weight:900}
+p.sub{font-size:12.5px;color:#5d7893;margin:0 0 10px;line-height:1.7}
+label{display:block;font-size:12px;font-weight:800;color:var(--navy);margin:10px 0 5px}
+input{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:12px;font-family:inherit;font-size:15px;background:#f8fbff}
+button{width:100%;margin-top:14px;padding:13px;border:0;border-radius:14px;background:var(--blue);color:#fff;font-family:inherit;font-size:15px;font-weight:900}
+.note{margin-top:10px;font-size:12.5px;font-weight:800;min-height:16px}
+.note.ok{color:var(--ok)}
+.note.bad{color:#a52a2a}
+a.back{display:inline-block;margin-bottom:10px;color:var(--navy);font-weight:800;font-size:13px;text-decoration:none}
+</style>
+</head>
+<body>
+<header><b>أكاديمية ميدليكسيس</b></header>
+<main>
+  <a class="back" href="/">→ الرئيسية</a>
+  <div class="card">
+    <h1>تسجيل الحضور</h1>
+    <p class="sub">اكتب السيريال وكود الحضور اللي المدرس قاله في الحصة، واسمك وموبايلك. التسجيل مرة واحدة في اليوم.</p>
+    <label for="sn">السيريال</label>
+    <input id="sn" type="text" inputmode="numeric" autocomplete="off" placeholder="12345">
+    <label for="pin">كود الحضور</label>
+    <input id="pin" type="text" inputmode="numeric" autocomplete="off" placeholder="0000">
+    <label for="nm">الاسم</label>
+    <input id="nm" type="text" autocomplete="name">
+    <label for="ph">الموبايل</label>
+    <input id="ph" type="tel" inputmode="tel" autocomplete="tel">
+    <button id="go" type="button">سجّل حضوري</button>
+    <div class="note" id="note"></div>
+  </div>
+</main>
+<script>
+(function () {
+  var API = "https://script.google.com/macros/s/AKfycbydhYa1sPsYDi89qAohWTzE25PsGriDT4gBvF93twxPm5KmS_RQmrBks9C87ZpeaKXzZA/exec";
+  var $ = function (id) { return document.getElementById(id); };
+  function say(msg, ok) { var n = $("note"); n.textContent = msg; n.className = "note " + (ok ? "ok" : "bad"); }
+  function post(body) {
+    return fetch(API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(body) }).then(function (r) { return r.json(); });
+  }
+  var q = new URLSearchParams(location.search);
+  try { var last = JSON.parse(localStorage.getItem("mdx_att") || "null"); if (last) { if (last.sn) $("sn").value = last.sn; if (last.nm) $("nm").value = last.nm; if (last.ph) $("ph").value = last.ph; } } catch (e) {}
+  $("go").addEventListener("click", function () {
+    var sn = ($("sn").value || "").trim(), pin = ($("pin").value || "").trim();
+    var nm = ($("nm").value || "").trim(), ph = ($("ph").value || "").trim();
+    if (!sn || !pin || !nm || !ph) { say("كمّل الأربع خانات.", false); return; }
+    say("بنسجل…", true);
+    post({ action: "attmark", serial: sn, pin: pin, name: nm, phone: ph }).then(function (res) {
+      if (res && res.ok) {
+        try { localStorage.setItem("mdx_att", JSON.stringify({ sn: sn, nm: nm, ph: ph })); } catch (e) {}
+        say(res.already ? "حضورك متسجل قبل كده النهاردة." : "اتسجل حضورك. شكرًا.", true);
+        return;
+      }
+      var e = (res && res.error) || "";
+      say(e === "pin" ? "كود الحضور مش مظبوط." : e === "notfound" ? "السيريال مش موجود." : e === "who" ? "اكتب اسمك وموبايلك." : "مش قادرين نسجل دلوقتي.", false);
+    }).catch(function () { say("النت مش واصل. جرّب تاني.", false); });
+  });
+})();
+</script>
+</body>
+</html>
