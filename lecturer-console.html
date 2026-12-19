@@ -159,10 +159,13 @@ tr.tot td{background:#f5f9ff;font-weight:900;color:var(--navy)}
       <div id="zoom-form">
         <label for="zn-time">وقت المحاضرة</label>
         <input id="zn-time" type="time">
+        <label for="zn-brk">البريك بعدها</label>
+        <select id="zn-brk" style="width:100%"></select>
         <label for="zn-link">لينك الزوم</label>
         <input id="zn-link" type="url" inputmode="url" placeholder="https://zoom.us/j/...">
         <button id="zn-save" type="button">حفظ الوقت واللينك</button>
         <a id="zn-open" class="open-lk" href="#" target="_blank" rel="noopener" style="display:none">افتح الزوم ↗</a>
+        <a id="zn-live" class="open-lk" href="/lecturer-live.html" style="display:inline-block;margin-top:8px">افتح لوحة اللايف للمحاضرة ↗</a>
         <div class="note" id="zn-note"></div>
       </div>
     </div>
@@ -447,7 +450,17 @@ tr.tot td{background:#f5f9ff;font-weight:900;color:var(--navy)}
   function bindZoomForm() {
     var p = pickNext();
     if (!p) return;
-    var tEl = $("zn-time"), lEl = $("zn-link");
+    var tEl = $("zn-time"), lEl = $("zn-link"), bEl = $("zn-brk");
+    if (bEl && !bEl.options.length) {
+      var vals = [5, 10, 15, 20, 30, 60];
+      for (var bi = 0; bi < vals.length; bi++) {
+        var op = document.createElement("option");
+        op.value = String(vals[bi]);
+        op.textContent = (vals[bi] === 60 ? "ساعة" : ar(vals[bi]) + " دقيقة");
+        bEl.appendChild(op);
+      }
+    }
+    if (bEl && !bEl.value) bEl.value = String(p.lect.brk || data.brk || 10);
     if (tEl && !tEl.value) tEl.value = String(p.lect.start || "");
     if (lEl && !lEl.value) lEl.value = String(p.lect.link || "");
   }
@@ -459,7 +472,7 @@ tr.tot td{background:#f5f9ff;font-weight:900;color:var(--navy)}
     if (!t) { note($("zn-note"), "اكتب وقت المحاضرة.", false); return; }
     var en = addMinT(t, 45);
     znSave.disabled = true; znSave.textContent = "بيتحفظ...";
-    post({ action: "ssetlect", token: token, idx: Number(p.lect.idx), start: t, end: (p.lect.end || en), brk: Number(p.lect.brk || data.brk || 10) })
+    post({ action: "ssetlect", token: token, idx: Number(p.lect.idx), start: t, end: (p.lect.end || en), brk: Number(($("zn-brk") || {}).value || p.lect.brk || data.brk || 10) })
       .then(function (r1) {
         if (!r1 || !r1.ok) throw new Error("lect");
         return post({ action: "ssetlink", token: token, idx: Number(p.lect.idx), link: lk });
