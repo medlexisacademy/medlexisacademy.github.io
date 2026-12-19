@@ -383,7 +383,13 @@ a.open-lk{display:flex;align-items:center;justify-content:center;gap:6px;margin-
       var last = lects[lects.length - 1];
       if (last.end) { base = last.end; brk = Number(last.brk || data.brk || 10); }
     }
-    if (base === null) return { start: "", end: "" };
+    if (base === null) {
+      var nw = new Date(), m = nw.getHours() * 60 + nw.getMinutes();
+      m = Math.ceil((m + 1) / 5) * 5;
+      if (m >= 24 * 60) m = 0;
+      var st0 = ("0" + Math.floor(m / 60)).slice(-2) + ":" + ("0" + (m % 60)).slice(-2);
+      return { start: st0, end: addMin(st0, 45) };
+    }
     var st = addMin(base, brk);
     var dur = lects.length ? durOf(lects[lects.length - 1]) : 45;
     if (!dur || dur <= 0) dur = 45;
@@ -402,12 +408,13 @@ a.open-lk{display:flex;align-items:center;justify-content:center;gap:6px;margin-
     box.innerHTML = DRAFTS.map(function (d, i) {
       var num = saved + i + 1;
       return '<div class="ses draft" data-d="' + d.id + '" style="margin-top:10px">' +
-        '<div class="stop"><span class="nm">الحصة ' + ar(num) + '</span>' +
-        '<button type="button" class="ghost mini" data-del-d="' + d.id + '">حذف</button></div>' +
+        '<div class="stop" style="display:flex;align-items:center;justify-content:space-between;gap:8px">' +
+        '<span class="nm" style="margin:0">الحصة ' + ar(num) + '</span>' +
+        '<button type="button" class="ghost mini" data-del-d="' + d.id + '" style="width:auto;margin:0;min-height:30px;padding:4px 12px;font-size:11px">حذف</button></div>' +
         '<label>عنوان الحصة</label><input class="d-title" type="text" maxlength="60" placeholder="السيكشن ' + ar(num) + '" value="' + (d.title || '') + '">' +
         '<div class="row2"><div><label>من</label><input class="d-start" type="time" value="' + (d.start || '') + '"></div>' +
         '<div><label>إلى</label><input class="d-end" type="time" value="' + (d.end || '') + '"></div></div>' +
-        '<label>البريك بعدها</label><select class="d-brk">' + brkOptions(d.brk || 10) + '</select>' +
+        '<label>البريك بعدها</label><select class="d-brk" style="width:100%">' + brkOptions(d.brk || 10) + '</select>' +
         '<label>لينك الزوم</label><input class="d-link" type="url" inputmode="url" placeholder="https://zoom.us/j/..." value="' + (d.link || '') + '">' +
         '<button type="button" class="d-save">حفظ الحصة</button>' +
         '<div class="note d-note"></div></div>';
