@@ -180,10 +180,12 @@ tr.tot td{background:#f5f9ff;font-weight:900;color:var(--navy)}
     return "next";
   }
   function hoursText(parts) {
-    var h = Number(parts || 1) * 0.5;
-    if (h === 1) return "ساعة";
+    var h = Number(parts || 1) * 0.5, whole = Math.floor(h), half = (h % 1) === 0.5;
     if (h === 0.5) return "نص ساعة";
-    return ar(h.toFixed(0)) + " ساعات";
+    if (whole === 1) return half ? "ساعة ونص" : "ساعة";
+    if (whole === 2) return half ? "ساعتين ونص" : "ساعتين";
+    if (whole === 0) return "٠";
+    return ar(whole) + (half ? " ساعات ونص" : " ساعات");
   }
   function partsHtml(s) {
     var st = toMin(s.start), brk = Number(s.brk || 5), parts = Number(s.parts || 1), out = "", cur = st;
