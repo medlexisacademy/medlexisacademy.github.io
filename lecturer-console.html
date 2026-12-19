@@ -115,10 +115,7 @@ tr.tot td{background:#f5f9ff;font-weight:900;color:var(--navy)}
   </section>
 
   <section id="app" class="hide">
-    <a id="zx-side" href="#" target="_blank" rel="noopener" style="display:none;position:fixed;left:8px;top:42%;z-index:50;width:112px;box-sizing:border-box;padding:12px 10px;border-radius:14px;background:#0d2f4f;color:#fff;text-decoration:none;font-family:inherit;box-shadow:0 6px 18px rgba(13,47,79,.28);text-align:center;">
-      <span style="display:block;font-size:12.5px;font-weight:900;line-height:1.45;">زووم المحاضرة القادمة</span>
-      <span id="zx-when" style="display:block;margin-top:6px;font-size:11px;font-weight:700;color:#bcd3ea;line-height:1.5;">—</span>
-    </a>
+
     <div id="demo-strip" class="demo hide">دي معاينة بشكل تجريبي، مش بياناتك الحقيقية</div>
 
     <div class="card">
@@ -144,7 +141,29 @@ tr.tot td{background:#f5f9ff;font-weight:900;color:var(--navy)}
       <h2>لوحة اليوم</h2>
       <div class="navlist">
         <a class="nb nblink" href="/lecturer-live.html">اللايف</a>
-        <button type="button" class="nb" data-view="examhub">الامتحان والنتائج</button>
+        <button type="button" class="nb" data-view="examhub">الامتحان</button>
+        <a class="nb nblink" id="att-link" href="#">الحضوري</a>
+        <button type="button" class="nb" data-view="zoom">زووم المحاضرة القادمة</button>
+      </div>
+    </div>
+
+    <div class="card view" id="view-zoom" style="display:none">
+      <button type="button" class="back ghost" data-home="1">→ رجوع</button>
+      <h2>زووم المحاضرة القادمة</h2>
+      <p class="sub">حدد وقت المحاضرة وحط اللينك، والعداد بيعد لك لحد ما تبدأ.</p>
+      <div id="zoom-next" style="margin:10px 0 4px;padding:14px;border:1px solid #dbe6f2;border-radius:14px;background:#f6faff;text-align:center;">
+        <div id="zn-lbl" style="font-size:12.5px;font-weight:800;color:#37536f;">—</div>
+        <div id="zn-cd" style="font-size:26px;font-weight:900;color:#0d2f4f;margin:6px 0 2px;">—</div>
+        <div id="zn-when" style="font-size:12px;color:#5d7893;">—</div>
+      </div>
+      <div id="zoom-form">
+        <label for="zn-time">وقت المحاضرة</label>
+        <input id="zn-time" type="time">
+        <label for="zn-link">لينك الزوم</label>
+        <input id="zn-link" type="url" inputmode="url" placeholder="https://zoom.us/j/...">
+        <button id="zn-save" type="button">حفظ الوقت واللينك</button>
+        <a id="zn-open" class="open-lk" href="#" target="_blank" rel="noopener" style="display:none">افتح الزوم ↗</a>
+        <div class="note" id="zn-note"></div>
       </div>
     </div>
 
@@ -349,44 +368,122 @@ tr.tot td{background:#f5f9ff;font-weight:900;color:var(--navy)}
   }
   function toInt(v) { return Number(v || 0); }
 
-  function paintZoom() {
-    var el = $("zx-side"), when = $("zx-when");
-    if (!el || !when) return;
-    if (!data || !(data.lectures || []).length) { el.style.display = "none"; return; }
-    var now = new Date(), mins = now.getHours() * 60 + now.getMinutes();
+  var ZTICK = null;
+  function nextLects() {
+    if (!data) return [];
+    var now = new Date();
     var todayStr = now.getFullYear() + "-" + ("0" + (now.getMonth() + 1)).slice(-2) + "-" + ("0" + now.getDate()).slice(-2);
     var dstr = String(data.date || "").slice(0, 10);
-    if (dstr && dstr < todayStr) { el.style.display = "none"; return; }
-    var isToday = (!dstr || dstr === todayStr);
-    var lects = data.lectures.slice().sort(function (a, b) { return (toMin(a.start) || 0) - (toMin(b.start) || 0); });
-    var pick = null, liveNow = null;
-    for (var i = 0; i < lects.length; i++) {
-      var st = toMin(lects[i].start), en = toMin(lects[i].end);
+    return (data.lectures || []).slice().sort(function (a, b) { return (toMin(a.start) || 0) - (toMin(b.start) || 0); }).map(function (x) {
+      return { x: x, today: (!dstr || dstr === todayStr), past: (dstr && dstr < todayStr), now: now };
+    });
+  }
+  function pickNext() {
+    var list = nextLects(), now = new Date(), mins = now.getHours() * 60 + now.getMinutes();
+    for (var i = 0; i < list.length; i++) {
+      var it = list[i];
+      if (it.past) continue;
+      var st = toMin(it.x.start), en = toMin(it.x.end);
       if (st === null) continue;
       if (en === null || en <= st) en = st + 45;
-      if (isToday && mins >= st && mins < en) { liveNow = lects[i]; break; }
-      if (!isToday || st > mins) { pick = lects[i]; break; }
+      if (it.today && mins >= st && mins < en) return { lect: it.x, live: true };
+      if (!it.today || st > mins) return { lect: it.x, live: false };
     }
-    if (!pick && !liveNow) { el.style.display = "none"; return; }
-    var target = liveNow || pick;
-    var t = (toMin(target.start) === null) ? target.start : hm(toMin(target.start));
-    var head = liveNow ? "المحاضرة شغالة دلوقتي" : "زووم المحاضرة القادمة";
-    el.querySelector("span").textContent = head;
-    when.textContent = (data.date ? dateText(data.date) : "") + (t ? (" · " + t) : "");
-    var lk = String(target.link || "").trim();
-    if (/^https?:/i.test(lk)) {
-      el.href = lk;
-      el.style.background = liveNow ? "#0a6b3d" : "#0d2f4f";
-      el.style.opacity = "1";
-      el.style.pointerEvents = "auto";
-      when.textContent += " · افتح الزوم";
+    return null;
+  }
+  function cdText(ms) {
+    if (ms <= 0) return "بدأت";
+    var s2 = Math.floor(ms / 1000), d = Math.floor(s2 / 86400), h = Math.floor((s2 % 86400) / 3600), m = Math.floor((s2 % 3600) / 60), sec = s2 % 60;
+    var out = [];
+    if (d) out.push(ar(d) + " يوم");
+    if (h) out.push(ar(h) + " ساعة");
+    out.push(ar(m) + " دقيقة");
+    out.push(ar(sec) + " ثانية");
+    return out.join(" و ");
+  }
+  function zoomStart() {
+    var p = pickNext();
+    if (!p) return null;
+    var st = toMin(p.lect.start);
+    if (st === null) return null;
+    var d = new Date();
+    var dstr = String(data.date || "").slice(0, 10);
+    if (dstr) {
+      var parts = dstr.split("-");
+      d = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]), Math.floor(st / 60), st % 60, 0, 0);
     } else {
-      el.removeAttribute("href");
-      el.style.background = "#6b7c93";
-      el.style.pointerEvents = "none";
-      when.textContent += " · اللينك لسه مش متسجل";
+      d.setHours(Math.floor(st / 60), st % 60, 0, 0);
     }
-    el.style.display = "block";
+    return d;
+  }
+  function paintZoomView() {
+    var lbl = $("zn-lbl"), cd = $("zn-cd"), wh = $("zn-when"), open = $("zn-open");
+    if (!lbl || !cd || !wh) return;
+    var p = pickNext();
+    if (!p) {
+      lbl.textContent = "مفيش محاضرة جاية";
+      cd.textContent = "—";
+      wh.textContent = "الأكاديمية لسه ما حطتش حصص على اليوم ده.";
+      if (open) open.style.display = "none";
+      return;
+    }
+    var t = (toMin(p.lect.start) === null) ? p.lect.start : hm(toMin(p.lect.start));
+    lbl.textContent = (p.live ? "المحاضرة شغالة دلوقتي" : "المحاضرة القادمة") + " · " + (p.lect.title || "حصة");
+    var start = zoomStart();
+    if (start) {
+      var ms = start.getTime() - Date.now();
+      cd.textContent = p.live ? "شغالة دلوقتي" : cdText(ms);
+      wh.textContent = (data.date ? dateText(data.date) : "") + (t ? (" · " + t) : "");
+    } else {
+      cd.textContent = "—";
+      wh.textContent = "حط وقت المحاضرة تحت.";
+    }
+    var lk = String(p.lect.link || "").trim();
+    if (open) {
+      if (/^https?:/i.test(lk)) { open.href = lk; open.style.display = "inline-block"; }
+      else { open.style.display = "none"; }
+    }
+  }
+  function bindZoomForm() {
+    var p = pickNext();
+    if (!p) return;
+    var tEl = $("zn-time"), lEl = $("zn-link");
+    if (tEl && !tEl.value) tEl.value = String(p.lect.start || "");
+    if (lEl && !lEl.value) lEl.value = String(p.lect.link || "");
+  }
+  var znSave = $("zn-save");
+  if (znSave) znSave.addEventListener("click", function () {
+    var p = pickNext();
+    if (!p) { note($("zn-note"), "مفيش محاضرة تحدد لها وقت.", false); return; }
+    var t = ($("zn-time").value || "").trim(), lk = ($("zn-link").value || "").trim();
+    if (!t) { note($("zn-note"), "اكتب وقت المحاضرة.", false); return; }
+    var en = addMinT(t, 45);
+    znSave.disabled = true; znSave.textContent = "بيتحفظ...";
+    post({ action: "ssetlect", token: token, idx: Number(p.lect.idx), start: t, end: (p.lect.end || en), brk: Number(p.lect.brk || data.brk || 10) })
+      .then(function (r1) {
+        if (!r1 || !r1.ok) throw new Error("lect");
+        return post({ action: "ssetlink", token: token, idx: Number(p.lect.idx), link: lk });
+      })
+      .then(function (r2) {
+        znSave.disabled = false; znSave.textContent = "حفظ الوقت واللينك";
+        if (!r2 || !r2.ok) { note($("zn-note"), r2 && r2.error === "link" ? "اللينك مش صحيح." : "الوقت اتحفظ واللينك لأ.", false); return; }
+        note($("zn-note"), "اتحفظ.", true);
+        render(r2);
+        paintZoomView(); bindZoomForm();
+      })
+      .catch(function () { znSave.disabled = false; znSave.textContent = "حفظ الوقت واللينك"; note($("zn-note"), "مش اتحفظ، جرّب تاني.", false); });
+  });
+  function addMinT(t, m) {
+    var v = toMin(t);
+    if (v === null) return "";
+    var x = (v + m) % (24 * 60);
+    return ("0" + Math.floor(x / 60)).slice(-2) + ":" + ("0" + (x % 60)).slice(-2);
+  }
+  function openZoomView() {
+    showView("zoom");
+    paintZoomView(); bindZoomForm();
+    if (ZTICK) clearInterval(ZTICK);
+    ZTICK = setInterval(paintZoomView, 1000);
   }
 
   function render(d) {
@@ -404,9 +501,11 @@ tr.tot td{background:#f5f9ff;font-weight:900;color:var(--navy)}
     renderLinks();
     loadExam();
     paintState();
-    paintZoom();
+    var al = $("att-link");
+    if (al) al.href = "/s/" + (d.course || "") + "/attendance.html";
+    if ($("view-zoom") && $("view-zoom").style.display !== "none") { paintZoomView(); bindZoomForm(); }
     if (ticker) clearInterval(ticker);
-    ticker = setInterval(function () { paintState(); paintZoom(); }, 1000);
+    ticker = setInterval(paintState, 1000);
   }
 
   function demoData() {
@@ -528,7 +627,8 @@ tr.tot td{background:#f5f9ff;font-weight:900;color:var(--navy)}
   });
 
   function showView(name) {
-    ["examhub","exam","sched","review","results"].forEach(function (v) {
+    if (ZTICK && name !== "zoom") { clearInterval(ZTICK); ZTICK = null; }
+    ["examhub","exam","sched","review","results","zoom"].forEach(function (v) {
       var p = $("view-" + v); if (p) p.style.display = (v === name) ? "block" : "none";
     });
     var home = $("home-nav"); if (home) home.style.display = name ? "none" : "block";
@@ -537,6 +637,7 @@ tr.tot td{background:#f5f9ff;font-weight:900;color:var(--navy)}
     });
     if (name === "exam") loadExam();
     if (name === "results") loadResults();
+    if (name === "zoom") { paintZoomView(); bindZoomForm(); if (ZTICK) clearInterval(ZTICK); ZTICK = setInterval(paintZoomView, 1000); }
     if (name === "sched" && data) {
       if ($("sd-date") && data.date) $("sd-date").value = String(data.date).slice(0, 10);
       if ($("sd-brk") && data.brk) $("sd-brk").value = String(data.brk);
