@@ -139,12 +139,17 @@ tr.tot td{background:#f5f9ff;font-weight:900;color:var(--navy)}
     <div class="card" id="home-nav">
       <h2>لوحة اليوم</h2>
       <div class="navlist">
-        <a class="nb nblink" href="/lecturer-live.html">لوحة اللايف</a>
-        <button type="button" class="nb" data-view="links">الحصص</button>
+        <a class="nb nblink" href="/lecturer-live.html">اللايف</a>
+        <button type="button" class="nb" data-view="examhub">الامتحان والنتائج</button>
+      </div>
+    </div>
+
+    <div class="card view" id="view-examhub" style="display:none">
+      <button type="button" class="back ghost" data-home="1">رجوع</button>
+      <h2>الامتحان والنتائج</h2>
+      <div class="navlist">
         <button type="button" class="nb" data-view="exam">الامتحان</button>
-        <button type="button" class="nb" data-view="sched">الجدول</button>
-        <button type="button" class="nb" data-view="review">عناصر المراجعة</button>
-        <button type="button" class="nb" data-view="results">النتايج</button>
+        <button type="button" class="nb" data-view="results">النتائج</button>
       </div>
     </div>
 
@@ -195,7 +200,7 @@ tr.tot td{background:#f5f9ff;font-weight:900;color:var(--navy)}
     <div class="card view" id="view-results" style="display:none">
       <button type="button" class="back ghost" data-home="1">رجوع</button>
       <h2>النتايج</h2>
-      <p class="sub">درجات الطلبة في الامتحان.</p>
+      <p class="sub">اليوم والتاريخ والساعة والطالب وكوده ودرجته.</p>
       <div id="res-list"><p class="hint">لسه مفيش نتايج.</p></div>
     </div>
 
@@ -478,7 +483,7 @@ tr.tot td{background:#f5f9ff;font-weight:900;color:var(--navy)}
   });
 
   function showView(name) {
-    ["links","exam","sched","review","results"].forEach(function (v) {
+    ["examhub","exam","sched","review","results"].forEach(function (v) {
       var p = $("view-" + v); if (p) p.style.display = (v === name) ? "block" : "none";
     });
     var home = $("home-nav"); if (home) home.style.display = name ? "none" : "block";
@@ -508,9 +513,14 @@ tr.tot td{background:#f5f9ff;font-weight:900;color:var(--navy)}
       if (!res || !res.ok) return;
       var rs = res.results || [];
       if (!rs.length) { box.innerHTML = '<p class="hint">لسه مفيش نتايج.</p>'; return; }
+      var day = (data && data.date) ? String(data.date) : "";
       box.innerHTML = rs.map(function (r) {
-        return '<div class="lkrow" style="margin-bottom:8px"><div class="stop"><span class="nm">' + ar(r.name || r.code) + '</span>' +
-          '<span class="badge live">' + ar(r.score) + '%</span></div><p class="t">كود: ' + ar(r.code) + '</p></div>';
+        return '<div class="lkrow" style="margin-bottom:9px">' +
+          '<div class="stop"><span class="nm">' + ar(r.name || "طالب") + '</span>' +
+          '<span class="badge live">' + ar(r.score) + '%</span></div>' +
+          '<p class="t">الكود: ' + ar(r.code) + '</p>' +
+          '<p class="t">' + (day ? ('اليوم: ' + ar(day)) : '') + (r.at ? (' · اتسلّم: ' + ar(String(r.at).slice(0, 16))) : '') + '</p>' +
+          '</div>';
       }).join("");
     }).catch(function () {});
   }
