@@ -137,6 +137,26 @@ button:disabled{opacity:.6}
       <h1>الإدارة</h1>
       <p class="hint">كل كورس له محاضر واحد. من هنا بتعمل حسابه، بتحدد عدد الحصص، وبتصدر أو تلغي الكود.</p>
     </div>
+    <div class="card" id="sess-card">
+      <h2>حصص المحاضر — سيريال وكود</h2>
+      <p class="hint">اعمل الحصة هنا، وخد السيريال والكود وابعتهم للمحاضر قبل الحصة. المحاضر بيدخل بالسيريال والكود وبس.</p>
+      <form id="sess-form">
+        <label for="sc">الكورس</label>
+        <select id="sc"></select>
+        <div class="row">
+          <div><label for="sdt">التاريخ</label><input id="sdt" type="date"></div>
+          <div><label for="stm">الساعة</label><input id="stm" type="time"></div>
+        </div>
+        <label for="stt2">عنوان الحصة</label><input id="stt2" type="text" maxlength="60" placeholder="المحاضرة الرابعة">
+        <div class="row">
+          <div><label for="sprt">عدد الأجزاء</label><select id="sprt"><option value="1">جزء واحد</option><option value="2">جزئين</option><option value="3">٣ أجزاء</option><option value="4">٤ أجزاء</option><option value="5">٥ أجزاء</option></select></div>
+          <div><label for="sbrk">البريك بين الأجزاء</label><select id="sbrk"><option value="5">٥ دقايق</option><option value="10">١٠ دقايق</option><option value="15">ربع ساعة</option><option value="30">نص ساعة</option></select></div>
+        </div>
+        <button type="submit">إنشاء الحصة وإصدار السيريال</button>
+      </form>
+      <div class="note" id="sess-note"></div>
+      <div id="sess-list"></div>
+    </div>
     <div id="admin-list"></div>
     <button id="admin-out" type="button" class="ghost">خروج</button>
   </section>
@@ -221,6 +241,55 @@ button:disabled{opacity:.6}
       '<div class="item">عدد مرات الدخول بالكود: <b>' + used + "</b></div>";
   }
 
+
+  var sessBound = false;
+  function fillCourses(list) {
+    var sel = $("sc");
+    if (!sel) return;
+    var cur = sel.value;
+    sel.innerHTML = (list || []).map(function (c) {
+      return '<option value="' + esc(c.course) + '">' + esc(c.label || ((c.name || c.course) + " أدمن")) + "</option>";
+    }).join("");
+    if (cur) sel.value = cur;
+  }
+  function renderSessions(list) {
+    var box = $("sess-list");
+    if (!box) return;
+    if (!list || !list.length) { box.innerHTML = '<p class="hint">مفيش حصص متسجلة لسه.</p>'; return; }
+    box.innerHTML = list.map(function (s) {
+      return '<div class="item"><b>' + esc(s.title || "حصة") + '</b> · ' + esc(s.course) + '<br>' +
+        'السيريال: <b>' + esc(s.serial) + '</b> · الكود: <b>' + esc(s.code) + '</b><br>' +
+        esc(s.date) + ' — ' + esc(s.start) + ' · ' + esc(String(s.parts)) + ' أجزاء · بريك ' + esc(String(s.brk)) + ' دقيقة</div>';
+    }).join("");
+  }
+  function loadSessions() {
+    if (!token) return;
+    post({ action: "adminsess", token: token }).then(function (res) {
+      if (!res || !res.ok) return;
+      renderSessions(res.sessions);
+    }).catch(function () {});
+  }
+  function bindSessForm() {
+    if (sessBound) return;
+    var f = $("sess-form");
+    if (!f) return;
+    sessBound = true;
+    f.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var nt = $("sess-note");
+      post({ action: "adminaddsess", token: token, course: $("sc").value, date: $("sdt").value, start: $("stm").value,
+        title: $("stt2").value.trim(), parts: Number($("sprt").value), brk: Number($("sbrk").value) }).then(function (res) {
+        if (!res || !res.ok) {
+          note(nt, res && res.error === "when" ? "اكتب التاريخ والساعة." : "مش اتعملت، جرّب تاني.", false);
+          return;
+        }
+        note(nt, "اتعملت. السيريال: " + res.newserial + " — الكود: " + res.newcode + " — ابعته للمحاضر.", true);
+        $("stt2").value = "";
+        renderSessions(res.sessions);
+      }).catch(function () { note(nt, "النت مش واصل.", false); });
+    });
+  }
+
   function renderAdmin(list) {
     $("login-box").classList.add("hide");
     $("lect-box").classList.add("hide");
@@ -242,6 +311,10 @@ button:disabled{opacity:.6}
         '<div class="note a-note"></div>' +
         "</div>";
     }).join("");
+
+    fillCourses(list);
+    bindSessForm();
+    loadSessions();
 
     Array.prototype.slice.call(document.querySelectorAll("#admin-list .card")).forEach(function (card) {
       var course = card.getAttribute("data-course");
