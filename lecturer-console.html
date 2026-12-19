@@ -130,7 +130,6 @@ tr.tot td{background:#f5f9ff;font-weight:900;color:var(--navy)}
       <h2>لينكات الزوم</h2>
       <p class="sub">حط لينك كل حصة وخلاص. المواعيد والبريك والإعدادات كلها متظبطة من الأكاديمية.</p>
       <div id="links"></div>
-      <button id="add-slot" type="button" class="ghost">إضافة سيكشن تاني</button>
       <div class="note" id="link-note"></div>
     </div>
 
@@ -232,7 +231,7 @@ tr.tot td{background:#f5f9ff;font-weight:900;color:var(--navy)}
       if (lects.length >= 10) { addBtn.disabled = true; addBtn.textContent = "وصلت للحد — ١٠ سيكشن"; addBtn.style.opacity = ".6"; }
       else { addBtn.disabled = false; addBtn.textContent = "إضافة سيكشن تاني (" + ar(lects.length) + " من ١٠)"; addBtn.style.opacity = "1"; }
     }
-    if (!lects.length) { $("links").innerHTML = '<p class="hint">مفيش حصص لسه. اضغط «إضافة سيكشن تاني» وحط لينك الزوم.</p>'; return; }
+    if (!lects.length) { $("links").innerHTML = '<p class="hint">مفيش حصص لسه. الأكاديمية هي اللي بتضيف حصص اليوم.</p>'; return; }
     $("links").innerHTML = lects.map(function (x) {
       var st = toMin(x.start), en = toMin(x.end);
       var when = "";
