@@ -88,6 +88,22 @@
       })
       .catch(function () {});
   }
+  function lecBtn() {
+    if (document.getElementById("mdx-lect-btn")) return;
+    var host = document.querySelector("main");
+    if (!host) return;
+    var a = document.createElement("a");
+    a.id = "mdx-lect-btn";
+    a.href = "/lecturer-console.html";
+    a.textContent = "دخول المحاضر";
+    a.style.cssText = "display:block;text-align:center;margin:22px auto 8px;padding:12px 16px;border-radius:12px;background:#0d2f4f;color:#fff;font-weight:800;font-size:14px;text-decoration:none;max-width:420px";
+    var note = document.createElement("p");
+    note.textContent = "للمحاضر فقط — بيدخل برقم اليوم وكود التفعيل.";
+    note.style.cssText = "text-align:center;font-size:11.5px;color:#5b7591;margin:0 auto 18px;max-width:420px";
+    host.appendChild(a);
+    host.appendChild(note);
+  }
   window.mdxNextLecture = run;
   setTimeout(run, 600);
+  setTimeout(lecBtn, 900);
 })();
