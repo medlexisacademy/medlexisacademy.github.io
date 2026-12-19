@@ -89,21 +89,27 @@
       .catch(function () {});
   }
   function lecBtn() {
-    if (document.getElementById("mdx-lect-btn")) return;
-    var host = document.querySelector("main");
-    if (!host) return;
+    if (document.getElementById("mdx-lect-btn")) return true;
+    var row = document.querySelector(".mdx-back-row");
+    if (!row) return false;
+    row.style.setProperty("display", "flex", "important");
+    row.style.setProperty("align-items", "center", "important");
+    row.style.setProperty("justify-content", "space-between", "important");
+    row.style.setProperty("gap", "10px", "important");
     var a = document.createElement("a");
     a.id = "mdx-lect-btn";
     a.href = "/lecturer-console.html";
     a.textContent = "دخول المحاضر";
-    a.style.cssText = "display:block;text-align:center;margin:22px auto 8px;padding:12px 16px;border-radius:12px;background:#0d2f4f;color:#fff;font-weight:800;font-size:14px;text-decoration:none;max-width:420px";
-    var note = document.createElement("p");
-    note.textContent = "للمحاضر فقط — بيدخل برقم اليوم وكود التفعيل.";
-    note.style.cssText = "text-align:center;font-size:11.5px;color:#5b7591;margin:0 auto 18px;max-width:420px";
-    host.appendChild(a);
-    host.appendChild(note);
+    a.style.cssText = "display:inline-flex;align-items:center;gap:6px;margin:0;padding:6px 12px;border-radius:999px;background:#0d2f4f;color:#fff;font-weight:800;font-size:13px;text-decoration:none;white-space:nowrap;box-shadow:0 2px 6px rgba(13,47,79,.18)";
+    row.appendChild(a);
+    return true;
+  }
+  function lecBtnTry(n) {
+    if (lecBtn()) return;
+    if (n <= 0) return;
+    setTimeout(function () { lecBtnTry(n - 1); }, 500);
   }
   window.mdxNextLecture = run;
   setTimeout(run, 600);
-  setTimeout(lecBtn, 900);
+  setTimeout(function () { lecBtnTry(10); }, 300);
 })();
