@@ -295,3 +295,107 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { setTimeout(start, 80); });
   else setTimeout(start, 80);
 })();
+
+/* ============================================================
+   إعلان الحصة القادمة — كارت في النبذة + إعلان بيطلع من تحت
+   ============================================================ */
+(function () {
+  "use strict";
+  var API = "https://script.google.com/macros/s/AKfycbydhYa1sPsYDi89qAohWTzE25PsGriDT4gBvF93twxPm5KmS_RQmrBks9C87ZpeaKXzZA/exec";
+  var AR = "٠١٢٣٤٥٦٧٨٩";
+  var MONTHS = ["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+
+  function courseKey() {
+    var p = location.pathname;
+    var m = p.match(/^\/s\/([a-z0-9-]+)\/(index\.html)?$/);
+    if (m) return m[1];
+    if (/^\/s\/medical-translation\/course\.html$/.test(p)) return "medical-translation";
+    return "";
+  }
+  function ar(v) { return String(v).replace(/[0-9]/g, function (d) { return AR[+d]; }); }
+  function dateText(d) {
+    var p = String(d || "").split("-");
+    if (p.length !== 3) return String(d || "");
+    return ar(Number(p[2])) + " " + (MONTHS[Number(p[1]) - 1] || "") + " " + ar(p[0]);
+  }
+  function timeText(t) {
+    var m = /^(\d{1,2}):(\d{2})$/.exec(t || "");
+    if (!m) return "";
+    var h = +m[1], ap = h < 12 ? "ص" : "م", hh = h % 12; if (hh === 0) hh = 12;
+    return ar(hh) + ":" + ar(m[2]) + " " + ap;
+  }
+  function css() {
+    if (document.getElementById("mdx-nl-css")) return;
+    var st = document.createElement("style");
+    st.id = "mdx-nl-css";
+    st.textContent = [
+      ".mdx-nl{margin:12px 0 0;background:#0d2f4f;border:1px solid #12406b;border-radius:14px;padding:12px 14px;color:#fff;box-shadow:0 12px 28px -22px rgba(10,27,43,.6)}",
+      ".mdx-nl b{display:block;font-size:13px;font-weight:800;color:#cfe0f2;margin-bottom:3px}",
+      ".mdx-nl span{font-size:15px;font-weight:800;line-height:1.7}",
+      ".mdx-nl i{display:block;font-style:normal;font-size:12px;color:#b9d1e8;margin-top:3px}",
+      ".mdx-nl-toast{position:fixed;right:12px;left:12px;bottom:14px;z-index:9999;background:#0d2f4f;border:1px solid #12406b;border-radius:16px;padding:13px 15px;color:#fff;box-shadow:0 18px 40px -18px rgba(10,27,43,.7);transform:translateY(160%);transition:transform .45s cubic-bezier(.2,.8,.3,1);max-width:560px;margin:0 auto}",
+      ".mdx-nl-toast.on{transform:translateY(0)}",
+      ".mdx-nl-toast b{display:block;font-size:11.5px;color:#cfe0f2;font-weight:800;margin-bottom:2px}",
+      ".mdx-nl-toast span{font-size:15px;font-weight:800;display:block;line-height:1.7}",
+      ".mdx-nl-toast i{font-style:normal;font-size:11.5px;color:#b9d1e8}",
+      ".mdx-nl-x{position:absolute;top:8px;left:10px;background:transparent;border:0;color:#9fbcd8;font-size:18px;line-height:1;cursor:pointer;padding:4px}"
+    ].join("");
+    document.head.appendChild(st);
+  }
+  function card(nl) {
+    var box = document.createElement("div");
+    box.className = "mdx-nl";
+    box.innerHTML = '<b>الحصة القادمة</b><span>' + dateText(nl.date) + ' · ' + timeText(nl.time) + '</span>' +
+      (nl.title ? '<i>' + nl.title + '</i>' : '');
+    return box;
+  }
+  function placeInBio(nl) {
+    var heads = document.querySelectorAll("h1,h2,h3,h4,.mdx-bio h2,.mdx-bio h3");
+    var target = null;
+    for (var i = 0; i < heads.length; i++) {
+      if ((heads[i].textContent || "").indexOf("نبذة") >= 0) { target = heads[i]; break; }
+    }
+    if (!target) return;
+    if (document.getElementById("mdx-nl-card")) return;
+    var c = card(nl);
+    c.id = "mdx-nl-card";
+    target.insertAdjacentElement("afterend", c);
+  }
+  function toast(nl) {
+    if (document.getElementById("mdx-nl-toast")) return;
+    var t = document.createElement("div");
+    t.className = "mdx-nl-toast";
+    t.id = "mdx-nl-toast";
+    t.innerHTML = '<button class="mdx-nl-x" type="button" aria-label="إغلاق">×</button>' +
+      '<b>الحصة القادمة</b><span>' + dateText(nl.date) + ' · ' + timeText(nl.time) + '</span>' +
+      (nl.title ? '<i>' + nl.title + '</i>' : '');
+    document.body.appendChild(t);
+    var hide = function () { t.classList.remove("on"); setTimeout(function () { if (t.parentNode) t.parentNode.removeChild(t); }, 600); };
+    t.querySelector(".mdx-nl-x").addEventListener("click", hide);
+    setTimeout(function () { t.classList.add("on"); }, 900);
+    setTimeout(hide, 21000);
+  }
+  function run() {
+    var key = courseKey();
+    if (!key) return;
+    css();
+    fetch(API + "?action=public&t=" + Date.now(), { cache: "no-store" })
+      .then(function (r) { return r.json(); })
+      .then(function (res) {
+        if (!res || !res.ok) return;
+        var row = null;
+        (res.rows || []).forEach(function (x) { if (x.course === key) row = x; });
+        if (!row || !row.nextLecture) return;
+        placeInBio(row.nextLecture);
+        var seen = false;
+        try { seen = sessionStorage.getItem("mdx-nl-" + key) === "1"; } catch (e) {}
+        if (!seen) {
+          toast(row.nextLecture);
+          try { sessionStorage.setItem("mdx-nl-" + key, "1"); } catch (e) {}
+        }
+      })
+      .catch(function () {});
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { setTimeout(run, 700); });
+  else setTimeout(run, 700);
+})();
