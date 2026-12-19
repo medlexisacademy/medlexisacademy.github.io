@@ -372,52 +372,99 @@ a.open-lk{display:flex;align-items:center;justify-content:center;gap:6px;margin-
     p.style.display = "block";
   }
   function lvClose() { var p = $("lv-panel"); if (p) { p.style.display = "none"; p.innerHTML = ""; } }
+  function lvHead(title) {
+    return '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><b style="font-size:13px;color:#0d2f4f">' + title + '</b><button type="button" class="ghost mini" data-lv-close="1" style="width:auto;padding:4px 10px;font-size:11px">اقفل</button></div>';
+  }
+  function readB64(file, cb) {
+    var fr = new FileReader();
+    fr.onload = function () { var s = String(fr.result || ''); var i = s.indexOf(','); cb(s.slice(i + 1)); };
+    fr.readAsDataURL(file);
+  }
+  function doUpload(inputId, title, noteId, after) {
+    var inp = $(inputId), n = $(noteId);
+    if (!inp || !inp.files || !inp.files[0]) { note(n, 'اختار ملف الأول.', false); return; }
+    var f = inp.files[0];
+    if (f.size > 12 * 1024 * 1024) { note(n, 'الملف كبير — أقصى ١٢ ميجا.', false); return; }
+    note(n, 'بنرفع…', true);
+    readB64(f, function (b64) {
+      post({ action: 'upfile', token: token, name: (title ? title + ' — ' : '') + f.name, mime: f.type || 'application/octet-stream', data: b64 }).then(function (res) {
+        if (!res || !res.ok) { note(n, 'مش اترفع، جرّب تاني.', false); return; }
+        note(n, 'اترفع.', true);
+        if (after) after();
+      }).catch(function () { note(n, 'النت مش واصل.', false); });
+    });
+  }
   function lvExam() {
-    lvPanel('<div class="hint">بنجيب الأسئلة…</div>');
-    post({ action: "sexamlist", token: token }).then(function (res) {
-      if (!res || !res.ok) { lvPanel('<p class="hint">مش قادرين نجيب الأسئلة.</p>'); return; }
+    lvPanel(lvHead('امتحان المحاضرة') + '<div class="hint">بنجيب الأسئلة…</div>');
+    post({ action: 'sexamlist', token: token }).then(function (res) {
+      if (!res || !res.ok) { lvPanel(lvHead('امتحان المحاضرة') + '<p class="hint">مش قادرين نجيب الأسئلة.</p>'); return; }
       var qs = res.questions || [];
-      var html = '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><b style="font-size:13px;color:#0d2f4f">امتحان المحاضرة</b><button type="button" class="ghost mini" data-lv-close="1" style="width:auto;padding:4px 10px;font-size:11px">اقفل</button></div>';
+      var html = lvHead('امتحان المحاضرة');
+      html += '<p class="hint" style="margin:0 0 8px">عدد الأسئلة: ' + ar(qs.length) + ' من ١٠</p>';
       html += qs.length ? qs.map(function (x) {
-        return '<div class="ses" style="margin-bottom:8px"><div class="stop"><span class="nm">' + ar(x.idx) + '. ' + esc(ar(x.q)) + '</span></div>' +
-          '<p class="when">الصح: ' + esc(ar(x.ok)) + '</p>' +
+        var w = (x.w || []).filter(function (v) { return String(v || '').trim(); });
+        return '<div class="ses" style="margin-bottom:8px"><div class="stop"><span class="nm">' + ar(x.idx) + '. ' + ar(x.q) + '</span></div>' +
+          '<p class="when" style="color:#0f7d4f;font-weight:800">✓ ' + ar(x.ok) + '</p>' +
+          w.map(function (v) { return '<p class="when" style="color:#8a3b3b">✕ ' + ar(v) + '</p>'; }).join('') +
           '<button type="button" class="ghost mini lv-exdel" data-idx="' + esc(String(x.idx)) + '" style="width:auto;padding:4px 10px;font-size:11px">حذف</button></div>';
-      }).join("") : '<p class="hint">مفيش أسئلة لسه.</p>';
+      }).join('') : '<p class="hint">مفيش أسئلة محفوظة لسه — اكتب أول سؤال تحت.</p>';
       html += '<label>السؤال</label><input id="lv-q" type="text" maxlength="200">' +
         '<label>الإجابة الصح</label><input id="lv-ok" type="text" maxlength="80">' +
         '<label>غلط ١</label><input id="lv-w1" type="text" maxlength="80">' +
         '<label>غلط ٢</label><input id="lv-w2" type="text" maxlength="80">' +
-        '<label>غلط ٣</label><input id="lv-w3" type="text" maxlength="80">' +
         '<button type="button" id="lv-exsave">حفظ السؤال</button><div class="note" id="lv-note"></div>';
       lvPanel(html);
-    }).catch(function () { lvPanel('<p class="hint">النت مش واصل.</p>'); });
+    }).catch(function () { lvPanel(lvHead('امتحان المحاضرة') + '<p class="hint">النت مش واصل.</p>'); });
   }
   function lvAtt() {
-    var c = (data && data.course) || "";
-    lvPanel('<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><b style="font-size:13px;color:#0d2f4f">حضور الطلاب</b>' +
-      '<button type="button" class="ghost mini" data-lv-close="1" style="width:auto;padding:4px 10px;font-size:11px">اقفل</button></div>' +
-      '<p class="hint" style="margin:0 0 8px">الحضور بيتسجل من صفحة الحضور بتاعة الكورس، والعدد بيظهر فيها.</p>' +
-      '<a class="open-lk" href="/s/' + c + '/attendance.html" target="_blank" rel="noopener">افتح حضور الطلاب ↗</a>');
+    var c = (data && data.course) || '';
+    lvPanel(lvHead('حضور الطلاب') + '<div class="hint">بنجيب الحضور…</div>');
+    post({ action: 'attlist', token: token }).then(function (res) {
+      if (!res || !res.ok) { lvPanel(lvHead('حضور الطلاب') + '<p class="hint">مش قادرين نجيب الحضور.</p>'); return; }
+      var html = lvHead('حضور الطلاب');
+      html += '<div style="display:flex;gap:8px;margin-bottom:8px"><div class="stat" style="flex:1"><span>حاضر النهاردة</span><b>' + ar(res.today || 0) + '</b></div>' +
+        '<div class="stat" style="flex:1"><span>إجمالي المسجلين</span><b>' + ar(res.count || 0) + '</b></div></div>';
+      html += '<p class="hint" style="margin:0 0 6px">كود الحضور النهاردة: <b style="color:#0d2f4f;font-size:15px">' + esc(String(res.pin || '')) + '</b> — قوله للطلاب في الحصة، والطالب بيدخله مع اسمه وموبايله.</p>' +
+        '<a class="open-lk" href="/att.html?c=' + esc(c) + '" target="_blank" rel="noopener">افتح صفحة تسجيل الحضور للطلاب ↗</a>';
+      var list = res.list || [];
+      html += list.length ? '<div style="margin-top:10px">' + list.map(function (x) {
+        return '<div class="lkrow"><b>' + ar(x.name) + '</b><span class="when">' + esc(String(x.phone || '')) + ' · ' + esc(String(x.at || '').slice(11)) + '</span></div>';
+      }).join('') + '</div>' : '<p class="hint" style="margin-top:10px">مفيش حد سجل حضور لسه.</p>';
+      lvPanel(html);
+    }).catch(function () { lvPanel(lvHead('حضور الطلاب') + '<p class="hint">النت مش واصل.</p>'); });
   }
   function lvSched() {
     var lects = savedLects();
-    var html = '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><b style="font-size:13px;color:#0d2f4f">الجدول</b>' +
-      '<button type="button" class="ghost mini" data-lv-close="1" style="width:auto;padding:4px 10px;font-size:11px">اقفل</button></div>';
-    html += lects.length ? lects.map(function (x) {
-      var st = toMin(x.start), en = toMin(x.end);
-      var when = (x.start || x.end) ? ((st === null ? x.start : hm(st)) + ' إلى ' + (en === null ? x.end : hm(en))) : 'من غير وقت';
-      return '<div class="ses" style="margin-bottom:8px"><b style="font-size:12.5px">' + ar(x.idx) + '. ' + ar(x.title || 'حصة') + '</b>' +
-        '<p class="when">' + when + ' · ' + (x.brk ? ('بريك ' + ar(x.brk) + ' دقيقة') : 'بريك إعدادات اليوم') + '</p></div>';
-    }).join("") : '<p class="hint">مفيش حصص لسه.</p>';
-    html += '<p class="hint">تعديل وقت أي حصة من زرار «الجدول» اللي جوه كارت الحصة تحت.</p>';
-    lvPanel(html);
+    lvPanel(lvHead('الجدول') + '<div class="hint">بنجيب الجدول…</div>');
+    post({ action: 'filelist', token: token }).then(function (res) {
+      var files = (res && res.files) || [], sched = null, i;
+      for (i = 0; i < files.length; i++) { if (/^image\//.test(files[i].mime) && /جدول/.test(files[i].title || '')) { sched = files[i]; break; } }
+      if (!sched) { for (i = 0; i < files.length; i++) { if (/^image\//.test(files[i].mime)) { sched = files[i]; break; } } }
+      var html = lvHead('الجدول');
+      if (sched) html += '<div style="border:1px solid #dbe6f2;border-radius:12px;overflow:hidden;margin-bottom:10px;background:#f6faff"><img src="' + esc(sched.view) + '" alt="جدول الحصص" style="display:block;width:100%;height:auto;max-height:62vh;object-fit:contain"></div>';
+      else html += '<p class="hint" style="margin:0 0 8px">مفيش صورة جدول مرفوعة لسه.</p>';
+      html += '<label>ارفع صورة الجدول من الموبايل</label><input id="lv-sched-file" type="file" accept="image/*,application/pdf">' +
+        '<button type="button" id="lv-sched-up">ارفع الجدول</button><div class="note" id="lv-sched-note"></div>';
+      html += '<div style="margin-top:12px">' + (lects.length ? lects.map(function (x) {
+        var st = toMin(x.start), en = toMin(x.end);
+        var when = (x.start || x.end) ? ((st === null ? x.start : hm(st)) + ' إلى ' + (en === null ? x.end : hm(en))) : 'من غير وقت';
+        return '<div class="ses" style="margin-bottom:8px"><b style="font-size:12.5px">' + ar(x.idx) + '. ' + ar(x.title || 'حصة') + '</b><p class="when">' + when + ' · ' + (x.brk ? ('بريك ' + ar(x.brk) + ' دقيقة') : 'بريك إعدادات اليوم') + '</p></div>';
+      }).join('') : '<p class="hint">مفيش حصص لسه.</p>') + '</div>';
+      lvPanel(html);
+    }).catch(function () { lvPanel(lvHead('الجدول') + '<p class="hint">النت مش واصل.</p>'); });
   }
   function lvFiles() {
-    lvPanel('<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><b style="font-size:13px;color:#0d2f4f">ملفات المحاضرة</b>' +
-      '<button type="button" class="ghost mini" data-lv-close="1" style="width:auto;padding:4px 10px;font-size:11px">اقفل</button></div>' +
-      '<label>اسم الملف</label><input id="lv-ft" type="text" maxlength="60">' +
-      '<label>لينك الملف (دريڤ أو أي لينك)</label><input id="lv-fu" type="url" inputmode="url" placeholder="https://drive.google.com/...">' +
-      '<button type="button" id="lv-fsave">حفظ الملف</button><div class="note" id="lv-fnote"></div>');
+    lvPanel(lvHead('ملفات المحاضرة') +
+      '<label>ارفع ملف (PDF أو صورة أو وورد)</label><input id="lv-file" type="file">' +
+      '<button type="button" id="lv-fup">ارفع الملف</button><div class="note" id="lv-fnote"></div>' +
+      '<div id="lv-flist" style="margin-top:12px"></div>');
+    post({ action: 'filelist', token: token }).then(function (res) {
+      var files = (res && res.files) || [], box = $('lv-flist');
+      if (!box) return;
+      box.innerHTML = files.length ? files.map(function (f) {
+        return '<div class="lkrow"><b>' + ar(f.title) + '</b><a href="' + esc(f.url) + '" target="_blank" rel="noopener" style="font-size:11.5px">افتح ↗</a></div>';
+      }).join('') : '<p class="hint">مفيش ملفات لسه.</p>';
+    }).catch(function () {});
   }
   document.addEventListener("click", function (e) {
     var t = e.target; if (!t || !t.closest) return;
@@ -434,12 +481,14 @@ a.open-lk{display:flex;align-items:center;justify-content:center;gap:6px;margin-
       return;
     }
     if (t.id === "lv-exsave") {
-      post({ action: "saddexam", token: token, q: $("lv-q").value, ok: $("lv-ok").value, w1: $("lv-w1").value, w2: $("lv-w2").value, w3: $("lv-w3").value }).then(function (res) {
-        if (!res || !res.ok) { note($("lv-note"), res && res.error === "opts" ? "اكتب التلات إجابات الغلط." : res && res.error === "limit10" ? "وصلت للحد — ١٠ أسئلة." : "مش اتحفظ.", false); return; }
+      post({ action: "saddexam", token: token, q: $("lv-q").value, ok: $("lv-ok").value, w1: $("lv-w1").value, w2: $("lv-w2").value, w3: "" }).then(function (res) {
+        if (!res || !res.ok) { note($("lv-note"), res && res.error === "opts" ? "اكتب الإجابتين الغلط." : res && res.error === "limit10" ? "وصلت للحد — ١٠ أسئلة." : "مش اتحفظ.", false); return; }
         lvExam();
       }).catch(function () { note($("lv-note"), "النت مش واصل.", false); });
       return;
     }
+    if (t.id === "lv-sched-up") { doUpload("lv-sched-file", "جدول الحصص", "lv-sched-note", lvSched); return; }
+    if (t.id === "lv-fup") { doUpload("lv-file", "", "lv-fnote", lvFiles); return; }
     if (t.id === "lv-fsave") {
       post({ action: "addfile", token: token, title: $("lv-ft").value, url: $("lv-fu").value }).then(function (res) {
         if (!res || !res.ok) { note($("lv-fnote"), "مش اتحفظ، اتأكد من اللينك.", false); return; }
