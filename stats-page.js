@@ -17,7 +17,7 @@
   var ROWS = [], VISITS = {}, STATS = { range: 7, from: "", to: "" };
   var COURSES = { "medical-translation": "الترجمة الطبية", "interpreting": "الترجمة الفورية", "kids-english": "تأسيس إنجليزي", "conversation": "كورس المحادثة", "arabic-foreigners": "تأهيل الأعاجم", "kids-foundation": "تأسيس إنجليزي" };
   function courseName(k) { return COURSES[String(k || "")] || String(k || "—"); }
-  function payLabel(k) { k = String(k || ""); if (k === "instapay") return "إنستاباي"; if (k === "vodafone") return "فودافون كاش"; return k || "—"; }
+  function payLabel(k) { k = String(k || ""); if (k === "instapay") return "إنستاباي"; if (k === "vodafone") return "محفظة كاش"; return k || "—"; }
   function modeLabel(k) { k = String(k || ""); if (k === "online") return "أونلاين"; if (k === "recorded") return "مسجّل"; return k || "—"; }
 
   function rowDate(r) {
