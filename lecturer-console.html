@@ -464,7 +464,11 @@ tr.tot td{background:#f5f9ff;font-weight:900;color:var(--navy)}
         bEl.appendChild(op);
       }
     }
-    if (bEl && !bEl.value) bEl.value = String(p.lect.brk || data.brk || 10);
+    if (bEl) {
+      var bv = Number(p.lect.brk || data.brk || 10);
+      if (!bv || [5, 10, 15, 30].indexOf(bv) < 0) bv = 10;
+      if (!bEl.value || [5, 10, 15, 30].indexOf(Number(bEl.value)) < 0) bEl.value = String(bv);
+    }
     var dEl = $("zn-date");
     if (dEl && !dEl.value) dEl.value = String((data && data.date) || "").slice(0, 10);
     if (tEl && !tEl.value) tEl.value = String(p.lect.start || "");
