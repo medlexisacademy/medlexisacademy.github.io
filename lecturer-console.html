@@ -135,6 +135,15 @@ tr.tot td{background:#f5f9ff;font-weight:900;color:var(--navy)}
     </div>
 
     <div class="card">
+      <h2>اطلب حصة</h2>
+      <p class="sub">ابعت طلب حصة للأكاديمية، وهيتبعت على واتساب المسؤول على طول. وهو بيرد عليك بالسيريال والكود.</p>
+      <label for="rq">ملاحظة (اختياري)</label>
+      <input id="rq" type="text" maxlength="120" placeholder="مثال: محتاج حصة يوم الخميس">
+      <button id="req-btn" type="button">اطلب حصة</button>
+      <div class="note" id="req-note"></div>
+    </div>
+
+    <div class="card">
       <h2>حصصك</h2>
       <div id="list"></div>
     </div>
@@ -321,6 +330,24 @@ tr.tot td{background:#f5f9ff;font-weight:900;color:var(--navy)}
       note($("mine-note"), "اتحفظت.", true);
       render(res);
     }).catch(function () { note($("mine-note"), "النت مش واصل، جرّب تاني.", false); });
+  });
+
+  $("req-btn").addEventListener("click", function () {
+    var nt = $("req-note");
+    var noteTxt = ($("rq").value || "").trim();
+    var who = (data && data.name) ? data.name : "";
+    var crs = (data && (data.courseName || data.course)) ? (data.courseName || data.course) : "";
+    var sn = (data && data.serial) ? data.serial : "";
+    post({ action: "srequest", course: crs, name: who, serial: sn, note: noteTxt }).then(function () {
+      var msg = "طلب حصة جديدة" + "\n" + "الكورس: " + crs + (who ? ("\nالمحاضر: " + who) : "") + (sn ? ("\nالسيريال: " + sn) : "") + (noteTxt ? ("\nملاحظة: " + noteTxt) : "");
+      note(nt, "الطلب اتبعت. لو الواتساب مفتحش لوحده، اضغط على الزرار تاني.", true);
+      try { window.open("https://wa.me/201289499878?text=" + encodeURIComponent(msg), "_blank"); } catch (e) {}
+      $("rq").value = "";
+    }).catch(function () {
+      var msg = "طلب حصة جديدة" + "\n" + "الكورس: " + crs + (who ? ("\nالمحاضر: " + who) : "") + (noteTxt ? ("\nملاحظة: " + noteTxt) : "");
+      try { window.open("https://wa.me/201289499878?text=" + encodeURIComponent(msg), "_blank"); } catch (e) {}
+      note(nt, "الطلب مش واصل للنت، بس الواتساب اتفتح.", false);
+    });
   });
 
   $("out").addEventListener("click", function () {
