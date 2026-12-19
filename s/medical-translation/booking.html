@@ -58,7 +58,7 @@ footer{padding-bottom:26px;}
     <h2>الترجمة الطبية</h2>
     <ol style="margin:0 0 6px;">
       <li>اكتب بياناتك واختار المحافظة ونوع الحضور.</li>
-      <li>حوّل المبلغ على فودافون كاش أو إنستاباي (زرار النسخ جوه الصفحة).</li>
+      <li>حوّل المبلغ على محفظة كاش أو إنستاباي (زرار النسخ جوه الصفحة).</li>
       <li>ارفع صورة التحويل، وبعدها دوس «ابعت بياناتي».</li>
       <li>بعد المراجعة بيوصلك كود التفعيل على واتساب، وتكتبه هنا مع رقم طلبك، والكورس يفتح.</li>
     </ol>
@@ -107,7 +107,7 @@ footer{padding-bottom:26px;}
 
 
     <label for="b-pay" style="margin-top:14px;">هتحوّل على</label>
-    <select id="b-pay"><option value="vodafone">فودافون كاش</option><option value="orange">أورانج كاش</option><option value="instapay">إنستاباي</option></select>
+    <select id="b-pay"><option value="vodafone">محفظة كاش</option><option value="instapay">إنستاباي</option></select>
     <div class="mdx-paycard" id="b-paycard">
       <div class="mdx-pc-logo" id="b-pc-logo"></div>
       <button class="mdx-pc-copy" type="button" id="b-pc-copy">نسخ</button>
@@ -472,7 +472,7 @@ footer{padding-bottom:26px;}
     var em = document.getElementById("b-email").value.trim();
     var gov = document.getElementById("b-gov").value;
     var mode = document.getElementById("b-mode").value === "recorded" ? "محاضرات مسجلة" : "أونلاين (زوم مباشر)";
-    var pay = document.getElementById("b-pay").value === "instapay" ? "إنستا" : "فودافون كاش";
+    var pay = document.getElementById("b-pay").value === "instapay" ? "إنستا" : "محفظة كاش";
     var wtxt = "السلام عليكم، أنا " + nm + "\n" +
       "رقم الطلب (الرقم التسلسلي): " + serial + "\n" +
       "من كورس " + SUBJNAME + " – أكاديمية ميدليكسيس\n" +
@@ -509,7 +509,7 @@ footer{padding-bottom:26px;}
     var v=sel.value, nums=document.querySelectorAll(".num");
     for(var i=0;i<nums.length;i++){
       var t=nums[i].textContent||"";
-      var isV=t.indexOf("فودافون")>-1, isI=t.indexOf("إنستا")>-1;
+      var isV=t.indexOf("محفظة كاش")>-1, isI=t.indexOf("إنستا")>-1;
       nums[i].style.display = (v==="instapay") ? (isI?"":"none") : (isV?"":"none");
     }
   }
