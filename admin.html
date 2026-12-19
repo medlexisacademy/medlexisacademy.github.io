@@ -2184,7 +2184,7 @@ input,select,textarea{min-height:44px !important;border-radius:12px !important;b
       '<div id="co-note"></div></div>'+
       (list.length ? list.map(function(s){
         return '<div style="'+SC+'"><div style="font-size:13px;font-weight:900;color:#0d2f4f;">'+esc(s.title||"حصة")+'</div>'+
-          '<div style="'+SM+'">'+esc(s.date||"")+' · سيريال <b>'+esc(s.serial)+'</b> · كود <b>'+esc(s.code)+'</b> · '+ar(s.total||0)+' حصة</div>'+
+          '<div style="'+SM+'">'+esc(ar(s.date||""))+' · سيريال <b>'+esc(s.serial)+'</b> · كود <b>'+esc(s.code)+'</b> · '+ar(s.total||0)+' حصة</div>'+
           '<button type="button" data-copy="'+esc("السيريال: "+s.serial+" — الكود: "+s.code)+'" style="'+SH+'">نسخ السيريال والكود</button></div>';
       }).join("") : '<p style="'+SM+'">مفيش حصص للكورس ده لسه.</p>');
   }
@@ -2203,7 +2203,7 @@ input,select,textarea{min-height:44px !important;border-radius:12px !important;b
     var list=sessionsOf(CUR);
     if(!list.length){ box.innerHTML='<p style="'+SM+'">مفيش حصص للكورس ده. اعمل سيريال وكود الأول من «السيريال وكود الكورس».</p>'; return; }
     box.innerHTML=list.map(function(s){
-      return '<div style="'+SC+'"><div style="font-size:13px;font-weight:900;color:#0d2f4f;">'+esc(s.title||"حصة")+' · '+esc(s.date||"")+'</div>'+
+      return '<div style="'+SC+'"><div style="font-size:13px;font-weight:900;color:#0d2f4f;">'+esc(s.title||"حصة")+' · '+esc(ar(s.date||""))+'</div>'+
         '<div style="'+SM+'">سيريال <b>'+esc(s.serial)+'</b> · كود <b>'+esc(s.code)+'</b> · أقصى عدد حصص '+ar(s.max||6)+'</div>'+
         lectHtml(s)+
         '<label style="'+SL+'">عنوان الحصة</label><input class="co-lt" type="text" maxlength="60" style="'+SI+'" placeholder="سيكشن جديد">'+
