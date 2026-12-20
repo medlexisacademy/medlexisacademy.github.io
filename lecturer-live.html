@@ -456,7 +456,7 @@ a.open-lk{display:flex;align-items:center;justify-content:center;gap:6px;margin-
       r.innerHTML = '<p class="hint" style="margin:0 0 6px">كود الحضور النهاردة: <b style="color:#0d2f4f;font-size:15px">' + esc(String(res.pin || '')) + '</b> — قوله للطلاب في الحصة.</p>' +
         '<a class="open-lk" href="/att.html?c=' + esc(c) + '" target="_blank" rel="noopener">افتح صفحة تسجيل الحضور للطلاب ↗</a>' +
         (list.length ? '<div style="margin-top:10px">' + list.map(function (x) {
-          return '<div class="lkrow"><b>' + ar(x.name) + '</b><span class="when">' + esc(String(x.phone || '')) + ' · ' + esc(String(x.at || '').slice(16, 21)) + '</span></div>';
+          return '<div class="lkrow" style="display:block"><b style="display:block;font-size:12.5px">' + ar(x.name) + '</b><span class="when" style="display:block">' + esc(String(x.phone || '')) + ' · ' + esc(String(x.at || '').slice(16, 21)) + '</span></div>';
         }).join('') + '</div>' : '<p class="hint" style="margin-top:10px">مفيش حد سجل حضور لسه.</p>');
     }).catch(function () { var r2 = $('att-rest'); if (r2) r2.innerHTML = '<p class="hint">النت مش واصل.</p>'; });
   }
