@@ -177,8 +177,22 @@ tr.tot td{background:#f5f9ff;font-weight:900;color:var(--navy)}
         <button id="zn-save" type="button">حفظ الوقت واللينك</button>
         <a id="zn-open" class="open-lk" href="#" target="_blank" rel="noopener" style="display:none">افتح الزوم ↗</a>
         <a id="zn-live" class="open-lk" href="/lecturer-live.html" style="display:inline-block;margin-top:8px">افتح لوحة اللايف للمحاضرة ↗</a>
+        <button type="button" class="nb" data-view="invites" style="margin-top:10px">دعوات المحاضرة — اعمل لينك لشخص</button>
         <div class="note" id="zn-note"></div>
       </div>
+    </div>
+
+    <div class="card view" id="view-invites" style="display:none">
+      <button type="button" class="back ghost" data-home="1">→ رجوع</button>
+      <h2>دعوات المحاضرة</h2>
+      <p class="sub">اكتب اسم الشخص، وابعتهوله اللينك — يفتحه على موبايله ويدخل على المحاضرة على طول.</p>
+      <label>اسم الشخص</label>
+      <input id="inv-name" type="text" maxlength="40" placeholder="مثال: محمد">
+      <label>الموبايل (اختياري)</label>
+      <input id="inv-phone" type="tel" inputmode="tel" placeholder="01xxxxxxxxx">
+      <button type="button" id="inv-new">اعمل لينك دعوة</button>
+      <div class="note" id="inv-note"></div>
+      <div id="inv-list" style="margin-top:12px"></div>
     </div>
 
     <div class="card view" id="view-examhub" style="display:none">
@@ -760,9 +774,64 @@ tr.tot td{background:#f5f9ff;font-weight:900;color:var(--navy)}
     }
   });
 
+  function renderInvites(list) {
+    var box = $("inv-list");
+    if (!box) return;
+    list = list || [];
+    if (!list.length) { box.innerHTML = '<p class="hint">مفيش دعوات لسه.</p>'; return; }
+    box.innerHTML = list.map(function (x) {
+      return '<div class="lkrow" style="margin-bottom:9px;display:block">' +
+        '<b style="display:block;font-size:12.5px">' + ar(x.name || '') + '</b>' +
+        '<span class="when" style="display:block">' + esc(String(x.code || '')) + ' · ' + (x.state === 'revoked' ? 'موقوفة' : 'شغالة') + '</span>' +
+        '<div style="display:flex;gap:8px;margin-top:6px;flex-wrap:wrap">' +
+        '<button type="button" class="ghost inv-copy" data-link="' + esc(String(x.link || '')) + '" style="width:auto;padding:6px 10px;font-size:11.5px">انسخ اللينك</button>' +
+        '<button type="button" class="ghost inv-unbind" data-code="' + esc(String(x.code || '')) + '" style="width:auto;padding:6px 10px;font-size:11.5px">افصل الجهاز</button>' +
+        '</div></div>';
+    }).join("");
+  }
+  function loadInvites() {
+    if (!token) return;
+    post({ action: "invlist", token: token }).then(function (res) {
+      if (res && res.ok) renderInvites(res.list || []);
+      else renderInvites([]);
+    }).catch(function () { renderInvites([]); });
+  }
+  document.addEventListener("click", function (e) {
+    var t = e.target; if (!t || !t.closest) return;
+    if (t.closest("#inv-new")) {
+      var nm = ($("inv-name") || {}).value || "", ph = ($("inv-phone") || {}).value || "";
+      if (!nm.trim()) { note($("inv-note"), "اكتب اسم الشخص.", false); return; }
+      post({ action: "invnew", token: token, name: nm.trim(), phone: ph.trim() }).then(function (res) {
+        if (!res || !res.ok) { note($("inv-note"), "مش اتعمل، جرّب تاني.", false); return; }
+        note($("inv-note"), "اللينك: " + res.link, true);
+        if ($("inv-name")) $("inv-name").value = "";
+        if ($("inv-phone")) $("inv-phone").value = "";
+        loadInvites();
+      }).catch(function () { note($("inv-note"), "النت مش واصل.", false); });
+      return;
+    }
+    var cp = t.closest(".inv-copy");
+    if (cp) {
+      var lk = cp.getAttribute("data-link") || "";
+      var done = function () { var o = cp.textContent; cp.textContent = "اتنسخ"; setTimeout(function () { cp.textContent = o; }, 1400); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(lk).then(done).catch(function () { note($("inv-note"), lk, true); });
+      else note($("inv-note"), lk, true);
+      return;
+    }
+    var ub = t.closest(".inv-unbind");
+    if (ub) {
+      post({ action: "invunbind", token: token, code: ub.getAttribute("data-code") }).then(function (res) {
+        if (!res || !res.ok) { note($("inv-note"), "مش قادرين نفصل الجهاز.", false); return; }
+        note($("inv-note"), "اتفصل — يقدر يدخل من موبايل تاني.", true);
+        loadInvites();
+      }).catch(function () { note($("inv-note"), "النت مش واصل.", false); });
+      return;
+    }
+  });
+
   function showView(name) {
     if (ZTICK && name !== "zoom") { clearInterval(ZTICK); ZTICK = null; }
-    ["examhub","exam","att","sched","review","results","zoom"].forEach(function (v) {
+    ["examhub","exam","att","sched","review","results","zoom","invites"].forEach(function (v) {
       var p = $("view-" + v); if (p) p.style.display = (v === name) ? "block" : "none";
     });
     var home = $("home-nav"); if (home) home.style.display = name ? "none" : "block";
@@ -772,6 +841,7 @@ tr.tot td{background:#f5f9ff;font-weight:900;color:var(--navy)}
     });
     if (name === "exam") loadExam();
     if (name === "att") loadAtt();
+    if (name === "invites") loadInvites();
     if (name === "sched") loadSchedFiles();
     if (name === "results") loadResults();
     if (name === "zoom") { paintZoomView(); bindZoomForm(); znAttLink(); if (ZTICK) clearInterval(ZTICK); ZTICK = setInterval(paintZoomView, 1000); }
