@@ -539,5 +539,43 @@
 <script src="/open-course.js?v=31" defer></script>
 <script src="/back.js?v=2" defer></script>
 <script src="/pay.js?v=3" defer></script>
+<script>
+(function () {
+  function $(i) { return document.getElementById(i); }
+  var btn = $('b-send'); if (!btn) return;
+  try { var sp = btn.querySelector('.bi span') || btn; sp.textContent = 'تكمله الدفع'; } catch (e) {}
+  function say(t, bad) { var m = $('b-msg'); if (m) { m.className = 'status show' + (bad ? ' error' : ''); m.textContent = t || ''; } }
+  document.addEventListener('click', function (ev) {
+    var t = ev.target; if (!t || !t.closest || !t.closest('#b-send')) return;
+    ev.preventDefault(); ev.stopImmediatePropagation();
+    var nm = ($('b-name') || {}).value || '', ph = ($('b-phone') || {}).value || '', em = ($('b-email') || {}).value || '', gov = ($('b-gov') || {}).value || '';
+    if (String(nm).trim().length < 3) { say('اكتب اسمك بالكامل', true); return; }
+    if (String(ph).replace(/\D/g, '').length < 10) { say('رقم تليفونك مش مظبوط', true); return; }
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(String(em))) { say('اكتب إيميل صح', true); return; }
+    if (!gov) { say('اختار المحافظة', true); return; }
+    var fi = $('b-file'), f = fi && fi.files ? (fi.files || [])[0] : null;
+    if (!f) { say('لازم تحط صورة التحويل الأول', true); return; }
+    say('بنجهّز الصورة...');
+    var img = new Image(), url = URL.createObjectURL(f);
+    img.onload = function () {
+      try {
+        var max = 1000, w = img.naturalWidth, h = img.naturalHeight;
+        if (w > max || h > max) { var k = Math.min(max / w, max / h); w = Math.round(w * k); h = Math.round(h * k); }
+        var c = document.createElement('canvas'); c.width = w; c.height = h;
+        c.getContext('2d').drawImage(img, 0, 0, w, h);
+        var b64 = c.toDataURL('image/jpeg', 0.72);
+        try { sessionStorage.setItem('mdx-proof', b64); } catch (e) {}
+        var subj = (location.pathname.match(/\/s\/([a-z0-9-]+)\//) || [])[1] || '';
+        var amount = '';
+        try { amount = String(($('b-now') || {}).textContent || '').trim(); } catch (e) {}
+        try { sessionStorage.setItem('mdx-bk', JSON.stringify({ name: nm, phone: ph, email: em, gov: gov, level: ($('b-level') || {}).value || '', mode: ($('b-mode') || {}).value || '', payment: ($('b-pay') || {}).value || '', subject: subj, amount: amount })); } catch (e) {}
+        location.href = '/payment.html?c=' + encodeURIComponent(subj);
+      } catch (e) { say('الصورة مش اتقريت. جرّب صورة تانية.', true); }
+    };
+    img.onerror = function () { say('الصورة مش اتقريت. جرّب صورة تانية.', true); };
+    img.src = url;
+  }, true);
+})();
+</script>
 </body>
 </html>
