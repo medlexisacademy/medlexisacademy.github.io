@@ -81,6 +81,9 @@ tr.tot td{background:#f5f9ff;font-weight:900;color:var(--navy)}
 .hdrback{display:none;align-items:center;gap:5px;background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.36);border-radius:10px;padding:6px 11px;font-family:inherit;font-size:12px;font-weight:800;cursor:pointer}
 @media (max-width:480px){header .tag{display:none}header b{font-size:14px;white-space:nowrap}.hrow{gap:8px}header .hrow a{font-size:11px;padding:5px 8px}}
 </style>
+<link rel="preconnect" href="https://script.google.com" crossorigin>
+<link rel="dns-prefetch" href="https://script.google.com">
+
 <style>
 .state{border-radius:14px;padding:14px;text-align:center;border:1px solid var(--line);background:#f5f9ff}
 .state .big{font-size:22px;font-weight:900;color:var(--navy);letter-spacing:.5px}
@@ -564,10 +567,12 @@ tr.tot td{background:#f5f9ff;font-weight:900;color:var(--navy)}
       ] };
   }
 
+  var CACHE = "mdx-console-cache";
   function load() {
     if (!token) return;
     post({ action: "sdata", token: token }).then(function (res) {
       if (!res || !res.ok) { token = ""; try { localStorage.removeItem(KEY); } catch (e) {} return; }
+      try { localStorage.setItem(CACHE, JSON.stringify(res)); } catch (e) {}
       render(res);
     }).catch(function () {});
   }
@@ -583,6 +588,7 @@ tr.tot td{background:#f5f9ff;font-weight:900;color:var(--navy)}
         return;
       }
       token = res.token; try { localStorage.setItem(KEY, token); } catch (e) {}
+      try { localStorage.setItem(CACHE, JSON.stringify(res)); } catch (e) {}
       $("ac").value = "";
       render(res);
     }).catch(function () { note($("note"), "النت مش واصل، جرّب تاني.", false); });
@@ -819,6 +825,7 @@ tr.tot td{background:#f5f9ff;font-weight:900;color:var(--navy)}
     $("app").classList.add("hide"); $("login-box").classList.remove("hide");
   });
 
+  try { var c0 = localStorage.getItem(CACHE); if (token && c0) render(JSON.parse(c0)); } catch (e) {}
   load();
 })();
 </script>
