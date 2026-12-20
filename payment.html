@@ -63,8 +63,8 @@
   <div class="card">
     <h2>ارفع صورة التحويل</h2>
     <p class="muted" style="margin:0 0 8px;">لو عندك رقم طلب بالفعل، ارفع الصورة هنا. الصورة بترتبط برقم الطلب.</p>
-    <label for="p-serial">رقم الطلب (السيريال)</label>
-    <input type="text" id="p-serial" dir="ltr" placeholder="MDX-0000">
+    <label for="p-serial">رقم الطلب (السيريال) أو رقم الموبايل</label>
+    <input type="text" id="p-serial" dir="ltr" placeholder="TRANS-01">
     <label for="p-file">صورة التحويل</label>
     <input id="p-file" type="file" accept="image/*">
     <div style="margin-top:12px;"><button class="btn ok wide" id="p-send" type="button">ارفع الصورة</button></div>
@@ -107,7 +107,8 @@
     <p class="foot-note">© <span data-year>2026</span> أكاديمية ميدليكسيس. جميع الحقوق محفوظة.</p>
   </div>
 </footer>
-<script src="config.js?v=27"></script>
+<script src="/serial-remember.js?v=1" defer></script>
+<script src="config.js?v=29"></script>
 <script src="track.js?v=1"></script>
 <script>
 (function(){
