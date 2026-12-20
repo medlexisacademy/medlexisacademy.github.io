@@ -74,7 +74,7 @@
     b.innerHTML =
       '<span class="pay-tile-box">' +
         '<span class="pay-tile-logo">' + LOGOS[kind] + '</span>' +
-        '<a class="pay-tile-num" dir="ltr" href="#" hidden></a>' +
+        '<span class="pay-tile-num" dir="ltr" hidden></span>' +
       '</span>' +
       '<span class="pay-tile-name">' + NAMES[kind] + '</span>' +
       '<span class="pay-tile-hint">اضغط هنا عشان تنسخ الرقم</span>' +
@@ -89,7 +89,6 @@
       logo.style.display = "none";
       numEl.hidden = false; numEl.style.display = "flex";
       numEl.textContent = num;
-      try { numEl.setAttribute("href", "tel:+20" + String(num).replace(/^0/, "")); } catch (e) {}
       btn.hidden = false; btn.style.display = "inline-block";
       if (hint) hint.textContent = "اضغط مطوّل عشان تنسخ";
       copy(num);
