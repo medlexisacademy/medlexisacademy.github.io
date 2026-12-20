@@ -63,3 +63,35 @@ document.addEventListener("click", function (e) {
     }, 1500);
   } catch (e) {}
 })();
+
+/* شريط لينك الصفحة + نسخ — أعلى كل صفحة */
+(function () {
+  if (window.__mdxTopLink) return; window.__mdxTopLink = 1;
+  function run() {
+    try {
+      if (document.getElementById('mdx-toplink')) return;
+      var url = location.origin + location.pathname;
+      var bar = document.createElement('div');
+      bar.id = 'mdx-toplink';
+      bar.dir = 'rtl';
+      bar.style.cssText = 'position:relative;z-index:99990;display:flex;align-items:center;gap:8px;padding:7px 10px;background:#0d2f4f;color:#fff;font-family:inherit;font-size:12.5px;';
+      var inp = document.createElement('input');
+      inp.readOnly = true; inp.value = url; inp.dir = 'ltr'; inp.setAttribute('aria-label', 'لينك الصفحة');
+      inp.style.cssText = 'flex:1;min-width:0;border:0;border-radius:8px;padding:7px 9px;font-size:12px;background:#fff;color:#0d2f4f;font-family:inherit;';
+      inp.onclick = function () { try { inp.select(); } catch (e) {} };
+      var b = document.createElement('button');
+      b.type = 'button'; b.textContent = 'نسخ';
+      b.style.cssText = 'border:0;border-radius:8px;padding:7px 12px;background:#1d5fd0;color:#fff;font-weight:800;font-size:12.5px;font-family:inherit;cursor:pointer;';
+      b.onclick = function () {
+        b.textContent = 'تم النسخ';
+        var done = function () { setTimeout(function () { b.textContent = 'نسخ'; }, 1500); };
+        var fb = function () { try { inp.select(); document.execCommand('copy'); } catch (e) {} done(); };
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done).catch(fb); else fb();
+      };
+      bar.appendChild(inp); bar.appendChild(b);
+      var host = document.body || document.documentElement;
+      host.insertBefore(bar, host.firstChild);
+    } catch (e) {}
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
+})();
