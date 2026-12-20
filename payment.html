@@ -35,47 +35,61 @@
 <main class="pg">
   <div class="subhead">
     <h1>الدفع</h1>
-    <p class="muted" style="margin:0;">حوّل على أحد الرقمين، ارفع صورة التحويل، وبعد المراجعة بيوصلك التفعيل والكود. كل كورس ليه صفحته وحجزه ودفعه.</p>
+    <p class="muted" style="margin:0;">ثلاث خطوات بالترتيب: ادفع، ارفع صورة التحويل، وبعدها ابعتلنا التأكيد على واتساب.</p>
+  </div>
+
+  <div id="p-strip" style="display:flex;gap:8px;margin:0 0 14px;">
+    <div class="p-stp on" data-stp="1" style="flex:1;text-align:center;padding:9px 6px;border-radius:11px;font-weight:900;font-size:13px;background:#0d2f4f;color:#fff;">١ — ادفع</div>
+    <div class="p-stp" data-stp="2" style="flex:1;text-align:center;padding:9px 6px;border-radius:11px;font-weight:900;font-size:13px;background:#eef3fa;color:#0d2f4f;">٢ — ارفع التحويل</div>
+    <div class="p-stp" data-stp="3" style="flex:1;text-align:center;padding:9px 6px;border-radius:11px;font-weight:900;font-size:13px;background:#eef3fa;color:#0d2f4f;">٣ — التأكيد</div>
   </div>
 
   <div class="pay-banner pay-banner-inline">
-    <div class="pb-in"><svg class="pb-ico" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3.2 21.3 19.4a1.2 1.2 0 0 1-1 1.8H3.7a1.2 1.2 0 0 1-1-1.8z" fill="#e11d1d"/><path d="M12 9v4.6" stroke="#fff" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="17" r="1.15" fill="#fff"/></svg><span class="pb-txt">حرصًا على أموالك، لا يتم دفع أي مبلغ للكورس إلا من <a class="pb-here" href="#pay-numbers">هنا</a>، موقع الأكاديمية، أو من الأرقام الموجودة في موقع الأكاديمية فقط.</span></div>
+    <div class="pb-in"><svg class="pb-ico" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3.2 21.3 19.4a1.2 1.2 0 0 1-1 1.8H3.7a1.2 1.2 0 0 1-1-1.8z" fill="#e11d1d"/><path d="M12 9v4.6" stroke="#fff" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="17" r="1.15" fill="#fff"/></svg><span class="pb-txt">حرصًا على أموالك، لا يتم دفع أي مبلغ للكورس إلا من موقع الأكاديمية أو من الأرقام الموجودة فيه فقط.</span></div>
   </div>
 
-  <div class="card" id="pay-numbers">
-    <h2>أرقام التحويل</h2>
-    <div class="pay-tiles" data-pay-tiles></div>
-    <p class="pay-holder" style="margin:14px 0 0;font-size:14px;font-weight:800;color:#0b2b45;">اسم الحساب: <b>محمد.ع.ا</b></p>
-    <p class="muted" style="margin:10px 0 0;">لو محتاج اسم صاحب الحساب قبل التحويل كلّمنا على واتساب.</p>
-  </div>
+  <section class="card" id="st1">
+    <h2>١ — ادفع</h2>
+    <p class="muted" style="margin:0 0 10px;">اكتب اسمك ورقمك، انسخ رقم المحفظة أو إنستاباي، وحوّل المبلغ.</p>
+    <label for="p-name">اسمك</label>
+    <input id="p-name" type="text" placeholder="اسمك بالكامل">
+    <p class="muted" id="e-name" style="margin:4px 0 0;color:#a3231b;"></p>
+    <label for="p-phone">رقم موبايلك</label>
+    <input id="p-phone" type="tel" dir="ltr" placeholder="01xxxxxxxxx">
+    <p class="muted" id="e-phone" style="margin:4px 0 0;color:#a3231b;"></p>
+    <div id="pay-numbers" style="margin-top:12px;">
+      <div class="pay-tiles" data-pay-tiles></div>
+      <p class="pay-holder" style="margin:14px 0 0;font-size:14px;font-weight:800;color:#0b2b45;">اسم الحساب: <b>محمد.ع.ا</b></p>
+    </div>
+    <p class="muted" style="margin:12px 0 0;">المبلغ المطلوب هو اللي ظهرلك في صفحة الحجز بتاعت كورسك.</p>
+    <div style="margin-top:14px;"><button class="btn ok wide" id="p-next1" type="button">حوّلت — كمل للخطوة ٢</button></div>
+    <p class="muted" id="p-note1" style="margin:8px 0 0;"></p>
+  </section>
 
-  <div class="card">
-    <h2>خطوات التحويل</h2>
-    <ol style="margin:0;">
-      <li>افتح صفحة الكورس بتاعك وادخل على «احجز مكانك».</li>
-      <li>اكتب بياناتك واختار المستوى، وهيطلعلك رقم طلب وكود.</li>
-      <li>حوّل المبلغ على محفظة كاش أو إنستاباي.</li>
-      <li>ارفع صورة التحويل — من غيرها الطلب مش بيتحسب.</li>
-      <li>بعد المراجعة بيتفعّل حسابك، وتلاقي الكود والحالة في «حسابي».</li>
-    </ol>
-  </div>
-
-  <div class="card">
-    <h2>ارفع صورة التحويل</h2>
-    <p class="muted" style="margin:0 0 8px;">لو عندك رقم طلب بالفعل، ارفع الصورة هنا. الصورة بترتبط برقم الطلب.</p>
+  <section class="card" id="st2">
+    <h2>٢ — ارفع التحويل</h2>
+    <p class="muted" style="margin:0 0 10px;">هنا بتحط رقم طلبك والمبلغ اللي حوّلته وصورة التحويل. من غير الصورة الطلب مش بيتحسب.</p>
     <label for="p-serial">رقم الطلب (السيريال) أو رقم الموبايل</label>
-    <input type="text" id="p-serial" dir="ltr" placeholder="رقم طلبك">
+    <input id="p-serial" type="text" dir="ltr" placeholder="TRANS-01">
+    <label for="p-amount-in">المبلغ اللي حوّلته</label>
+    <input id="p-amount-in" type="text" dir="ltr" placeholder="2000">
     <label for="p-file">صورة التحويل</label>
     <input id="p-file" type="file" accept="image/*">
-    <div style="margin-top:12px;"><button class="btn ok wide" id="p-send" type="button">ارفع الصورة</button></div>
+    <div style="margin-top:12px;"><button class="btn ok wide" id="p-send" type="button">ارفع صورة التحويل</button></div>
     <p class="muted" id="p-msg" style="margin:8px 0 0;"></p>
     <form id="p-form" method="post" hidden>
       <input type="hidden" name="action" value="proof">
       <input type="hidden" name="serial"><input type="hidden" name="data"><input type="hidden" name="mime">
     </form>
-    <a class="btn wide" style="margin-top:8px;" href="https://wa.me/201289499878" target="_blank" rel="noopener">ابعت الصورة على واتساب كمان</a>
-  </div>
+    <div style="margin-top:12px;"><button class="btn wide" id="p-next2" type="button">خلصت الرفع — الخطوة ٣</button></div>
+  </section>
 
+  <section class="card" id="st3">
+    <h2>٣ — التأكيد</h2>
+    <p class="muted" style="margin:0 0 10px;">ابعتلنا على واتساب اسمك ورقم طلبك والمبلغ وصورة التحويل. نراجع التحويل، وبعدها بيوصلك كود التفعيل على نفس الرقم.</p>
+    <a class="btn ok wide" id="p-wa" href="https://wa.me/201289499878" target="_blank" rel="noopener">ابعت التأكيد على واتساب</a>
+    <p class="muted" style="margin:10px 0 0;">بعد ما يوصلك الكود: افتح صفحة «تفعيل الكود» واكتب اسمك ورقم طلبك والكود، والكورس هيفتح على طول.</p>
+  </section>
 
   <div class="note">أي مشكلة في التحويل كلّمنا على واتساب. متحوّلش على أي رقم تاني.</div>
 </main>
@@ -113,31 +127,75 @@
 <script>
 (function(){
   var API = window.MEDLEXIS_API || "";
-  var btn = document.getElementById("p-send"), msg = document.getElementById("p-msg");
-  btn.addEventListener("click", function () {
-    var serial = (document.getElementById("p-serial").value || "").trim().toUpperCase();
-    var f = (document.getElementById("p-file").files || [])[0];
-    if (!serial) { msg.textContent = "اكتب رقم الطلب الأول."; return; }
-    if (!f) { msg.textContent = "اختار صورة التحويل."; return; }
-    if (f.type && !/^image\//.test(f.type)) { msg.textContent = "الملف ده مش صورة."; return; }
-    btn.disabled = true; msg.textContent = "بنجهّز الصورة...";
+  var K = 'mdx-serial';
+  function el(id){ return document.getElementById(id); }
+  function val(id){ var e = el(id); return e ? String(e.value || '').trim() : ''; }
+  function say(id, txt){ var e = el(id); if (e) e.textContent = txt || ''; }
+  function getSaved(){ try { return localStorage.getItem(K) || ''; } catch (e) { return ''; } }
+  function save(v){ try { v = String(v || '').trim().toUpperCase(); if (v) localStorage.setItem(K, v); } catch (e) {} }
+  function step(n){
+    Array.prototype.forEach.call(document.querySelectorAll('#p-strip .p-stp'), function (d) {
+      var on = Number(d.getAttribute('data-stp')) <= n;
+      d.style.background = on ? '#0d2f4f' : '#eef3fa';
+      d.style.color = on ? '#fff' : '#0d2f4f';
+    });
+    var t = el('st' + n);
+    if (t && t.scrollIntoView) { try { t.scrollIntoView({ block: 'start' }); } catch (e) {} }
+  }
+  var saved = getSaved();
+  if (saved && el('p-serial') && !el('p-serial').value) el('p-serial').value = saved;
+  if (el('p-next1')) el('p-next1').addEventListener('click', function () {
+    var nm = val('p-name'), ph = val('p-phone').replace(/\D/g, '');
+    say('e-name', ''); say('e-phone', ''); say('p-note1', '');
+    var bad = false;
+    if (nm.length < 3) { say('e-name', 'اكتب اسمك بالكامل'); bad = true; }
+    if (ph.length < 10) { say('e-phone', 'رقم موبايلك مش مظبوط'); bad = true; }
+    if (bad) { say('p-note1', 'صحّح اللي فوق وكمّل — مفيش حاجة اتشالت من الصفحة.'); return; }
+    try { localStorage.setItem('mdx-pay-name', nm); localStorage.setItem('mdx-pay-phone', ph); } catch (e) {}
+    if (el('p-serial') && !el('p-serial').value) el('p-serial').value = getSaved() || ph;
+    step(2);
+  });
+  if (el('p-next2')) el('p-next2').addEventListener('click', function () {
+    var s = val('p-serial') || getSaved();
+    var wa = el('p-wa');
+    if (wa) {
+      var nm = ''; try { nm = localStorage.getItem('mdx-pay-name') || ''; } catch (e) {}
+      var amt = val('p-amount-in');
+      var txt = 'السلام عليكم، حوّلت مبلغ' + (amt ? ' ' + amt : '') + (nm ? ' — الاسم: ' + nm : '') + (s ? ' — رقم الطلب: ' + s : '') + ' — وصورة التحويل مرفوعة على الموقع.';
+      wa.href = 'https://wa.me/201289499878?text=' + encodeURIComponent(txt);
+    }
+    step(3);
+  });
+  var btn = el('p-send'), msg = el('p-msg');
+  if (btn) btn.addEventListener('click', function () {
+    var serial = (val('p-serial') || getSaved()).toUpperCase();
+    var f = (el('p-file').files || [])[0];
+    say('p-msg', '');
+    if (!serial) { say('p-msg', 'اكتب رقم الطلب أو رقم الموبايل.'); return; }
+    if (!f) { say('p-msg', 'اختار صورة التحويل.'); return; }
+    if (f.type && !/^image\//.test(f.type)) { say('p-msg', 'الملف ده مش صورة.'); return; }
+    save(serial);
+    btn.disabled = true; say('p-msg', 'بنجهّز الصورة...');
     var img = new Image(), url = URL.createObjectURL(f);
     img.onload = function () {
       try {
         var max = 1000, w = img.naturalWidth, h = img.naturalHeight;
         if (w > max || h > max) { var k = Math.min(max / w, max / h); w = Math.round(w * k); h = Math.round(h * k); }
-        var c = document.createElement("canvas"); c.width = w; c.height = h;
-        c.getContext("2d").drawImage(img, 0, 0, w, h);
-        var fm = document.getElementById("p-form");
-        fm.querySelector('input[name="data"]').value = c.toDataURL("image/jpeg", 0.72).replace(/^data:[^,]*,/, "");
+        var c = document.createElement('canvas'); c.width = w; c.height = h;
+        c.getContext('2d').drawImage(img, 0, 0, w, h);
+        var fm = el('p-form');
+        fm.querySelector('input[name="data"]').value = c.toDataURL('image/jpeg', 0.72).replace(/^data:[^,]*,/, "");
         fm.querySelector('input[name="mime"]').value = "image/jpeg";
         fm.querySelector('input[name="serial"]').value = serial;
-        fm.action = API; msg.textContent = "بترفع الصورة..."; fm.submit();
-      } catch (e) { btn.disabled = false; msg.textContent = "الصورة مش اتقريت."; }
+        fm.action = API;
+        say('p-msg', 'بترفع الصورة...');
+        fm.submit();
+      } catch (e) { btn.disabled = false; say('p-msg', 'الصورة مش اتقريت. جرّب صورة تانية.'); }
     };
-    img.onerror = function () { btn.disabled = false; msg.textContent = "الصورة مش اتقريت."; };
+    img.onerror = function () { btn.disabled = false; say('p-msg', 'الصورة مش اتقريت. جرّب صورة تانية.'); };
     img.src = url;
   });
+  step(1);
 })();
 </script>
 <script src="float.js?v=32"></script>
