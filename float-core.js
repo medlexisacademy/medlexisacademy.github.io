@@ -32,7 +32,7 @@
     '<div class="fa-stack">' +
       '<a class="fa fa-help" href="' + base + 'support.html" aria-label="الدعم الفني" title="الدعم الفني"><svg viewBox="0 0 24 24" aria-hidden="true">' + ico.help + '</svg></a>' +
       '<a class="fa fa-wa" href="https://wa.me/201289499878" target="_blank" rel="noopener" aria-label="تواصل الآن مع الإدارة" title="تواصل الآن مع الإدارة"><svg viewBox="0 0 24 24" aria-hidden="true">' + ico.wa + '</svg></a>' +
-      '<a class="fa fa-pay" href="' + base + 'payment.html" aria-label="احجز مكانك" title="احجز مكانك"><svg viewBox="0 0 24 24" aria-hidden="true">' + ico.pay + '</svg></a>' +
+      '<a class="fa fa-pay" href="' + base + 'pay.html" aria-label="احجز مكانك" title="احجز مكانك"><svg viewBox="0 0 24 24" aria-hidden="true">' + ico.pay + '</svg></a>' +
     '</div>';
   document.body.appendChild(wrap);
 
