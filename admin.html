@@ -198,6 +198,35 @@ input,select,textarea{min-height:44px !important;border-radius:12px !important;b
       <button class="btn" type="button" id="go-stats">الإحصائيات</button>
     </div>
 
+    <div class="card" id="round-box">
+      <h2>الراوند</h2>
+      <p class="muted" style="margin:0 0 10px;font-size:11.5px;line-height:1.8;">راوند = كود واحد لكل طلابه. اعمل راوند، اربط بيه أرقام المسلسل، وابعت الكود للطلاب.</p>
+      <label for="rnd-title" style="display:block;font-size:12px;font-weight:800;color:#37536f;margin:6px 0 4px;">اسم الراوند</label>
+      <input id="rnd-title" type="text" placeholder="مثال: ترجمة طبية — يناير" style="width:100%;box-sizing:border-box;padding:9px 10px;border:1px solid #dde8f5;border-radius:10px;font-family:inherit;font-size:13px;margin:0 0 8px;">
+      <label for="rnd-level" style="display:block;font-size:12px;font-weight:800;color:#37536f;margin:6px 0 4px;">المستوى</label>
+      <select id="rnd-level" style="width:100%;box-sizing:border-box;padding:9px 10px;border:1px solid #dde8f5;border-radius:10px;font-family:inherit;font-size:13px;margin:0 0 8px;">
+        <option value="1">المستوى الأول</option>
+        <option value="2">المستوى الثاني</option>
+      </select>
+      <label for="rnd-url" style="display:block;font-size:12px;font-weight:800;color:#37536f;margin:6px 0 4px;">لينك الحجز</label>
+      <input id="rnd-url" type="text" dir="ltr" placeholder="/s/medical-translation/booking.html" style="width:100%;box-sizing:border-box;padding:9px 10px;border:1px solid #dde8f5;border-radius:10px;font-family:inherit;font-size:13px;margin:0 0 8px;">
+      <button class="btn ok" type="button" id="rnd-new">اعمل راوند</button>
+      <div id="rnd-out" style="display:none;margin:10px 0 0;padding:10px;border:1px dashed #9cc0ee;border-radius:10px;background:#eef4fd;">
+        <div style="font-size:12px;font-weight:800;color:#37536f;margin:0 0 6px;">كود الراوند</div>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+          <input id="rnd-code" type="text" dir="ltr" style="flex:1;min-width:120px;box-sizing:border-box;padding:9px 10px;border:1px solid #cfe0f5;border-radius:10px;font-family:inherit;font-size:15px;font-weight:900;color:#0d2f4f;background:#fff;">
+          <button class="btn" type="button" id="rnd-copy">نسخ</button>
+        </div>
+      </div>
+      <div id="rnd-msg" class="muted" style="font-size:12px;margin:8px 0 0;"></div>
+      <hr style="border:0;border-top:1px solid #e6eef7;margin:12px 0;">
+      <label for="rnd-serials" style="display:block;font-size:12px;font-weight:800;color:#37536f;margin:0 0 4px;">أرقام المسلسل</label>
+      <textarea id="rnd-serials" rows="3" dir="ltr" placeholder="TRANS-01, TRANS-02" style="width:100%;box-sizing:border-box;padding:9px 10px;border:1px solid #dde8f5;border-radius:10px;font-family:inherit;font-size:13px;margin:0 0 8px;"></textarea>
+      <button class="btn ok" type="button" id="rnd-assign">اربط السيريالات بالراوند</button>
+      <button class="btn" type="button" id="rnd-list">اعرض طلاب الراوند</button>
+      <div id="rnd-students" style="font-size:12.5px;margin:10px 0 0;"></div>
+    </div>
+
     <div id="stats-box" hidden>
       <div class="sd-head"><b>الإحصائيات</b><button type="button" id="sd-close" aria-label="إغلاق">×</button></div>
       <div class="card">
@@ -2424,6 +2453,74 @@ input,select,textarea{min-height:44px !important;border-radius:12px !important;b
 })();
 </script>
 <script src="/deeplink.js?v=1" defer></script>
+<script>
+/* الراوند: كود واحد لكل طلابه */
+(function () {
+  function $(i) { return document.getElementById(i); }
+  if (!$('round-box')) return;
+  function api() { return window.MEDLEXIS_API || ""; }
+  function tok() { try { return localStorage.getItem('mdx-admin-token') || sessionStorage.getItem('mdx-admin-token') || ""; } catch (e) { return ""; } }
+  function say(t, ok) { var m = $('rnd-msg'); if (!m) return; m.textContent = t || ''; m.style.color = ok ? '#0a6b3d' : '#a3231b'; m.style.fontWeight = '800'; }
+  function post(doName, data) {
+    var b = { action: 'admin', do: doName, token: tok(), data: data || {} };
+    return fetch(api(), { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, cache: 'no-store', body: JSON.stringify(b) })
+      .then(function (r) { return r.text(); })
+      .then(function (t) { try { return JSON.parse(t); } catch (e) { return { ok: false, error: 'parse' }; } });
+  }
+  function esc(v) { return String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function showCode(c) {
+    if (!c) return;
+    $('rnd-code').value = c;
+    $('rnd-out').style.display = 'block';
+  }
+  if ($('rnd-new')) $('rnd-new').addEventListener('click', function () {
+    var t = ($('rnd-title').value || '').trim(), lv = ($('rnd-level').value || '1'), u = ($('rnd-url').value || '').trim();
+    if (t.length < 2) { say('اكتب اسم الراوند الأول'); return; }
+    say('بنعمل الراوند...');
+    post('round_new', { level: lv, url: u, title: t }).then(function (r) {
+      if (r && r.ok && r.code) { showCode(r.code); say('اتعمل الراوند — كوده ' + r.code, true); }
+      else say('مش اتعمل: ' + ((r && r.error) || 'خطأ'));
+    }).catch(function () { say('النت قطع — جرّب تاني'); });
+  });
+  if ($('rnd-copy')) $('rnd-copy').addEventListener('click', function () {
+    var v = ($('rnd-code').value || '').trim(); if (!v) return;
+    var btn = this, o = btn.textContent;
+    try { navigator.clipboard.writeText(v); } catch (e) {}
+    btn.textContent = 'اتنسخ'; setTimeout(function () { btn.textContent = o; }, 1400);
+  });
+  if ($('rnd-assign')) $('rnd-assign').addEventListener('click', function () {
+    var code = ($('rnd-code').value || '').trim();
+    var raw = ($('rnd-serials').value || '');
+    var list = raw.split(/[\s,،;]+/).map(function (x) { return x.trim(); }).filter(Boolean);
+    if (!code) { say('مفيش كود راوند — اعمل راوند أو الصق الكود'); return; }
+    if (!list.length) { say('اكتب أرقام المسلسل'); return; }
+    say('بنربط...');
+    post('round_assign', { code: code, serials: list }).then(function (r) {
+      if (!r || !r.ok) { say('مش اتربط: ' + ((r && r.error) || 'خطأ')); return; }
+      var miss = (r.missing || []);
+      say('اتربط ' + (r.count != null ? r.count : list.length) + ' طالب' + (miss.length ? ' — مش موجودين: ' + miss.join('، ') : ''), true);
+    }).catch(function () { say('النت قطع — جرّب تاني'); });
+  });
+  if ($('rnd-list')) $('rnd-list').addEventListener('click', function () {
+    var code = ($('rnd-code').value || '').trim();
+    if (!code) { say('مفيش كود راوند'); return; }
+    var box = $('rnd-students');
+    box.innerHTML = 'بنجهّز...';
+    post('round_students', { code: code }).then(function (r) {
+      if (!r || !r.ok) { box.textContent = 'مش لاقي الراوند: ' + ((r && r.error) || 'خطأ'); return; }
+      var st = r.students || [];
+      if (!st.length) { box.innerHTML = '<span class="muted">مفيش طلاب على الراوند ده لسه.</span>'; return; }
+      var h = '<div style="font-weight:900;color:#0d2f4f;margin:0 0 6px;">طلاب الراوند (' + (r.count != null ? r.count : st.length) + ')</div>';
+      h += '<table style="width:100%;border-collapse:collapse;font-size:12px;"><thead><tr style="color:#6b7c93;text-align:right;"><th style="padding:5px 3px;border-bottom:1px solid #e6eef7;">المسلسل</th><th style="padding:5px 3px;border-bottom:1px solid #e6eef7;">الاسم</th><th style="padding:5px 3px;border-bottom:1px solid #e6eef7;">التليفون</th><th style="padding:5px 3px;border-bottom:1px solid #e6eef7;">الحالة</th></tr></thead><tbody>';
+      st.forEach(function (s) {
+        h += '<tr><td style="padding:5px 3px;border-bottom:1px solid #f1f6fc;" dir="ltr">' + esc(s.serial) + '</td><td style="padding:5px 3px;border-bottom:1px solid #f1f6fc;">' + esc(s.name) + '</td><td style="padding:5px 3px;border-bottom:1px solid #f1f6fc;" dir="ltr">' + esc(s.phone) + '</td><td style="padding:5px 3px;border-bottom:1px solid #f1f6fc;">' + esc(s.status) + '</td></tr>';
+      });
+      h += '</tbody></table>';
+      box.innerHTML = h;
+    }).catch(function () { box.textContent = 'النت قطع — جرّب تاني'; });
+  });
+})();
+</script>
 </body>
 </html>
 
