@@ -153,7 +153,7 @@ main.pg{padding-top:14px;}
     </footer>
   </div>
 </main>
-<script src="config.js?v=201"></script>
+<script src="config.js?v=202"></script>
 <script src="prices.js?v=4"></script>
 <script>
 (function () {
@@ -242,7 +242,7 @@ main.pg{padding-top:14px;}
       try { localStorage.setItem('mdx-serial', SERIAL); localStorage.setItem('mdx-name', nm); if (SECRET) localStorage.setItem('mdx-secret-' + SERIAL, SECRET); } catch (e) {}
       var prLink = '';
       try {
-        var cand = (pr && (pr.proof || pr.url || pr.file || pr.image || pr.link)) || '';
+        var cand = (pr && (pr.view || pr.proof || pr.url || pr.file || pr.image || pr.link)) || '';
         if (cand) { var idm = String(cand).match(/id=([A-Za-z0-9_-]+)/); prLink = idm ? ('https://drive.google.com/file/d/' + idm[1] + '/view') : String(cand); }
       } catch (e) {}
       if ($('p-form2')) $('p-form2').hidden = true;
