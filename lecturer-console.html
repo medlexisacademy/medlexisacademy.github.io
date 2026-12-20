@@ -77,6 +77,8 @@ tr:last-child td{border-bottom:0}
 tr.tot td{background:#f5f9ff;font-weight:900;color:var(--navy)}
 .hint{font-size:11.5px;color:var(--mut);line-height:1.8;margin:9px 0 0}
 .demo{background:#fff6e5;border:1px solid #f2d59a;color:var(--warn);font-size:11.5px;font-weight:800;text-align:center;padding:7px;border-radius:10px;margin-bottom:11px}
+.view{scroll-margin-top:74px}
+.hdrback{display:none;align-items:center;gap:5px;background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.36);border-radius:10px;padding:6px 11px;font-family:inherit;font-size:12px;font-weight:800;cursor:pointer}
 </style>
 <style>
 .state{border-radius:14px;padding:14px;text-align:center;border:1px solid var(--line);background:#f5f9ff}
@@ -96,6 +98,7 @@ tr.tot td{background:#f5f9ff;font-weight:900;color:var(--navy)}
 <body>
 <header>
   <div class="hrow">
+    <button type="button" id="hdr-back" class="hdrback" data-home="1">→ رجوع</button>
     <b>لوحة تحكم المحاضر</b>
     <span class="tag">خاص بالمحاضر فقط</span>
     <a href="/">الموقع</a>
@@ -737,6 +740,7 @@ tr.tot td{background:#f5f9ff;font-weight:900;color:var(--navy)}
       var p = $("view-" + v); if (p) p.style.display = (v === name) ? "block" : "none";
     });
     var home = $("home-nav"); if (home) home.style.display = name ? "none" : "block";
+    var hb2 = $("hdr-back"); if (hb2) hb2.style.display = name ? "inline-flex" : "none";
     Array.prototype.forEach.call(document.querySelectorAll(".nb"), function (b) {
       if (b.getAttribute("data-view") === name) b.classList.add("on"); else b.classList.remove("on");
     });
