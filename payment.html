@@ -121,6 +121,7 @@ main.pg{padding-top:14px;}
   var API = window.MEDLEXIS_API || '';
   function $(i) { return document.getElementById(i); }
   function say(t, bad) { var m = $('p-msg'); if (m) { m.style.color = bad ? '#a3231b' : ''; m.textContent = t || ''; } }
+  var SECRET = '';
   var BK = {};
   try { BK = JSON.parse(sessionStorage.getItem('mdx-bk') || '{}') || {}; } catch (e) { BK = {}; }
   var PROOF = '';
@@ -187,11 +188,17 @@ main.pg{padding-top:14px;}
   function autoReg() {
     if (!BK.name || !BK.phone) return;
     post('register', { name: BK.name, phone: BK.phone, email: BK.email || '', mode: BK.mode || 'online', payment: BK.payment || 'vodafone', subject: BK.subject || '', level: BK.level || '1', gov: BK.gov || '', notes: 'المحافظة: ' + (BK.gov || '') + ' | المطلوب: ' + (BK.amount || '') + ' جنيه' })
-      .then(function (r) { if (r && r.ok && r.serial) { setSerial(String(r.serial)); try { localStorage.setItem('mdx-serial', String(r.serial)); } catch (e) {} } })
+      .then(function (r) {
+        if (r && r.ok && r.serial) {
+          var s0 = String(r.serial);
+          setSerial(s0);
+          try { localStorage.setItem('mdx-serial', s0); } catch (e) {}
+          if (r.secret) { SECRET = String(r.secret); try { localStorage.setItem('mdx-secret-' + s0, SECRET); localStorage.setItem('mdx-secret', SECRET); } catch (e) {} }
+        }
+      })
       .catch(function () {});
   }
   autoReg();
-  var SECRET = '';
   if ($('p-go')) $('p-go').addEventListener('click', function () {
     var btn = this;
     say('');
@@ -204,7 +211,9 @@ main.pg{padding-top:14px;}
     post('register', payload).then(function (r) {
       if (!r || !r.ok) { var e1 = new Error('register'); e1.stage = 'register'; e1.res = r; throw e1; }
       serial = String(r.serial || '');
-      SECRET = String(r.secret || r.ssecret || r.psecret || r.pass || '');
+      if (r.secret) SECRET = String(r.secret);
+      if (!SECRET) { try { SECRET = String(localStorage.getItem('mdx-secret-' + serial) || localStorage.getItem('mdx-secret') || ''); } catch (e) {} }
+      if (SECRET) { try { localStorage.setItem('mdx-secret-' + serial, SECRET); localStorage.setItem('mdx-secret', SECRET); } catch (e) {} }
       setSerial(serial);
       try { localStorage.setItem('mdx-serial', serial); } catch (e) {}
       say('رقم طلبك ' + serial + ' — بنرفع صورة التحويل...');
