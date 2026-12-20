@@ -143,6 +143,7 @@ input,select,textarea{min-height:44px !important;border-radius:12px !important;b
           <p class="muted" style="margin:6px 0 0;font-size:11px;">جرّبت ٣ مرات. لو الرقم الأساسي مش معاك، اكتب الرقم الاحتياطي هنا.</p>
         </div>
         <div class="acts" style="margin-top:12px;"><button class="btn ok wide" type="button" id="l-code-btn">ابعتلي كود على الإيميل</button></div>
+        <div class="acts" style="margin-top:10px;display:none" id="bio-row"><button class="btn wide" type="button" id="l-bio-btn" style="background:#0f7d4f;color:#fff">ادخل ببصمة الموبايل</button></div>
         <p class="muted" style="margin-top:10px;">الكود بيوصل على إيميل الأكاديمية بس. مفيش كود على الموبايل ولا واتساب.</p>
         <p class="muted" style="margin-top:6px;font-size:11px;line-height:1.8;">لو الكود ما وصلش في دقيقة: اتأكد إن رقم الموبايل مكتوب صح وهو نفس الرقم المسجل على اللوحة، وبص في مجلد «السبام» في الإيميل.</p>
         <p class="muted" id="stamp" style="margin-top:6px;font-size:11px;color:#7f96ad;">نسخة v33</p>
@@ -152,6 +153,11 @@ input,select,textarea{min-height:44px !important;border-radius:12px !important;b
   </div>
 
   <div id="panel" hidden>
+  <div id="bio-setup" style="display:none;margin:0 0 12px;padding:12px;border:1px solid #cfe0f5;border-radius:14px;background:#f6faff">
+    <p style="margin:0 0 8px;font-size:12.5px;color:#0d2f4f;font-weight:800">سجّل بصمة الموبايل ده عشان تدخل بيها بعد كده من غير كود.</p>
+    <button type="button" id="bio-set" style="padding:10px 14px;border:0;border-radius:12px;background:#0f7d4f;color:#fff;font-family:inherit;font-size:13px;font-weight:900">سجّل بصمتك على الموبايل ده</button>
+    <div class="muted" id="bio-note" style="margin-top:8px;font-size:11.5px"></div>
+  </div>
 <section id="mdx-courses" style="display:none">
   <h2 style="margin:0 0 6px;font-size:16px;color:#0d2f4f;">تحكم المحاضر</h2>
   <p style="margin:0 0 10px;font-size:12px;color:#6b7c93;line-height:1.7;">اختار المحاضرة اللي عايز تتحكم فيها: المحاضر، السيريال والكود، الحصص والجدول ولينكات الزوم، الامتحان، النتايج.</p>
@@ -884,6 +890,8 @@ input,select,textarea{min-height:44px !important;border-radius:12px !important;b
         token = res.token;
         if (pending && pending.remember === false) { sessionStorage.setItem(KEY, token); try { localStorage.removeItem(KEY); } catch (e) {} }
         else { localStorage.setItem(KEY, token); try { sessionStorage.removeItem(KEY); } catch (e) {} }
+        try { localStorage.setItem("mdx-adm-tok", token); } catch (e) {}
+        bioAfterLogin();
         load();
       })
       .catch(function () {
@@ -925,6 +933,63 @@ input,select,textarea{min-height:44px !important;border-radius:12px !important;b
       });
   }
   document.getElementById("l-code-btn").addEventListener("click", sendCode);
+
+  /* ===== بصمة الموبايل (passkey) لدخول الأدمن ===== */
+  var BIO_PK = "mdx-adm-pk";
+  function bioB64(buf) { var b = new Uint8Array(buf), s = ""; for (var i = 0; i < b.length; i++) s += String.fromCharCode(b[i]); return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); }
+  function bioUb64(str) { var s = str.replace(/-/g, "+").replace(/_/g, "/"); while (s.length % 4) s += "="; var bin = atob(s), b = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) b[i] = bin.charCodeAt(i); return b; }
+  function bioApi() { return !!(window.PublicKeyCredential && navigator.credentials && navigator.credentials.create && navigator.credentials.get); }
+  function bioStored() { try { return localStorage.getItem(BIO_PK) || ""; } catch (e) { return ""; } }
+  function bioTok() { try { return localStorage.getItem("mdx-adm-tok") || ""; } catch (e) { return ""; } }
+  function bioShowRow() {
+    var row = document.getElementById("bio-row");
+    if (row && bioStored() && bioTok() && bioApi()) row.style.display = "block";
+  }
+  function bioAfterLogin() {
+    var box = document.getElementById("bio-setup");
+    if (!box) return;
+    if (bioApi() && !bioStored()) box.style.display = "block";
+  }
+  async function bioRegister() {
+    var note = document.getElementById("bio-note");
+    if (note) note.textContent = "بنجهز البصمة…";
+    try {
+      var ok = await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable();
+      if (!ok) { if (note) note.textContent = "الموبايل ده مش بيدعم البصمة — هتدخل بالكود عادي."; return; }
+      var ch = new Uint8Array(32); crypto.getRandomValues(ch);
+      var uid = new Uint8Array(16); crypto.getRandomValues(uid);
+      var cred = await navigator.credentials.create({ publicKey: {
+        challenge: ch, rp: { id: location.hostname, name: "Medlexis Academy" },
+        user: { id: uid, name: "medlexis-admin-" + Date.now(), displayName: "Medlexis Admin" },
+        pubKeyCredParams: [{ type: "public-key", alg: -7 }, { type: "public-key", alg: -257 }],
+        authenticatorSelection: { authenticatorAttachment: "platform", userVerification: "required" }, timeout: 60000 } });
+      if (!cred) { if (note) note.textContent = "مش عارفين نسجل البصمة — هتدخل بالكود عادي."; return; }
+      localStorage.setItem(BIO_PK, bioB64(cred.rawId));
+      if (note) note.textContent = "اتسجلت. المرة الجاية تدوس «ادخل ببصمة الموبايل».";
+      document.getElementById("bio-setup").style.display = "none";
+      bioShowRow();
+    } catch (e) { if (note) note.textContent = "البصمة اتلغت أو مش مدعومة — هتدخل بالكود عادي."; }
+  }
+  async function bioSignIn() {
+    var raw = bioStored(), tk = bioTok();
+    if (!raw || !tk) return;
+    try {
+      var ch = new Uint8Array(32); crypto.getRandomValues(ch);
+      await navigator.credentials.get({ publicKey: { challenge: ch, rpId: location.hostname, allowCredentials: [{ id: bioUb64(raw), type: "public-key" }], userVerification: "required", timeout: 60000 } });
+      token = tk;
+      try { localStorage.setItem(KEY, token); } catch (e) {}
+      load();
+    } catch (e) {
+      var note = document.getElementById("bio-note2") || null;
+      if (note) note.textContent = "البصمة ما اشتغلتش — اكتب الكود عادي.";
+    }
+  }
+  var _bioBtn = document.getElementById("l-bio-btn");
+  if (_bioBtn) _bioBtn.addEventListener("click", bioSignIn);
+  var _bioSet = document.getElementById("bio-set");
+  if (_bioSet) _bioSet.addEventListener("click", bioRegister);
+  bioShowRow();
+
 
 
   });
