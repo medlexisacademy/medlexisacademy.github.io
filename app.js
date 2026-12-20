@@ -72,6 +72,7 @@
     var pay = selText(form, "payment");
     var serial = res && res.serial ? res.serial : "";
     window.__mdxSerial = serial;
+    try { if (serial) localStorage.setItem('mdx-serial', String(serial).toUpperCase()); } catch (e) {}
     var code = res && res.code ? res.code : "";
 
     var sEl = document.getElementById("recv-serial");
