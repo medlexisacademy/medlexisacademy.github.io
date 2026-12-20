@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>محاضرتي — أكاديمية ميدليكسيس</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://script.google.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0d2f4f;--blue:#1d6fd0;--green:#0f7d4f;--line:#dbe6f2;--bg:#f2f6fb}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font-family:Cairo,system-ui,sans-serif;color:#12263a}
+header{background:linear-gradient(135deg,#0d2f4f,#12406b);color:#fff;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:8px;position:sticky;top:0;z-index:9}
+header b{font-size:15px;font-weight:900}
+header a{color:#cfe0f2;font-size:11.5px;text-decoration:none;border:1px solid rgba(255,255,255,.3);border-radius:10px;padding:5px 10px}
+main{padding:14px;max-width:520px;margin:0 auto}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px;box-shadow:0 8px 22px -20px rgba(10,27,43,.5)}
+h1{font-size:18px;margin:0 0 4px;color:var(--navy);font-weight:900}
+p.sub{font-size:12.5px;color:#5d7893;margin:0 0 12px;line-height:1.7}
+.big{display:block;width:100%;text-align:center;padding:20px 16px;border-radius:16px;background:var(--green);color:#fff;font-family:inherit;font-size:18px;font-weight:900;text-decoration:none;border:0}
+.big.blue{background:var(--blue)}
+.small{display:block;text-align:center;margin-top:10px;font-size:12.5px;color:#155bb0;font-weight:800;text-decoration:none}
+label{display:block;font-size:12px;font-weight:800;color:var(--navy);margin:10px 0 5px}
+input{width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;font-family:inherit;font-size:16px;background:#f8fbff}
+button.act{width:100%;margin-top:14px;padding:13px;border:0;border-radius:14px;background:var(--blue);color:#fff;font-family:inherit;font-size:15px;font-weight:900}
+.note{margin-top:10px;font-size:12.5px;font-weight:800;min-height:16px}
+.note.ok{color:var(--green)}
+.note.bad{color:#a52a2a}
+.hide{display:none}
+</style>
+</head>
+<body>
+<header><b>محاضرتي</b><a href="/">الموقع</a></header>
+<main>
+  <div class="card" id="gate">
+    <h1>ادخل على محاضرتك</h1>
+    <p class="sub" id="gate-sub">افتح اللينك اللي وصلك، أو اكتب الكود اللي معاك.</p>
+    <label for="code">كود الدخول</label>
+    <input id="code" type="text" inputmode="text" autocomplete="off" placeholder="ABCD1234">
+    <button class="act" id="go" type="button">دخول</button>
+    <div class="note" id="note"></div>
+  </div>
+
+  <div class="card hide" id="panel">
+    <h1 id="who">—</h1>
+    <p class="sub" id="when">—</p>
+    <a class="big" id="open-lecture" href="#" target="_blank" rel="noopener">افتح الحصة</a>
+    <a class="small" id="att" href="/att.html">سجّل حضوري</a>
+    <div class="note" id="pnote"></div>
+  </div>
+</main>
+<script>
+(function () {
+  var API = "https://script.google.com/macros/s/AKfycbw2O3sP9vq22cxj52TDAImzTgxKLx_rMkkfaQWwh67EZRRbe1-z7dgi5hnIOadjQ_hApA/exec";
+  var K = "mdx-inv", P = "mdx-passkey";
+  var $ = function (id) { return document.getElementById(id); };
+  function say(m, ok) { var n = $("note"); if (n) { n.textContent = m; n.className = "note " + (ok ? "ok" : "bad"); } }
+  function post(body) {
+    return fetch(API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(body) })
+      .then(function (r) { return r.json(); });
+  }
+  function b64(buf) {
+    var b = new Uint8Array(buf), s = "";
+    for (var i = 0; i < b.length; i++) s += String.fromCharCode(b[i]);
+    return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  }
+  function ub64(str) {
+    var s = str.replace(/-/g, "+").replace(/_/g, "/");
+    while (s.length % 4) s += "=";
+    var bin = atob(s), b = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) b[i] = bin.charCodeAt(i);
+    return b;
+  }
+  function hasPasskeyApi() {
+    return !!(window.PublicKeyCredential && navigator.credentials && navigator.credentials.create && navigator.credentials.get);
+  }
+  function paint(d) {
+    $("gate").classList.add("hide");
+    $("panel").classList.remove("hide");
+    $("who").textContent = (d.invited || (d.name || "")) || "محاضرتك";
+    var lects = (d.lectures || []).slice().sort(function (a, b) { return (Number(a.idx) || 0) - (Number(b.idx) || 0); });
+    var l = lects[0] || {};
+    var when = l.title ? (l.title + (l.start ? (" — " + l.start) : "")) : "الحصة";
+    $("when").textContent = when;
+    var link = String(l.link || d.link || "");
+    var a = $("open-lecture");
+    if (link) { a.href = link; a.classList.remove("hide"); }
+    else { a.classList.add("hide"); }
+    $("att").href = "/att.html?c=" + encodeURIComponent(d.course || "");
+  }
+  function save(d) { try { localStorage.setItem(K, JSON.stringify({ token: d.token, invited: d.invited, course: d.course, at: Date.now() })); } catch (e) {} }
+
+  async function registerPasskey() {
+    if (!hasPasskeyApi()) return false;
+    try {
+      var ok = await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable();
+      if (!ok) return false;
+      var ch = new Uint8Array(32); crypto.getRandomValues(ch);
+      var uid = new Uint8Array(16); crypto.getRandomValues(uid);
+      var cred = await navigator.credentials.create({
+        publicKey: {
+          challenge: ch,
+          rp: { id: location.hostname, name: "Medlexis Academy" },
+          user: { id: uid, name: "medlexis-" + Date.now(), displayName: "Medlexis" },
+          pubKeyCredParams: [{ type: "public-key", alg: -7 }, { type: "public-key", alg: -257 }],
+          authenticatorSelection: { authenticatorAttachment: "platform", userVerification: "required" },
+          timeout: 60000
+        }
+      });
+      if (!cred) return false;
+      try { localStorage.setItem(P, b64(cred.rawId)); } catch (e) {}
+      return true;
+    } catch (e) { return false; }
+  }
+  async function unlockWithPasskey() {
+    var raw = null;
+    try { raw = localStorage.getItem(P); } catch (e) {}
+    if (!raw || !hasPasskeyApi()) return false;
+    try {
+      var ch = new Uint8Array(32); crypto.getRandomValues(ch);
+      var res = await navigator.credentials.get({
+        publicKey: {
+          challenge: ch,
+          rpId: location.hostname,
+          allowCredentials: [{ id: ub64(raw), type: "public-key" }],
+          userVerification: "required",
+          timeout: 60000
+        }
+      });
+      return !!res;
+    } catch (e) { return false; }
+  }
+
+  function enter(code) {
+    if (!code) { say("اكتب الكود الأول.", false); return; }
+    say("بندخلك…", true);
+    post({ action: "invlogin", code: code }).then(function (res) {
+      if (!res || !res.ok) {
+        var e = (res && res.error) || "";
+        say(e === "revoked" ? "اللينك ده اتوقف." : e === "serial" ? "الحصة مش متاحة دلوقتي." : "الكود مش مظبوط.", false);
+        return;
+      }
+      save(res);
+      paint(res);
+      registerPasskey();
+    }).catch(function () { say("النت مش واصل، جرّب تاني.", false); });
+  }
+
+  var q = new URLSearchParams(location.search);
+  var inviteCode = (q.get("i") || "").trim();
+  var stored = null;
+  try { stored = JSON.parse(localStorage.getItem(K) || "null"); } catch (e) {}
+
+  (async function () {
+    if (inviteCode) { $("code").value = inviteCode; enter(inviteCode); return; }
+    if (stored && stored.token) {
+      if (await unlockWithPasskey()) {
+        post({ action: "sdata", token: stored.token }).then(function (d) {
+          if (d && d.ok) { d.invited = stored.invited; paint(d); }
+          else { $("gate-sub").textContent = "الجلسة خلصت — اكتب الكود تاني."; }
+        }).catch(function () {});
+        return;
+      }
+      post({ action: "sdata", token: stored.token }).then(function (d) {
+        if (d && d.ok) {
+          d.invited = stored.invited;
+          paint(d);
+          $("gate").classList.remove("hide");
+          $("panel").classList.remove("hide");
+          $("gate-sub").textContent = "الجلسة مفتوحة على الجهاز ده.";
+        }
+      }).catch(function () {});
+    }
+  })();
+
+  $("go").addEventListener("click", function () { enter(($("code").value || "").trim().toUpperCase()); });
+})();
+</script>
+</body>
+</html>
