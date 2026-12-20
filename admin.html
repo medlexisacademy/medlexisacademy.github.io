@@ -890,8 +890,6 @@ input,select,textarea{min-height:44px !important;border-radius:12px !important;b
         token = res.token;
         if (pending && pending.remember === false) { sessionStorage.setItem(KEY, token); try { localStorage.removeItem(KEY); } catch (e) {} }
         else { localStorage.setItem(KEY, token); try { sessionStorage.removeItem(KEY); } catch (e) {} }
-        try { localStorage.setItem("mdx-adm-tok", token); } catch (e) {}
-        bioAfterLogin();
         load();
       })
       .catch(function () {
@@ -933,63 +931,6 @@ input,select,textarea{min-height:44px !important;border-radius:12px !important;b
       });
   }
   document.getElementById("l-code-btn").addEventListener("click", sendCode);
-
-  /* ===== بصمة الموبايل (passkey) لدخول الأدمن ===== */
-  var BIO_PK = "mdx-adm-pk";
-  function bioB64(buf) { var b = new Uint8Array(buf), s = ""; for (var i = 0; i < b.length; i++) s += String.fromCharCode(b[i]); return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); }
-  function bioUb64(str) { var s = str.replace(/-/g, "+").replace(/_/g, "/"); while (s.length % 4) s += "="; var bin = atob(s), b = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) b[i] = bin.charCodeAt(i); return b; }
-  function bioApi() { return !!(window.PublicKeyCredential && navigator.credentials && navigator.credentials.create && navigator.credentials.get); }
-  function bioStored() { try { return localStorage.getItem(BIO_PK) || ""; } catch (e) { return ""; } }
-  function bioTok() { try { return localStorage.getItem("mdx-adm-tok") || ""; } catch (e) { return ""; } }
-  function bioShowRow() {
-    var row = document.getElementById("bio-row");
-    if (row && bioStored() && bioTok() && bioApi()) row.style.display = "block";
-  }
-  function bioAfterLogin() {
-    var box = document.getElementById("bio-setup");
-    if (!box) return;
-    if (bioApi() && !bioStored()) box.style.display = "block";
-  }
-  async function bioRegister() {
-    var note = document.getElementById("bio-note");
-    if (note) note.textContent = "بنجهز البصمة…";
-    try {
-      var ok = await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable();
-      if (!ok) { if (note) note.textContent = "الموبايل ده مش بيدعم البصمة — هتدخل بالكود عادي."; return; }
-      var ch = new Uint8Array(32); crypto.getRandomValues(ch);
-      var uid = new Uint8Array(16); crypto.getRandomValues(uid);
-      var cred = await navigator.credentials.create({ publicKey: {
-        challenge: ch, rp: { id: location.hostname, name: "Medlexis Academy" },
-        user: { id: uid, name: "medlexis-admin-" + Date.now(), displayName: "Medlexis Admin" },
-        pubKeyCredParams: [{ type: "public-key", alg: -7 }, { type: "public-key", alg: -257 }],
-        authenticatorSelection: { authenticatorAttachment: "platform", userVerification: "required" }, timeout: 60000 } });
-      if (!cred) { if (note) note.textContent = "مش عارفين نسجل البصمة — هتدخل بالكود عادي."; return; }
-      localStorage.setItem(BIO_PK, bioB64(cred.rawId));
-      if (note) note.textContent = "اتسجلت. المرة الجاية تدوس «ادخل ببصمة الموبايل».";
-      document.getElementById("bio-setup").style.display = "none";
-      bioShowRow();
-    } catch (e) { if (note) note.textContent = "البصمة اتلغت أو مش مدعومة — هتدخل بالكود عادي."; }
-  }
-  async function bioSignIn() {
-    var raw = bioStored(), tk = bioTok();
-    if (!raw || !tk) return;
-    try {
-      var ch = new Uint8Array(32); crypto.getRandomValues(ch);
-      await navigator.credentials.get({ publicKey: { challenge: ch, rpId: location.hostname, allowCredentials: [{ id: bioUb64(raw), type: "public-key" }], userVerification: "required", timeout: 60000 } });
-      token = tk;
-      try { localStorage.setItem(KEY, token); } catch (e) {}
-      load();
-    } catch (e) {
-      var note = document.getElementById("bio-note2") || null;
-      if (note) note.textContent = "البصمة ما اشتغلتش — اكتب الكود عادي.";
-    }
-  }
-  var _bioBtn = document.getElementById("l-bio-btn");
-  if (_bioBtn) _bioBtn.addEventListener("click", bioSignIn);
-  var _bioSet = document.getElementById("bio-set");
-  if (_bioSet) _bioSet.addEventListener("click", bioRegister);
-  bioShowRow();
-
 
 
   });
@@ -2409,6 +2350,80 @@ input,select,textarea{min-height:44px !important;border-radius:12px !important;b
 })();
 </script>
 
+<script>
+(function () {
+  var PK = "mdx-adm-pk", TK = "mdx-adm-tok", TKKEY = "mdx-adm-tkkey";
+  function $(id) { return document.getElementById(id); }
+  function api() { return !!(window.PublicKeyCredential && navigator.credentials && navigator.credentials.create && navigator.credentials.get); }
+  function b64(buf) { var b = new Uint8Array(buf), s = ""; for (var i = 0; i < b.length; i++) s += String.fromCharCode(b[i]); return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); }
+  function ub64(str) { var s = str.replace(/-/g, "+").replace(/_/g, "/"); while (s.length % 4) s += "="; var bin = atob(s), b = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) b[i] = bin.charCodeAt(i); return b; }
+  function ls(k) { try { return localStorage.getItem(k) || ""; } catch (e) { return ""; } }
+  function findToken() {
+    var stores = [];
+    try { stores.push(localStorage); } catch (e) {}
+    try { stores.push(sessionStorage); } catch (e) {}
+    for (var s = 0; s < stores.length; s++) {
+      for (var i = 0; i < stores[s].length; i++) {
+        var k = stores[s].key(i), v = String(stores[s].getItem(k) || "");
+        if (/^[a-f0-9]{40,}$/.test(v)) return { key: k, token: v };
+      }
+    }
+    return null;
+  }
+  function showRow() { var r = $("bio-row"); if (r && ls(PK) && ls(TK) && api()) r.style.display = "block"; }
+  function afterLogin() {
+    var box = $("bio-setup");
+    if (!box) return;
+    if (ls(PK) || !api()) { box.style.display = "none"; return; }
+    var f = findToken();
+    if (f) { try { localStorage.setItem(TK, f.token); localStorage.setItem(TKKEY, f.key); } catch (e) {} }
+    box.style.display = "block";
+  }
+  function register() {
+    var n = $("bio-note");
+    if (!api()) { if (n) n.textContent = "الموبايل ده مش بيدعم البصمة — هتدخل بالكود عادي."; return; }
+    var f = findToken();
+    if (f) { try { localStorage.setItem(TK, f.token); localStorage.setItem(TKKEY, f.key); } catch (e) {} }
+    if (n) n.textContent = "بنجهز البصمة…";
+    var ch = new Uint8Array(32); crypto.getRandomValues(ch);
+    var uid = new Uint8Array(16); crypto.getRandomValues(uid);
+    navigator.credentials.create({ publicKey: {
+      challenge: ch, rp: { id: location.hostname, name: "Medlexis Academy" },
+      user: { id: uid, name: "medlexis-admin-" + Date.now(), displayName: "Medlexis Admin" },
+      pubKeyCredParams: [{ type: "public-key", alg: -7 }, { type: "public-key", alg: -257 }],
+      authenticatorSelection: { authenticatorAttachment: "platform", userVerification: "required" }, timeout: 60000 } })
+      .then(function (cred) {
+        if (!cred) { if (n) n.textContent = "مش عارفين نسجل البصمة — هتدخل بالكود عادي."; return; }
+        try { localStorage.setItem(PK, b64(cred.rawId)); } catch (e) {}
+        if (n) n.textContent = "اتسجلت. المرة الجاية تدوس «ادخل ببصمة الموبايل».";
+        var b2 = $("bio-setup"); if (b2) b2.style.display = "none";
+        showRow();
+      })
+      .catch(function () { if (n) n.textContent = "البصمة اتلغت أو مش مدعومة — هتدخل بالكود عادي."; });
+  }
+  function signIn() {
+    var raw = ls(PK), tk = ls(TK), key = ls(TKKEY);
+    if (!raw || !tk || !key) return;
+    var ch = new Uint8Array(32); crypto.getRandomValues(ch);
+    navigator.credentials.get({ publicKey: { challenge: ch, rpId: location.hostname, allowCredentials: [{ id: ub64(raw), type: "public-key" }], userVerification: "required", timeout: 60000 } })
+      .then(function () {
+        try { localStorage.setItem(key, tk); sessionStorage.setItem(key, tk); } catch (e) {}
+        location.reload();
+      })
+      .catch(function () { var n = $("bio-note"); if (n) n.textContent = "البصمة ما اشتغلتش — اكتب الكود عادي."; });
+  }
+  document.addEventListener("click", function (e) {
+    var t = e.target; if (!t || !t.closest) return;
+    if (t.closest("#l-bio-btn")) { signIn(); return; }
+    if (t.closest("#bio-set")) { register(); return; }
+  });
+  showRow();
+  var panel = $("panel");
+  if (panel && window.MutationObserver) {
+    new MutationObserver(function () { if (!panel.hidden) afterLogin(); }).observe(panel, { attributes: true, attributeFilter: ["hidden"] });
+  }
+})();
+</script>
 </body>
 </html>
 
