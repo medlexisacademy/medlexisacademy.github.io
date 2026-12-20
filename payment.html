@@ -46,6 +46,7 @@
     <h2>بياناتك</h2>
     <div id="p-sum" class="muted" style="margin:0 0 12px;line-height:1.9;">—</div>
 
+    <div id="p-serial-box" hidden style="background:#eef3fa;border-radius:12px;padding:10px 12px;margin:0 0 12px;"><div style="font-size:12.5px;color:#5a6b7d;">رقم طلبك</div><div style="font-size:20px;font-weight:900;color:#0d2f4f;direction:ltr;text-align:right;" id="p-serial-v">—</div></div>
     <h2 style="margin-top:6px;">حوّل المبلغ</h2>
     <div id="pay-numbers" style="margin-top:6px;">
       <div class="pay-tiles" data-pay-tiles></div>
@@ -149,6 +150,14 @@
     return fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: a, data: d || {} }) })
       .then(function (r) { return r.text(); }).then(function (t) { try { return JSON.parse(t); } catch (e) { return { ok: false, error: 'parse' }; } });
   }
+  function setSerial(s) { var b = $('p-serial-box'), v = $('p-serial-v'); if (v) v.textContent = s; if (b) b.hidden = false; }
+  function autoReg() {
+    if (!BK.name || !BK.phone) return;
+    post('register', { name: BK.name, phone: BK.phone, email: BK.email || '', mode: BK.mode || 'online', payment: BK.payment || 'vodafone', subject: BK.subject || '', level: BK.level || '1', gov: BK.gov || '', notes: 'المحافظة: ' + (BK.gov || '') + ' | المطلوب: ' + (BK.amount || '') + ' جنيه' })
+      .then(function (r) { if (r && r.ok && r.serial) { setSerial(String(r.serial)); try { localStorage.setItem('mdx-serial', String(r.serial)); } catch (e) {} } })
+      .catch(function () {});
+  }
+  autoReg();
   if ($('p-go')) $('p-go').addEventListener('click', function () {
     var btn = this;
     say('');
@@ -164,7 +173,7 @@
       return post('proofup', { serial: serial, data: b64, mime: 'image/jpeg', name: 'transfer.jpg', sent: '', from: String(BK.phone || '').replace(/\D/g, '') }).then(function (p) {
         btn.disabled = false;
         var okP = !!(p && (p.ok || p.error === 'already'));
-        say(okP ? ('تم استلام بياناتك وصورة التحويل — رقم طلبك ' + serial + '. بعد المراجعة بيوصلك كود التفعيل على واتساب.') : ('البيانات اتسجلت برقم ' + serial + '، بس الصورة ما اترفعتش. ابعت التفاصيل على واتساب تحت.'), !okP);
+        say(okP ? ('تم استلام بياناتك وصورة التحويل — رقم طلبك ' + serial + '. استنى كود التفعيل من الإدارة على واتساب.') : ('البيانات اتسجلت برقم ' + serial + '، بس الصورة ما اترفعتش. ابعت التفاصيل على واتساب تحت.'), !okP);
         var wa = $('p-wa'), nx = $('p-next');
         if (wa) {
           var txt = 'السلام عليكم، أنا ' + BK.name + '\nرقم الطلب: ' + serial + '\nمن كورس ' + (CN[BK.subject] || BK.subject || '') + ' — أكاديمية ميدليكسيس\nرقم تليفوني: ' + BK.phone + '\nالمبلغ: ' + (BK.amount || '') + '\nصورة التحويل مرفوعة على الموقع.';
