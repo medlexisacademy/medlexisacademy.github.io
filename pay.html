@@ -44,6 +44,7 @@ main.pg{padding-top:14px;}
 .wait .w1{font-size:18px;font-weight:900;color:#0b2b45;margin:0 0 8px;}
 .wait .w2{font-size:13px;color:#5a6b7d;margin:0;line-height:1.9;}
 .wa-btn{display:block;text-align:center;background:#1d9d55;color:#fff;border-radius:12px;padding:13px 16px;font-weight:900;text-decoration:none;margin:12px 0 0;}
+.back{display:block;text-align:center;border:1px solid #cfdcea;border-radius:12px;background:#eef4fd;color:#12357a;font-weight:900;font-size:13.5px;padding:12px;margin:10px 0 0;text-decoration:none;}
 .again{display:block;width:100%;border:1px solid #cfdcea;border-radius:12px;background:#fff;color:#0b2b45;font-family:inherit;font-weight:800;font-size:13.5px;padding:12px;margin:10px 0 0;cursor:pointer;}
 .pfoot{border-top:1px solid #dbe6f2;margin-top:16px;padding:16px 0 26px;text-align:center;color:#5a6b7d;font-size:12.5px;}
 .pfoot b{color:#0d2f4f;display:block;margin-bottom:4px;font-size:14px;}
@@ -136,9 +137,12 @@ main.pg{padding-top:14px;}
       </div>
       <div class="pcard">
         <h2>كود التفعيل</h2>
-        <input type="text" id="d-code" dir="ltr" autocomplete="off" placeholder="اكتب كود التفعيل اللي وصلك من الإدارة">
-        <p style="margin:10px 0 0;font-size:12.5px;color:#5a6b7d;line-height:1.7;">بعد ما نراجع تحويلك، كود التفعيل بيوصلك من الإدارة على واتساب. اكتبه هنا فوق.</p>
+        <p style="margin:0 0 8px;font-size:12.5px;color:#5a6b7d;line-height:1.8;">بعد ما نراجع تحويلك، الكود بيوصلك على واتساب. ارجع للصفحة دي والزق الكود هنا.</p>
+        <input type="text" id="d-code" dir="ltr" autocomplete="off" placeholder="الصق كود التفعيل هنا">
+        <button class="btn-send" id="d-code-send" type="button">ابعت كودي هنا</button>
+        <p class="err" id="d-code-msg"></p>
       </div>
+      <a class="back" id="d-back" href="/">رجوع للكورس</a>
       <button type="button" class="again" id="d-again">تسجيل كورس تاني</button>
     </div>
 
@@ -242,7 +246,7 @@ main.pg{padding-top:14px;}
       } catch (e) {}
       if ($('p-form2')) $('p-form2').hidden = true;
       if ($('d-name')) $('d-name').textContent = nm;
-      if ($('d-serial')) $('d-serial').textContent = SECRET || SERIAL;
+      if ($('d-serial')) $('d-serial').textContent = SERIAL;
       var txt = 'السلام عليكم، أنا ' + nm + '\n' +
         'رقم الطلب: ' + SERIAL + '\n' +
         'من كورس ' + name + ' – أكاديمية ميدليكسيس\n' +
@@ -267,6 +271,41 @@ main.pg{padding-top:14px;}
       } else err('النت قطع. بياناتك محفوظة — جرّب تاني.');
     });
   });
+  var ACT = 'https://script.google.com/macros/s/AKfycbxrle0Rpx9pDVc9OVGadc9gTUtUUG8aC8xdd3AOErvmN3Cib_4huSmyPnnU2Amr-Ptc/exec';
+  function subjNow() { return (location.search.match(/[?&]c=([a-z0-9-]+)/) || [])[1] || 'medical-translation'; }
+  function backHref() { return '/s/' + subjNow() + '/course.html'; }
+  function setBack() { var b = $('d-back'); if (b) b.setAttribute('href', backHref()); }
+  setBack();
+  if ($('d-code-send')) $('d-code-send').addEventListener('click', function () {
+    var msg = $('d-code-msg'), btn = this;
+    var code = String(($('d-code').value || '')).trim();
+    var ser = String(($('d-serial').textContent || '')).trim();
+    if (!code) { if (msg) { msg.style.color = '#a3231b'; msg.textContent = 'اكتب كود التفعيل الأول'; } return; }
+    if (msg) { msg.style.color = '#5a6b7d'; msg.textContent = 'بنتأكد من الكود...'; }
+    btn.disabled = true;
+    var dev = '';
+    try { dev = localStorage.getItem('mdx-dev') || ''; } catch (e) {}
+    fetch(ACT, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'check', data: { serial: ser, code: code, device: dev, ua: navigator.userAgent, name: '' } }) })
+      .then(function (r) { return r.text(); })
+      .then(function (t) {
+        btn.disabled = false;
+        var res = {}; try { res = JSON.parse(t); } catch (e) {}
+        if (res && res.ok) {
+          try { if (res.device) localStorage.setItem('mdx-dev', res.device); } catch (e) {}
+          if (msg) { msg.style.color = '#0a6b3d'; msg.textContent = 'الكود صح — بنفتح كورسك...'; }
+          setTimeout(function () { location.href = backHref(); }, 700);
+          return;
+        }
+        var er = String((res && res.error) || '');
+        var m = 'الكود مش مظبوط — راجعه وجرّب تاني.';
+        if (er === 'notfound') m = 'رقم المسلسل مش موجود — كلّمنا على واتساب.';
+        else if (er === 'device') m = 'الكود ده مربوط بجهاز تاني — كلّمنا على واتساب عشان نفكّ الربط.';
+        else if (er === 'used') m = 'الكود ده اتستخدم قبل كده — كلّمنا على واتساب.';
+        else if (er === 'review' || er === 'pending') m = 'طلبك لسه تحت المراجعة — الكود هيشتغل بعد ما نراجع التحويل.';
+        if (msg) { msg.style.color = '#a3231b'; msg.textContent = m; }
+      })
+      .catch(function () { btn.disabled = false; if (msg) { msg.style.color = '#a3231b'; msg.textContent = 'النت قطع — جرّب تاني.'; } });
+  });
   if ($('d-again')) $('d-again').addEventListener('click', function () {
     if ($('f-done')) $('f-done').hidden = true;
     if ($('p-form2')) $('p-form2').hidden = false;
@@ -274,8 +313,7 @@ main.pg{padding-top:14px;}
   });
   try {
     var sS = localStorage.getItem('mdx-serial') || '', sN = localStorage.getItem('mdx-name') || '';
-    var sV = sS ? (localStorage.getItem('mdx-secret-' + sS) || sS) : '';
-    if (sN && sV) showDone(sN, sV);
+    if (sN && sS) showDone(sN, sS);
   } catch (e) {}
 })();
 </script>
