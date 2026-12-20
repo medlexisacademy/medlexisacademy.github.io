@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الدفع — أكاديمية ميدليكسيس</title>
+<meta name="description" content="صفحة الدفع: بياناتك، المبلغ المطلوب، المبلغ اللي حوّلته، الشهادة، وصورة التحويل.">
+<link rel="manifest" href="admin.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css?v=158">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9GB6H92V43"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-9GB6H92V43");</script>
+<style>
+#mdx-toplink,.site-head{display:none!important;}
+main.pg{padding-top:14px;}
+.pcard{background:#fff;border:1px solid #dbe6f2;border-radius:16px;padding:14px;margin:0 0 12px;}
+.pcard h2{font-size:17px;margin:0 0 10px;color:#0d2f4f;}
+.pcard label{display:block;font-weight:800;font-size:13.5px;color:#0b2b45;margin:10px 0 5px;}
+.pcard input[type=text],.pcard input[type=tel],.pcard input[type=email],.pcard input[type=number],.pcard select{width:100%;box-sizing:border-box;border:1px solid #cfdcea;border-radius:11px;padding:11px 12px;font-family:inherit;font-size:14px;background:#fff;}
+.ro{background:#f4f8fc;color:#0d2f4f;font-weight:900;}
+.modes{display:flex;gap:8px;margin:6px 0 0;}
+.modes .m{flex:1;border:1px solid #cfdcea;border-radius:11px;padding:10px;text-align:center;font-weight:800;font-size:13px;background:#f7fafd;color:#8aa0b6;opacity:.75;}
+.modes .m.on{background:#eef3fa;border-color:#c9d9ea;}
+.modes-note{font-size:11.5px;color:#8aa0b6;margin:6px 0 0;}
+.cert{display:flex;gap:8px;margin:6px 0 0;}
+.cert button{flex:1;border:1px solid #cfdcea;border-radius:11px;padding:10px;background:#fff;font-family:inherit;font-weight:800;font-size:13.5px;color:#0b2b45;cursor:pointer;}
+.cert button.on{background:#0d2f4f;color:#fff;border-color:#0d2f4f;}
+.amt{font-size:26px;font-weight:900;color:#0d2f4f;}
+.up{border:1px dashed #b9cde2;border-radius:14px;background:#f7fbff;padding:12px;text-align:center;}
+.up .pick{display:inline-flex;align-items:center;gap:8px;background:#1d5fd0;color:#fff;border-radius:11px;padding:11px 16px;font-weight:900;font-size:13.5px;cursor:pointer;border:0;font-family:inherit;}
+.up img{max-width:100%;border-radius:12px;margin-top:10px;border:1px solid #dbe6f2;}
+.up .t{color:#5a6b7d;font-size:12.5px;margin-top:8px;}
+.btn-send{display:block;width:100%;border:0;border-radius:13px;background:#1d5fd0;color:#fff;font-family:inherit;font-weight:900;font-size:16px;padding:15px;margin:14px 0 0;cursor:pointer;}
+.btn-send[disabled]{opacity:.6;}
+.err{color:#a3231b;font-weight:800;font-size:13px;margin:10px 0 0;min-height:18px;}
+.okbox{background:#eef7f1;border:1px solid #c9e6d4;border-radius:14px;padding:12px;margin:10px 0 0;color:#0f7a4d;font-weight:800;font-size:13.5px;}
+.done{background:#fff;border:1px solid #dbe6f2;border-radius:16px;padding:16px;margin:0 0 12px;}
+.done .hi{font-size:19px;font-weight:900;color:#0d2f4f;margin:0 0 6px;}
+.done .s{font-size:20px;font-weight:900;color:#0d2f4f;direction:ltr;text-align:right;margin:0 0 12px;}
+.done .sec{background:#0d2f4f;border-radius:14px;padding:14px;text-align:center;}
+.done .sec .t{color:#cfe0f2;font-size:12.5px;font-weight:800;margin:0 0 6px;}
+.done .sec .v{color:#fff;font-size:34px;font-weight:900;letter-spacing:1px;direction:ltr;}
+.wait{border:1px solid #f0d9a8;background:#fff8e6;border-radius:16px;padding:16px;text-align:center;margin:0 0 12px;}
+.wait .w1{font-size:18px;font-weight:900;color:#0b2b45;margin:0 0 8px;}
+.wait .w2{font-size:13px;color:#5a6b7d;margin:0;line-height:1.9;}
+.wa-btn{display:block;text-align:center;background:#1d9d55;color:#fff;border-radius:12px;padding:13px 16px;font-weight:900;text-decoration:none;margin:12px 0 0;}
+.pfoot{border-top:1px solid #dbe6f2;margin-top:16px;padding:16px 0 26px;text-align:center;color:#5a6b7d;font-size:12.5px;}
+.pfoot b{color:#0d2f4f;display:block;margin-bottom:4px;font-size:14px;}
+</style>
+</head>
+<body>
+<main class="pg">
+  <div style="max-width:560px;margin:0 auto;">
+    <form id="p-form2" autocomplete="on" novalidate>
+      <div class="pcard">
+        <h2>بيانات الطالب</h2>
+        <label for="f-name">الاسم</label>
+        <input type="text" id="f-name" placeholder="الاسم بالكامل">
+        <label for="f-serial">رقم الطلب (الرقم التسلسلي)</label>
+        <input type="text" id="f-serial" class="ro" readonly placeholder="هيتكتب أوتوماتيك بعد ما تبعت بياناتك">
+        <label for="f-course">الكورس</label>
+        <input type="text" id="f-course" class="ro" readonly>
+        <label for="f-phone">رقم التليفون</label>
+        <input type="tel" id="f-phone" dir="ltr" inputmode="tel" placeholder="01xxxxxxxxx">
+        <label for="f-email">الإيميل</label>
+        <input type="email" id="f-email" dir="ltr" placeholder="name@gmail.com">
+        <label for="f-gov">المحافظة</label>
+        <select id="f-gov">
+          <option value="">اختار المحافظة</option>
+          <option>القاهرة</option><option>الجيزة</option><option>الإسكندرية</option><option>القليوبية</option><option>الشرقية</option><option>الدقهلية</option><option>الغربية</option><option>المنوفية</option><option>البحيرة</option><option>كفر الشيخ</option><option>دمياط</option><option>بورسعيد</option><option>الإسماعيلية</option><option>السويس</option><option>شمال سيناء</option><option>جنوب سيناء</option><option>الفيوم</option><option>بني سويف</option><option>المنيا</option><option>أسيوط</option><option>سوهاج</option><option>قنا</option><option>الأقصر</option><option>أسوان</option><option>البحر الأحمر</option><option>الوادي الجديد</option><option>مطروح</option>
+        </select>
+      </div>
+
+      <div class="pcard">
+        <h2>نوع الحضور</h2>
+        <div class="modes">
+          <div class="m on">أونلاين (زوم مباشر)</div>
+          <div class="m">مسجل</div>
+        </div>
+        <p class="modes-note">النوع مقفول حاليًا — الأونلاين هو المتاح دلوقتي.</p>
+      </div>
+
+      <div class="pcard">
+        <h2>الدفع</h2>
+        <label for="f-pay">طريقة الدفع</label>
+        <select id="f-pay"><option value="instapay">إنستا باي</option><option value="vodafone">محفظة كاش</option></select>
+        <p style="margin:12px 0 4px;font-size:13px;color:#5a6b7d;">المطلوب</p>
+        <p class="amt"><span id="f-amt">—</span> جنيه</p>
+        <label for="f-sent">إنت حوّلت قد إيه</label>
+        <input type="number" id="f-sent" inputmode="numeric" dir="ltr" placeholder="اكتب المبلغ اللي حوّلته">
+      </div>
+
+      <div class="pcard">
+        <h2>الشهادة المعتمدة</h2>
+        <div class="cert" id="f-cert">
+          <button type="button" data-v="1">مع الشهادة (+500)</button>
+          <button type="button" data-v="0" class="on">بدون شهادة</button>
+        </div>
+      </div>
+
+      <div class="pcard">
+        <h2>صورة التحويل</h2>
+        <div class="up">
+          <button type="button" class="pick" id="f-pick">اختيار ملف 📎</button>
+          <div class="t" id="f-upt">لازم صورة التحويل — من غيرها مفيش تفعيل.</div>
+          <img id="f-thumb" alt="" hidden>
+        </div>
+        <input id="f-file" type="file" accept="image/*" style="display:none">
+      </div>
+
+      <button class="btn-send" id="f-send" type="button">ابعت بياناتي لاستلام الكود</button>
+      <p class="err" id="f-err"></p>
+    </form>
+
+    <div id="f-done" hidden>
+      <div class="done">
+        <p class="hi">أهلاً <b id="d-name">—</b></p>
+        <p style="margin:0 0 6px;font-size:12.5px;color:#5a6b7d;">رقم طلبك</p>
+        <p class="s" id="d-serial">—</p>
+        <div class="sec">
+          <p class="t">رقمك السري</p>
+          <p class="v" id="d-secret">—</p>
+        </div>
+      </div>
+      <div class="wait">
+        <p class="w1">انتظر رقم كود التفعيل</p>
+        <p class="w2">هنراجع تحويلك، وكود التفعيل بيوصلك على واتساب من الإدارة. بعد ما يوصلك اكتبه مع رقم طلبك والكورس هيفتح معاك.</p>
+      </div>
+      <a class="wa-btn" id="d-wa" href="https://wa.me/201289499878" target="_blank" rel="noopener">ابعت بياناتي على واتساب</a>
+    </div>
+
+    <footer class="pfoot">
+      <b>أكاديمية ميدليكسيس</b>
+      © <span id="f-year">2026</span> أكاديمية ميدليكسيس. جميع الحقوق محفوظة.
+    </footer>
+  </div>
+</main>
+<script src="config.js?v=200"></script>
+<script src="prices.js?v=4"></script>
+<script>
+(function () {
+  var API = window.MEDLEXIS_API || '';
+  function $(i) { return document.getElementById(i); }
+  var CN = { 'medical-translation': 'الترجمة الطبية', interpreting: 'الترجمة الفورية', 'kids-english': 'تأسيس إنجليزي', 'kids-arabic': 'لغة عربية للأطفال', 'kids-math': 'تأسيس رياضيات', conversation: 'المحادثة', 'arabic-foreigners': 'تأهيل الأعاجم', quran: 'تحفيظ القرآن' };
+  var subj = (location.search.match(/[?&]c=([a-z0-9-]+)/) || [])[1] || '';
+  var name = subj ? (CN[subj] || subj) : 'الترجمة الطبية';
+  if (!subj) subj = 'medical-translation';
+  if ($('f-course')) $('f-course').value = name;
+  var y = $('f-year'); if (y) y.textContent = String(new Date().getFullYear());
+  var PRICE = 2000;
+  try {
+    var p = window.MDX_PRICES || window.PRICES || null;
+    if (p && p[subj]) { var v = p[subj]; PRICE = Number(v.online || v.base || v || PRICE) || PRICE; }
+  } catch (e) {}
+  var CERT = 500;
+  var cert = 0, PROOF = '', SECRET = '', SERIAL = '';
+  function amount() { return PRICE + (cert ? CERT : 0); }
+  function paint() { if ($('f-amt')) $('f-amt').textContent = String(amount()); }
+  paint();
+  var cb = document.querySelectorAll('#f-cert button');
+  for (var i = 0; i < cb.length; i++) {
+    cb[i].addEventListener('click', function () {
+      cert = Number(this.getAttribute('data-v')) || 0;
+      for (var j = 0; j < cb.length; j++) cb[j].className = (cb[j] === this ? 'on' : '');
+      paint();
+    });
+  }
+  if ($('f-pick') && $('f-file')) $('f-pick').addEventListener('click', function () { $('f-file').click(); });
+  if ($('f-file')) $('f-file').addEventListener('change', function () {
+    var f = (this.files || [])[0]; if (!f) return;
+    var img = new Image(), url = URL.createObjectURL(f);
+    img.onload = function () {
+      try {
+        var max = 1000, w = img.naturalWidth, h = img.naturalHeight;
+        if (w > max || h > max) { var k = Math.min(max / w, max / h); w = Math.round(w * k); h = Math.round(h * k); }
+        var c = document.createElement('canvas'); c.width = w; c.height = h;
+        c.getContext('2d').drawImage(img, 0, 0, w, h);
+        PROOF = c.toDataURL('image/jpeg', 0.72);
+        var th = $('f-thumb'); th.src = PROOF; th.hidden = false;
+        if ($('f-upt')) $('f-upt').textContent = 'الصورة اتحددت: ' + String(f.name || '');
+      } catch (e) { if ($('f-err')) $('f-err').textContent = 'الصورة مش اتقريت. جرّب صورة تانية.'; }
+    };
+    img.onerror = function () { if ($('f-err')) $('f-err').textContent = 'الصورة مش اتقريت. جرّب صورة تانية.'; };
+    img.src = url;
+  });
+  function post(a, d) {
+    return fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: a, data: d || {} }) })
+      .then(function (r) { return r.text(); }).then(function (t) { try { return JSON.parse(t); } catch (e) { return { ok: false, error: 'parse' }; } });
+  }
+  function err(t) { if ($('f-err')) $('f-err').textContent = t || ''; }
+  if ($('f-send')) $('f-send').addEventListener('click', function () {
+    var btn = this;
+    err('');
+    var nm = ($('f-name') || {}).value || '', ph = ($('f-phone') || {}).value || '', em = ($('f-email') || {}).value || '', gov = ($('f-gov') || {}).value || '', sent = ($('f-sent') || {}).value || '', pay = ($('f-pay') || {}).value || 'instapay';
+    if (String(nm).trim().length < 3) { err('اكتب اسمك بالكامل'); return; }
+    if (String(ph).replace(/\D/g, '').length < 10) { err('رقم تليفونك مش مظبوط'); return; }
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(String(em))) { err('اكتب إيميل صح'); return; }
+    if (!gov) { err('اختار المحافظة'); return; }
+    if (!String(sent).replace(/\D/g, '')) { err('اكتب المبلغ اللي حوّلته'); return; }
+    if (!PROOF) { err('لازم صورة التحويل — من غيرها مفيش تفعيل'); return; }
+    btn.disabled = true;
+    var data = { name: nm, phone: ph, email: em, mode: 'online', payment: pay, subject: subj, level: '1', gov: gov, sent: String(sent).replace(/\D/g, ''), cert: cert ? 1 : 0, notes: 'المحافظة: ' + gov + ' | المطلوب: ' + amount() + ' جنيه | حوّل: ' + String(sent).replace(/\D/g, '') + ' | الشهادة: ' + (cert ? 'مع الشهادة (+500)' : 'بدون شهادة') };
+    err('بنسجّل بياناتك...');
+    post('register', data).then(function (r) {
+      if (!r || !r.ok) { var e1 = new Error('register'); e1.stage = 'register'; e1.res = r; throw e1; }
+      SERIAL = String(r.serial || '');
+      if (r.secret) SECRET = String(r.secret);
+      if ($('f-serial')) $('f-serial').value = SERIAL;
+      err('رقم طلبك ' + SERIAL + ' — بنرفع صورة التحويل...');
+      var b64 = PROOF.replace(/^data:[^,]*,/, '');
+      return post('proofup', { serial: SERIAL, data: b64, mime: 'image/jpeg', name: 'transfer.jpg', sent: String(sent).replace(/\D/g, ''), from: String(ph).replace(/\D/g, '') });
+    }).then(function (pr) {
+      var okP = !!(pr && (pr.ok || pr.error === 'already'));
+      btn.disabled = false;
+      if (!okP) { err('بياناتك اتسجلت برقم ' + SERIAL + '، بس صورة التحويل ما وصلتش. بياناتك محفوظة — دوس الزرار تاني.'); return; }
+      try { localStorage.setItem('mdx-serial', SERIAL); if (SECRET) localStorage.setItem('mdx-secret-' + SERIAL, SECRET); } catch (e) {}
+      if ($('p-form2')) $('p-form2').hidden = true;
+      if ($('d-name')) $('d-name').textContent = nm;
+      if ($('d-serial')) $('d-serial').textContent = SERIAL;
+      if ($('d-secret')) $('d-secret').textContent = SECRET || '—';
+      var txt = 'السلام عليكم، أنا ' + nm + '\n' +
+        'رقم الطلب: ' + SERIAL + '\n' +
+        'من كورس ' + name + ' – أكاديمية ميدليكسيس\n' +
+        'رقم تليفوني: ' + ph + '\n' +
+        (em ? ('الإيميل: ' + em + '\n') : '') +
+        'المحافظة: ' + gov + '\n' +
+        'طريقة الدفع: ' + (pay === 'instapay' ? 'إنستا' : 'محفظة كاش') + '\n' +
+        'المطلوب: ' + amount() + ' جنيه\n' +
+        'حوّلت: ' + String(sent).replace(/\D/g, '') + ' جنيه\n' +
+        'الشهادة المعتمدة: ' + (cert ? 'مع الشهادة (+500)' : 'بدون') + '\n' +
+        'وأنا عايز كود التفعيل.';
+      if ($('d-wa')) $('d-wa').href = 'https://wa.me/201289499878?text=' + encodeURIComponent(txt);
+      if ($('f-done')) $('f-done').hidden = false;
+      try { $('f-done').scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {}
+    }).catch(function (e2) {
+      btn.disabled = false;
+      if (e2 && e2.stage === 'register') {
+        var m = String((e2.res && e2.res.error) || '');
+        if (m === 'phone') err('رقم الموبايل مش مظبوط — راجعه وجرّب تاني. بياناتك محفوظة.');
+        else if (m === 'email') err('الإيميل مش مظبوط — راجعه وجرّب تاني. بياناتك محفوظة.');
+        else err('مقدرناش نسجل بياناتك دلوقتي. بياناتك محفوظة — جرّب تاني بعد شوية.');
+      } else err('النت قطع. بياناتك محفوظة — جرّب تاني.');
+    });
+  });
+})();
+</script>
+<script src="/salawat.js?v=10" defer></script>
+</body>
+</html>
