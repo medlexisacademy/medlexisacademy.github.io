@@ -95,3 +95,26 @@ document.addEventListener("click", function (e) {
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
 })();
+
+/* صفحة الحجز: تبدأ ببيانات الطلب — مفيش أي بلوك للأكاديمية فوق الفورم */
+(function () {
+  function run() {
+    try {
+      if (!/\/s\/[a-z0-9-]+\/booking\.html$/.test(location.pathname)) return;
+      if (!document.getElementById('mdx-flow-css')) {
+        var st = document.createElement('style');
+        st.id = 'mdx-flow-css';
+        st.textContent = '#mdx-toplink,.site-head,.subhead,.mdx-course-img{display:none!important;}'
+          + '#b-intro{display:none!important;}main.pg{padding-top:12px;}';
+        (document.head || document.documentElement).appendChild(st);
+      }
+      var cards = document.querySelectorAll('main.pg > .card');
+      for (var i = 0; i < cards.length; i++) {
+        if ((cards[i].innerText || '').indexOf('بيانات الطلب') > -1) break;
+        if (!cards[i].id) cards[i].style.display = 'none';
+      }
+    } catch (e) {}
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
+  setTimeout(run, 900);
+})();

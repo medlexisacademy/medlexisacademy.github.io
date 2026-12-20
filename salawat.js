@@ -265,7 +265,7 @@
   function build() {
     if (box) return box;
     var st = document.createElement("style");
-    st.textContent = "#mdx-dhikr{position:fixed;left:10px;bottom:74px;z-index:2147482000;max-width:min(66vw,230px);background:#fff;" +
+    st.textContent = "#mdx-dhikr{position:fixed;left:10px;bottom:var(--mdx-dhikr-b,74px);z-index:2147482000;max-width:min(66vw,230px);background:#fff;" +
       "border:1px solid #cfdcea;border-radius:14px;box-shadow:0 10px 26px -16px rgba(13,47,79,.55);padding:7px 26px 7px 9px;" +
       "font-family:system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;text-align:right;" +
       "opacity:0;transform:translateY(8px);transition:opacity .4s ease, transform .4s ease;pointer-events:none}" +
@@ -287,6 +287,43 @@
     document.body.appendChild(box);
     return box;
   }
+
+  function safeBottom() {
+    var vh = window.innerHeight || document.documentElement.clientHeight;
+    var need = 74, i, r;
+    var ft = document.querySelector("footer");
+    if (ft) {
+      r = ft.getBoundingClientRect();
+      if (r.height > 0 && r.top < vh && r.bottom > 0) {
+        var fo = vh - Math.max(r.top, 0);
+        if (fo > vh * 0.72) return -1;
+        if (fo + 14 > need) need = fo + 14;
+      }
+    }
+    var nodes = document.querySelectorAll(".btn.wide, button.btn, .pay-tiles, .mdx-paycard");
+    for (i = 0; i < nodes.length; i++) {
+      r = nodes[i].getBoundingClientRect();
+      if (!r.height || r.top >= vh || r.bottom <= 0) continue;
+      var ov = vh - Math.max(r.top, 0);
+      if (ov > vh * 0.6) continue;
+      if (ov + 14 > need) need = ov + 14;
+    }
+    return need;
+  }
+  function place() {
+    if (!box) return;
+    var b = safeBottom();
+    if (b < 0) { box.classList.remove("on"); return; }
+    box.style.setProperty("--mdx-dhikr-b", Math.round(b) + "px");
+  }
+  var placeT = null;
+  function placeSoon() {
+    if (placeT) return;
+    placeT = setTimeout(function () { placeT = null; place(); }, 120);
+  }
+  window.addEventListener("scroll", placeSoon, { passive: true });
+  window.addEventListener("resize", placeSoon, { passive: true });
+  window.addEventListener("orientationchange", placeSoon, { passive: true });
 
   function hide() { if (box) box.classList.remove("on"); }
 
@@ -315,6 +352,9 @@
     var el = box.querySelector(".d1");
     el.textContent = t;
     el.style.fontSize = sizeFor(t);
+    var sb = safeBottom();
+    if (sb < 0) { showT = setTimeout(show, EVERY_MS); return; }
+    box.style.setProperty("--mdx-dhikr-b", Math.round(sb) + "px");
     box.classList.add("on");
     clearTimeout(hideT);
     hideT = setTimeout(hide, SHOW_MS);

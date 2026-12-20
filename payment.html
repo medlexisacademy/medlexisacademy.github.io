@@ -47,6 +47,13 @@
     <div id="p-sum" class="muted" style="margin:0 0 12px;line-height:1.9;">—</div>
 
     <div id="p-serial-box" hidden style="background:#eef3fa;border-radius:12px;padding:10px 12px;margin:0 0 12px;"><div style="font-size:12.5px;color:#5a6b7d;">رقم طلبك</div><div style="font-size:20px;font-weight:900;color:#0d2f4f;direction:ltr;text-align:right;" id="p-serial-v">—</div></div>
+    
+    <div id="p-wait" hidden style="background:#fff8e6;border:1px solid #f0d9a8;border-radius:12px;padding:12px 14px;margin:0 0 12px;text-align:center;">
+      <div style="font-weight:900;color:#0b2b45;font-size:15.5px;">انتظر رقم الكود قليلاً</div>
+      <div id="p-timer" style="font-size:30px;font-weight:900;color:#1d5fd0;direction:ltr;margin-top:4px;">1:00</div>
+      <div id="p-wait2" style="font-size:12.5px;color:#5a6b7d;margin-top:4px;">بنراجع تحويلك — الكود هيوصلك على واتساب.</div>
+    </div>
+
     <h2 style="margin-top:6px;">حوّل المبلغ</h2>
     <div id="pay-numbers" style="margin-top:6px;">
       <div class="pay-tiles" data-pay-tiles></div>
@@ -128,6 +135,27 @@
     p.hidden = false;
   }
   showPrev(PROOF);
+  var waitBox = $('p-wait'), timerEl = $('p-timer'), wait2 = $('p-wait2');
+  function startWait() {
+    if (!timerEl) return;
+    var left = 60;
+    timerEl.textContent = '1:00';
+    var t1 = setInterval(function () {
+      left--;
+      if (left > 0) { timerEl.textContent = '0:' + (left < 10 ? '0' : '') + left; return; }
+      clearInterval(t1);
+      timerEl.textContent = '0:00';
+      if (wait2) wait2.textContent = 'لسه بنراجع تحويلك — استنى شوية كمان، الكود هيوصلك على واتساب.';
+      var up = 0, t2 = setInterval(function () {
+        up++;
+        if (up >= 240) { clearInterval(t2); timerEl.textContent = '5:00'; return; }
+        var m = Math.floor(up / 60), ss = up % 60;
+        timerEl.textContent = '+' + m + ':' + (ss < 10 ? '0' : '') + ss;
+      }, 1000);
+    }, 1000);
+  }
+  if (waitBox && BK.name) { waitBox.hidden = false; startWait(); }
+
   if ($('p-file')) $('p-file').addEventListener('change', function () {
     var f = (this.files || [])[0]; if (!f) return;
     var img = new Image(), url = URL.createObjectURL(f);
@@ -191,7 +219,7 @@
 <script src="session.js?v=16"></script>
 <script src="social.js?v=2"></script>
 <script src="paybanner.js?v=4"></script>
-<script src="/salawat.js?v=9" defer></script>
+<script src="/salawat.js?v=10" defer></script>
 <script src="/prayer.js?v=7" defer></script>
 <script src="/live-chip.js?v=3" defer></script>
 <script src="/back.js?v=2" defer></script>
