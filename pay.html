@@ -120,7 +120,7 @@ main.pg{padding-top:14px;}
         <input id="f-file" type="file" accept="image/*" style="display:none">
       </div>
 
-      <button class="btn-send" id="f-send" type="button">ابعت بياناتي لاستلام الكود</button>
+      <button class="btn-send" id="f-send" type="button">ابعت بياناتي على واتساب</button>
       <p class="err" id="f-err"></p>
       <div class="pcard" style="margin-top:12px;">
         <h2>رقم المسلسل</h2>
@@ -139,7 +139,6 @@ main.pg{padding-top:14px;}
         <input type="text" id="d-code" dir="ltr" autocomplete="off" placeholder="اكتب كود التفعيل اللي وصلك من الإدارة">
         <p style="margin:10px 0 0;font-size:12.5px;color:#5a6b7d;line-height:1.7;">بعد ما نراجع تحويلك، كود التفعيل بيوصلك من الإدارة على واتساب. اكتبه هنا فوق.</p>
       </div>
-      <a class="wa-btn" id="d-wa" href="https://wa.me/201289499878" target="_blank" rel="noopener">ابعت بياناتي على واتساب</a>
       <button type="button" class="again" id="d-again">تسجيل كورس تاني</button>
     </div>
 
@@ -236,6 +235,11 @@ main.pg{padding-top:14px;}
       btn.disabled = false;
       if (!okP) { err('بياناتك اتسجلت برقم ' + SERIAL + '، بس صورة التحويل ما وصلتش. بياناتك محفوظة — دوس الزرار تاني.'); return; }
       try { localStorage.setItem('mdx-serial', SERIAL); localStorage.setItem('mdx-name', nm); if (SECRET) localStorage.setItem('mdx-secret-' + SERIAL, SECRET); } catch (e) {}
+      var prLink = '';
+      try {
+        var cand = (pr && (pr.proof || pr.url || pr.file || pr.image || pr.link)) || '';
+        if (cand) { var idm = String(cand).match(/id=([A-Za-z0-9_-]+)/); prLink = idm ? ('https://drive.google.com/file/d/' + idm[1] + '/view') : String(cand); }
+      } catch (e) {}
       if ($('p-form2')) $('p-form2').hidden = true;
       if ($('d-name')) $('d-name').textContent = nm;
       if ($('d-serial')) $('d-serial').textContent = SECRET || SERIAL;
@@ -249,10 +253,10 @@ main.pg{padding-top:14px;}
         'المطلوب: ' + amount() + ' جنيه\n' +
         'حوّلت: ' + String(sent).replace(/\D/g, '') + ' جنيه\n' +
         'الشهادة المعتمدة: ' + (cert ? 'مع الشهادة (+500)' : 'بدون') + '\n' +
+        (prLink ? ('صورة التحويل: ' + prLink + '\n') : '') +
         'وأنا عايز كود التفعيل.';
-      if ($('d-wa')) $('d-wa').href = 'https://wa.me/201289499878?text=' + encodeURIComponent(txt);
       if ($('f-done')) $('f-done').hidden = false;
-      try { $('f-done').scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {}
+      try { window.location.href = 'https://wa.me/201289499878?text=' + encodeURIComponent(txt); } catch (e) {}
     }).catch(function (e2) {
       btn.disabled = false;
       if (e2 && e2.stage === 'register') {
