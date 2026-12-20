@@ -1,6 +1,6 @@
 /* علامة «لايف» على شريط الكورسات لما يكون فيه محاضرة شغالة */
 (function () {
-  var API = "https://script.google.com/macros/s/AKfycbxrle0Rpx9pDVc9OVGadc9gTUtUUG8aC8xdd3AOErvmN3Cib_4huSmyPnnU2Amr-Ptc/exec";
+  var API = "https://script.google.com/macros/s/AKfycbz86axws5ZYke903kFe9D2IoW4qKJN2t3BsafOv76YUT3tqwNEOomctgMTjGx67TAc/exec";
   var CSS = "a.nav-course.mx-live{position:relative;background:#0d2f4f !important;border-color:#0d2f4f !important;color:#fff !important}" +
     "a.nav-course.mx-live svg{stroke:#fff !important}" +
     "a.nav-course.mx-live .lbl-full,a.nav-course.mx-live .lbl-short{color:#fff !important}" +
