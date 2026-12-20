@@ -598,9 +598,18 @@ footer{padding-bottom:26px;}
   function say(t, bad) { var m = $('b-msg'); if (m) { m.className = 'status show' + (bad ? ' error' : ''); m.textContent = t || ''; } }
   say('');
   var btn = $('b-send'); if (!btn) return;
-  try { var sp = btn.querySelector('.bi span') || btn; sp.textContent = 'تكمله الدفع'; } catch (e) {}
+  try { var sp = btn.querySelector('.bi span') || btn; sp.textContent = 'ابعت بياناتي لاستلام الكود'; } catch (e) {}
+  var lvSel = $('b-level');
+  if (lvSel) {
+    try { lvSel.value = '1'; } catch (e) {}
+    var lvWrap = lvSel.closest('label') || lvSel;
+    if (lvWrap) lvWrap.style.display = 'none';
+    lvSel.style.display = 'none';
+    var prevEl = lvSel.previousElementSibling;
+    if (prevEl && prevEl.tagName === 'LABEL') prevEl.style.display = 'none';
+  }
   var fi = $('b-file');
-  var pv = $('b-prev'); if (pv && !pv.querySelector('img')) pv.style.display = 'none';
+  var pv = $('b-prev'); if (pv) pv.style.display = 'none';
   var tiles = document.querySelector('.pay-tiles');
   var amt = $('b-now');
   if (tiles && amt && !document.getElementById('mdx-amt')) {
@@ -614,14 +623,21 @@ footer{padding-bottom:26px;}
     fi.style.display = 'none';
     var wrap = document.createElement('div');
     wrap.id = 'mdx-up';
-    wrap.style.cssText = 'display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:16px;border:2px dashed #9fb6cf;border-radius:14px;background:#f7fbff;cursor:pointer;margin:0 0 10px;text-align:center;';
-    wrap.innerHTML = '<div style="font-size:26px;line-height:1;">&#128247;</div><div id="mdx-up-t" style="font-weight:900;color:#0d2f4f;font-size:14.5px;">حط صورة التحويل هنا</div><div style="color:#5a6b7d;font-size:12px;">اضغط واختار الصورة من موبايلك</div><img id="mdx-thumb" alt="" hidden style="max-width:100%;border-radius:12px;margin-top:8px;border:1px solid #dbe6f2;">';
+    wrap.style.cssText = 'border:1px solid #cfdcea;border-radius:14px;background:#f7fbff;padding:12px;margin:0 0 10px;';
+    wrap.innerHTML = '<div style="font-weight:900;color:#0d2f4f;font-size:14.5px;margin-bottom:8px;">إرفاق صورة الدفع الإلكتروني</div>'
+      + '<label for="b-file" id="mdx-pick" style="display:inline-flex;align-items:center;gap:8px;background:#1d5fd0;color:#fff;border-radius:11px;padding:10px 14px;font-weight:900;font-size:13.5px;cursor:pointer;">اختيار ملف<span style="font-size:16px;">&#128206;</span></label>'
+      + '<div id="mdx-up-t" style="color:#5a6b7d;font-size:12.5px;margin-top:8px;">اختار صورة التحويل من موبايلك وهتظهر هنا.</div>'
+      + '<img id="mdx-thumb" alt="" hidden style="max-width:100%;border-radius:12px;margin-top:10px;border:1px solid #dbe6f2;">';
     fi.parentNode.insertBefore(wrap, fi);
-    wrap.addEventListener('click', function () { try { fi.click(); } catch (e) {} });
+    document.getElementById('mdx-pick').addEventListener('click', function (e) { e.preventDefault(); try { fi.click(); } catch (err) {} });
     fi.addEventListener('change', function () {
       var f = (fi.files || [])[0], th = document.getElementById('mdx-thumb'), tt = document.getElementById('mdx-up-t');
-      if (f && th) { th.src = URL.createObjectURL(f); th.hidden = false; if (tt) tt.textContent = 'تم اختيار الصورة — اضغط لتغييرها'; }
-      if (pv) pv.style.display = 'none';
+      if (f && th) {
+        th.src = URL.createObjectURL(f); th.hidden = false;
+        if (tt) tt.textContent = 'الصورة اتحددت: ' + String(f.name || '');
+        if (pv) pv.style.display = 'none';
+        say('');
+      }
     });
   }
   document.addEventListener('click', function (ev) {
@@ -647,7 +663,7 @@ footer{padding-bottom:26px;}
         var subj = (location.pathname.match(/\/s\/([a-z0-9-]+)\//) || [])[1] || '';
         var amount = '';
         try { amount = String(($('b-now') || {}).textContent || '').trim(); } catch (e) {}
-        try { sessionStorage.setItem('mdx-bk', JSON.stringify({ name: nm, phone: ph, email: em, gov: gov, level: ($('b-level') || {}).value || '', mode: ($('b-mode') || {}).value || '', payment: ($('b-pay') || {}).value || '', subject: subj, amount: amount })); } catch (e) {}
+        try { sessionStorage.setItem('mdx-bk', JSON.stringify({ name: nm, phone: ph, email: em, gov: gov, level: '1', mode: ($('b-mode') || {}).value || '', payment: ($('b-pay') || {}).value || '', subject: subj, amount: amount })); } catch (e) {}
         location.href = '/payment.html?c=' + encodeURIComponent(subj);
       } catch (e) { say('الصورة مش اتقريت. جرّب صورة تانية.', true); }
     };
