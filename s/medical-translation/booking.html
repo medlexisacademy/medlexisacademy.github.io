@@ -608,6 +608,15 @@ footer{padding-bottom:26px;}
     var prevEl = lvSel.previousElementSibling;
     if (prevEl && prevEl.tagName === 'LABEL') prevEl.style.display = 'none';
   }
+  var mdSel = $('b-mode');
+  if (mdSel) {
+    try { mdSel.value = 'online'; } catch (e) {}
+    mdSel.style.display = 'none';
+    var mdPrev = mdSel.previousElementSibling;
+    if (mdPrev && mdPrev.tagName === 'LABEL') mdPrev.style.display = 'none';
+    var mdWrap = mdSel.closest('label');
+    if (mdWrap) mdWrap.style.display = 'none';
+  }
   var fi = $('b-file');
   var pv = $('b-prev'); if (pv) pv.style.display = 'none';
   var tiles = document.querySelector('.pay-tiles');
