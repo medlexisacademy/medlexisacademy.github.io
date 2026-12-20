@@ -420,22 +420,45 @@ a.open-lk{display:flex;align-items:center;justify-content:center;gap:6px;margin-
       lvPanel(html);
     }).catch(function () { lvPanel(lvHead('امتحان المحاضرة') + '<p class="hint">النت مش واصل.</p>'); });
   }
+  function attStats(list) {
+    var seen = {}, present = 0, now = new Date();
+    var key = now.getFullYear() + "-" + (now.getMonth() + 1) + "-" + now.getDate();
+    for (var i = 0; i < list.length; i++) {
+      var x = list[i], ph = String(x.phone || "");
+      if (ph) seen[ph] = 1;
+      var d = new Date(String(x.at || ""));
+      if (!isNaN(d.getTime())) {
+        var k2 = d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate();
+        if (k2 === key) present++;
+      }
+    }
+    var distinct = 0;
+    for (var p in seen) { if (seen.hasOwnProperty(p)) distinct++; }
+    return { present: present, distinct: distinct, absent: Math.max(0, distinct - present) };
+  }
+
   function lvAtt() {
     var c = (data && data.course) || '';
-    lvPanel(lvHead('حضور الطلاب') + '<div class="hint">بنجيب الحضور…</div>');
+    lvPanel(lvHead('حضور الطلاب') +
+      '<div style="display:flex;gap:8px;margin-bottom:8px">' +
+      '<div class="stat" style="flex:1"><span>حاضر النهاردة</span><b id="att-p">…</b></div>' +
+      '<div class="stat" style="flex:1"><span>غايب</span><b id="att-a">…</b></div>' +
+      '<div class="stat" style="flex:1"><span>المسجلين</span><b id="att-t">…</b></div></div>' +
+      '<div id="att-rest"></div>');
     post({ action: 'attlist', token: token }).then(function (res) {
-      if (!res || !res.ok) { lvPanel(lvHead('حضور الطلاب') + '<p class="hint">مش قادرين نجيب الحضور.</p>'); return; }
-      var html = lvHead('حضور الطلاب');
-      html += '<div style="display:flex;gap:8px;margin-bottom:8px"><div class="stat" style="flex:1"><span>حاضر النهاردة</span><b>' + ar(res.today || 0) + '</b></div>' +
-        '<div class="stat" style="flex:1"><span>إجمالي المسجلين</span><b>' + ar(res.count || 0) + '</b></div></div>';
-      html += '<p class="hint" style="margin:0 0 6px">كود الحضور النهاردة: <b style="color:#0d2f4f;font-size:15px">' + esc(String(res.pin || '')) + '</b> — قوله للطلاب في الحصة، والطالب بيدخله مع اسمه وموبايله.</p>' +
-        '<a class="open-lk" href="/att.html?c=' + esc(c) + '" target="_blank" rel="noopener">افتح صفحة تسجيل الحضور للطلاب ↗</a>';
-      var list = res.list || [];
-      html += list.length ? '<div style="margin-top:10px">' + list.map(function (x) {
-        return '<div class="lkrow"><b>' + ar(x.name) + '</b><span class="when">' + esc(String(x.phone || '')) + ' · ' + esc(String(x.at || '').slice(11)) + '</span></div>';
-      }).join('') + '</div>' : '<p class="hint" style="margin-top:10px">مفيش حد سجل حضور لسه.</p>';
-      lvPanel(html);
-    }).catch(function () { lvPanel(lvHead('حضور الطلاب') + '<p class="hint">النت مش واصل.</p>'); });
+      if (!res || !res.ok) { var r0 = $('att-rest'); if (r0) r0.innerHTML = '<p class="hint">مش قادرين نجيب الحضور.</p>'; return; }
+      var list = res.list || [], st = attStats(list);
+      if ($('att-p')) $('att-p').textContent = ar(st.present);
+      if ($('att-a')) $('att-a').textContent = ar(st.absent);
+      if ($('att-t')) $('att-t').textContent = ar(st.distinct);
+      var r = $('att-rest');
+      if (!r) return;
+      r.innerHTML = '<p class="hint" style="margin:0 0 6px">كود الحضور النهاردة: <b style="color:#0d2f4f;font-size:15px">' + esc(String(res.pin || '')) + '</b> — قوله للطلاب في الحصة.</p>' +
+        '<a class="open-lk" href="/att.html?c=' + esc(c) + '" target="_blank" rel="noopener">افتح صفحة تسجيل الحضور للطلاب ↗</a>' +
+        (list.length ? '<div style="margin-top:10px">' + list.map(function (x) {
+          return '<div class="lkrow"><b>' + ar(x.name) + '</b><span class="when">' + esc(String(x.phone || '')) + ' · ' + esc(String(x.at || '').slice(16, 21)) + '</span></div>';
+        }).join('') + '</div>' : '<p class="hint" style="margin-top:10px">مفيش حد سجل حضور لسه.</p>');
+    }).catch(function () { var r2 = $('att-rest'); if (r2) r2.innerHTML = '<p class="hint">النت مش واصل.</p>'; });
   }
   function lvSched() {
     var lects = savedLects();
