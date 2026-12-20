@@ -1,5 +1,5 @@
-window.MEDLEXIS_API = "https://script.google.com/macros/s/AKfycbzeHoizJ5Q1jC1IKg2Pgo9WU0VGJecXqgIXgdg7DMMMCihgcGiM1PaefODNoPp5Fam8/exec";
-window.MEDLEXIS_AUTH = "https://script.google.com/macros/s/AKfycbzeHoizJ5Q1jC1IKg2Pgo9WU0VGJecXqgIXgdg7DMMMCihgcGiM1PaefODNoPp5Fam8/exec?auth=1";
+window.MEDLEXIS_API = "https://script.google.com/macros/s/AKfycbx8Sd313HtHIQadUyirsuJ4fKE-4XajMswR0Wxq3cPFZpebMl7TucVE4ba86UsaS_QI/exec";
+window.MEDLEXIS_AUTH = "https://script.google.com/macros/s/AKfycbx8Sd313HtHIQadUyirsuJ4fKE-4XajMswR0Wxq3cPFZpebMl7TucVE4ba86UsaS_QI/exec?auth=1";
 
 document.addEventListener("click", function (e) {
   var b = e.target && e.target.closest ? e.target.closest("[data-copy]") : null;
@@ -45,4 +45,21 @@ document.addEventListener("click", function (e) {
     } catch (e) {}
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", run); else run();
+})();
+
+/* إشعار زيارة الموقع — أول زيارة للزائر نفسه، وبعدها كل 6 ساعات على الأكثر */
+(function () {
+  try {
+    var API = window.MEDLEXIS_API; if (!API) return;
+    var vid = '';
+    try { vid = localStorage.getItem('mdx-vid') || ''; } catch (e) {}
+    if (!vid) { vid = 'v' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8); try { localStorage.setItem('mdx-vid', vid); } catch (e) {} }
+    try { var last = Number(sessionStorage.getItem('mdx-hit') || 0); if (last && Date.now() - last < 3600000) return; sessionStorage.setItem('mdx-hit', String(Date.now())); } catch (e) {}
+    setTimeout(function () {
+      try {
+        fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'hit', data: { vid: vid, page: location.pathname + location.search, device: (navigator.userAgent || '').slice(0, 90), ref: document.referrer || '' } }) });
+      } catch (e) {}
+    }, 1500);
+  } catch (e) {}
 })();
