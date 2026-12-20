@@ -121,7 +121,7 @@ main.pg{padding-top:14px;}
         <input id="f-file" type="file" accept="image/*" style="display:none">
       </div>
 
-      <button class="btn-send" id="f-send" type="button">ابعت بياناتي على واتساب</button>
+      <button class="btn-send" id="f-send" type="button">ابعت بياناتي على واتساب لاستلام الكود</button>
       <p class="err" id="f-err"></p>
       <div class="pcard" style="margin-top:12px;">
         <h2>رقم المسلسل</h2>
@@ -139,8 +139,9 @@ main.pg{padding-top:14px;}
         <h2>كود التفعيل</h2>
         <p style="margin:0 0 8px;font-size:12.5px;color:#5a6b7d;line-height:1.8;">بعد ما نراجع تحويلك، الكود بيوصلك على واتساب. ارجع للصفحة دي والزق الكود هنا.</p>
         <input type="text" id="d-code" dir="ltr" autocomplete="off" placeholder="الصق كود التفعيل هنا">
-        <button class="btn-send" id="d-code-send" type="button">ابعت كودي هنا</button>
+        <button class="btn-send" id="d-code-send" type="button">الذهاب إلى اللايف</button>
         <p class="err" id="d-code-msg"></p>
+        <p style="margin:10px 0 0;font-size:12.5px;color:#5a6b7d;line-height:1.8;">رجعت تاني في يوم تاني؟ ادخل برقم المسلسل والكود من <a id="d-login" href="/s/medical-translation/activate.html" style="color:#1d5fd0;font-weight:800;">هنا</a> عشان تتفرج على محاضراتك.</p>
       </div>
       <a class="back" id="d-back" href="/">رجوع للكورس</a>
       <button type="button" class="again" id="d-again">تسجيل كورس تاني</button>
@@ -274,6 +275,9 @@ main.pg{padding-top:14px;}
   var ACT = 'https://script.google.com/macros/s/AKfycbxrle0Rpx9pDVc9OVGadc9gTUtUUG8aC8xdd3AOErvmN3Cib_4huSmyPnnU2Amr-Ptc/exec';
   function subjNow() { return (location.search.match(/[?&]c=([a-z0-9-]+)/) || [])[1] || 'medical-translation'; }
   function backHref() { return '/s/' + subjNow() + '/course.html'; }
+  function liveHref() { return '/s/' + subjNow() + '/live.html'; }
+  function loginHref() { return '/s/' + subjNow() + '/activate.html'; }
+  (function () { var l = $('d-login'); if (l) l.setAttribute('href', loginHref()); })();
   function setBack() { var b = $('d-back'); if (b) b.setAttribute('href', backHref()); }
   setBack();
   if ($('d-code-send')) $('d-code-send').addEventListener('click', function () {
@@ -293,7 +297,7 @@ main.pg{padding-top:14px;}
         if (res && res.ok) {
           try { if (res.device) localStorage.setItem('mdx-dev', res.device); } catch (e) {}
           if (msg) { msg.style.color = '#0a6b3d'; msg.textContent = 'الكود صح — بنفتح كورسك...'; }
-          setTimeout(function () { location.href = backHref(); }, 700);
+          setTimeout(function () { location.href = liveHref(); }, 700);
           return;
         }
         var er = String((res && res.error) || '');
