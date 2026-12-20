@@ -145,9 +145,6 @@ tr.tot td{background:#f5f9ff;font-weight:900;color:var(--navy)}
       <h2>لوحة اليوم</h2>
       <div class="navlist">
         <a class="nb nblink" href="/lecturer-live.html">اللايف</a>
-        <button type="button" class="nb" data-view="exam">الامتحان</button>
-        <button type="button" class="nb" data-view="att">حضور الطلاب</button>
-        <button type="button" class="nb" data-view="sched">الجدول</button>
         <button type="button" class="nb" data-view="zoom">زووم المحاضرة القادمة</button>
       </div>
     </div>
@@ -494,7 +491,7 @@ tr.tot td{background:#f5f9ff;font-weight:900;color:var(--navy)}
   if (znExam) znExam.addEventListener("click", function () { showView("exam"); });
   function znAttLink() {
     var a = $("zn-att");
-    if (a && data) a.href = "/s/" + (data.course || "") + "/attendance.html";
+    if (a && data) { a.href = "#"; a.onclick = function (ev) { if (ev) ev.preventDefault(); showView("att"); }; }
   }
   var znSave = $("zn-save");
   if (znSave) znSave.addEventListener("click", function () {
@@ -655,22 +652,44 @@ tr.tot td{background:#f5f9ff;font-weight:900;color:var(--navy)}
       w1: ($("ex-w1").value || "").trim(), w2: ($("ex-w2").value || "").trim() };
   }
   function examClear() { ["ex-q","ex-ok","ex-w1","ex-w2"].forEach(function (id) { var e = $(id); if (e) e.value = ""; }); var e2 = $("ex-q"); if (e2) e2.focus(); }
+  function attStats(list) {
+    var seen = {}, present = 0, now = new Date();
+    var key = now.getFullYear() + "-" + (now.getMonth() + 1) + "-" + now.getDate();
+    for (var i = 0; i < list.length; i++) {
+      var x = list[i], ph = String(x.phone || "");
+      if (ph) seen[ph] = 1;
+      var d = new Date(String(x.at || ""));
+      if (!isNaN(d.getTime())) {
+        var k2 = d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate();
+        if (k2 === key) present++;
+      }
+    }
+    var distinct = 0;
+    for (var p in seen) { if (seen.hasOwnProperty(p)) distinct++; }
+    return { present: present, distinct: distinct, absent: Math.max(0, distinct - present) };
+  }
+
   function loadAtt() {
     var box = $("att-box");
-    if (!box || !token) return;
-    box.innerHTML = '<p class="hint">بنجيب الحضور…</p>';
+    if (!box) return;
+    box.innerHTML = '<div class="row"><div class="stat"><span>حاضر النهاردة</span><b id="att-p">…</b></div>' +
+      '<div class="stat"><span>غايب</span><b id="att-a">…</b></div>' +
+      '<div class="stat"><span>المسجلين</span><b id="att-t">…</b></div></div><div id="att-rest"></div>';
+    if (!token) return;
     post({ action: "attlist", token: token }).then(function (res) {
-      if (!res || !res.ok) { box.innerHTML = '<p class="hint">مش قادرين نجيب الحضور.</p>'; return; }
-      var list = res.list || [], c = (data && data.course) || "";
-      var html = '<div class="row"><div class="stat"><span>حاضر النهاردة</span><b>' + ar(res.today || 0) + '</b></div>' +
-        '<div class="stat"><span>إجمالي المسجلين</span><b>' + ar(res.count || 0) + '</b></div></div>' +
-        '<p class="hint" style="margin:8px 0 6px">كود الحضور النهاردة: <b style="color:#0d2f4f;font-size:15px">' + esc(String(res.pin || "")) + '</b></p>' +
-        '<a class="open-lk" href="/att.html?c=' + esc(c) + '" target="_blank" rel="noopener">افتح صفحة تسجيل الحضور للطلاب ↗</a>';
-      html += list.length ? '<div style="margin-top:10px">' + list.map(function (x) {
-        return '<div class="lkrow"><b>' + ar(x.name) + '</b><span class="when">' + esc(String(x.phone || "")) + " · " + esc(String(x.at || "").slice(11)) + "</span></div>";
-      }).join("") + "</div>" : '<p class="hint" style="margin-top:10px">مفيش حد سجل حضور لسه.</p>';
-      box.innerHTML = html;
-    }).catch(function () { box.innerHTML = '<p class="hint">النت مش واصل.</p>'; });
+      if (!res || !res.ok) { var r0 = $("att-rest"); if (r0) r0.innerHTML = '<p class="hint">مش قادرين نجيب الحضور.</p>'; return; }
+      var list = res.list || [], st = attStats(list), cc = (data && data.course) || "";
+      if ($("att-p")) $("att-p").textContent = ar(st.present);
+      if ($("att-a")) $("att-a").textContent = ar(st.absent);
+      if ($("att-t")) $("att-t").textContent = ar(st.distinct);
+      var r = $("att-rest");
+      if (!r) return;
+      r.innerHTML = '<p class="hint" style="margin:10px 0 6px">كود الحضور النهاردة: <b style="color:#0d2f4f;font-size:15px">' + esc(String(res.pin || "")) + '</b></p>' +
+        '<a class="open-lk" href="/att.html?c=' + esc(cc) + '" target="_blank" rel="noopener">افتح صفحة تسجيل الحضور للطلاب ↗</a>' +
+        (list.length ? '<div style="margin-top:10px">' + list.map(function (x) {
+          return '<div class="lkrow"><b>' + ar(x.name) + '</b><span class="when">' + esc(String(x.phone || "")) + " · " + esc(String(x.at || "").slice(16, 21)) + "</span></div>";
+        }).join("") + "</div>" : '<p class="hint" style="margin-top:10px">مفيش حد سجل حضور لسه.</p>');
+    }).catch(function () { var r2 = $("att-rest"); if (r2) r2.innerHTML = '<p class="hint">النت مش واصل.</p>'; });
   }
   function loadSchedFiles() {
     var box = $("sd-files");
