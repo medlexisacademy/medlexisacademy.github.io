@@ -193,7 +193,7 @@ footer{padding-bottom:26px;}
     <p class="foot-note">© <span data-year>2026</span> أكاديمية ميدليكسيس. جميع الحقوق محفوظة.</p>
   </div>
 </footer>
-<script src="../../config.js?v=27"></script>
+<script src="../../config.js?v=200"></script>
 <script src="../../track.js?v=1"></script>
 <script src="../../subjects.js?v=1"></script>
 <script src="../../float.js?v=32"></script>
@@ -504,7 +504,6 @@ footer{padding-bottom:26px;}
       "رقم تليفوني: " + ph + "\n" +
       (em ? ("الإيميل: " + em + "\n") : "") +
       "المحافظة: " + gov + "\n" +
-      "نوع الحضور: " + mode + "\n" +
       "طريقة الدفع: " + pay + "\n" +
       "المطلوب: " + money().now + " جنيه\n" +
       "حوّلت: " + ((document.getElementById("b-sent").value || "").replace(/[^0-9]/g, "") || "—") + " جنيه\n" +
@@ -677,7 +676,7 @@ footer{padding-bottom:26px;}
         var subj = (location.pathname.match(/\/s\/([a-z0-9-]+)\//) || [])[1] || '';
         var amount = '';
         try { amount = String(($('b-now') || {}).textContent || '').trim(); } catch (e) {}
-        try { sessionStorage.setItem('mdx-bk', JSON.stringify({ name: nm, phone: ph, email: em, gov: gov, level: '1', mode: ($('b-mode') || {}).value || '', payment: ($('b-pay') || {}).value || '', subject: subj, amount: amount })); } catch (e) {}
+        try { sessionStorage.setItem('mdx-bk', JSON.stringify({ name: nm, phone: ph, email: em, gov: gov, level: '1', mode: ($('b-mode') || {}).value || '', payment: ($('b-pay') || {}).value || '', cert: !!($('b-cert') && $('b-cert').checked), subject: subj, amount: amount })); } catch (e) {}
         location.href = '/payment.html?c=' + encodeURIComponent(subj);
       } catch (e) { say('الصورة مش اتقريت. جرّب صورة تانية.', true); }
     };
