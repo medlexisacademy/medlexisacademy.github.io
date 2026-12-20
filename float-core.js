@@ -478,7 +478,7 @@
     nav.setAttribute("aria-label", "أقسام الكورس");
     nav.innerHTML = '<a href="/lecturer/' + LEC[s] + '.html">نبذة عن المحاضر<span>Lecturer</span></a>' +
       '<a href="/s/' + s + '/details.html">تفاصيل الكورس<span>Details</span></a>' +
-      '<a href="/s/' + s + '/booking.html" class="book-tab">من هنا اشترك في الكورس</a>';
+      '<a href="/pay.html?c=' + s + '" class="book-tab">من هنا اشترك في الكورس</a>';
     if (!ex) { var host = document.querySelector("div.nav.course-row"); if (host && host.parentNode) host.parentNode.insertBefore(nav, host.nextSibling); }
   }
   function paint() {
@@ -674,7 +674,7 @@
     nav.setAttribute("aria-label", "أقسام الكورس");
     nav.innerHTML = '<a href="/lecturer/' + LEC[s] + '.html">نبذة عن المحاضر</a>' +
       '<a href="/s/' + s + '/details.html">تفاصيل الكورس</a>' +
-      '<a href="/s/' + s + '/booking.html" class="book-tab">من هنا اشترك في الكورس</a>';
+      '<a href="/pay.html?c=' + s + '" class="book-tab">من هنا اشترك في الكورس</a>';
     return nav;
   }
   function paint(nav) {
@@ -732,7 +732,8 @@
     for (var i = 0; i < links.length; i++) {
       var a = links[i], h = a.getAttribute("href") || "";
       if ((a.textContent || "").indexOf("اشترك") === -1) continue;
-      if (/(^|\/)booking\.html(\?|$)/.test(h) && h.charAt(0) !== "/") a.setAttribute("href", "/s/" + c + "/booking.html");
+      if (/(^|\/)booking\.html(\?|$)/.test(h) && h.charAt(0) !== "/") a.setAttribute("href", "/pay.html?c=" + c);
+      else if (/(^|\/)booking\.html(\?|$)/.test(h)) a.setAttribute("href", "/pay.html?c=" + c);
     }
   }
   fix();
@@ -770,7 +771,7 @@
     a.style.cssText = "display:inline-block;margin-top:12px;font-weight:800;color:#1d6fd8;text-decoration:none;font-size:14px;";
     sec.appendChild(a);
     var btn = document.createElement("a");
-    btn.href = "/s/" + course + "/booking.html";
+    btn.href = "/pay.html?c=" + course;
     btn.textContent = "اشترك في الكورس";
     btn.style.cssText = "display:block;width:100%;box-sizing:border-box;text-align:center;margin-top:16px;background:#0f7a4d;color:#fff;font-weight:800;font-size:16px;padding:14px 16px;border-radius:12px;text-decoration:none;";
     sec.appendChild(btn);
@@ -811,7 +812,7 @@
     var host = document.querySelector("main") || document.body;
     var a = document.createElement("a");
     a.id = "mdx-details-sub";
-    a.href = "/s/" + course + "/booking.html";
+    a.href = "/pay.html?c=" + course;
     a.textContent = "اشترك في الكورس";
     a.style.cssText = "display:block;width:100%;box-sizing:border-box;text-align:center;margin:20px auto 28px;max-width:980px;background:#0f7a4d;color:#fff;font-weight:800;font-size:16px;padding:14px 16px;border-radius:12px;text-decoration:none;";
     host.appendChild(a);
@@ -847,7 +848,7 @@
         '<a href="/lecturer/' + LEC[c] + '.html">نبذة عن المحاضر</a>' +
         '<a href="/s/' + c + '/details.html">تفاصيل الكورس</a>' +
         '<a href="/s/' + c + '/schedule.html">الجدول والحضور والمتابعة</a>' +
-        '<a href="/s/' + c + '/booking.html" class="book-tab">من هنا اشترك في الكورس</a>';
+        '<a href="/pay.html?c=' + c + '" class="book-tab">من هنا اشترك في الكورس</a>';
       links = nav.querySelectorAll("a");
     }
     for (var q = 0; q < links.length; q++) {
