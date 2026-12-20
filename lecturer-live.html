@@ -57,7 +57,11 @@ button.mini{min-height:36px;margin:0;font-size:12.5px;padding:4px 8px}
 a.open-lk{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:10px;padding:12px;border-radius:12px;background:var(--green);color:#fff;font-size:14px;font-weight:800;text-decoration:none}
 .hdrback{display:inline-flex;align-items:center;gap:5px;background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.36);border-radius:10px;padding:6px 11px;font-family:inherit;font-size:12px;font-weight:800;text-decoration:none}
 @media (max-width:480px){header b{font-size:14px;white-space:nowrap}.hrow{gap:8px}header .hrow a{font-size:11px;padding:5px 8px}}
+.mini.on{background:#0f7d4f !important;color:#fff !important;border-color:#0f7d4f !important}
 </style>
+<link rel="preconnect" href="https://script.google.com" crossorigin>
+<link rel="dns-prefetch" href="https://script.google.com">
+
 </head>
 <body>
 <header>
@@ -308,10 +312,12 @@ a.open-lk{display:flex;align-items:center;justify-content:center;gap:6px;margin-
     ticker = setInterval(paintState, 1000);
   }
 
+  var CACHE = "mdx-live-cache";
   function load() {
     if (!token) return;
     post({ action: "sdata", token: token }).then(function (res) {
       if (!res || !res.ok) { token = ""; try { localStorage.removeItem(KEY); } catch (e) {} $("login-box").classList.remove("hide"); $("app").classList.add("hide"); return; }
+      try { localStorage.setItem(CACHE, JSON.stringify(res)); } catch (e) {}
       render(res);
     }).catch(function () {});
   }
@@ -325,6 +331,7 @@ a.open-lk{display:flex;align-items:center;justify-content:center;gap:6px;margin-
         return;
       }
       token = res.token; try { localStorage.setItem(KEY, token); } catch (e) {}
+      try { localStorage.setItem(CACHE, JSON.stringify(res)); } catch (e) {}
       $("ac").value = "";
       render(res);
     }).catch(function () { note($("note"), "النت مش واصل، جرّب تاني.", false); });
@@ -375,7 +382,7 @@ a.open-lk{display:flex;align-items:center;justify-content:center;gap:6px;margin-
     p.innerHTML = html;
     p.style.display = "block";
   }
-  function lvClose() { var p = $("lv-panel"); if (p) { p.style.display = "none"; p.innerHTML = ""; } }
+  function lvClose() { var p = $("lv-panel"); if (p) { p.style.display = "none"; p.innerHTML = ""; } var ab = document.querySelectorAll("[data-lv]"); for (var ai = 0; ai < ab.length; ai++) ab[ai].classList.remove("on"); }
   function lvHead(title) {
     return '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><b style="font-size:13px;color:#0d2f4f">' + title + '</b><button type="button" class="ghost mini" data-lv-close="1" style="width:auto;padding:4px 10px;font-size:11px">اقفل</button></div>';
   }
@@ -498,6 +505,9 @@ a.open-lk{display:flex;align-items:center;justify-content:center;gap:6px;margin-
     var b = t.closest("[data-lv]");
     if (b) {
       var k = b.getAttribute("data-lv");
+      var allB = document.querySelectorAll("[data-lv]");
+      for (var bi = 0; bi < allB.length; bi++) allB[bi].classList.remove("on");
+      b.classList.add("on");
       if (k === "exam") lvExam(); else if (k === "att") lvAtt(); else if (k === "sched") lvSched(); else lvFiles();
       return;
     }
@@ -678,6 +688,7 @@ a.open-lk{display:flex;align-items:center;justify-content:center;gap:6px;margin-
   });
 
   try { token = localStorage.getItem(KEY) || ""; } catch (e) {}
+  try { var c0l = localStorage.getItem(CACHE); if (token && c0l) render(JSON.parse(c0l)); } catch (e) {}
   load();
 })();
 </script>
