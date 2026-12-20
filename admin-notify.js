@@ -76,7 +76,7 @@
         var read = e.read === true || e.read === 1 || e.read === '1';
         html += '<div class="it' + (read ? '' : ' unread') + '" data-serial="' + esc(e.serial || '') + '">'
           + '<div class="t1"><span class="tag">' + esc(TYPE[type] || type || 'حدث') + '</span>' + esc(e.name || '') + '</div>'
-          + '<div class="t2">' + (e.serial ? 'سيريال: ' + esc(e.serial) + ' · ' : '') + (e.course ? esc(e.course) + ' · ' : '') + (e.amount ? esc(e.amount) + ' · ' : '') + esc(e.time || e.created_at || '') + '</div></div>';
+          + '<div class="t2">' + (e.serial ? 'سيريال: ' + esc(e.serial) + ' · ' : '') + (e.course ? esc(e.course) + ' · ' : '') + (e.amount ? esc(e.amount) + ' · ' : '') + esc(e.ts || e.time || e.created_at || '') + '</div></div>';
       });
       body().innerHTML = html;
       Array.prototype.forEach.call(body().querySelectorAll('.it'), function (el) {
@@ -99,11 +99,11 @@
       var code = String(d.code || '');
       var html = '<div class="it" style="cursor:default">'
         + kv('الاسم', d.name) + kv('السيريال', d.serial) + kv('الموبايل', d.phone)
-        + kv('الكورس', d.course) + kv('الحالة', stTxt)
+        + kv('الكورس', d.course_name || d.course) + (d.level ? kv('المستوى', d.level) : '') + kv('الحالة', stTxt)
         + kv('المبلغ', d.amount)
         + (code ? kv('كود التفعيل', code, '<span class="code">' + esc(code) + '</span><button class="cp" type="button" id="mdx-nv-cp">نسخ</button>') : '')
         + kv('تاريخ التسجيل', d.created_at) + kv('تاريخ التفعيل', d.activated_at)
-        + (d.proof_url ? '<img class="pf" src="' + esc(d.proof_url) + '" alt="صورة التحويل">' : '<div class="t2" style="margin-top:10px;">مفيش صورة تحويل.</div>')
+        + (d.proof_url || d.proof_thumb ? '<img class="pf" src="' + esc(d.proof_url || d.proof_thumb) + '" alt="صورة التحويل">' : '<div class="t2" style="margin-top:10px;">مفيش صورة تحويل.</div>')
         + '</div>';
       body().innerHTML = html;
       var cp = body().querySelector('#mdx-nv-cp');
