@@ -542,9 +542,35 @@
 <script>
 (function () {
   function $(i) { return document.getElementById(i); }
+  function say(t, bad) { var m = $('b-msg'); if (m) { m.className = 'status show' + (bad ? ' error' : ''); m.textContent = t || ''; } }
+  say('');
   var btn = $('b-send'); if (!btn) return;
   try { var sp = btn.querySelector('.bi span') || btn; sp.textContent = 'تكمله الدفع'; } catch (e) {}
-  function say(t, bad) { var m = $('b-msg'); if (m) { m.className = 'status show' + (bad ? ' error' : ''); m.textContent = t || ''; } }
+  var fi = $('b-file');
+  var pv = $('b-prev'); if (pv && !pv.querySelector('img')) pv.style.display = 'none';
+  var tiles = document.querySelector('.pay-tiles');
+  var amt = $('b-now');
+  if (tiles && amt && !document.getElementById('mdx-amt')) {
+    var box = document.createElement('p');
+    box.id = 'mdx-amt';
+    box.style.cssText = 'margin:0 0 10px;font-weight:900;color:#0b2b45;font-size:15.5px;';
+    box.innerHTML = 'المبلغ المطلوب: <b>' + String(amt.textContent || '').trim() + ' جنيه</b>';
+    tiles.parentNode.insertBefore(box, tiles);
+  }
+  if (fi && !document.getElementById('mdx-up')) {
+    fi.style.display = 'none';
+    var wrap = document.createElement('div');
+    wrap.id = 'mdx-up';
+    wrap.style.cssText = 'display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:16px;border:2px dashed #9fb6cf;border-radius:14px;background:#f7fbff;cursor:pointer;margin:0 0 10px;text-align:center;';
+    wrap.innerHTML = '<div style="font-size:26px;line-height:1;">&#128247;</div><div id="mdx-up-t" style="font-weight:900;color:#0d2f4f;font-size:14.5px;">حط صورة التحويل هنا</div><div style="color:#5a6b7d;font-size:12px;">اضغط واختار الصورة من موبايلك</div><img id="mdx-thumb" alt="" hidden style="max-width:100%;border-radius:12px;margin-top:8px;border:1px solid #dbe6f2;">';
+    fi.parentNode.insertBefore(wrap, fi);
+    wrap.addEventListener('click', function () { try { fi.click(); } catch (e) {} });
+    fi.addEventListener('change', function () {
+      var f = (fi.files || [])[0], th = document.getElementById('mdx-thumb'), tt = document.getElementById('mdx-up-t');
+      if (f && th) { th.src = URL.createObjectURL(f); th.hidden = false; if (tt) tt.textContent = 'تم اختيار الصورة — اضغط لتغييرها'; }
+      if (pv) pv.style.display = 'none';
+    });
+  }
   document.addEventListener('click', function (ev) {
     var t = ev.target; if (!t || !t.closest || !t.closest('#b-send')) return;
     ev.preventDefault(); ev.stopImmediatePropagation();
@@ -553,7 +579,7 @@
     if (String(ph).replace(/\D/g, '').length < 10) { say('رقم تليفونك مش مظبوط', true); return; }
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(String(em))) { say('اكتب إيميل صح', true); return; }
     if (!gov) { say('اختار المحافظة', true); return; }
-    var fi = $('b-file'), f = fi && fi.files ? (fi.files || [])[0] : null;
+    var f = fi && fi.files ? (fi.files || [])[0] : null;
     if (!f) { say('لازم تحط صورة التحويل الأول', true); return; }
     say('بنجهّز الصورة...');
     var img = new Image(), url = URL.createObjectURL(f);
