@@ -56,10 +56,17 @@ main.pg{padding-top:14px;}
         <h2>بيانات الطالب</h2>
         <label for="f-name">الاسم</label>
         <input type="text" id="f-name" placeholder="الاسم بالكامل">
-        <label for="f-serial">رقم الطلب (الرقم التسلسلي)</label>
-        <input type="text" id="f-serial" class="ro" readonly placeholder="هيتكتب أوتوماتيك بعد ما تبعت بياناتك">
         <label for="f-course">الكورس</label>
-        <input type="text" id="f-course" class="ro" readonly>
+        <select id="f-course">
+          <option value="medical-translation">الترجمة الطبية</option>
+          <option value="interpreting">الترجمة الفورية</option>
+          <option value="kids-english">تأسيس إنجليزي</option>
+          <option value="kids-arabic">لغة عربية للأطفال</option>
+          <option value="kids-math">تأسيس رياضيات</option>
+          <option value="conversation">كورس المحادثة</option>
+          <option value="arabic-foreigners">تأهيل الأعاجم</option>
+          <option value="quran">تحفيظ القرآن</option>
+        </select>
         <label for="f-phone">رقم التليفون</label>
         <input type="tel" id="f-phone" dir="ltr" inputmode="tel" placeholder="01xxxxxxxxx">
         <label for="f-email">الإيميل</label>
@@ -69,20 +76,21 @@ main.pg{padding-top:14px;}
           <option value="">اختار المحافظة</option>
           <option>القاهرة</option><option>الجيزة</option><option>الإسكندرية</option><option>القليوبية</option><option>الشرقية</option><option>الدقهلية</option><option>الغربية</option><option>المنوفية</option><option>البحيرة</option><option>كفر الشيخ</option><option>دمياط</option><option>بورسعيد</option><option>الإسماعيلية</option><option>السويس</option><option>شمال سيناء</option><option>جنوب سيناء</option><option>الفيوم</option><option>بني سويف</option><option>المنيا</option><option>أسيوط</option><option>سوهاج</option><option>قنا</option><option>الأقصر</option><option>أسوان</option><option>البحر الأحمر</option><option>الوادي الجديد</option><option>مطروح</option>
         </select>
+        <label for="f-country">البلد <span style="font-weight:700;color:#8aa0b6;font-size:12px;">(اختياري)</span></label>
+        <input type="text" id="f-country" placeholder="مصر" value="مصر">
       </div>
 
       <div class="pcard">
         <h2>نوع الحضور</h2>
         <div class="modes">
           <div class="m on">أونلاين (زوم مباشر)</div>
-          <div class="m">مسجل</div>
         </div>
       </div>
 
       <div class="pcard">
         <h2>الدفع</h2>
         <label for="f-pay">طريقة الدفع</label>
-        <select id="f-pay"><option value="instapay">إنستا باي</option><option value="vodafone">محفظة كاش</option></select>
+        <select id="f-pay"><option value="">اختار لو تحب (اختياري)</option><option value="instapay">إنستا باي</option><option value="vodafone">محفظة كاش</option></select>
         <div class="pay-tiles" data-pay-tiles style="margin:12px 0 0;"></div>
         <p style="margin:10px 0 0;font-size:13px;font-weight:800;color:#0b2b45;">اسم الحساب: <b>محمد.ع.ا</b></p>
         <p style="margin:12px 0 4px;font-size:13px;color:#5a6b7d;">المطلوب</p>
@@ -111,6 +119,10 @@ main.pg{padding-top:14px;}
 
       <button class="btn-send" id="f-send" type="button">ابعت بياناتي لاستلام الكود</button>
       <p class="err" id="f-err"></p>
+      <div class="pcard" style="margin-top:12px;">
+        <h2>رقم المسلسل</h2>
+        <input type="text" id="f-serial" class="ro" readonly placeholder="هيتكتب هنا بعد ما تبعت بياناتك">
+      </div>
     </form>
 
     <div id="f-done" hidden>
@@ -146,7 +158,7 @@ main.pg{padding-top:14px;}
   var subj = (location.search.match(/[?&]c=([a-z0-9-]+)/) || [])[1] || '';
   var name = subj ? (CN[subj] || subj) : 'الترجمة الطبية';
   if (!subj) subj = 'medical-translation';
-  if ($('f-course')) $('f-course').value = name;
+  if ($('f-course')) { try { $('f-course').value = subj; } catch (e) {} }
   var y = $('f-year'); if (y) y.textContent = String(new Date().getFullYear());
   var PRICE = 2000;
   try {
@@ -192,7 +204,9 @@ main.pg{padding-top:14px;}
   if ($('f-send')) $('f-send').addEventListener('click', function () {
     var btn = this;
     err('');
-    var nm = ($('f-name') || {}).value || '', ph = ($('f-phone') || {}).value || '', em = ($('f-email') || {}).value || '', gov = ($('f-gov') || {}).value || '', sent = ($('f-sent') || {}).value || '', pay = ($('f-pay') || {}).value || 'instapay';
+    var nm = ($('f-name') || {}).value || '', ph = ($('f-phone') || {}).value || '', em = ($('f-email') || {}).value || '', gov = ($('f-gov') || {}).value || '', sent = ($('f-sent') || {}).value || '', pay = ($('f-pay') || {}).value || '', country = ($('f-country') || {}).value || '';
+    subj = ($('f-course') || {}).value || subj;
+    name = CN[subj] || subj;
     if (String(nm).trim().length < 3) { err('اكتب اسمك بالكامل'); return; }
     if (String(ph).replace(/\D/g, '').length < 10) { err('رقم تليفونك مش مظبوط'); return; }
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(String(em))) { err('اكتب إيميل صح'); return; }
@@ -200,7 +214,7 @@ main.pg{padding-top:14px;}
     if (!String(sent).replace(/\D/g, '')) { err('اكتب المبلغ اللي حوّلته'); return; }
     if (!PROOF) { err('لازم صورة التحويل — من غيرها مفيش تفعيل'); return; }
     btn.disabled = true;
-    var data = { name: nm, phone: ph, email: em, mode: 'online', payment: pay, subject: subj, level: '1', gov: gov, sent: String(sent).replace(/\D/g, ''), cert: cert ? 1 : 0, notes: 'المحافظة: ' + gov + ' | المطلوب: ' + amount() + ' جنيه | حوّل: ' + String(sent).replace(/\D/g, '') + ' | الشهادة: ' + (cert ? 'مع الشهادة (+500)' : 'بدون شهادة') };
+    var data = { name: nm, phone: ph, email: em, mode: 'online', payment: pay || 'instapay', subject: subj, country: country, level: '1', gov: gov, sent: String(sent).replace(/\D/g, ''), cert: cert ? 1 : 0, notes: 'المحافظة: ' + gov + (country ? ' | البلد: ' + country : '') + ' | المطلوب: ' + amount() + ' جنيه | حوّل: ' + String(sent).replace(/\D/g, '') + ' | الشهادة: ' + (cert ? 'مع الشهادة (+500)' : 'بدون شهادة') };
     err('بنسجّل بياناتك...');
     post('register', data).then(function (r) {
       if (!r || !r.ok) { var e1 = new Error('register'); e1.stage = 'register'; e1.res = r; throw e1; }
@@ -225,7 +239,7 @@ main.pg{padding-top:14px;}
         'رقم تليفوني: ' + ph + '\n' +
         (em ? ('الإيميل: ' + em + '\n') : '') +
         'المحافظة: ' + gov + '\n' +
-        'طريقة الدفع: ' + (pay === 'instapay' ? 'إنستا' : 'محفظة كاش') + '\n' +
+        (pay ? ('طريقة الدفع: ' + (pay === 'instapay' ? 'إنستا' : 'محفظة كاش') + '\n') : '') +
         'المطلوب: ' + amount() + ' جنيه\n' +
         'حوّلت: ' + String(sent).replace(/\D/g, '') + ' جنيه\n' +
         'الشهادة المعتمدة: ' + (cert ? 'مع الشهادة (+500)' : 'بدون') + '\n' +
