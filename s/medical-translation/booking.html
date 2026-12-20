@@ -429,6 +429,26 @@ footer{padding-bottom:26px;}
       serial = r.serial;
       sending(false);
       finish(!!r.repeat, r.name);
+      try {
+        var fA = (fileInput.files || [])[0];
+        var fEl = document.getElementById("b-from");
+        var fromA = fEl ? String(fEl.value || "").replace(/\D/g, "") : "";
+        if (fA && fromA.length < 10) {
+          var fpA = String((document.getElementById("b-phone") || {}).value || "").replace(/\D/g, "");
+          if (fpA.length >= 10 && fEl) { fEl.value = fpA; fromA = fpA; }
+        }
+        if (fA && fromA.length >= 10) {
+          var sentA = String((document.getElementById("b-sent") || {}).value || "").replace(/[^0-9]/g, "");
+          say("وصلت بياناتك، وبترفع صورة التحويل...");
+          toB64(fA).then(function (b64) {
+            return api("proofup", { serial: serial, data: b64, mime: "image/jpeg", name: "transfer.jpg", sent: sentA, from: fromA });
+          }).then(function (p) {
+            if (p && p.ok) { say("تم استلام بياناتك وصورة التحويل — بعد المراجعة بيوصلك كود التفعيل على واتساب."); }
+            else if (p && p.error === "already") { say("بياناتك وصورتك وصلوا قبل كده — بعد المراجعة بيوصلك كود التفعيل على واتساب."); }
+            else { say("البيانات وصلت، بس صورة التحويل ما اتبعتتش. اضغط «ارفع صورة التحويل» تحت تاني.", true); }
+          }).catch(function () { say("البيانات وصلت، بس صورة التحويل ما اتبعتتش. اضغط «ارفع صورة التحويل» تحت تاني.", true); });
+        }
+      } catch (eA) {}
       return null;
     }).catch(function () { sending(false); say("النت بطيء أو مش واصل. لو الطلب اترسل هيظهرلك رقمه — استنى لحظة ودوس تاني لو ما ظهرش.", true); });
   });
