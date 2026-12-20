@@ -290,25 +290,18 @@
 
   function safeBottom() {
     var vh = window.innerHeight || document.documentElement.clientHeight;
-    var need = 74, i, r;
     var ft = document.querySelector("footer");
     if (ft) {
-      r = ft.getBoundingClientRect();
-      if (r.height > 0 && r.top < vh && r.bottom > 0) {
-        var fo = vh - Math.max(r.top, 0);
-        if (fo > vh * 0.72) return -1;
-        if (fo + 14 > need) need = fo + 14;
-      }
+      var fr = ft.getBoundingClientRect();
+      if (fr.height > 0 && fr.top < vh && fr.bottom > 0) return -1;
     }
-    var nodes = document.querySelectorAll(".btn.wide, button.btn, .pay-tiles, .mdx-paycard");
-    for (i = 0; i < nodes.length; i++) {
-      r = nodes[i].getBoundingClientRect();
+    var nodes = document.querySelectorAll(".btn.wide, button.btn, .mdx-paycard, .pay-tiles");
+    for (var i = 0; i < nodes.length; i++) {
+      var r = nodes[i].getBoundingClientRect();
       if (!r.height || r.top >= vh || r.bottom <= 0) continue;
-      var ov = vh - Math.max(r.top, 0);
-      if (ov > vh * 0.6) continue;
-      if (ov + 14 > need) need = ov + 14;
+      if (r.top > vh * 0.45) return -1;
     }
-    return need;
+    return 74;
   }
   function place() {
     if (!box) return;

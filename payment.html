@@ -186,32 +186,52 @@
       .catch(function () {});
   }
   autoReg();
+  var SECRET = '';
   if ($('p-go')) $('p-go').addEventListener('click', function () {
     var btn = this;
     say('');
     if (!BK.name || !BK.phone) { say('لسه مفيش بيانات. ارجع لصفحة الكورس واكتب بياناتك الأول.', true); return; }
-    if (!PROOF) { say('لازم صورة التحويل. اختار الصورة الأول.', true); return; }
-    btn.disabled = true; say('بنسجّل بياناتك...');
+    if (!PROOF) { say('لازم صورة التحويل الأول. اختار الصورة اللي حوّلت منها.', true); return; }
+    btn.disabled = true;
     var payload = { name: BK.name, phone: BK.phone, email: BK.email || '', mode: BK.mode || 'online', payment: BK.payment || 'vodafone', subject: BK.subject || '', level: BK.level || '1', gov: BK.gov || '', notes: 'المحافظة: ' + (BK.gov || '') + ' | المطلوب: ' + (BK.amount || '') + ' جنيه' };
+    var serial = '';
+    say('بنسجّل بياناتك...');
     post('register', payload).then(function (r) {
-      if (!r || !r.ok) { btn.disabled = false; say('مش اتسجل: ' + String((r && r.error) || '') + ' — جرّب تاني.', true); return null; }
-      var serial = String(r.serial || '');
-      say('اتسجل رقم طلبك: ' + serial + ' — بنرفع صورة التحويل...');
+      if (!r || !r.ok) { var e1 = new Error('register'); e1.stage = 'register'; e1.res = r; throw e1; }
+      serial = String(r.serial || '');
+      SECRET = String(r.secret || r.ssecret || r.psecret || r.pass || '');
+      setSerial(serial);
+      try { localStorage.setItem('mdx-serial', serial); } catch (e) {}
+      say('رقم طلبك ' + serial + ' — بنرفع صورة التحويل...');
       var b64 = PROOF.replace(/^data:[^,]*,/, '');
-      return post('proofup', { serial: serial, data: b64, mime: 'image/jpeg', name: 'transfer.jpg', sent: '', from: String(BK.phone || '').replace(/\D/g, '') }).then(function (p) {
-        btn.disabled = false;
-        var okP = !!(p && (p.ok || p.error === 'already'));
-        say(okP ? ('تم استلام بياناتك وصورة التحويل — رقم طلبك ' + serial + '. استنى كود التفعيل من الإدارة على واتساب.') : ('البيانات اتسجلت برقم ' + serial + '، بس الصورة ما اترفعتش. ابعت التفاصيل على واتساب تحت.'), !okP);
-        var wa = $('p-wa'), nx = $('p-next');
-        if (wa) {
-          var txt = 'السلام عليكم، أنا ' + BK.name + '\nرقم الطلب: ' + serial + '\nمن كورس ' + (CN[BK.subject] || BK.subject || '') + ' — أكاديمية ميدليكسيس\nرقم تليفوني: ' + BK.phone + '\nالمبلغ: ' + (BK.amount || '') + '\nصورة التحويل مرفوعة على الموقع.';
-          wa.href = 'https://wa.me/201289499878?text=' + encodeURIComponent(txt);
-        }
-        if (nx) nx.hidden = false;
-        try { sessionStorage.removeItem('mdx-proof'); } catch (e) {}
-        try { localStorage.setItem('mdx-serial', serial); } catch (e) {}
+      return post('proofup', { serial: serial, data: b64, mime: 'image/jpeg', name: 'transfer.jpg', sent: '', from: String(BK.phone || '').replace(/\D/g, '') }).then(function (pr) {
+        return { pr: pr, serial: serial };
       });
-    }).catch(function () { btn.disabled = false; say('النت مش واصل. جرّب تاني.', true); });
+    }).then(function (o) {
+      var pr = o.pr, okP = !!(pr && (pr.ok || pr.error === 'already'));
+      if (!okP) {
+        btn.disabled = false;
+        say('بياناتك اتسجلت برقم ' + o.serial + '، بس صورة التحويل ما وصلتش. بياناتك محفوظة — دوس الزرار تاني.', true);
+        return;
+      }
+      try {
+        sessionStorage.setItem('mdx-final', JSON.stringify({ name: BK.name, phone: BK.phone, email: BK.email || '', gov: BK.gov || '', subject: BK.subject || '', amount: BK.amount || '', serial: o.serial, secret: SECRET }));
+        sessionStorage.removeItem('mdx-proof');
+      } catch (e) {}
+      try { localStorage.setItem('mdx-serial', o.serial); } catch (e) {}
+      say('تم استلام بياناتك وصورة التحويل. بنفتح لك صفحة رقمك السري...');
+      location.href = '/secret.html';
+    }).catch(function (err) {
+      btn.disabled = false;
+      if (err && err.stage === 'register') {
+        var m = String((err.res && err.res.error) || '');
+        if (m === 'phone') say('رقم الموبايل مش مظبوط. راجع الرقم في صفحة الحجز وارجع تاني — بياناتك محفوظة.', true);
+        else if (m === 'email') say('الإيميل مش مظبوط. راجع الإيميل في صفحة الحجز وارجع تاني — بياناتك محفوظة.', true);
+        else say('مقدرناش نسجل بياناتك دلوقتي. بياناتك محفوظة — دوس الزرار تاني بعد شوية.', true);
+      } else {
+        say('النت قطع. بياناتك محفوظة — دوس الزرار تاني.', true);
+      }
+    });
   });
 })();
 </script>
