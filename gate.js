@@ -124,7 +124,7 @@
       note.textContent = "بنتأكد...";
       fetch(window.MEDLEXIS_API || "", { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, cache: "no-store", body: JSON.stringify({ action: "verify_pin", token: tok(), data: { pin: pin } }) })
         .then(function (r) { return r.text(); }).then(function (t) { var r = {}; try { r = JSON.parse(t); } catch (e) {} if (r && r.ok) close(true); else note.textContent = (r && r.error === "locked") ? "محاولات كتير — استنى شوية." : "الرقم السري مش صح."; })
-        .catch(function () { note.textContent = "مش قادر أوصل — جرّب تاني."; });
+        .catch(function () { note.textContent = "مش قادر أوصل للسيرفر — جرّب تاني."; });
     });
   }
 
@@ -199,15 +199,31 @@
     });
   };
 
+  /* كود الخطأ بالإنجليزي بيتسجل في الكونسول بس — اللي بيظهر للمستخدم عربي */
+  window.__mdxAr = function (code) {
+    var c = String(code == null ? "" : code).toLowerCase().trim();
+    var m = {
+      auth: "الجلسة انتهت", bad: "البيانات مش مقبولة",
+      unknown: "الأكشن مش موجود في السيرفر", notfound: "الأكشن مش موجود في السيرفر",
+      nopattern: "مفيش نمط محفوظ", locked: "محاولات كتير",
+      limit: "وصل للحد", limit10: "وصل للحد", cap: "وصل للحد",
+      owner: "الإيميل ده مالك اللوحة", old: "كلمة المرور الحالية غلط",
+      opts: "ناقص إجابات", cool: "استنى شوية", cooldown: "استنى شوية",
+      many: "محاولات كتير", wait: "استنى شوية", network: "مش قادر أوصل للسيرفر",
+      noaccess: "مفيش صلاحية", expired: "الجلسة انتهت"
+    };
+    if (m[c]) return m[c];
+    if (!c) return "خطأ";
+    if (/^[0-9]+$/.test(c)) return "رقم " + c.replace(/[0-9]/g, function (d) { return "٠١٢٣٤٥٦٧٨٩"[+d]; });
+    try { console.log("mdx error code:", c); } catch (e) {}
+    return "خطأ من السيرفر";
+  };
+
   window.__mdxErrDetail = function (res, j) {
     try {
-      if (j && j.error) return "(" + String(j.error).slice(0, 24) + ")";
-      if (res && res.status) return "HTTP " + res.status;
-      if (res && res.error) {
-        var e = String(res.error);
-        if (/fetch|network|load failed|timeout/i.test(e)) return "";
-        return e.slice(0, 24);
-      }
+      if (j && j.error) { try { console.log("mdx error code:", j.error); } catch (e) {} return "(" + window.__mdxAr(j.error) + ")"; }
+      if (res && res.status) { try { console.log("mdx http status:", res.status); } catch (e) {} return "(السيرفر رد " + window.__mdxAr(res.status) + ")"; }
+      if (res && res.error) { try { console.log("mdx network error:", res.error); } catch (e) {} }
     } catch (e) {}
     return "";
   };
@@ -268,7 +284,7 @@
       function done() { note.textContent = "اتحفظ."; setTimeout(function () { ov.remove(); location.reload(); }, 700); }
       function savePin(pin) {
         window.__mdxPost({ action: "set_pin", token: tok(), data: { pin: pin } }).then(function (res) {
-          if (!res.ok) { window.__mdxFail(note, "مش قادر أوصل — جرّب تاني.", function () { savePin(pin); }, window.__mdxErrDetail(res)); return; }
+          if (!res.ok) { window.__mdxFail(note, "مش قادر أوصل للسيرفر — جرّب تاني.", function () { savePin(pin); }, window.__mdxErrDetail(res)); return; }
           var r = res.json || {};
           if (r.ok) { done(); return; }
           if (r.error === "auth") { note.style.color = "#a3231b"; note.textContent = "الجلسة انتهت — سجّل دخول تاني."; return; }
@@ -388,7 +404,7 @@
       note.style.color = "#5a6b7d"; note.textContent = "بنتأكد...";
       window.__mdxPost({ action: "verify_pattern", token: tok(), data: { pattern: val } }).then(function (res) {
         var r = res && res.json ? res.json : {};
-        if (!res.ok) { window.__mdxFail(note, "مش قادر أوصل — جرّب تاني.", function () { tryPattern(val); }, window.__mdxErrDetail(res)); return; }
+        if (!res.ok) { window.__mdxFail(note, "مش قادر أوصل للسيرفر — جرّب تاني.", function () { tryPattern(val); }, window.__mdxErrDetail(res)); return; }
         if (r && r.ok) { ov.remove(); onOk && onOk(); return; }
         if (r && r.error === "locked") { note.textContent = "محاولات كتير — استنى " + Math.max(1, Math.ceil(Number(r.retry_in || 900) / 60)) + " دقيقة."; return; }
         if (r && r.error === "nopattern") { note.textContent = "مفيش نمط محفوظ."; return; }
@@ -417,7 +433,7 @@
       if (!val || val.split("-").length < 4) { note.style.color = "#a3231b"; note.textContent = "ارسم ٤ نقط على الأقل."; return; }
       note.style.color = "#5a6b7d"; note.textContent = "بنحفظ...";
       window.__mdxPost({ action: "set_pattern", token: tok(), data: { pattern: val } }).then(function (res) {
-        if (!res.ok) { window.__mdxFail(note, "مش قادر أوصل — جرّب تاني.", function () { savePattern(val); }, window.__mdxErrDetail(res)); return; }
+        if (!res.ok) { window.__mdxFail(note, "مش قادر أوصل للسيرفر — جرّب تاني.", function () { savePattern(val); }, window.__mdxErrDetail(res)); return; }
         var r = res.json || {};
         if (r.ok && r.set === true) { note.style.color = "#0a6b3d"; note.textContent = "اتحفظ — " + (r.dots || val.split("-").length) + " نقطة."; return; }
         if (r.error === "bad") { note.style.color = "#a3231b"; note.textContent = "الرسم مش مقبول — ٤ نقط على الأقل ومن غير تكرار."; return; }

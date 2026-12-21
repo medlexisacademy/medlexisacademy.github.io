@@ -481,7 +481,7 @@ input,select,textarea{min-height:44px !important;border-radius:12px !important;b
           renderList();
           if (typeof load === "function") { try { load(); } catch (e) {} }
         } else {
-          if (note) note.textContent = "مش اتعمل: " + ((r && r.error) || "خطأ");
+          if (note) note.textContent = "مش اتعمل — " + (window.__mdxAr ? window.__mdxAr(r && r.error) : "خطأ");
         }
       }).catch(function () { if (note) note.textContent = "مش قادر أوصل — جرّب تاني"; });
       });
@@ -581,7 +581,7 @@ input,select,textarea{min-height:44px !important;border-radius:12px !important;b
           b.disabled = true; b.textContent = "بيتصدر...";
           call("reissue", { serial: b.getAttribute("data-s") }).then(function (res) {
             b.disabled = false; b.textContent = "تم استلام المبلغ";
-            if (!res || !res.ok) { alert("مش اتعمل: " + ((res && res.error) || "")); return; }
+            if (!res || !res.ok) { alert("مش اتعمل — " + (window.__mdxAr ? window.__mdxAr(res && res.error) : "خطأ")); return; }
             alert("الكود للطلب " + res.serial + ": " + res.code + "\nابعته للطالب على واتساب.");
             load();
           }).catch(function () { b.disabled = false; b.textContent = "تم استلام المبلغ"; });
@@ -612,7 +612,7 @@ input,select,textarea{min-height:44px !important;border-radius:12px !important;b
         b.disabled = true; b.textContent = "بيتصدر...";
         call("reissue", { serial: serial }).then(function (res) {
           b.disabled = false; b.textContent = "كود جديد (يلغي القديم — لو الطالب ضيّع الكود أو غيّر الموبايل)";
-          if (!res || !res.ok) { alert("مش اتعمل: " + ((res && res.error) || "")); return; }
+          if (!res || !res.ok) { alert("مش اتعمل — " + (window.__mdxAr ? window.__mdxAr(res && res.error) : "خطأ")); return; }
           alert("الكود الجديد للطلب " + res.serial + ": " + res.code + "\nابعته للطالب على واتساب.");
           load();
         }).catch(function () { b.disabled = false; b.textContent = "كود جديد (يلغي القديم — لو الطالب ضيّع الكود أو غيّر الموبايل)"; });
@@ -938,7 +938,7 @@ input,select,textarea{min-height:44px !important;border-radius:12px !important;b
     call("list").then(function (res) {
       if (!res.ok) {
         if (res.error === "auth") { signedOut(); return; }
-        err.textContent = "حصلت مشكلة: " + (res.error || "");
+        err.textContent = "حصلت مشكلة — " + (window.__mdxAr ? window.__mdxAr(res.error) : "خطأ");
         return;
       }
       state.role = res.role; state.email = res.email; state.rows = res.rows || [];
@@ -1118,10 +1118,10 @@ input,select,textarea{min-height:44px !important;border-radius:12px !important;b
             lmsg("");
             cooldown(s2);
           } else if (/sendfail|mail|smtp|quota/.test(why)) { lmsg("الإيميل مش بيتبعت دلوقتي — جرّب تاني بعد شوية"); }
-          else { lmsg("مفيش كود اتبعت — السبب: " + (res.reason || res.error || "غير معروف")); }
+          else { lmsg("مفيش كود اتبعت — السبب: " + (window.__mdxAr ? window.__mdxAr(res.reason || res.error) : "خطأ")); }
           return;
         }
-        if (res.ok !== true && sentFlag !== true) { lmsg("السيرفر رد: " + (res.error || "خطأ")); return; }
+        if (res.ok !== true && sentFlag !== true) { lmsg("السيرفر رد: " + (window.__mdxAr ? window.__mdxAr(res.error) : "خطأ")); return; }
         lmsg("تم — الكود اتبعت على إيميل الأكاديمية " + (res.email || "medlexisacademy@gmail.com"), true);
         var lf = Number(localStorage.getItem("mdx-lf") || 0);
         if (res.resent === true) { localStorage.setItem("mdx-lf", "0"); }
@@ -1212,7 +1212,7 @@ input,select,textarea{min-height:44px !important;border-radius:12px !important;b
     var pw = document.getElementById("new-pass").value;
     if (!em || pw.length < 8) { err.textContent = "اكتب إيميل صحيح وكلمة مرور 8 حروف على الأقل."; return; }
     call("users", { add: em, password: pw, role: role }).then(function (res) {
-      if (!res.ok) { err.textContent = "مش اتعمل: " + (res.error || ""); return; }
+      if (!res.ok) { err.textContent = "مش اتعمل — " + (window.__mdxAr ? window.__mdxAr(res.error) : "خطأ"); return; }
       document.getElementById("new-email").value = ""; document.getElementById("new-pass").value = "";
       err.textContent = "تمت الإضافة."; load();
     });
@@ -1227,7 +1227,7 @@ input,select,textarea{min-height:44px !important;border-radius:12px !important;b
     var pw = document.getElementById("reset-pass").value;
     if (!em || pw.length < 8) { err.textContent = "اكتب الإيميل وكلمة مرور 8 حروف على الأقل."; return; }
     call("users", { setpass: em, password: pw }).then(function (res) {
-      if (!res.ok) { err.textContent = "مش اتعمل: " + (res.error || ""); return; }
+      if (!res.ok) { err.textContent = "مش اتعمل — " + (window.__mdxAr ? window.__mdxAr(res.error) : "خطأ"); return; }
       document.getElementById("reset-email").value = ""; document.getElementById("reset-pass").value = "";
       err.textContent = "تم تغيير كلمة المرور.";
     });
@@ -1240,7 +1240,7 @@ input,select,textarea{min-height:44px !important;border-radius:12px !important;b
     if (newp.length < 8) { document.getElementById("pw-note").textContent = "كلمة المرور الجديدة 8 حروف على الأقل."; return; }
     post({ action: "passwd", data: { token: token, old: oldp, password: newp } }).then(function (res) {
       var note = document.getElementById("pw-note");
-      if (!res.ok) { note.textContent = res.error === "old" ? "كلمة المرور الحالية غلط." : "مش اتعمل: " + (res.error || ""); return; }
+      if (!res.ok) { note.textContent = res.error === "old" ? "كلمة المرور الحالية غلط." : "مش اتعمل — " + (window.__mdxAr ? window.__mdxAr(res.error) : "خطأ"); return; }
       document.getElementById("my-old").value = ""; document.getElementById("my-new").value = "";
       note.textContent = "تم التغيير. هتفضل مسجل دخول على الجهاز ده.";
     });
@@ -1507,7 +1507,7 @@ input,select,textarea{min-height:44px !important;border-radius:12px !important;b
           if (rb) rb.click();
         } else {
           var map = { noemail: "الطالب مفيش عنده إيميل — زوّده الأول", mail: "الإيميل مرفوض من جوجل — جرّب بعد شوية", auth: "الجلسة انتهت — سجّل دخول تاني", forbidden: "مش مسموح", notfound: "الطلب مش موجود" };
-          toast(map[res.error] || ("فشل: " + (res.error || "")), false);
+          toast(map[res.error] || ("فشل — " + (window.__mdxAr ? window.__mdxAr(res.error) : "خطأ")), false);
           b.disabled = false; b.textContent = oldTxt;
         }
       })
@@ -1566,7 +1566,7 @@ input,select,textarea{min-height:44px !important;border-radius:12px !important;b
     if (url.length < 8) { outCode.style.display="block"; outCode.style.color="#a3231b"; outCode.textContent="لزق لينك الفيديو الأول"; return; }
     outCode.style.display = "block"; outCode.style.color = "#5b7590"; outCode.textContent = "بيعمل الكود...";
     post("round_new", { subject: selC.value, level: selL.value, title: inTitle.value || "", url: url, end_at: inpEnd.value || "" }).then(function(res){
-      if (!res || !res.ok) { outCode.style.color="#a3231b"; outCode.textContent = "مش قادر أعمل الكود: " + ((res && res.error) || ""); return; }
+      if (!res || !res.ok) { outCode.style.color="#a3231b"; outCode.textContent = "مش قادر أعمل الكود — " + (window.__mdxAr ? window.__mdxAr(res && res.error) : "خطأ"); return; }
       outCode.style.color = "#0f5d3c";
       outCode.innerHTML = "الكود: <b dir=\"ltr\" style=\"font-family:monospace;font-size:16px;letter-spacing:1px\">" + res.code + "</b> · " + (res.video_title || "") + "<br><span style=\"font-weight:600;color:#5b7590\">ابعت اللينك medlexisacademy.github.io/round</span>";
       inUrl.value = ""; inTitle.value = "";
@@ -2780,7 +2780,7 @@ input,select,textarea{min-height:44px !important;border-radius:12px !important;b
     say('بنعمل الراوند...');
     post('round_new', { level: lv, url: u, title: t }).then(function (r) {
       if (r && r.ok && r.code) { showCode(r.code); say('اتعمل الراوند — كوده ' + r.code, true); }
-      else say('مش اتعمل: ' + ((r && r.error) || 'خطأ'));
+      else say('مش اتعمل — ' + (window.__mdxAr ? window.__mdxAr(r && r.error) : "خطأ"));
     }).catch(function () { say('النت قطع — جرّب تاني'); });
   });
   if ($('rnd-copy')) $('rnd-copy').addEventListener('click', function () {
@@ -2797,7 +2797,7 @@ input,select,textarea{min-height:44px !important;border-radius:12px !important;b
     if (!list.length) { say('اكتب أرقام المسلسل'); return; }
     say('بنربط...');
     post('round_assign', { code: code, serials: list }).then(function (r) {
-      if (!r || !r.ok) { say('مش اتربط: ' + ((r && r.error) || 'خطأ')); return; }
+      if (!r || !r.ok) { say('مش اتربط — ' + (window.__mdxAr ? window.__mdxAr(r && r.error) : "خطأ")); return; }
       var miss = (r.missing || []);
       say('اتربط ' + (r.count != null ? r.count : list.length) + ' طالب' + (miss.length ? ' — مش موجودين: ' + miss.join('، ') : ''), true);
     }).catch(function () { say('النت قطع — جرّب تاني'); });
@@ -2808,7 +2808,7 @@ input,select,textarea{min-height:44px !important;border-radius:12px !important;b
     var box = $('rnd-students');
     box.innerHTML = 'بنجهّز...';
     post('round_students', { code: code }).then(function (r) {
-      if (!r || !r.ok) { box.textContent = 'مش لاقي الراوند: ' + ((r && r.error) || 'خطأ'); return; }
+      if (!r || !r.ok) { box.textContent = 'مش لاقي الراوند — ' + (window.__mdxAr ? window.__mdxAr(r && r.error) : "خطأ"); return; }
       var st = r.students || [];
       if (!st.length) { box.innerHTML = '<span class="muted">مفيش طلاب على الراوند ده لسه.</span>'; return; }
       var h = '<div style="font-weight:900;color:#0d2f4f;margin:0 0 6px;">طلاب الراوند (' + (r.count != null ? r.count : st.length) + ')</div>';
@@ -2825,7 +2825,7 @@ input,select,textarea{min-height:44px !important;border-radius:12px !important;b
 <script src="/ownernav.js?v=2" defer></script>
 <script src="/btnflow.js?v=1" defer></script>
 <script src="/nocopy.js?v=3" defer></script>
-<script src="/gate.js?v=10" defer></script>
+<script src="/gate.js?v=11" defer></script>
 </body>
 </html>
 
