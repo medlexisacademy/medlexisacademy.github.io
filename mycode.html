@@ -34,7 +34,7 @@ main.pg{padding-top:14px;max-width:560px;margin:0 auto;}
 </style>
 </head>
 <body>
-<script src="config.js?v=209"></script>
+<script src="config.js?v=210"></script>
 <main class="pg">
   <div class="pcard">
     <h2>حسابي — كود التفعيل</h2>
@@ -43,6 +43,11 @@ main.pg{padding-top:14px;max-width:560px;margin:0 auto;}
     <input id="c-serial" dir="ltr" autocomplete="off" placeholder="TRANS-01">
     <label for="c-phone">رقم الموبايل</label>
     <input id="c-phone" dir="ltr" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx">
+    <div id="c-verify" hidden>
+      <label for="c-last4">آخر ٤ أرقام من الرقم اللي حوّلت منه</label>
+      <input id="c-last4" dir="ltr" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="1234">
+      <button type="button" class="btn-go" id="c-verify-go">تأكيد</button>
+    </div>
     <button type="button" class="btn-go" id="c-go">شوف كودي</button>
     <p class="err" id="c-err"></p>
   </div>
@@ -135,33 +140,59 @@ main.pg{padding-top:14px;max-width:560px;margin:0 auto;}
   }
 
   var busy = false;
-  function go() {
+  function minutesFrom(retryIn) {
+    var v = Number(retryIn || 0);
+    if (!v) return 0;
+    return v >= 60 ? Math.max(1, Math.ceil(v / 60)) : Math.max(1, Math.round(v));
+  }
+  function go(last4) {
     if (busy) return;
     if (guardBlocked()) return;
     var serial = ($("c-serial").value || "").trim();
     var phone = ($("c-phone").value || "").replace(/\D/g, "");
+    var code4 = String(last4 || ($("c-last4") ? $("c-last4").value : "") || "").replace(/\D/g, "");
     say("");
     if (!serial || !phone) { say("اكتب رقم الطلب ورقم الموبايل."); return; }
+    if (code4 && code4.length !== 4) { say("اكتب آخر ٤ أرقام من الرقم اللي حوّلت منه."); return; }
     busy = true;
     var btn = $("c-go");
     btn.disabled = true; btn.textContent = "بندور على طلبك...";
-    post({ action: "getcode", data: { serial: serial, phone: phone } })
+    var payload = { serial: serial, phone: phone };
+    if (code4) payload.last4 = code4;
+    post({ action: "getcode", data: payload })
       .then(function (r) {
         busy = false; btn.disabled = false; btn.textContent = "شوف كودي";
         if (!r) { say("مش قادر أوصل للسيرفر — جرّب تاني."); return; }
         if (r.ok !== true) {
+          if (r.error === "verify") {
+            var need = String(r.need || "last4");
+            if (need === "last4") {
+              var vb = $("c-verify");
+              if (vb) vb.hidden = false;
+              var l4 = $("c-last4");
+              if (l4) { try { l4.focus(); } catch (e) {} }
+              if (code4) { bumpTries(); say("الرقم مش مطابق. جرّب تاني أو كلّمنا على واتساب 01289499878."); }
+              else { say("اكتب آخر ٤ أرقام من الرقم اللي حوّلت منه."); }
+              return;
+            }
+          }
+          if (r.error === "mismatch" || r.error === "wrong") { bumpTries(); say("الرقم مش مطابق. جرّب تاني أو كلّمنا على واتساب 01289499878."); return; }
           var o = bumpTries();
           var fb = "مفيش طلب بالبيانات دي. راجع رقم الطلب ورقم الموبايل.";
           if (r.error === "pending") fb = "لسه ما اتأكدش الدفع — استنى شوية وجرّب تاني.";
           else if (r.error === "notfound") fb = "مفيش طلب بالبيانات دي. راجع رقم الطلب ورقم الموبايل.";
           else if (r.error === "input") fb = "اكتب رقم الطلب ورقم الموبايل.";
           else if (r.error === "rejected") fb = "الطلب ده مرفوض — كلّمنا على واتساب 01289499878.";
-          else if (r.error === "busy") fb = MSG_BLOCKED;
+          else if (r.error === "busy") {
+            var mins = minutesFrom(r.retry_in);
+            fb = MSG_BLOCKED + (mins ? (" (استنى " + arNum(mins) + " دقيقة)") : "");
+          }
           say(arabicOnly(r.message, fb));
           if (o.n >= MAX_TRIES) say(MSG_BLOCKED + " (استنى " + arNum(blockedMinutes()) + " دقيقة)");
           return;
         }
         clearTries();
+        var vb2 = $("c-verify"); if (vb2) vb2.hidden = true;
         $("c-result").hidden = false;
         $("r-name").textContent = String(r.name || "—").slice(0, 40);
         var lvl = String(r.level || "");
@@ -189,9 +220,13 @@ main.pg{padding-top:14px;max-width:560px;margin:0 auto;}
         say("مش قادر أوصل للسيرفر — جرّب تاني.");
       });
   }
-  $("c-go").addEventListener("click", go);
+  $("c-go").addEventListener("click", function () { go(""); });
+  var vg = $("c-verify-go");
+  if (vg) vg.addEventListener("click", function () { go(); });
+  var l4i = $("c-last4");
+  if (l4i) l4i.addEventListener("keydown", function (ev) { if (ev.key === "Enter") { ev.preventDefault(); go(); } });
   ["c-serial", "c-phone"].forEach(function (id) {
-    $(id).addEventListener("keydown", function (ev) { if (ev.key === "Enter") { ev.preventDefault(); go(); } });
+    $(id).addEventListener("keydown", function (ev) { if (ev.key === "Enter") { ev.preventDefault(); go(""); } });
   });
   $("r-copy").addEventListener("click", function () {
     var c = ($("r-code").textContent || "").trim();

@@ -102,6 +102,9 @@ main.pg{padding-top:14px;}
         <p style="margin:10px 0 0;font-size:13px;font-weight:800;color:#0b2b45;">اسم الحساب: <b>محمد.ع.ا</b></p>
         <p style="margin:12px 0 4px;font-size:13px;color:#5a6b7d;">المطلوب</p>
         <p class="amt"><span id="f-amt">—</span> جنيه</p>
+        <label for="f-from">الرقم اللي حوّلت منه</label>
+        <input type="tel" id="f-from" dir="ltr" inputmode="tel" placeholder="01xxxxxxxxx">
+        <p style="margin:6px 0 0;font-size:12px;color:#5a6b7d;">اكتب رقم المحفظة أو الحساب اللي حوّلت منه، عشان نقدر نتأكد من تحويلك.</p>
         <label for="f-sent">إنت حوّلت قد إيه</label>
         <input type="number" id="f-sent" inputmode="numeric" dir="ltr" placeholder="اكتب المبلغ اللي حوّلته">
       </div>
@@ -161,7 +164,7 @@ main.pg{padding-top:14px;}
     </footer>
   </div>
 </main>
-<script src="config.js?v=209"></script>
+<script src="config.js?v=210"></script>
 <script src="prices.js?v=4"></script>
 <script>
 (function () {
@@ -223,17 +226,18 @@ main.pg{padding-top:14px;}
   if ($('f-send')) $('f-send').addEventListener('click', function () {
     var btn = this;
     err('');
-    var nm = ($('f-name') || {}).value || '', ph = ($('f-phone') || {}).value || '', em = ($('f-email') || {}).value || '', gov = ($('f-gov') || {}).value || '', sent = ($('f-sent') || {}).value || '', pay = ($('f-pay') || {}).value || '', country = ($('f-country') || {}).value || '';
+    var nm = ($('f-name') || {}).value || '', ph = ($('f-phone') || {}).value || '', em = ($('f-email') || {}).value || '', gov = ($('f-gov') || {}).value || '', sent = ($('f-sent') || {}).value || '', pay = ($('f-pay') || {}).value || '', country = ($('f-country') || {}).value || '', fromNum = (($('f-from') || {}).value || '').replace(/\D/g, '');
     subj = ($('f-course') || {}).value || subj;
     name = CN[subj] || subj;
     if (String(nm).trim().length < 3) { err('اكتب اسمك بالكامل'); return; }
     if (String(ph).replace(/\D/g, '').length < 10) { err('رقم تليفونك مش مظبوط'); return; }
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(String(em))) { err('اكتب إيميل صح'); return; }
     if (!gov) { err('اختار المحافظة'); return; }
+    if (fromNum.length < 10) { err('اكتب الرقم اللي حوّلت منه (المحفظة أو الحساب)'); return; }
     if (!String(sent).replace(/\D/g, '')) { err('اكتب المبلغ اللي حوّلته'); return; }
     if (!PROOF) { err('لازم صورة التحويل — من غيرها مفيش تفعيل'); return; }
     btn.disabled = true;
-    var data = { name: nm, phone: ph, email: em, mode: 'online', payment: pay || 'instapay', subject: subj, country: country, level: '1', gov: gov, sent: String(sent).replace(/\D/g, ''), cert: cert ? 1 : 0, notes: 'المحافظة: ' + gov + (country ? ' | البلد: ' + country : '') + ' | المطلوب: ' + amount() + ' جنيه | حوّل: ' + String(sent).replace(/\D/g, '') + ' | الشهادة: ' + (cert ? 'مع الشهادة (+500)' : 'بدون شهادة') };
+    var data = { name: nm, phone: ph, email: em, mode: 'online', payment: pay || 'instapay', subject: subj, country: country, level: '1', gov: gov, sent: String(sent).replace(/\D/g, ''), cert: cert ? 1 : 0, from: fromNum, sender: fromNum, notes: 'المحافظة: ' + gov + (country ? ' | البلد: ' + country : '') + ' | المطلوب: ' + amount() + ' جنيه | حوّل: ' + String(sent).replace(/\D/g, '') + ' | الشهادة: ' + (cert ? 'مع الشهادة (+500)' : 'بدون شهادة') };
     err('بنسجّل بياناتك...');
     post('register', data).then(function (r) {
       if (!r || !r.ok) { var e1 = new Error('register'); e1.stage = 'register'; e1.res = r; throw e1; }
@@ -242,7 +246,7 @@ main.pg{padding-top:14px;}
       if ($('f-serial')) $('f-serial').value = SERIAL;
       err('رقم طلبك ' + SERIAL + ' — بنرفع صورة التحويل...');
       var b64 = PROOF.replace(/^data:[^,]*,/, '');
-      return post('proofup', { serial: SERIAL, data: b64, mime: 'image/jpeg', name: 'transfer.jpg', sent: String(sent).replace(/\D/g, ''), from: String(ph).replace(/\D/g, '') });
+      return post('proofup', { serial: SERIAL, data: b64, mime: 'image/jpeg', name: 'transfer.jpg', sent: String(sent).replace(/\D/g, ''), from: fromNum, sender: fromNum });
     }).then(function (pr) {
       var okP = !!(pr && (pr.ok || pr.error === 'already'));
       btn.disabled = false;
@@ -265,6 +269,7 @@ main.pg{padding-top:14px;}
         (pay ? ('طريقة الدفع: ' + (pay === 'instapay' ? 'إنستا' : 'محفظة كاش') + '\n') : '') +
         'المطلوب: ' + amount() + ' جنيه\n' +
         'حوّلت: ' + String(sent).replace(/\D/g, '') + ' جنيه\n' +
+        'من رقم: ' + fromNum + '\n' +
         'الشهادة المعتمدة: ' + (cert ? 'مع الشهادة (+500)' : 'بدون') + '\n' +
         (prLink ? ('صورة التحويل: ' + prLink + '\n') : '') +
         'وأنا عايز كود التفعيل.';
