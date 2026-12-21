@@ -938,7 +938,7 @@ input,select,textarea{min-height:44px !important;border-radius:12px !important;b
     var m = document.getElementById("l-err") || err;
     if (!m) { try { alert(t || ""); } catch (e) {} return; }
     m.textContent = t || "";
-    m.style.color = ok ? "#0a6b3d" : "#c0261b";
+    m.style.color = ok === "grey" ? "#5a6b7d" : (ok ? "#0a6b3d" : "#c0261b");
     m.style.fontWeight = "800";
   }
   function normPhone(v) {
@@ -947,6 +947,25 @@ input,select,textarea{min-height:44px !important;border-radius:12px !important;b
     d = d.replace(/[^0-9]/g, "");
     if (d.length === 10 && d.charAt(0) === "1") d = "0" + d;
     return d;
+  }
+  function cooldown(sec) {
+    var b = document.getElementById("l-code-btn");
+    if (!b) return;
+    var n = Math.max(1, Math.round(Number(sec) || 60));
+    b.disabled = true;
+    b.style.background = "#9aa8b6";
+    b.style.color = "#fff";
+    b.style.borderColor = "#9aa8b6";
+    (function tick() {
+      if (n <= 0) {
+        b.disabled = false; b.textContent = "ابعتلي كود على الإيميل";
+        b.style.background = ""; b.style.color = ""; b.style.borderColor = "";
+        return;
+      }
+      b.textContent = "طلبت كود كتير — استنى " + n + " ثانية";
+      n--;
+      setTimeout(tick, 1000);
+    })();
   }
   function sendCode() {
     try {
@@ -964,17 +983,28 @@ input,select,textarea{min-height:44px !important;border-radius:12px !important;b
         btn.disabled = false; btn.textContent = "ابعتلي كود على الإيميل";
         var remEl = document.getElementById("l-remember");
         pending = { email: em, remember: remEl ? !!remEl.checked : true };
+        var why = String((res && (res.error || res.reason)) || "").toLowerCase();
+        if (res && res.ok !== true && /limit|cool|many|wait/.test(why)) {
+          var secs = Math.max(5, Math.round(Number(res.retry_in || res.retryAfter || 60) || 60));
+          lmsg("طلبت كود كتير — استنى " + secs + " ثانية", "grey");
+          cooldown(secs);
+          return;
+        }
         showCodeStep(em);
         var n = document.getElementById("code-note");
         if (n) n.textContent = "";
-        if (!res || res.ok !== true) { lmsg("مش قادر أوصل للسيرفر — السيرفر رد: " + ((res && res.error) || "خطأ")); return; }
+        if (!res) { lmsg("مش قادر أوصل للسيرفر"); return; }
         var sentFlag = (res.sent === true) ? true : (res.sent === false ? false : null);
         if (sentFlag === false) {
-          var why = String(res.reason || res.error || "").toLowerCase();
-          if (/cool|limit|cap|many|wait|cooldown/.test(why)) { lmsg("مفيش كود اتبعت — طلبت كود كتير في وقت قصير، استنى ربع ساعة وجرّب تاني"); }
+          if (/cool|limit|cap|many|wait|cooldown/.test(why)) {
+            var s2 = Math.max(5, Math.round(Number(res.retry_in || 60) || 60));
+            lmsg("طلبت كود كتير — استنى " + s2 + " ثانية", "grey");
+            cooldown(s2);
+          } else if (/sendfail|mail|smtp|quota/.test(why)) { lmsg("الإيميل مش بيتبعت دلوقتي — جرّب تاني بعد شوية"); }
           else { lmsg("مفيش كود اتبعت — السبب: " + (res.reason || res.error || "غير معروف")); }
           return;
         }
+        if (res.ok !== true && sentFlag !== true) { lmsg("السيرفر رد: " + (res.error || "خطأ")); return; }
         lmsg("تم — الكود اتبعت على إيميل الأكاديمية " + (res.email || "medlexisacademy@gmail.com"), true);
         var lf = Number(localStorage.getItem("mdx-lf") || 0);
         if (res.resent === true) { localStorage.setItem("mdx-lf", "0"); }
@@ -2454,7 +2484,12 @@ input,select,textarea{min-height:44px !important;border-radius:12px !important;b
     var n = $("bio-note");
     if (!api()) { if (n) n.textContent = "الموبايل ده مش بيدعم البصمة — هتدخل بالكود عادي."; return; }
     var f = findToken();
-    if (f) { try { localStorage.setItem(TK, f.token); localStorage.setItem(TKKEY, f.key); } catch (e) {} }
+    var direct = "";
+    try { direct = localStorage.getItem("mdx-admin-token") || sessionStorage.getItem("mdx-admin-token") || ""; } catch (e) {}
+    try {
+      if (direct) { localStorage.setItem(TK, direct); localStorage.setItem(TKKEY, "mdx-admin-token"); }
+      else if (f) { localStorage.setItem(TK, f.token); localStorage.setItem(TKKEY, f.key); }
+    } catch (e) {}
     if (n) n.textContent = "بنجهز البصمة…";
     var ch = new Uint8Array(32); crypto.getRandomValues(ch);
     var uid = new Uint8Array(16); crypto.getRandomValues(uid);
@@ -2474,6 +2509,7 @@ input,select,textarea{min-height:44px !important;border-radius:12px !important;b
   }
   function signIn() {
     var raw = ls(PK), tk = ls(TK), key = ls(TKKEY);
+    if (!tk) { try { tk = localStorage.getItem("mdx-admin-token") || sessionStorage.getItem("mdx-admin-token") || ""; if (tk) { localStorage.setItem(TK, tk); localStorage.setItem(TKKEY, "mdx-admin-token"); key = "mdx-admin-token"; } } catch (e) {} }
     if (!raw || !tk || !key) return;
     var ch = new Uint8Array(32); crypto.getRandomValues(ch);
     navigator.credentials.get({ publicKey: { challenge: ch, rpId: location.hostname, allowCredentials: [{ id: ub64(raw), type: "public-key" }], userVerification: "required", timeout: 60000 } })

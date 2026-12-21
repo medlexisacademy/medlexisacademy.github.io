@@ -193,6 +193,19 @@ button.big.alt{background:#0f7d4f;}
     if (d.length === 10 && d.charAt(0) === '1') d = '0' + d;
     return d;
   }
+  function cooldown(sec) {
+    var b = $('l-code-btn');
+    if (!b) return;
+    var n = Math.max(1, Math.round(Number(sec) || 60));
+    b.disabled = true;
+    b.style.background = '#9aa8b6';
+    (function tick() {
+      if (n <= 0) { b.disabled = false; b.textContent = 'ابعتلي كود على الإيميل'; b.style.background = ''; return; }
+      b.textContent = 'طلبت كود كتير — استنى ' + n + ' ثانية';
+      n--;
+      setTimeout(tick, 1000);
+    })();
+  }
   function sendCode() {
     var em = ($('l-email').value || '').trim();
     var ph = normPhone($('l-phone').value);
@@ -207,16 +220,32 @@ button.big.alt{background:#0f7d4f;}
         btn.disabled = false; btn.textContent = 'ابعتلي كود على الإيميل';
         var remEl = $('l-remember');
         pending = { email: em, remember: remEl ? !!remEl.checked : true };
-        showCodeStep(em);
-        var n = $('code-note');
-        if (n) n.textContent = 'لو الإيميل ده مسجل عندنا، الكود وصله دلوقتي.';
-        if (!res || res.ok !== true) { err.textContent = 'مش قادر أوصل للسيرفر — السيرفر رد: ' + ((res && res.error) || 'خطأ'); return; }
-        var sentFlag = (res.sent === true) ? true : (res.sent === false ? false : null);
-        if (sentFlag === false) {
-          var why = String(res.reason || res.error || '').toLowerCase();
-          err.textContent = /cool|limit|cap|many|wait|cooldown/.test(why) ? 'مفيش كود اتبعت — طلبت كود كتير في وقت قصير، استنى ربع ساعة وجرّب تاني' : ('مفيش كود اتبعت — السبب: ' + (res.reason || res.error || 'غير معروف'));
+        var why = String((res && (res.error || res.reason)) || '').toLowerCase();
+        err.style.color = '#c0261b';
+        if (res && res.ok !== true && /limit|cool|many|wait/.test(why)) {
+          var secs = Math.max(5, Math.round(Number(res.retry_in || res.retryAfter || 60) || 60));
+          err.style.color = '#5a6b7d';
+          err.textContent = 'طلبت كود كتير — استنى ' + secs + ' ثانية';
+          cooldown(secs);
           return;
         }
+        showCodeStep(em);
+        var n = $('code-note');
+        if (n) n.textContent = '';
+        if (!res) { err.textContent = 'مش قادر أوصل للسيرفر'; return; }
+        var sentFlag = (res.sent === true) ? true : (res.sent === false ? false : null);
+        if (sentFlag === false) {
+          if (/cool|limit|cap|many|wait|cooldown/.test(why)) {
+            var s2 = Math.max(5, Math.round(Number(res.retry_in || 60) || 60));
+            err.style.color = '#5a6b7d';
+            err.textContent = 'طلبت كود كتير — استنى ' + s2 + ' ثانية';
+            cooldown(s2);
+          } else if (/sendfail|mail|smtp|quota/.test(why)) { err.textContent = 'الإيميل مش بيتبعت دلوقتي — جرّب تاني بعد شوية'; }
+          else { err.textContent = 'مفيش كود اتبعت — السبب: ' + (res.reason || res.error || 'غير معروف'); }
+          return;
+        }
+        if (res.ok !== true && sentFlag !== true) { err.textContent = 'السيرفر رد: ' + (res.error || 'خطأ'); return; }
+        err.style.color = '#0a6b3d';
         err.textContent = 'تم — الكود اتبعت على إيميل الأكاديمية ' + (res.email || 'medlexisacademy@gmail.com');
       })
       .catch(function (e) {
