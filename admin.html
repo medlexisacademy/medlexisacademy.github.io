@@ -304,7 +304,7 @@ input,select,textarea{min-height:44px !important;border-radius:12px !important;b
     </svg>
   </button>
 </main>
-<script src="config.js?v=202"></script>
+<script src="config.js?v=203"></script>
 <script>
 (function () {
   var API = window.MEDLEXIS_API || "";
@@ -356,7 +356,7 @@ input,select,textarea{min-height:44px !important;border-radius:12px !important;b
   }
   function call(action, data) { return post({ action: "admin", token: token, do: action, data: data || {} }); }
   function esc(s) { return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
-  function maskVal(v) { var t = String(v == null ? "" : v).trim(); if (!t) return ""; if (t.length <= 2) return "••"; return "••••••" + t.slice(-2); }
+  function maskVal(v) { var t = String(v == null ? "" : v).trim(); if (!t) return ""; if (t.length <= 4) return t; return "••••••" + t.slice(-2); }
   function badge(st) {
     if (st === "approved") return '<span class="badge b-approved">مفعّل</span>';
     if (st === "rejected") return '<span class="badge b-rejected">مرفوض</span>';
@@ -423,7 +423,7 @@ input,select,textarea{min-height:44px !important;border-radius:12px !important;b
         : '<div class="codebox off"><b>كود التفعيل:</b> لسه مفيش كود — بيتصدر أول ما تدوس «تم استلام المبلغ».</div>';
       return '<div class="row' + (proof ? ' has-proof' : '') + '">' +
         codeLine +
-        '<div class="top"><span class="name">' + esc(r.name) + '</span><span class="ser" dir="ltr">' + esc(r.serial) + '</span></div>' +
+        '<div class="top"><span class="name">' + esc(r.name) + '</span><span class="ser" dir="ltr">' + esc(maskVal(r.serial)) + '</span></div>' +
         '<div class="meta">' + badge(st) + ' · <b>' + esc(courseName(r.subject)) + '</b> · المستوى ' + (String(r.level) === "2" ? "الثاني" : "الأول") + ' · ' + modeLabel(String(r.mode)) +
         '<br>' + esc(maskVal(r.phone)) + (r.email ? ' · ' + esc(r.email) : '') + '<br>الدفع: ' + payLabel(String(r.payment)) +
         '<br><span class="visits">' + fmtVisit(String(r.serial || '').toUpperCase()) + '</span>' +
@@ -2551,7 +2551,7 @@ input,select,textarea{min-height:44px !important;border-radius:12px !important;b
       var h = '<div style="font-weight:900;color:#0d2f4f;margin:0 0 6px;">طلاب الراوند (' + (r.count != null ? r.count : st.length) + ')</div>';
       h += '<table style="width:100%;border-collapse:collapse;font-size:12px;"><thead><tr style="color:#6b7c93;text-align:right;"><th style="padding:5px 3px;border-bottom:1px solid #e6eef7;">المسلسل</th><th style="padding:5px 3px;border-bottom:1px solid #e6eef7;">الاسم</th><th style="padding:5px 3px;border-bottom:1px solid #e6eef7;">التليفون</th><th style="padding:5px 3px;border-bottom:1px solid #e6eef7;">الحالة</th></tr></thead><tbody>';
       st.forEach(function (s) {
-        h += '<tr><td style="padding:5px 3px;border-bottom:1px solid #f1f6fc;" dir="ltr">' + esc(s.serial) + '</td><td style="padding:5px 3px;border-bottom:1px solid #f1f6fc;">' + esc(s.name) + '</td><td style="padding:5px 3px;border-bottom:1px solid #f1f6fc;" dir="ltr">' + esc(maskVal(s.phone)) + '</td><td style="padding:5px 3px;border-bottom:1px solid #f1f6fc;">' + esc(s.status) + '</td></tr>';
+        h += '<tr><td style="padding:5px 3px;border-bottom:1px solid #f1f6fc;" dir="ltr">' + esc(maskVal(s.serial)) + '</td><td style="padding:5px 3px;border-bottom:1px solid #f1f6fc;">' + esc(s.name) + '</td><td style="padding:5px 3px;border-bottom:1px solid #f1f6fc;" dir="ltr">' + esc(maskVal(s.phone)) + '</td><td style="padding:5px 3px;border-bottom:1px solid #f1f6fc;">' + esc(s.status) + '</td></tr>';
       });
       h += '</tbody></table>';
       box.innerHTML = h;
