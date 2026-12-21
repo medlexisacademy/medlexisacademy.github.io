@@ -2618,15 +2618,17 @@ input,select,textarea{min-height:44px !important;border-radius:12px !important;b
   }
   function unlocked() { try { return sessionStorage.getItem("mdx-pk-ok") === "1"; } catch (e) { return false; } }
   function lockPanel() {
+    if (window.__mdxGateOwns) return;
     if (!ls(PK) || !api() || unlocked()) return;
     var g = $("gate"), p = $("panel");
     if (g && p && !p.hidden) { p.hidden = true; g.hidden = false; }
     showRow();
   }
-  function showRow() { var r = $("bio-row"); if (r && ls(PK) && api()) r.style.display = "block"; }
+  function showRow() { if (window.__mdxGateOwns) { var r0 = $("bio-row"); if (r0) r0.style.display = "none"; return; } var r = $("bio-row"); if (r && ls(PK) && api()) r.style.display = "block"; }
   function afterLogin() {
     var box = $("bio-setup");
     if (!box) return;
+    if (window.__mdxGateOwns) { box.style.display = "none"; return; }
     if (ls(PK) || !api()) { box.style.display = "none"; return; }
     if (window.__mdxPinSet === true) { box.style.display = "none"; return; }
     var f = findToken();
@@ -2634,6 +2636,7 @@ input,select,textarea{min-height:44px !important;border-radius:12px !important;b
     box.style.display = "block";
   }
   function register() {
+    if (window.__mdxGateOwns) return;
     var n = $("bio-note");
     if (!api()) { if (n) n.textContent = "الموبايل ده مش بيدعم البصمة — هتدخل بالكود عادي."; return; }
     var f = findToken();
@@ -2661,6 +2664,7 @@ input,select,textarea{min-height:44px !important;border-radius:12px !important;b
       .catch(function () { if (n) n.textContent = "البصمة اتلغت أو مش مدعومة — هتدخل بالكود عادي."; });
   }
   function signIn() {
+    if (window.__mdxGateOwns) return;
     var raw = ls(PK), tk = ls(TK), key = ls(TKKEY);
     if (!tk) { try { tk = localStorage.getItem("mdx-admin-token") || sessionStorage.getItem("mdx-admin-token") || ""; if (tk) { localStorage.setItem(TK, tk); localStorage.setItem(TKKEY, "mdx-admin-token"); key = "mdx-admin-token"; } } catch (e) {} }
     if (!raw || !tk || !key) return;
@@ -2726,6 +2730,7 @@ input,select,textarea{min-height:44px !important;border-radius:12px !important;b
     inp.addEventListener("keydown", function (ev) { if (ev.key === "Enter") { ev.preventDefault(); $("pin-go").click(); } });
   }
   function savePin() {
+    if (window.__mdxGateOwns) return;
     var inp = $("bio-pin"), note = $("bio-note");
     var pin = (inp && inp.value || "").replace(/\D/g, "");
     if (pin.length < 6) { if (note) note.textContent = "الرقم السري 6 أرقام على الأقل."; return; }
@@ -2825,7 +2830,7 @@ input,select,textarea{min-height:44px !important;border-radius:12px !important;b
 <script src="/ownernav.js?v=2" defer></script>
 <script src="/btnflow.js?v=1" defer></script>
 <script src="/nocopy.js?v=3" defer></script>
-<script src="/gate.js?v=11" defer></script>
+<script src="/gate.js?v=12" defer></script>
 </body>
 </html>
 
