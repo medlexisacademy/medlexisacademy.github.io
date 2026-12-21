@@ -305,7 +305,7 @@ input,select,textarea{min-height:44px !important;border-radius:12px !important;b
     </svg>
   </button>
 </main>
-<script src="config.js?v=204"></script>
+<script src="config.js?v=205"></script>
 <script>
 (function () {
   var API = window.MEDLEXIS_API || "";
@@ -1149,7 +1149,11 @@ input,select,textarea{min-height:44px !important;border-radius:12px !important;b
   if (token && token !== "null" && token !== "undefined") {
     /* أول حاجة: نسأل السيرفر مين صاحب التوكن ده — لو تمام ندخل على طول، لو بايظ نمسحه ونطلع الفورم */
     call("whoami", {}).then(function (r) {
-      if (r && r.ok) { load(); return; }
+      if (r && r.ok) {
+        try { window.__mdxPinSet = (r.pin === true); } catch (e) {}
+        if (r.pin === true) { var bs = document.getElementById("bio-setup"); if (bs) bs.style.display = "none"; }
+        load(); return;
+      }
       if (r && r.error === "auth") { signedOut(); return; }
       load();
     }).catch(function () { load(); });
@@ -2482,6 +2486,7 @@ input,select,textarea{min-height:44px !important;border-radius:12px !important;b
     var box = $("bio-setup");
     if (!box) return;
     if (ls(PK) || !api()) { box.style.display = "none"; return; }
+    if (window.__mdxPinSet === true) { box.style.display = "none"; return; }
     var f = findToken();
     if (f) { try { localStorage.setItem(TK, f.token); localStorage.setItem(TKKEY, f.key); } catch (e) {} }
     box.style.display = "block";
@@ -2563,9 +2568,16 @@ input,select,textarea{min-height:44px !important;border-radius:12px !important;b
         .then(function (r) {
           if (r && r.ok) {
             try { sessionStorage.setItem("mdx-pk-ok", "1"); sessionStorage.setItem("mdx-pk-fail", "0"); } catch (e) {}
-            location.reload();
-          } else if (r && r.error === "locked") { note.textContent = "محاولات كتير — استنى شوية."; }
-          else { note.textContent = "الرقم السري مش صح."; }
+            location.reload(); return;
+          }
+          if (r && r.error === "auth") { signedOut(); return; }
+          if (r && r.error === "locked") {
+            var mins = Math.max(1, Math.ceil(Number(r.retry_in || 900) / 60));
+            note.textContent = "محاولات كتير — استنى " + mins + " دقيقة.";
+            return;
+          }
+          var left = (r && typeof r.remaining === "number") ? (" — فاضل " + r.remaining + " محاولة") : "";
+          note.textContent = "الرقم السري مش صح" + left + ".";
         })
         .catch(function () { note.textContent = "مش قادر أوصل للسيرفر."; });
     });
@@ -2578,8 +2590,10 @@ input,select,textarea{min-height:44px !important;border-radius:12px !important;b
     if (note) note.textContent = "بنحفظ...";
     apiPost({ action: "set_pin", token: ls("mdx-admin-token") || ls(TK), data: { pin: pin } })
       .then(function (r) {
-        if (inp) inp.value = "";
-        if (note) note.textContent = (r && r.ok) ? "اتحفظ." : "مش قادر أحفظ الرقم السري.";
+        if (r && r.ok && r.set === true) { if (inp) inp.value = ""; if (note) note.textContent = "اتحفظ."; window.__mdxPinSet = true; return; }
+        if (r && r.error === "bad") { if (note) note.textContent = "الرقم السري 6 أرقام على الأقل."; return; }
+        if (r && r.error === "auth") { signedOut(); return; }
+        if (note) note.textContent = "مش قادر أحفظ الرقم السري.";
       })
       .catch(function () { if (note) note.textContent = "مش قادر أوصل للسيرفر."; });
   }

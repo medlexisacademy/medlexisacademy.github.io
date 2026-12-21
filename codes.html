@@ -100,7 +100,7 @@ button.big.alt{background:#0f7d4f;}
     </div>
   </div>
 </div>
-<script src="config.js?v=204"></script>
+<script src="config.js?v=205"></script>
 <script>
 (function () {
   function $(i) { return document.getElementById(i); }
@@ -132,7 +132,7 @@ button.big.alt{background:#0f7d4f;}
   show();
   if (tok()) {
     post('whoami', {}).then(function (r) {
-      if (r && r.ok) { show(); return; }
+      if (r && r.ok) { window.__mdxPinSet = (r.pin === true); show(); return; }
       if (r && r.error === 'auth') {
         try { localStorage.removeItem(KEY); } catch (e) {}
         try { sessionStorage.removeItem(KEY); } catch (e) {}
@@ -310,7 +310,7 @@ button.big.alt{background:#0f7d4f;}
     var enrolled = !!ls(PK), tok = token();
     if (row) row.style.display = (enrolled && supported()) ? "block" : "none";
     if (enrolled && supported() && tok && !unlocked()) { if (gate) gate.hidden = false; if (work) work.hidden = true; }
-    if (setup) setup.style.display = (tok && !enrolled && supported() && (!gate || gate.hidden)) ? "block" : "none";
+    if (setup) setup.style.display = (tok && !enrolled && supported() && window.__mdxPinSet !== true && (!gate || gate.hidden)) ? "block" : "none";
   }
   function register() {
     if (!supported()) { note("الموبايل ده مش بيدعم البصمة — هتدخل بالكود عادي."); return; }
@@ -381,9 +381,12 @@ button.big.alt{background:#0f7d4f;}
         .then(function (r) {
           if (r && r.ok) {
             try { sessionStorage.setItem("mdx-pk-ok", "1"); sessionStorage.setItem("mdx-pk-fail", "0"); } catch (e) {}
-            location.reload();
-          } else if (r && r.error === "locked") { pn.textContent = "محاولات كتير — استنى شوية."; }
-          else { pn.textContent = "الرقم السري مش صح."; }
+            location.reload(); return;
+          }
+          if (r && r.error === "auth") { try { localStorage.removeItem(KEY); sessionStorage.removeItem(KEY); } catch (e) {} show(); return; }
+          if (r && r.error === "locked") { var mins = Math.max(1, Math.ceil(Number(r.retry_in || 900) / 60)); pn.textContent = "محاولات كتير — استنى " + mins + " دقيقة."; return; }
+          var left = (r && typeof r.remaining === "number") ? (" — فاضل " + r.remaining + " محاولة") : "";
+          pn.textContent = "الرقم السري مش صح" + left + ".";
         })
         .catch(function () { pn.textContent = "مش قادر أوصل للسيرفر."; });
     });
@@ -395,7 +398,12 @@ button.big.alt{background:#0f7d4f;}
     if (pin.length < 6) { note("الرقم السري 6 أرقام على الأقل."); return; }
     note("بنحفظ...");
     apiPost({ action: "set_pin", token: token(), data: { pin: pin } })
-      .then(function (r) { if (inp) inp.value = ""; note((r && r.ok) ? "اتحفظ." : "مش قادر أحفظ الرقم السري."); })
+      .then(function (r) {
+        if (r && r.ok && r.set === true) { if (inp) inp.value = ""; note("اتحفظ."); window.__mdxPinSet = true; return; }
+        if (r && r.error === "bad") { note("الرقم السري 6 أرقام على الأقل."); return; }
+        if (r && r.error === "auth") { try { localStorage.removeItem(KEY); sessionStorage.removeItem(KEY); } catch (e) {} show(); return; }
+        note("مش قادر أحفظ الرقم السري.");
+      })
       .catch(function () { note("مش قادر أوصل للسيرفر."); });
   }
   document.addEventListener("click", function (e) {
