@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
+<script src="/config.js?v=212"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>لوحة اللايف</title>
@@ -146,7 +147,7 @@ a.open-lk{display:flex;align-items:center;justify-content:center;gap:6px;margin-
 <script>
 (function () {
   "use strict";
-  var API = "https://script.google.com/macros/s/AKfycbyZTTb9JtfBzPIOrNaM1VM2hoLVBJTCKsPzrjLlDMm2TYGb9DOTGt74JjrtMuc_sNE6wQ/exec";
+  var API = (window.MEDLEXIS_LECTURER||"");
   var KEY = "mdx-day-token";
   var AR = "٠١٢٣٤٥٦٧٨٩";
   var token = "";

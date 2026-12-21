@@ -1,6 +1,6 @@
 /* حضور الطالب وغيابه وساعاته على صفحة اللايف */
 (function () {
-  var API = "https://script.google.com/macros/s/AKfycbxrle0Rpx9pDVc9OVGadc9gTUtUUG8aC8xdd3AOErvmN3Cib_4huSmyPnnU2Amr-Ptc/exec";
+  var API = (window.MEDLEXIS_CHECK||"");
 
   function creds() {
     var out = null, pref = null;

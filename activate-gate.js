@@ -1,6 +1,6 @@
 /* تفعيل الكود: الرقم التسلسلي + الكود يفتحوا محتوى الكورس على طول */
 (function () {
-  var API = "https://script.google.com/macros/s/AKfycbxrle0Rpx9pDVc9OVGadc9gTUtUUG8aC8xdd3AOErvmN3Cib_4huSmyPnnU2Amr-Ptc/exec";
+  var API = (window.MEDLEXIS_CHECK||"");
   var old = document.getElementById("activate-form");
   if (!old) return;
   var course = (old.querySelector('[name="course"]') || {}).value || "course";

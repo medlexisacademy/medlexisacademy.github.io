@@ -1,6 +1,15 @@
 window.MEDLEXIS_API = "https://script.google.com/macros/s/AKfycbzSrlFzBeHpIhVkEjALXXjpFOHG2rkrpHB9x76h5eFIfdry5XzMdoPepXw3ph2GzSlL/exec";
 window.MEDLEXIS_AUTH = "https://script.google.com/macros/s/AKfycbx0nypuRSbQXmargVSCMX1-zY3I_UzDny3AZcVrfXDx-tMbBfxlj0JaU3iv68VR3yAJ/exec?auth=1";
 
+/* نقاط الخدمات المنفصلة — كل عنوان بيتكتب هنا مرة واحدة بس.
+   لو أي واحد منهم مش موجود، الكود اللي بيستخدمه بيوقف ويقول رسالة عربي بدل ما ينادي سيرفر قديم. */
+window.MEDLEXIS_CHECK = "https://script.google.com/macros/s/AKfycbxrle0Rpx9pDVc9OVGadc9gTUtUUG8aC8xdd3AOErvmN3Cib_4huSmyPnnU2Amr-Ptc/exec";
+window.MEDLEXIS_LIVE = "https://script.google.com/macros/s/AKfycbydhYa1sPsYDi89qAohWTzE25PsGriDT4gBvF93twxPm5KmS_RQmrBks9C87ZpeaKXzZA/exec";
+window.MEDLEXIS_LECTURER = "https://script.google.com/macros/s/AKfycbyZTTb9JtfBzPIOrNaM1VM2hoLVBJTCKsPzrjLlDMm2TYGb9DOTGt74JjrtMuc_sNE6wQ/exec";
+window.MEDLEXIS_COURSES = "https://script.google.com/macros/s/AKfycbyP-fMRZjI29AHdtlh4jgbr9CF-sZUAxo1pgJ6ChSorgKuPHeGciCH6OOTwdlO732GANQ/exec";
+window.MEDLEXIS_PANEL = "https://script.google.com/macros/s/AKfycbwfcAPlKzG-hyg3UQXrNwH7D6DIOJCcT9n32KSo6SQONB43uShinMA1tL53KbV7N48/exec";
+window.MEDLEXIS_CHIP = "https://script.google.com/macros/s/AKfycbwutIWhY1g4sXbNX49rEBNxFpd2_A31IIqFjYDMsGVV4xnMaotmk7tq3YeaU8e29zJ/exec";
+
 document.addEventListener("click", function (e) {
   var b = e.target && e.target.closest ? e.target.closest("[data-copy]") : null;
   if (!b) return;

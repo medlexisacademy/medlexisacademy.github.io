@@ -1,6 +1,6 @@
 /* واجبات الطالب — ملف واحد في اليوم */
 (function () {
-  var API = "https://script.google.com/macros/s/AKfycbxrle0Rpx9pDVc9OVGadc9gTUtUUG8aC8xdd3AOErvmN3Cib_4huSmyPnnU2Amr-Ptc/exec";
+  var API = (window.MEDLEXIS_CHECK||"");
   var LIMIT = 6 * 1024 * 1024;
 
   function esc(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }

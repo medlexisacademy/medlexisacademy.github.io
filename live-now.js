@@ -6,7 +6,7 @@
 (function () {
   "use strict";
 
-  var API = "https://script.google.com/macros/s/AKfycbydhYa1sPsYDi89qAohWTzE25PsGriDT4gBvF93twxPm5KmS_RQmrBks9C87ZpeaKXzZA/exec";
+  var API = (window.MEDLEXIS_LIVE||"");
   var LIVE_MS = 30 * 60000;
   var BREAK_MS = 5 * 60000;
   var CACHE_KEY = "mdx-live-info";
@@ -301,7 +301,7 @@
    ============================================================ */
 (function () {
   "use strict";
-  var API = "https://script.google.com/macros/s/AKfycbydhYa1sPsYDi89qAohWTzE25PsGriDT4gBvF93twxPm5KmS_RQmrBks9C87ZpeaKXzZA/exec";
+  var API = (window.MEDLEXIS_LIVE||"");
   var AR = "٠١٢٣٤٥٦٧٨٩";
   var MONTHS = ["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
 

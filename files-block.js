@@ -1,7 +1,7 @@
 /* ملفات المحاضرة: بتنزل من السيرفر للطالب اللي فتح الحصة، وكل ملف بيتحمّل بضغطة.
    الرفع بيظهر بس لما السيرفر يكون جاهز يستقبل — عشان مفيش صندوق بيدّي وعد فاضي. */
 (function () {
-  var API = window.MEDLEXIS_API || "https://script.google.com/macros/s/AKfycbxrle0Rpx9pDVc9OVGadc9gTUtUUG8aC8xdd3AOErvmN3Cib_4huSmyPnnU2Amr-Ptc/exec";
+  var API = window.MEDLEXIS_API || (window.MEDLEXIS_CHECK||"");
   var box = document.getElementById("lg-files");
   if (!box) return;
   var m = location.pathname.match(/\/s\/([a-z0-9-]+)\//);

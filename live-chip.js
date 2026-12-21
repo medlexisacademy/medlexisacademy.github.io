@@ -1,6 +1,6 @@
 /* علامة «لايف» على شريط الكورسات لما يكون فيه محاضرة شغالة */
 (function () {
-  var API = "https://script.google.com/macros/s/AKfycbwutIWhY1g4sXbNX49rEBNxFpd2_A31IIqFjYDMsGVV4xnMaotmk7tq3YeaU8e29zJ/exec";
+  var API = (window.MEDLEXIS_CHIP||"");
   var CSS = "a.nav-course.mx-live{position:relative;background:#0d2f4f !important;border-color:#0d2f4f !important;color:#fff !important}" +
     "a.nav-course.mx-live svg{stroke:#fff !important}" +
     "a.nav-course.mx-live .lbl-full,a.nav-course.mx-live .lbl-short{color:#fff !important}" +

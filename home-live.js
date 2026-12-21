@@ -1,7 +1,7 @@
 /* ميدليكسيس — إعلان الحصة المباشرة على الصفحة الرئيسية (بدون أي لينك للطالب) */
 (function () {
   "use strict";
-  var API = "https://script.google.com/macros/s/AKfycbydhYa1sPsYDi89qAohWTzE25PsGriDT4gBvF93twxPm5KmS_RQmrBks9C87ZpeaKXzZA/exec";
+  var API = (window.MEDLEXIS_LIVE||"");
   var LIVE_MS = 30 * 60000, BREAK_MS = 5 * 60000;
   var CSS = [
     ".mdx-home-live{background:#0d2f4f;border-radius:16px;padding:14px;margin:0 0 14px;color:#fff}",

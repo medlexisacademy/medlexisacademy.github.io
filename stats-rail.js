@@ -1,7 +1,7 @@
 /* أكاديمية ميدليكسيس — زر الإحصائيات أول الشريط الشمال (فوق أيقونات الدعم)، للأدمن فقط.
    مفيش أي أرقام ولا زرار بيظهروا لغير الأدمن: البداية بفحص التوكن مع السيرفر. */
 (function () {
-  var API = window.MEDLEXIS_API || "https://script.google.com/macros/s/AKfycbxrle0Rpx9pDVc9OVGadc9gTUtUUG8aC8xdd3AOErvmN3Cib_4huSmyPnnU2Amr-Ptc/exec";
+  var API = window.MEDLEXIS_API || (window.MEDLEXIS_CHECK||"");
   var KEY = "mdx-admin-token";
   var token = "";
   try { token = localStorage.getItem(KEY) || ""; } catch (e) {}

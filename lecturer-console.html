@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
+<script src="/config.js?v=212"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>لوحة تحكم المحاضر</title>
@@ -272,7 +273,7 @@ tr.tot td{background:#f5f9ff;font-weight:900;color:var(--navy)}
 <script>
 (function () {
   "use strict";
-  var API = "https://script.google.com/macros/s/AKfycbyZTTb9JtfBzPIOrNaM1VM2hoLVBJTCKsPzrjLlDMm2TYGb9DOTGt74JjrtMuc_sNE6wQ/exec";
+  var API = (window.MEDLEXIS_LECTURER||"");
   var KEY = "mdx-day-token";
   var $ = function (id) { return document.getElementById(id); };
   var token = "", data = null, ticker = null;

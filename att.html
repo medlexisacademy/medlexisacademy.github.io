@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
+<script src="/config.js?v=212"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>تسجيل الحضور — أكاديمية ميدليكسيس</title>
@@ -46,7 +47,7 @@ a.back{display:inline-block;margin-bottom:10px;color:var(--navy);font-weight:800
 </main>
 <script>
 (function () {
-  var API = "https://script.google.com/macros/s/AKfycbyP-fMRZjI29AHdtlh4jgbr9CF-sZUAxo1pgJ6ChSorgKuPHeGciCH6OOTwdlO732GANQ/exec";
+  var API = (window.MEDLEXIS_COURSES||"");
   var $ = function (id) { return document.getElementById(id); };
   function say(msg, ok) { var n = $("note"); n.textContent = msg; n.className = "note " + (ok ? "ok" : "bad"); }
   function post(body) {

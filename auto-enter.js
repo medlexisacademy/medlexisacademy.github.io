@@ -1,6 +1,6 @@
 /* الطالب اللي دخل من صفحة الحجز بيدخل على طول، والفورم بس للي جاي من بره */
 (function () {
-  var API = "https://script.google.com/macros/s/AKfycbxrle0Rpx9pDVc9OVGadc9gTUtUUG8aC8xdd3AOErvmN3Cib_4huSmyPnnU2Amr-Ptc/exec";
+  var API = (window.MEDLEXIS_CHECK||"");
   var m = location.pathname.match(/\/s\/([a-z0-9-]+)\//);
   var course = m ? m[1] : "course";
   var KEY = "mdx-act-" + course;

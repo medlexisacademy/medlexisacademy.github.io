@@ -1,6 +1,6 @@
 /* تفعيل الكود من صفحة التفعيل: رقم الطلب + الكود + الاسم، وبعدها الكورس بيفتح */
 (function () {
-  var API = "https://script.google.com/macros/s/AKfycbxrle0Rpx9pDVc9OVGadc9gTUtUUG8aC8xdd3AOErvmN3Cib_4huSmyPnnU2Amr-Ptc/exec";
+  var API = (window.MEDLEXIS_CHECK||"");
 
   /* أول حروف رقم الطلب بتقول الكورس */
   var COURSES = {

@@ -1,7 +1,7 @@
 /* إعلان الحصة القادمة — كارت في النبذة + إعلان بيطلع من تحت */
 (function () {
   "use strict";
-  var API = "https://script.google.com/macros/s/AKfycbydhYa1sPsYDi89qAohWTzE25PsGriDT4gBvF93twxPm5KmS_RQmrBks9C87ZpeaKXzZA/exec";
+  var API = (window.MEDLEXIS_LIVE||"");
   var AR = "٠١٢٣٤٥٦٧٨٩";
   var MO = ["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
 

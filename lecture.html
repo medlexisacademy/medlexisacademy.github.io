@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
+<script src="/config.js?v=212"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>محاضرتي — أكاديمية ميدليكسيس</title>
@@ -52,7 +53,7 @@ button.act{width:100%;margin-top:14px;padding:13px;border:0;border-radius:14px;b
 </main>
 <script>
 (function () {
-  var API = "https://script.google.com/macros/s/AKfycbyZTTb9JtfBzPIOrNaM1VM2hoLVBJTCKsPzrjLlDMm2TYGb9DOTGt74JjrtMuc_sNE6wQ/exec";
+  var API = (window.MEDLEXIS_LECTURER||"");
   var K = "mdx-inv", P = "mdx-passkey";
   var $ = function (id) { return document.getElementById(id); };
   function say(m, ok) { var n = $("note"); if (n) { n.textContent = m; n.className = "note " + (ok ? "ok" : "bad"); } }

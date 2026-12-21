@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
+<script src="/config.js?v=212"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>لوحة الإدارة — أكاديمية ميدليكسيس</title>
@@ -208,7 +209,7 @@ button:disabled{opacity:.6}
 <script>
 (function () {
   "use strict";
-  var API = "https://script.google.com/macros/s/AKfycbydhYa1sPsYDi89qAohWTzE25PsGriDT4gBvF93twxPm5KmS_RQmrBks9C87ZpeaKXzZA/exec";
+  var API = (window.MEDLEXIS_LIVE||"");
   var KEY = "mdx-teacher-token";
   var $ = function (id) { return document.getElementById(id); };
   var token = "";

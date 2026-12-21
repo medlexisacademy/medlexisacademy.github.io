@@ -164,7 +164,7 @@ main.pg{padding-top:14px;}
     </footer>
   </div>
 </main>
-<script src="config.js?v=211"></script>
+<script src="config.js?v=212"></script>
 <script src="prices.js?v=4"></script>
 <script>
 (function () {
@@ -285,7 +285,7 @@ main.pg{padding-top:14px;}
       } else err('النت قطع. بياناتك محفوظة — جرّب تاني.');
     });
   });
-  var ACT = 'https://script.google.com/macros/s/AKfycbxrle0Rpx9pDVc9OVGadc9gTUtUUG8aC8xdd3AOErvmN3Cib_4huSmyPnnU2Amr-Ptc/exec';
+  var ACT = (window.MEDLEXIS_CHECK||"");
   function subjNow() { return (location.search.match(/[?&]c=([a-z0-9-]+)/) || [])[1] || 'medical-translation'; }
   function backHref() { return '/s/' + subjNow() + '/course.html'; }
   function liveHref() { return '/s/' + subjNow() + '/live.html'; }
