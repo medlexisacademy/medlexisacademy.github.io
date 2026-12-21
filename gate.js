@@ -269,33 +269,69 @@
       .then(function (r) { return r.text(); }).then(function (t) { try { return JSON.parse(t); } catch (e) { return null; } });
   }
   window.__mdxPatternPad = function (size, onDone) {
+    var NS = "http://www.w3.org/2000/svg";
     var wrap = document.createElement("div");
-    wrap.style.cssText = "position:relative;width:" + size + "px;height:" + size + "px;margin:0 auto;touch-action:none;";
-    var pts = [], seq = [];
+    wrap.style.cssText = "position:relative;width:" + size + "px;height:" + size + "px;margin:0 auto;touch-action:none;background:#fff;";
+    var svg = document.createElementNS(NS, "svg");
+    svg.setAttribute("viewBox", "0 0 " + size + " " + size);
+    svg.style.cssText = "position:absolute;inset:0;width:100%;height:100%;pointer-events:none;";
+    var line = document.createElementNS(NS, "polyline");
+    line.setAttribute("fill", "none");
+    line.setAttribute("stroke", "#4a7fc1");
+    line.setAttribute("stroke-width", "2.5");
+    line.setAttribute("stroke-linecap", "round");
+    line.setAttribute("stroke-linejoin", "round");
+    line.setAttribute("points", "");
+    svg.appendChild(line);
+    wrap.appendChild(svg);
+    var pts = [], seq = [], centers = [];
+    var gap = size / 3;
     for (var i = 0; i < 9; i++) {
-      var d = document.createElement("div");
       var r = Math.floor(i / 3), c = i % 3;
-      d.style.cssText = "position:absolute;width:22%;height:22%;border-radius:50%;background:#dbe6f2;left:" + (c * 36 + 2) + "%;top:" + (r * 36 + 2) + "%;transition:background .12s;";
+      var cx = gap * (c + 0.5), cy = gap * (r + 0.5);
+      centers.push([cx, cy]);
+      var d = document.createElement("div");
+      d.style.cssText = "position:absolute;width:12px;height:12px;border-radius:50%;background:#fff;border:1.6px solid #b9c6d6;box-sizing:border-box;left:" + (cx - 6) + "px;top:" + (cy - 6) + "px;transition:background .12s,border-color .12s;";
       d.setAttribute("data-dot", String(i));
+      var inner = document.createElement("span");
+      inner.style.cssText = "position:absolute;left:50%;top:50%;width:4px;height:4px;margin:-2px 0 0 -2px;border-radius:50%;background:transparent;";
+      d.appendChild(inner);
       wrap.appendChild(d); pts.push(d);
     }
-    function reset() { seq = []; pts.forEach(function (p) { p.style.background = "#dbe6f2"; }); }
+    function reset() {
+      seq = [];
+      line.setAttribute("points", "");
+      pts.forEach(function (p) { p.style.background = "#fff"; p.style.borderColor = "#b9c6d6"; p.firstChild.style.background = "transparent"; });
+    }
+    function draw() {
+      line.setAttribute("points", seq.map(function (i) { return centers[i][0] + "," + centers[i][1]; }).join(" "));
+    }
     function hit(ev) {
       var rect = wrap.getBoundingClientRect();
       var x = (ev.clientX || (ev.touches && ev.touches[0].clientX)) - rect.left;
       var y = (ev.clientY || (ev.touches && ev.touches[0].clientY)) - rect.top;
       for (var i = 0; i < 9; i++) {
-        var r2 = pts[i].getBoundingClientRect();
-        var cx = r2.left - rect.left + r2.width / 2, cy = r2.top - rect.top + r2.height / 2;
-        if (Math.abs(x - cx) < r2.width * 0.75 && Math.abs(y - cy) < r2.height * 0.75 && seq.indexOf(i) === -1) {
-          seq.push(i); pts[i].style.background = "#1d5fd0";
+        if (seq.indexOf(i) > -1) continue;
+        var cx = centers[i][0], cy = centers[i][1];
+        if (Math.hypot(x - cx, y - cy) < gap * 0.42) {
+          seq.push(i);
+          pts[i].style.background = "#eaf2fd";
+          pts[i].style.borderColor = "#4a7fc1";
+          pts[i].firstChild.style.background = "#4a7fc1";
+          draw();
         }
       }
     }
     var drawing = false;
     wrap.addEventListener("pointerdown", function (ev) { ev.preventDefault(); drawing = true; reset(); hit(ev); });
     wrap.addEventListener("pointermove", function (ev) { if (drawing) { ev.preventDefault(); hit(ev); } });
-    wrap.addEventListener("pointerup", function (ev) { if (!drawing) return; drawing = false; var val = seq.join("-"); setTimeout(reset, 250); onDone(val); });
+    wrap.addEventListener("pointerup", function () {
+      if (!drawing) return;
+      drawing = false;
+      var val = seq.join("-");
+      setTimeout(reset, 300);
+      onDone(val);
+    });
     wrap.addEventListener("pointercancel", function () { drawing = false; reset(); });
     return wrap;
   };
@@ -342,7 +378,7 @@
       if (!val || val.split("-").length < 4) { note.style.color = "#a3231b"; note.textContent = "ارسم ٤ نقط على الأقل."; return; }
       note.style.color = "#5a6b7d"; note.textContent = "بنحفظ...";
       window.__mdxPost({ action: "set_pattern", token: tok(), data: { pattern: val } }).then(function (res) {
-        if (!res.ok) { note.style.color = "#a3231b"; note.textContent = "مش قادر أوصل — جرّب تاني"; return; }
+        if (!res.ok) { note.style.color = "#a3231b"; note.textContent = "مش قادر أوصل — جرّب تاني"; note.title = apiUrl().slice(-12) + " · " + (res.error || ""); return; }
         var r = res.json || {};
         if (r.ok && r.set === true) { note.style.color = "#0a6b3d"; note.textContent = "اتحفظ — " + (r.dots || val.split("-").length) + " نقطة."; return; }
         if (r.error === "bad") { note.style.color = "#a3231b"; note.textContent = "الرسم مش مقبول — ٤ نقط على الأقل ومن غير تكرار."; return; }
