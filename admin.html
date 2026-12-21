@@ -310,10 +310,10 @@ input,select,textarea{min-height:44px !important;border-radius:12px !important;b
 (function () {
   var API = window.MEDLEXIS_API || "";
   function showFatal(msg) {
+    /* الخطأ بيتكتب في مكانه بس — من غير ما نوسم الصفحة كلها بعلامة خطأ */
     var e = document.getElementById("err");
     if (e) { e.textContent = "خطأ في الصفحة: " + msg; }
-    var st = document.getElementById("stamp");
-    if (st) { st.textContent = "نسخة v33 · خطأ"; }
+    try { console.warn("[mdx]", msg); } catch (x) {}
   }
   window.onerror = function (m, src, line, col) { showFatal(String(m) + " @" + (line || 0)); };
   window.addEventListener("unhandledrejection", function (ev) {
