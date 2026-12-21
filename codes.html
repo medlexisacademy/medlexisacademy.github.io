@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>توليد الأكواد — أكاديمية ميدليكسيس</title>
+<link rel="icon" href="icon-192.png">
+<meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="style.css?v=158">
+<style>
+body{background:#f4f8fc;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;color:#12263a;margin:0;}
+.cw{max-width:560px;margin:0 auto;padding:14px;}
+.card{background:#fff;border:1px solid #dbe6f2;border-radius:16px;padding:16px;margin:0 0 12px;}
+h1{font-size:18px;color:#0d2f4f;margin:0 0 4px;}
+h2{font-size:15px;color:#0d2f4f;margin:0 0 8px;}
+p.n{font-size:12.5px;color:#5a6b7d;line-height:1.8;margin:0 0 10px;}
+label{display:block;font-size:12px;font-weight:800;color:#37536f;margin:8px 0 4px;}
+input,select{width:100%;box-sizing:border-box;padding:10px;border:1px solid #dde8f5;border-radius:10px;font-family:inherit;font-size:14px;}
+button.big{display:block;width:100%;border:0;border-radius:12px;background:#1d5fd0;color:#fff;font-family:inherit;font-weight:900;font-size:15px;padding:14px;margin:12px 0 0;cursor:pointer;}
+button.big.alt{background:#0f7d4f;}
+.out{margin:12px 0 0;padding:12px;border:1px dashed #9cc0ee;border-radius:12px;background:#eef4fd;display:none;}
+.out .k{font-size:12px;font-weight:800;color:#37536f;margin:0 0 4px;}
+.out .v{font-size:20px;font-weight:900;color:#0d2f4f;direction:ltr;letter-spacing:1px;margin:0 0 8px;word-break:break-all;}
+.msg{font-size:12.5px;font-weight:800;margin:10px 0 0;}
+.copy{border:1px solid #1d5fd0;background:#eef4ff;color:#12357a;font-family:inherit;font-size:12px;font-weight:800;padding:7px 12px;border-radius:9px;cursor:pointer;}
+</style>
+</head>
+<body>
+<div class="cw">
+  <h1>توليد الأكواد</h1>
+  <p class="n">الصفحة دي جوه حسابك بس — محتاجة كود دخول اللوحة.</p>
+
+  <div class="card" id="gate">
+    <h2>دخول اللوحة</h2>
+    <label for="tk">كود دخول اللوحة</label>
+    <input id="tk" type="text" dir="ltr" placeholder="الصق كود الدخول">
+    <button class="big" type="button" id="tk-go">دخول</button>
+    <div class="msg" id="tk-msg"></div>
+  </div>
+
+  <div id="work" hidden>
+    <div class="card">
+      <h2>توليد الكود للطلاب</h2>
+      <p class="n">اكتب رقم مسلسل الطالب، والكود بيتولد ويظهرلك هنا. الكود ده هو اللي الطالب بيكتبه في صفحة الدفع عشان يفتحله اللايف.</p>
+      <label for="st-serial">رقم المسلسل</label>
+      <input id="st-serial" type="text" dir="ltr" placeholder="TRANS-01">
+      <button class="big" type="button" id="st-go">توليد الكود للطلاب</button>
+      <div class="out" id="st-out">
+        <div class="k">كود الطالب</div>
+        <div class="v" id="st-code">—</div>
+        <button class="copy" type="button" id="st-copy">نسخ</button>
+      </div>
+      <div class="msg" id="st-msg"></div>
+    </div>
+
+    <div class="card">
+      <h2>توليد الكود للمحاضرين</h2>
+      <p class="n">اختار الكورس، والكود بيتولد ويظهرلك هنا مع الرقم السري بتاعه.</p>
+      <label for="lec-course">الكورس</label>
+      <select id="lec-course">
+        <option value="medical-translation">الترجمة الطبية</option>
+        <option value="interpreting">الترجمة الفورية</option>
+        <option value="kids-english">تأسيس إنجليزي</option>
+        <option value="kids-arabic">لغة عربية للأطفال</option>
+        <option value="kids-math">تأسيس رياضيات</option>
+        <option value="conversation">كورس المحادثة</option>
+        <option value="arabic-foreigners">تأهيل الأعاجم</option>
+        <option value="quran">تحفيظ القرآن</option>
+      </select>
+      <label for="lec-total">عدد المحاضرات (اختياري)</label>
+      <input id="lec-total" type="number" inputmode="numeric" dir="ltr" placeholder="10">
+      <button class="big alt" type="button" id="lec-go">توليد الكود للمحاضرين</button>
+      <div class="out" id="lec-out">
+        <div class="k">كود المحاضر</div>
+        <div class="v" id="lec-code">—</div>
+        <div class="k">الرقم السري</div>
+        <div class="v" id="lec-secret">—</div>
+        <button class="copy" type="button" id="lec-copy">نسخ</button>
+      </div>
+      <div class="msg" id="lec-msg"></div>
+    </div>
+  </div>
+</div>
+<script src="config.js?v=202"></script>
+<script>
+(function () {
+  function $(i) { return document.getElementById(i); }
+  var KEY = 'mdx-admin-token';
+  function tok() { try { return localStorage.getItem(KEY) || sessionStorage.getItem(KEY) || ''; } catch (e) { return ''; } }
+  function api() { return window.MEDLEXIS_API || ''; }
+  function say(id, t, ok) { var m = $(id); if (!m) return; m.textContent = t || ''; m.style.color = ok ? '#0a6b3d' : '#a3231b'; }
+  function post(doWhat, data) {
+    return fetch(api(), { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, cache: 'no-store', body: JSON.stringify({ action: 'admin', token: tok(), do: doWhat, data: data || {} }) })
+      .then(function (r) { return r.text(); }).then(function (t) { try { return JSON.parse(t); } catch (e) { return { ok: false, error: 'parse' }; } });
+  }
+  function show() {
+    if (tok()) { $('gate').hidden = true; $('work').hidden = false; }
+    else { $('gate').hidden = false; $('work').hidden = true; }
+  }
+  show();
+  if ($('tk-go')) $('tk-go').addEventListener('click', function () {
+    var v = ($('tk').value || '').trim();
+    if (!v) { say('tk-msg', 'اكتب كود الدخول'); return; }
+    try { localStorage.setItem(KEY, v); } catch (e) {}
+    say('tk-msg', 'بنشوف الكود...', true);
+    post('rows', {}).then(function (r) {
+      if (r && (r.ok || r.rows)) { say('tk-msg', 'تمام', true); show(); }
+      else { try { localStorage.removeItem(KEY); } catch (e) {} say('tk-msg', 'الكود مش مظبوط'); }
+    }).catch(function () { say('tk-msg', 'النت قطع — جرّب تاني'); });
+  });
+  if ($('st-go')) $('st-go').addEventListener('click', function () {
+    var s = ($('st-serial').value || '').trim().toUpperCase();
+    if (!s) { say('st-msg', 'اكتب رقم المسلسل'); return; }
+    say('st-msg', 'بنولّد الكود...', true);
+    post('set', { serial: s, status: 'approved' }).then(function (r) {
+      if (r && r.ok && r.code) {
+        $('st-out').style.display = 'block';
+        $('st-code').textContent = r.code;
+        say('st-msg', 'اتولد كود للطلب ' + s, true);
+      } else {
+        say('st-msg', 'مش اتعمل: ' + ((r && r.error) || 'خطأ'));
+      }
+    }).catch(function () { say('st-msg', 'النت قطع — جرّب تاني'); });
+  });
+  if ($('lec-go')) $('lec-go').addEventListener('click', function () {
+    var c = ($('lec-course').value || ''), t = Number(($('lec-total').value || '0').replace(/\D/g, '')) || 0;
+    say('lec-msg', 'بنولّد الكود...', true);
+    post('adminissue', { course: c, total: t }).then(function (r) {
+      if (r && r.ok) {
+        $('lec-out').style.display = 'block';
+        $('lec-code').textContent = r.newcode || '—';
+        $('lec-secret').textContent = r.newsecret || '—';
+        say('lec-msg', 'اتولد كود للمحاضرين', true);
+      } else {
+        say('lec-msg', 'مش اتعمل: ' + ((r && r.error) || 'خطأ'));
+      }
+    }).catch(function () { say('lec-msg', 'النت قطع — جرّب تاني'); });
+  });
+  function copyFrom(id) {
+    var v = ($(id) || {}).textContent || '';
+    try { navigator.clipboard.writeText(v); } catch (e) {}
+  }
+  if ($('st-copy')) $('st-copy').addEventListener('click', function () { copyFrom('st-code'); });
+  if ($('lec-copy')) $('lec-copy').addEventListener('click', function () { copyFrom('lec-code'); });
+})();
+</script>
+<script src="/salawat.js?v=10" defer></script>
+</body>
+</html>
