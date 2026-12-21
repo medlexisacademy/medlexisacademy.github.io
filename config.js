@@ -1,4 +1,4 @@
-window.MEDLEXIS_API = "https://script.google.com/macros/s/AKfycbxx24HFVcTLQh5yrTvjuNw_KinFNv4LJUm8RcIQ2ai8CmIbOCGv0TbAo3DgQiEPH7Tm/exec";
+window.MEDLEXIS_API = "https://script.google.com/macros/s/AKfycbzSrlFzBeHpIhVkEjALXXjpFOHG2rkrpHB9x76h5eFIfdry5XzMdoPepXw3ph2GzSlL/exec";
 window.MEDLEXIS_AUTH = "https://script.google.com/macros/s/AKfycbx0nypuRSbQXmargVSCMX1-zY3I_UzDny3AZcVrfXDx-tMbBfxlj0JaU3iv68VR3yAJ/exec?auth=1";
 
 document.addEventListener("click", function (e) {

@@ -153,14 +153,46 @@
         var d = (r && r.devices) || {};
         var keys = Object.keys(d);
         if (!r.ok || !keys.length) { box.textContent = "مفيش أجهزة تانية مربوطة."; return; }
-        box.innerHTML = keys.map(function (k) {
+        var mine = (window.__mdxDeviceId ? window.__mdxDeviceId() : "");
+        var rows = keys.filter(function (k) { return k !== mine; });
+        if (!rows.length) { box.textContent = "مفيش أجهزة تانية مربوطة."; return; }
+        box.innerHTML = rows.map(function (k) {
           var v = d[k] || {};
           var last = "";
           try { if (v.last) last = new Date(v.last).toLocaleString("ar-EG", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }); } catch (e) {}
-          return '<div style="padding:8px 0;border-top:1px solid #f0f4f9;">' +
-            '<b style="color:#0d2f4f;direction:ltr;display:inline-block;">' + String(k).slice(0, 20) + '</b>' +
-            '<span style="margin-inline-start:6px;">' + (v.active ? "مربوط" : "مش مربوط") + (last ? (" · آخر دخول: " + last) : "") + '</span></div>';
+          return '<div data-dev-row="' + String(k).replace(/"/g, "") + '" style="padding:8px 0;border-top:1px solid #f0f4f9;display:flex;align-items:center;gap:8px;">' +
+            '<span style="flex:1;font-size:12px;font-weight:800;color:#0d2f4f;">جهاز ' + String(k).slice(0, 10) + (last ? (" · آخر دخول: " + last) : "") + '</span>' +
+            '<button type="button" data-dev-kill="' + String(k).replace(/"/g, "") + '" style="border:1px solid #f0c9c9;border-radius:9px;background:#fff;color:#7a1d1d;font-family:inherit;font-size:12px;font-weight:900;padding:7px 12px;">اقفل</button>' +
+            '</div>';
         }).join("");
+        Array.prototype.forEach.call(box.querySelectorAll("[data-dev-kill]"), function (btn) {
+          btn.addEventListener("click", function () {
+            var id = btn.getAttribute("data-dev-kill");
+            if (!confirm("تقفل الجهاز ده؟ هيرجع يطلب دخول تاني.")) return;
+            btn.disabled = true; btn.textContent = "بنقفل...";
+            window.__mdxPost({ action: "admin", token: tk, do: "logout_device", data: { device: id } }).then(function (rr) {
+              var x = (rr && rr.json) || {};
+              if (x.ok) {
+                var row = box.querySelector('[data-dev-row="' + id + '"]');
+                if (row) row.innerHTML = '<span style="flex:1;font-size:12px;font-weight:800;color:#0a6b3d;">تم فصل الجهاز.</span>';
+                return;
+              }
+              if (typeof x.killed === "number" && x.killed === 0) {
+                btn.disabled = false; btn.textContent = "اقفل";
+                var row2 = box.querySelector('[data-dev-row="' + id + '"]');
+                if (row2) row2.innerHTML = '<span style="flex:1;font-size:11.5px;font-weight:800;color:#8a5a00;">الجهاز ده قديم — اقفله من زرار «اقفل الأجهزة التانية».</span>';
+                return;
+              }
+              btn.disabled = false; btn.textContent = "اقفل";
+              var row3 = box.querySelector('[data-dev-row="' + id + '"]');
+              if (row3) row3.innerHTML = '<span style="flex:1;font-size:11.5px;font-weight:800;color:#a3231b;">مش قادر أفصل الجهاز ده — جرّب تاني.</span>';
+            }).catch(function () {
+              btn.disabled = false; btn.textContent = "اقفل";
+              var row4 = box.querySelector('[data-dev-row="' + id + '"]');
+              if (row4) row4.innerHTML = '<span style="flex:1;font-size:11.5px;font-weight:800;color:#a3231b;">مش قادر أوصل للسيرفر — جرّب تاني.</span>';
+            });
+          });
+        });
       }).catch(function () { box.textContent = "مش قادر أجيب قايمة الأجهزة — جرّب تاني."; });
     }
     listDevices();
@@ -183,6 +215,17 @@
   if (window.__mdxLock) return; window.__mdxLock = 1;
   window.__mdxGateOwns = 1;
   var LK = "mdx-lock-ms", ON = "mdx-bio-on", PK = "mdx-adm-pk", TK = "mdx-admin-token";
+  window.__mdxDeviceId = function () {
+    var K = "mdx-dev-id", v = "";
+    try { v = localStorage.getItem(K) || ""; } catch (e) {}
+    if (v && v.length >= 12) return v;
+    var a = new Uint8Array(16);
+    try { crypto.getRandomValues(a); } catch (e) {}
+    v = "d" + Date.now().toString(36) + Array.prototype.map.call(a, function (x) { return ("0" + x.toString(16)).slice(-2); }).join("");
+    try { localStorage.setItem(K, v); } catch (e) {}
+    return v;
+  };
+
   function b64enc(buf) { var b = new Uint8Array(buf), s = ""; for (var i = 0; i < b.length; i++) s += String.fromCharCode(b[i]); return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); }
   function markOk() { try { sessionStorage.setItem("mdx-pk-ok", "1"); } catch (e) {} }
   function sessionOk() { try { return sessionStorage.getItem("mdx-pk-ok") === "1"; } catch (e) { return false; } }
