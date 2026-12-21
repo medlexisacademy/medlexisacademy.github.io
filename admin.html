@@ -1447,7 +1447,11 @@ input,select,textarea{min-height:44px !important;border-radius:12px !important;b
 /* لو حصل أي خطأ في التحميل، ما نسيبهاش صفحة بيضا: نطلع شاشة الدخول ورسالة + زرار محاولة تانية */
 (function () {
   function reveal() {
+    setTimeout(revealNow, 1200);
+  }
+  function revealNow() {
     if (document.getElementById("mdx-lock") || document.getElementById("mdx-lockset")) return;
+    if (!document.getElementById("panel").hidden) { var b0 = document.getElementById("mdx-boot-err"); if (b0) b0.remove(); return; }
     var g = document.getElementById("gate"), p = document.getElementById("panel"), m = document.querySelector("main");
     if (!g || !p || !m) return;
     if (!g.hidden || !p.hidden) return;
@@ -1468,9 +1472,9 @@ input,select,textarea{min-height:44px !important;border-radius:12px !important;b
     box.appendChild(document.createElement("br"));
     box.appendChild(b);
   }
-  window.addEventListener("unhandledrejection", function () { setTimeout(reveal, 400); });
-  window.addEventListener("error", function () { setTimeout(reveal, 400); });
-  setTimeout(reveal, 18000);
+  window.addEventListener("unhandledrejection", function () { reveal(); });
+  window.addEventListener("error", function () { reveal(); });
+  setTimeout(revealNow, 18000);
 })();
 </script>
 
@@ -2834,7 +2838,7 @@ input,select,textarea{min-height:44px !important;border-radius:12px !important;b
 <script src="/ownernav.js?v=2" defer></script>
 <script src="/btnflow.js?v=1" defer></script>
 <script src="/nocopy.js?v=3" defer></script>
-<script src="/gate.js?v=14" defer></script>
+<script src="/gate.js?v=15" defer></script>
 </body>
 </html>
 

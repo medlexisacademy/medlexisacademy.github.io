@@ -84,7 +84,13 @@
     box.addEventListener("click", function () { location.reload(); });
     panel.insertBefore(box, panel.firstChild);
   }
-  function run() { try { buildBar(); hideFormAfterFirst(); blankGuard(); } catch (e) {} }
+  function run() {
+    try {
+      buildBar(); hideFormAfterFirst(); blankGuard();
+      var panel = document.getElementById("panel");
+      if (panel && !panel.hidden) { var be = document.getElementById("mdx-boot-err"); if (be) be.remove(); }
+    } catch (e) {}
+  }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", run);
   else run();
   var tries = 0;
