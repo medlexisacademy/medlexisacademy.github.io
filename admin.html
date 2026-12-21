@@ -304,7 +304,7 @@ input,select,textarea{min-height:44px !important;border-radius:12px !important;b
     </svg>
   </button>
 </main>
-<script src="config.js?v=203"></script>
+<script src="config.js?v=204"></script>
 <script>
 (function () {
   var API = window.MEDLEXIS_API || "";
@@ -985,7 +985,13 @@ input,select,textarea{min-height:44px !important;border-radius:12px !important;b
       })
       .catch(function (e) {
         btn.disabled = false; btn.textContent = "ابعتلي كود على الإيميل";
-        lmsg("مش قادر أوصل للسيرفر (" + ((e && e.message) || "network") + ")");
+        var why = (e && e.message) || "network";
+        try {
+          fetch(api(), { method: "POST", mode: "no-cors", cache: "no-store", headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({ action: "logincode", data: { email: em, phone: ph, phone2: ph2 } }) })
+            .then(function () { lmsg("مش قادر أوصل للسيرفر — الاتصال بالسيرفر شغال بس المتصفح رافض يقرا الرد (CORS) · " + why); })
+            .catch(function () { lmsg("مش قادر أوصل للسيرفر — مفيش اتصال بالسيرفر أصلاً (شبكة أو اللينك) · " + why); });
+        } catch (e2) { lmsg("مش قادر أوصل للسيرفر (" + why + ")"); }
       });
     } catch (e) { lmsg("مش قادر أوصل للسيرفر (" + (e && e.message ? e.message : "خطأ") + ")"); }
   }

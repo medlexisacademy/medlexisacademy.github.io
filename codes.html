@@ -100,7 +100,7 @@ button.big.alt{background:#0f7d4f;}
     </div>
   </div>
 </div>
-<script src="config.js?v=203"></script>
+<script src="config.js?v=204"></script>
 <script>
 (function () {
   function $(i) { return document.getElementById(i); }
@@ -219,7 +219,13 @@ button.big.alt{background:#0f7d4f;}
         }
         err.textContent = 'تم — الكود اتبعت على إيميل الأكاديمية ' + (res.email || 'medlexisacademy@gmail.com');
       })
-      .catch(function (e) { btn.disabled = false; btn.textContent = 'ابعتلي كود على الإيميل'; err.textContent = 'مش قادر أوصل للسيرفر (' + ((e && e.message) || 'network') + ')'; });
+      .catch(function (e) {
+        btn.disabled = false; btn.textContent = 'ابعتلي كود على الإيميل';
+        var why = (e && e.message) || 'network';
+        fetch(api(), { method: 'POST', mode: 'no-cors', cache: 'no-store', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'logincode', data: { email: em, phone: ph } }) })
+          .then(function () { err.textContent = 'مش قادر أوصل للسيرفر — الاتصال شغال بس المتصفح رافض يقرا الرد (CORS) · ' + why; })
+          .catch(function () { err.textContent = 'مش قادر أوصل للسيرفر — مفيش اتصال بالسيرفر أصلاً (شبكة أو اللينك) · ' + why; });
+      });
   }
   if ($('login-form')) $('login-form').addEventListener('submit', function (e) { e.preventDefault(); sendCode(); });
   if ($('l-code-btn')) $('l-code-btn').addEventListener('click', sendCode);
