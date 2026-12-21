@@ -69,7 +69,7 @@
   <div id="gate" hidden>
     <div class="card">
       <h2>دخول اللوحة</h2>
-      <form id="login-form" method="post" action=(window.MEDLEXIS_PANEL||"") target="_top">
+      <form id="login-form" method="post" target="_top">
         <input type="hidden" name="form" value="login">
         <label for="l-email">الإيميل</label>
         <input id="l-email" name="email" type="email" dir="ltr" autocomplete="username" required>
@@ -203,7 +203,7 @@
     </div>
   <p class="err" id="err"></p>
 </main>
-<script src="config.js?v=213"></script>
+<script src="config.js?v=214"></script>
 <script>
 (function () {
   var API = window.MEDLEXIS_API || "";

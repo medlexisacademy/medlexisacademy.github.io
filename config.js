@@ -3,12 +3,12 @@ window.MEDLEXIS_AUTH = "https://script.google.com/macros/s/AKfycbx0nypuRSbQXmarg
 
 /* نقاط الخدمات المنفصلة — كل عنوان بيتكتب هنا مرة واحدة بس.
    لو أي واحد منهم مش موجود، الكود اللي بيستخدمه بيوقف ويقول رسالة عربي بدل ما ينادي سيرفر قديم. */
-window.MEDLEXIS_CHECK = "https://script.google.com/macros/s/AKfycbxrle0Rpx9pDVc9OVGadc9gTUtUUG8aC8xdd3AOErvmN3Cib_4huSmyPnnU2Amr-Ptc/exec";
+window.MEDLEXIS_CHECK = "https://script.google.com/macros/s/AKfycbzSrlFzBeHpIhVkEjALXXjpFOHG2rkrpHB9x76h5eFIfdry5XzMdoPepXw3ph2GzSlL/exec";
 window.MEDLEXIS_LIVE = "https://script.google.com/macros/s/AKfycbyJbYnqLe7No8gf6JYe_hThGI0SekoVjA-OwOWVHEtlNzL-S4wggMj26y2xRjaj1pklNw/exec";
 window.MEDLEXIS_LECTURER = "https://script.google.com/macros/s/AKfycbyJbYnqLe7No8gf6JYe_hThGI0SekoVjA-OwOWVHEtlNzL-S4wggMj26y2xRjaj1pklNw/exec";
 window.MEDLEXIS_COURSES = "https://script.google.com/macros/s/AKfycbyJbYnqLe7No8gf6JYe_hThGI0SekoVjA-OwOWVHEtlNzL-S4wggMj26y2xRjaj1pklNw/exec";
 window.MEDLEXIS_PANEL = "https://script.google.com/macros/s/AKfycbyJbYnqLe7No8gf6JYe_hThGI0SekoVjA-OwOWVHEtlNzL-S4wggMj26y2xRjaj1pklNw/exec";
-window.MEDLEXIS_CHIP = "https://script.google.com/macros/s/AKfycbyJbYnqLe7No8gf6JYe_hThGI0SekoVjA-OwOWVHEtlNzL-S4wggMj26y2xRjaj1pklNw/exec";
+window.MEDLEXIS_CHIP = "https://script.google.com/macros/s/AKfycbzSrlFzBeHpIhVkEjALXXjpFOHG2rkrpHB9x76h5eFIfdry5XzMdoPepXw3ph2GzSlL/exec";
 
 document.addEventListener("click", function (e) {
   var b = e.target && e.target.closest ? e.target.closest("[data-copy]") : null;
