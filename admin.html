@@ -2433,7 +2433,8 @@ input,select,textarea{min-height:44px !important;border-radius:12px !important;b
       '<div style="font-size:14px;font-weight:900;color:#0d2f4f;">'+esc(c.tname||"من غير اسم")+'</div>'+
       '<div style="'+SM+'">مستخدم '+ar(c.used||0)+' من '+ar(c.total||0)+' · '+(c.active?"مفعّل":"موقوف")+'</div>'+
       '<label style="'+SL+'">اسم المحاضر</label><input id="co-nm" type="text" style="'+SI+'" value="'+esc(c.tname||"")+'">'+
-      '<label style="'+SL+'">إيميل المحاضر (مرة واحدة بس)</label><input id="co-em" type="email" dir="ltr" style="'+SI+'" value="'+esc(c.email||"")+'" placeholder="lecturer@gmail.com">'+
+      '<label style="'+SL+'">إيميل المحاضر (مرة واحدة بس)</label><input id="co-em" type="email" dir="ltr" style="'+SI+'" value="'+esc(c.email|| (CUR==="medical-translation" ? "ayaelnaggar573@gmail.com" : ""))+'" placeholder="lecturer@gmail.com">'+
+      (CUR==="medical-translation" && !c.email ? '<div style="'+SM+'">الإيميل ده جاهز — دوس «حفظ بيانات المحاضر» ويتحفظ.</div>' : '')+
       '<label style="'+SL+'">عدد الحصص للكود</label><input id="co-tot" type="number" min="0" style="'+SI+'" value="'+esc(String(c.total||0))+'">'+
       '<label style="'+SL+'">الكود الحالي</label><input type="text" style="'+SI+'" value="'+esc(c.code||"")+'" readonly>'+
       '<label style="'+SL+'">الرقم السري (دخول المحاضر)</label>'+
