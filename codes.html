@@ -141,22 +141,29 @@ button.big.alt{background:#0f7d4f;}
   }
   var pending = null;
   function showCodeStep(email) {
-    var card = $('gate').querySelector('.card') || $('gate');
     var host = $('code-host');
-    if (!host) { host = document.createElement('div'); host.id = 'code-host'; card.appendChild(host); }
+    if (!host) {
+      host = document.createElement('div'); host.id = 'code-host';
+      var anchor = $('l-err') || $('l-code-btn');
+      if (anchor && anchor.parentNode) { anchor.parentNode.insertBefore(host, anchor.nextSibling); }
+      else { ($('gate').querySelector('.card') || $('gate')).appendChild(host); }
+    }
+    var safe = String(email).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
     host.innerHTML =
-      '<div style="margin-top:14px;border-top:1px solid #eef3f9;padding-top:12px;">' +
-      '<h3 style="font-size:14px;margin:0 0 6px;">اكتب الكود اللي وصلك على الإيميل</h3>' +
-      '<p class="n" style="margin:0 0 8px;">بعتنالك كود من 6 أرقام على <b dir="ltr">' + String(email).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;') + '</b> — صالح 10 دقايق ولمرة واحدة.</p>' +
-      '<label for="l-code">الكود</label>' +
-      '<input id="l-code" inputmode="numeric" dir="ltr" autocomplete="one-time-code" maxlength="6" placeholder="000000">' +
+      '<div style="margin-top:12px;border-top:1px solid #eef3f9;padding-top:12px;">' +
+      '<p style="margin:0 0 8px;font-size:13px;font-weight:800;color:#0d2f4f;">الكود اتبعت على إيميل الأكاديمية <b dir="ltr">' + safe + '</b><br><span style="font-weight:600;color:#5a6b7d;">6 أرقام — صالح 10 دقايق ولمرة واحدة.</span></p>' +
+      '<label for="l-code">اكتب الكود هنا</label>' +
+      '<input id="l-code" inputmode="numeric" dir="ltr" autocomplete="one-time-code" maxlength="6" placeholder="000000" style="font-size:20px;letter-spacing:6px;text-align:center;">' +
       '<button class="big" type="button" id="l-verify">تأكيد الدخول</button>' +
+      '<p style="margin:10px 0 0;font-size:13px;"><a href="#" id="l-resend" style="color:#1d5fd0;font-weight:800;text-decoration:underline;">ابعت الكود تاني</a></p>' +
       '<p class="msg" id="code-note"></p>' +
       '</div>';
     $('l-verify').addEventListener('click', doVerify);
+    var rs = $('l-resend');
+    if (rs) rs.addEventListener('click', function (ev) { ev.preventDefault(); sendCode(); });
     var inp = $('l-code');
     inp.addEventListener('keydown', function (ev) { if (ev.key === 'Enter') { ev.preventDefault(); doVerify(); } });
-    setTimeout(function () { try { inp.focus(); } catch (e) {} }, 60);
+    setTimeout(function () { try { inp.focus(); inp.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) {} }, 80);
   }
   function doVerify() {
     if (!pending) return;
