@@ -2196,6 +2196,7 @@ input,select,textarea{min-height:44px !important;border-radius:12px !important;b
     GROUPS.forEach(function(g){ if (map[g.k] && map[g.k].length) html += cardHtml(g.k, g.t, map[g.k].length + " أقسام"); });
     if (map["other"] && map["other"].length) html += cardHtml("other", "أخرى", map["other"].length + " أقسام");
     home.innerHTML = html;
+    try { applyStats(); } catch (e) {}
     home.querySelectorAll(".hub-card").forEach(function(b){
       b.onclick = function(){
         var k = b.getAttribute("data-g");
@@ -2211,21 +2212,29 @@ input,select,textarea{min-height:44px !important;border-radius:12px !important;b
   }
   function hideAll(){ LAST.secs.forEach(function(s){ s.el.style.display = "none"; }); }
   function showAll(){ LAST.secs.forEach(function(s){ s.el.style.display = ""; }); }
+  function applyStats(){
+    var st = window.__mdxStats;
+    var first = document.querySelector('#mdx-hub-home .hub-stat[data-g="students"]');
+    if (!first || !st) return;
+    if (st.ok) { first.textContent = "الطلاب: " + st.students; first.removeAttribute("data-failed"); }
+    else {
+      first.innerHTML = '<span style="color:#a3231b;font-weight:900;">مش قادر أحمل الطلاب</span>' +
+        '<button type="button" id="st-retry" style="margin-right:8px;border:1px solid #1d5fd0;border-radius:9px;background:#eef4ff;color:#12357a;font-family:inherit;font-size:12px;font-weight:800;padding:5px 10px;">تحديث</button>';
+      var rb = document.getElementById("st-retry");
+      if (rb) rb.addEventListener("click", function (ev) { ev.stopPropagation(); ev.preventDefault(); stats(); });
+    }
+  }
   function stats(){
     post("stats", {}).then(function(res){
       var first = document.querySelector('#mdx-hub-home .hub-stat[data-g="students"]');
       if (!res || !res.ok || !res.stats) {
         /* ما نكتبش ٠ كأنها الحقيقة — نقول إننا مش قادرين نجيب البيانات */
-        if (first && first.getAttribute("data-failed") !== "1") {
-          first.setAttribute("data-failed", "1");
-          first.innerHTML = '<span style="color:#a3231b;font-weight:900;">مش قادر أحمل الطلاب</span>' +
-            '<button type="button" id="st-retry" style="margin-right:8px;border:1px solid #1d5fd0;border-radius:9px;background:#eef4ff;color:#12357a;font-family:inherit;font-size:12px;font-weight:800;padding:5px 10px;">تحديث</button>';
-          var rb = document.getElementById("st-retry");
-          if (rb) rb.addEventListener("click", function (ev) { ev.stopPropagation(); ev.preventDefault(); first.removeAttribute("data-failed"); first.textContent = "الطلاب: …"; stats(); });
-        }
+        window.__mdxStats = { ok: false, error: (res && (res.error || "no stats")) || "no reply" };
+        applyStats();
         return;
       }
-      if (first) { first.removeAttribute("data-failed"); first.textContent = "الطلاب: " + ((res.stats || {}).students || 0); }
+      window.__mdxStats = { ok: true, students: Number((res.stats || {}).students || 0) };
+      applyStats();
       var s = res.stats || {};
       var on = document.querySelector('#mdx-hub-home .hub-stat[data-g="sessions"]');
       if (on) on.textContent = "أونلاين دلوقتي: " + (s.online || 0) + " · دفعات: " + (s.batches || 0) + " · إيقافات: " + (s.holds || 0);
