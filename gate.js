@@ -32,6 +32,11 @@
     out.addEventListener("click", function () { clearAll(); location.reload(); });
     inn.addEventListener("click", function () { try { sessionStorage.removeItem("mdx-pk-ok"); } catch (e) {} location.reload(); });
     wrap.appendChild(b); wrap.appendChild(menu);
+    var dev = document.createElement("button");
+    dev.type = "button"; dev.id = "mdx-dev-btn"; dev.textContent = "الأجهزة";
+    dev.style.cssText = "border:1px solid #2f5678;border-radius:8px;background:transparent;color:#fff;font-family:inherit;font-size:12px;font-weight:800;padding:7px 12px;white-space:nowrap;margin-inline-start:6px;";
+    dev.addEventListener("click", function (e) { e.stopPropagation(); try { window.__mdxDevices(); } catch (err) {} });
+    bar.appendChild(dev);
     bar.appendChild(wrap);
   }
   function restoreForm() {
@@ -103,6 +108,69 @@
   if (window.MutationObserver) {
     try { new MutationObserver(function () { run(); }).observe(document.body, { childList: true, subtree: true }); } catch (e) {}
   }
+
+  /* شاشة الأجهزة */
+  window.__mdxDevices = function () {
+    if (document.getElementById("mdx-dev")) { document.getElementById("mdx-dev").remove(); return; }
+    var tk = ""; try { tk = localStorage.getItem("mdx-admin-token") || sessionStorage.getItem("mdx-admin-token") || ""; } catch (e) {}
+    var ov = document.createElement("div");
+    ov.id = "mdx-dev";
+    ov.style.cssText = "position:fixed;inset:0;background:rgba(8,24,40,.6);z-index:100005;display:flex;align-items:flex-start;justify-content:center;padding:16px;overflow:auto;";
+    ov.innerHTML = '<div style="background:#fff;border-radius:18px;padding:16px;max-width:380px;width:100%;font-family:inherit;margin:auto;">' +
+      '<div style="font-size:15px;font-weight:900;color:#0d2f4f;margin:0 0 10px;">الأجهزة</div>' +
+      '<div style="border:1px solid #e6eef7;border-radius:14px;padding:12px;margin:0 0 10px;">' +
+      '<div style="font-size:13px;font-weight:900;color:#0d2f4f;margin:0 0 4px;">الجهاز الحالي ✓</div>' +
+      '<div style="font-size:11.5px;color:#5a6b7d;font-weight:700;word-break:break-word;" id="dv-ua">—</div>' +
+      '<button type="button" id="dv-this" style="width:100%;margin-top:8px;border:1px solid #f0c9c9;border-radius:10px;background:#fff;color:#7a1d1d;font-family:inherit;font-size:13px;font-weight:900;padding:10px;">اقفل الجهاز ده</button>' +
+      '</div>' +
+      '<div style="border:1px solid #e6eef7;border-radius:14px;padding:12px;margin:0 0 10px;">' +
+      '<div style="font-size:13px;font-weight:900;color:#0d2f4f;margin:0 0 6px;">الأجهزة التانية</div>' +
+      '<div id="dv-list" style="font-size:12px;color:#5a6b7d;font-weight:700;">بنجيب القايمة...</div>' +
+      '<button type="button" id="dv-all" style="width:100%;margin-top:10px;border:0;border-radius:10px;background:#1d5fd0;color:#fff;font-family:inherit;font-size:13px;font-weight:900;padding:11px;">اقفل الأجهزة التانية</button>' +
+      '</div>' +
+      '<button type="button" id="dv-close" style="width:100%;border:1px solid #dbe6f2;border-radius:10px;background:#fff;color:#12357a;font-family:inherit;font-size:14px;font-weight:800;padding:12px;">إغلاق</button></div>';
+    document.body.appendChild(ov);
+    document.getElementById("dv-ua").textContent = (navigator.userAgent || "").slice(0, 70);
+    document.getElementById("dv-close").addEventListener("click", function () { ov.remove(); });
+    document.getElementById("dv-this").addEventListener("click", function () {
+      if (!confirm("تقفل الجهاز ده؟ هتحتاج البصمة أو الرقم السري عشان تفتح تاني.")) return;
+      try {
+        ["mdx-admin-token", "mdx-adm-pk", "mdx-seen", "mdx-who"].forEach(function (k) { localStorage.removeItem(k); sessionStorage.removeItem(k); });
+        sessionStorage.clear();
+      } catch (e) {}
+      location.reload();
+    });
+    function listDevices() {
+      var box = document.getElementById("dv-list");
+      if (!tk) { box.textContent = "سجّل الدخول الأول."; return; }
+      window.__mdxPost({ action: "admin", token: tk, do: "devices", data: {} }).then(function (res) {
+        var r = (res && res.json) || {};
+        var d = (r && r.devices) || {};
+        var keys = Object.keys(d);
+        if (!r.ok || !keys.length) { box.textContent = "مفيش أجهزة تانية مربوطة."; return; }
+        box.innerHTML = keys.map(function (k) {
+          var v = d[k] || {};
+          var last = "";
+          try { if (v.last) last = new Date(v.last).toLocaleString("ar-EG", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }); } catch (e) {}
+          return '<div style="padding:8px 0;border-top:1px solid #f0f4f9;">' +
+            '<b style="color:#0d2f4f;direction:ltr;display:inline-block;">' + String(k).slice(0, 20) + '</b>' +
+            '<span style="margin-inline-start:6px;">' + (v.active ? "مربوط" : "مش مربوط") + (last ? (" · آخر دخول: " + last) : "") + '</span></div>';
+        }).join("");
+      }).catch(function () { box.textContent = "مش قادر أجيب قايمة الأجهزة — جرّب تاني."; });
+    }
+    listDevices();
+    document.getElementById("dv-all").addEventListener("click", function () {
+      var b = this;
+      if (!confirm("تقفل كل الأجهزة التانية؟ الجهاز اللي إنت عليه هيفضل مفتوح.")) return;
+      b.disabled = true; b.textContent = "بنقفل...";
+      window.__mdxPost({ action: "admin", token: tk, do: "logout_all", data: {} }).then(function (res) {
+        var r = (res && res.json) || {};
+        b.disabled = false;
+        if (r.ok) { b.textContent = "اتقفل. الأجهزة التانية خرجت."; }
+        else { b.textContent = "مش قادر أقفلهم — جرّب تاني."; }
+      }).catch(function () { b.disabled = false; b.textContent = "مش قادر أوصل للسيرفر — جرّب تاني."; });
+    });
+  };
 })();
 
 /* ===== إعدادات البصمة + القفل التلقائي ===== */
@@ -390,51 +458,69 @@
   window.__mdxOpenLockSettings = function () {
     var ov = document.createElement("div");
     ov.id = "mdx-lockset";
-    ov.style.cssText = "position:fixed;inset:0;background:rgba(8,24,40,.6);z-index:100002;display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto;";
-    var on = ls(ON) !== "0";
-    var cur = String(lockMs());
-    ov.innerHTML = '<div style="background:#fff;border-radius:18px;padding:18px;max-width:360px;width:100%;font-family:inherit;margin:auto;">' +
-      '<div style="font-size:15px;font-weight:900;color:#0d2f4f;margin:0 0 12px;">إعدادات الأمان</div>' +
-      '<label style="display:flex;align-items:center;gap:10px;font-size:13.5px;font-weight:800;color:#37536f;margin:0 0 10px;"><input type="checkbox" id="ls-on" ' + (on ? "checked" : "") + ' style="width:20px;height:20px;accent-color:#1d5fd0;"> تشغيل البصمة</label>' +
-      '<div id="ls-bio" style="margin:0 0 12px;">' +
-      '<button type="button" id="ls-bio-reg" style="width:100%;border:0;border-radius:10px;background:#0f7d4f;color:#fff;font-family:inherit;font-size:13.5px;font-weight:900;padding:11px;">' + (enrolled() ? "سجّل البصمة تاني" : "سجّل بصمة الموبايل") + '</button>' +
-      '<div id="ls-bio-note" style="font-size:12px;font-weight:800;color:#0a6b3d;margin:6px 0 0;min-height:14px;"></div>' +
-      '</div>' +
-      '<label for="ls-lock" style="display:block;font-size:12.5px;font-weight:800;color:#37536f;margin:0 0 6px;">القفل التلقائي</label>' +
-      '<select id="ls-lock" style="width:100%;padding:10px;border:1px solid #dde8f5;border-radius:10px;font-family:inherit;font-size:14px;">' +
-      '<option value="10000"' + (cur === "10000" ? " selected" : "") + '>10 ثواني</option>' +
-      '<option value="20000"' + (cur === "20000" ? " selected" : "") + '>20 ثانية</option>' +
-      '<option value="60000"' + (cur === "60000" ? " selected" : "") + '>دقيقة</option></select>' +
-      '<label for="ls-pin" style="display:block;font-size:12.5px;font-weight:800;color:#37536f;margin:12px 0 6px;">كود 6 أرقام احتياطي</label>' +
-      '<div id="ls-pin-state" style="font-size:12px;font-weight:800;margin:0 0 6px;"></div>' +
-      '<input id="ls-pin-old" type="password" inputmode="numeric" maxlength="12" dir="ltr" placeholder="الرقم السري الحالي" style="display:none;width:100%;box-sizing:border-box;padding:11px;border:1px solid #dde8f5;border-radius:10px;font-size:15px;text-align:center;letter-spacing:3px;margin:0 0 8px;">' +
-      '<input id="ls-pin" type="password" inputmode="numeric" maxlength="12" dir="ltr" placeholder="6 أرقام على الأقل" style="width:100%;box-sizing:border-box;padding:11px;border:1px solid #dde8f5;border-radius:10px;font-size:15px;text-align:center;letter-spacing:3px;">' +
-      '<div id="ls-note" style="font-size:12.5px;font-weight:800;color:#0a6b3d;margin:8px 0 0;min-height:16px;"></div>' +
-      '<div id="ls-pattern-host"></div>' +
-      '<div style="display:flex;gap:8px;margin-top:10px;">' +
-      '<button type="button" id="ls-save" style="flex:1;border:0;border-radius:10px;background:#1d5fd0;color:#fff;font-family:inherit;font-size:14px;font-weight:900;padding:12px;">حفظ</button>' +
-      '<button type="button" id="ls-close" style="flex:1;border:1px solid #dbe6f2;border-radius:10px;background:#fff;color:#12357a;font-family:inherit;font-size:14px;font-weight:800;padding:12px;">إغلاق</button></div></div>';
-    document.body.appendChild(ov);
-    var note = document.getElementById("ls-note");
-    var pinState = document.getElementById("ls-pin-state");
-    function paintPin() {
-      var oldF = document.getElementById("ls-pin-old");
-      if (!pinState) return;
-      if (window.__mdxWho && window.__mdxWho.pin) {
-        pinState.style.color = "#0a6b3d"; pinState.textContent = "محفوظ ✓ — لو عايز تغيّره اكتب القديم الأول وبعده الجديد.";
-        if (oldF) oldF.style.display = "block";
-      } else {
-        pinState.style.color = "#8a98a8"; pinState.textContent = "مش متسجل لسه.";
-        if (oldF) oldF.style.display = "none";
-      }
+    ov.style.cssText = "position:fixed;inset:0;background:rgba(8,24,40,.6);z-index:100002;display:flex;align-items:flex-start;justify-content:center;padding:16px;overflow:auto;";
+    function sec(title, body) {
+      return '<div style="border:1px solid #e6eef7;border-radius:14px;padding:12px;margin:0 0 10px;">' +
+        '<div style="font-size:13.5px;font-weight:900;color:#0d2f4f;margin:0 0 4px;">' + title + '</div>' + body + '</div>';
     }
-    paintPin();
-    try { if (window.__mdxPatternSection) window.__mdxPatternSection(document.getElementById("ls-pattern-host")); } catch (e) {}
-    window.__mdxLoadWho(function () { paintPin(); try { window.dispatchEvent(new Event("mdx-who")); } catch (e) {} });
+    function btn(id, label, color) {
+      return '<button type="button" id="' + id + '" style="width:100%;border:0;border-radius:10px;background:' + (color || "#1d5fd0") + ';color:#fff;font-family:inherit;font-size:13px;font-weight:900;padding:11px;">' + label + '</button>';
+    }
+    ov.innerHTML = '<div style="background:#fff;border-radius:18px;padding:16px;max-width:360px;width:100%;font-family:inherit;margin:auto;">' +
+      '<div style="font-size:15px;font-weight:900;color:#0d2f4f;margin:0 0 12px;">إعدادات الأمان</div>' +
+      sec("البصمة",
+        '<div id="as-bio-state" style="font-size:12px;font-weight:800;color:#8a98a8;margin:0 0 8px;"></div>' +
+        btn("as-bio", "تسجيل بصمة جديدة", "#0f7d4f") +
+        '<div id="as-bio-note" style="font-size:12px;font-weight:800;color:#0a6b3d;margin:6px 0 0;min-height:14px;"></div>' +
+        '<label for="ls-lock" style="display:block;font-size:12.5px;font-weight:800;color:#37536f;margin:10px 0 6px;">القفل التلقائي</label>' +
+        '<select id="ls-lock" style="width:100%;padding:10px;border:1px solid #dde8f5;border-radius:10px;font-family:inherit;font-size:14px;">' +
+        '<option value="60000"' + (lockMs() === 60000 ? " selected" : "") + '>دقيقة</option>' +
+        '<option value="20000"' + (lockMs() === 20000 ? " selected" : "") + '>20 ثانية</option>' +
+        '<option value="10000"' + (lockMs() === 10000 ? " selected" : "") + '>10 ثواني</option></select>') +
+      sec("الرسم (نمط ٩ نقط)",
+        '<div id="as-pat-state" style="font-size:12px;font-weight:800;color:#8a98a8;margin:0 0 8px;"></div>' +
+        '<div id="as-pat-box" style="display:none;"><div id="as-pat-host"></div>' +
+        '<div id="as-pat-note" style="font-size:12.5px;font-weight:800;color:#0a6b3d;margin:8px 0 0;min-height:16px;"></div></div>' +
+        btn("as-pat", "ارسم نمط جديد")) +
+      sec("الرقم السري",
+        '<div id="as-pin-state" style="font-size:12px;font-weight:800;color:#8a98a8;margin:0 0 8px;"></div>' +
+        '<div id="as-pin-box" style="display:none;">' +
+        '<input id="as-pin-old" type="password" inputmode="numeric" maxlength="12" dir="ltr" placeholder="الرقم السري الحالي" style="display:none;width:100%;box-sizing:border-box;padding:11px;border:1px solid #dde8f5;border-radius:10px;font-size:15px;text-align:center;letter-spacing:3px;margin:0 0 8px;">' +
+        '<input id="as-pin-new" type="password" inputmode="numeric" maxlength="12" dir="ltr" placeholder="6 أرقام على الأقل" style="width:100%;box-sizing:border-box;padding:11px;border:1px solid #dde8f5;border-radius:10px;font-size:15px;text-align:center;letter-spacing:3px;">' +
+        '<div style="margin-top:8px;">' + btn("as-pin-save", "حفظ الرقم السري") + '</div>' +
+        '<div id="as-pin-note" style="font-size:12.5px;font-weight:800;color:#0a6b3d;margin:8px 0 0;min-height:16px;"></div></div>' +
+        btn("as-pin", "حدد رقم سري جديد")) +
+      '<button type="button" id="ls-close" style="width:100%;border:1px solid #dbe6f2;border-radius:10px;background:#fff;color:#12357a;font-family:inherit;font-size:14px;font-weight:800;padding:12px;">إغلاق</button></div>';
+    document.body.appendChild(ov);
+
+    function paint() {
+      var b = document.getElementById("as-bio-state");
+      if (b) {
+        if (enrolled()) { b.style.color = "#0a6b3d"; b.textContent = "محفوظ ✓"; }
+        else { b.style.color = "#8a98a8"; b.textContent = "مش متسجل لسه."; }
+      }
+      var p = document.getElementById("as-pat-state");
+      if (p) {
+        if (window.__mdxWho && window.__mdxWho.pattern) { p.style.color = "#0a6b3d"; p.textContent = "محفوظ ✓"; }
+        else { p.style.color = "#8a98a8"; p.textContent = "مش متسجل لسه."; }
+      }
+      var k = document.getElementById("as-pin-state");
+      if (k) {
+        if (window.__mdxWho && window.__mdxWho.pin) { k.style.color = "#0a6b3d"; k.textContent = "محفوظ ✓"; }
+        else { k.style.color = "#8a98a8"; k.textContent = "مش متسجل لسه."; }
+      }
+      var oldF = document.getElementById("as-pin-old");
+      if (oldF) oldF.style.display = (window.__mdxWho && window.__mdxWho.pin) ? "block" : "none";
+    }
+    paint();
+    window.__mdxLoadWho(paint);
+
     document.getElementById("ls-close").addEventListener("click", function () { ov.remove(); });
-    document.getElementById("ls-bio-reg").addEventListener("click", function () {
-      var bn = document.getElementById("ls-bio-note");
-      if (!window.PublicKeyCredential || !navigator.credentials || !navigator.credentials.create) { bn.style.color = "#a3231b"; bn.textContent = "الموبايل ده مش بيدعم البصمة — هتدخل بالكود."; return; }
+
+    /* البصمة */
+    document.getElementById("as-bio").addEventListener("click", function () {
+      var bn = document.getElementById("as-bio-note");
+      if (!window.PublicKeyCredential || !navigator.credentials || !navigator.credentials.create) { bn.style.color = "#a3231b"; bn.textContent = "الموبايل ده مش بيدعم البصمة — هتدخل بالرقم السري أو الرسم."; return; }
       if (!tok()) { bn.style.color = "#a3231b"; bn.textContent = "سجّل الدخول الأول."; return; }
       bn.style.color = "#5a6b7d"; bn.textContent = "بنجهز البصمة...";
       var ch = new Uint8Array(32); crypto.getRandomValues(ch);
@@ -450,60 +536,100 @@
           set(ON, "1"); markOk();
           var rb = document.getElementById("bio-row"); if (rb) rb.style.display = "none";
           var sb = document.getElementById("bio-setup"); if (sb) sb.style.display = "none";
-          bn.style.color = "#0a6b3d"; bn.textContent = "تم الحفظ — البصمة هتفتح اللوحة على طول.";
-          setTimeout(function () { ov.remove(); }, 1200);
+          paint();
+          bn.style.color = "#0a6b3d"; bn.textContent = "تم الحفظ.";
         })
         .catch(function () { bn.style.color = "#a3231b"; bn.textContent = "البصمة اتلغت أو مش مدعومة — جرّب تاني."; });
     });
 
-    /* الحفظ: المسار الأساسي، ولو فشل مسار الأدمن اللي مجرّب وشغال */
-    function postTwo(body1, body2) {
-      return window.__mdxPost(body1).then(function (res) {
-        var r = (res && res.json) || {};
-        if (r && r.ok) return { res: res, r: r };
-        return window.__mdxPost(body2).then(function (res2) {
-          var r2 = (res2 && res2.json) || {};
-          return { res: res2, r: r2, first: res };
-        });
-      });
-    }
-    function savePin(pin) {
-      note.style.color = "#5a6b7d"; note.textContent = "بنحفظ...";
-      postTwo({ action: "set_pin", token: tok(), data: { pin: pin } }, { action: "admin", token: tok(), do: "set_pin", data: { pin: pin } })
-        .then(function (o) {
-          var r = o.r || {};
-          if (r.ok) {
-            window.__mdxWho.pin = true; saveWho(); paintPin();
-            note.style.color = "#0a6b3d"; note.textContent = "تم الحفظ.";
-            return true;
-          }
-          if (r.error === "auth") { note.style.color = "#a3231b"; note.textContent = "الجلسة انتهت — سجّل دخول تاني."; return false; }
-          if (r.error === "bad") { note.style.color = "#a3231b"; note.textContent = "الكود لازم 6 أرقام على الأقل."; return false; }
-          window.__mdxFail(note, "مش قادر أحفظ — جرّب تاني.", function () { savePin(pin); }, window.__mdxErrDetail(o.res, r));
-          return false;
-        });
-    }
-    document.getElementById("ls-save").addEventListener("click", function () {
-      set(ON, document.getElementById("ls-on").checked ? "1" : "0");
-      set(LK, document.getElementById("ls-lock").value);
-      var pin = (document.getElementById("ls-pin").value || "").replace(/\D/g, "");
-      var oldPinEl = document.getElementById("ls-pin-old");
-      var oldPin = oldPinEl ? (oldPinEl.value || "").replace(/\D/g, "") : "";
-      if (pin.length >= 6 && window.__mdxWho && window.__mdxWho.pin) {
-        if (oldPin.length < 6) { note.style.color = "#a3231b"; note.textContent = "اكتب الرقم السري الحالي الأول."; return; }
-        note.style.color = "#5a6b7d"; note.textContent = "بنتأكد من الرقم الحالي...";
-        window.__mdxPost2({ action: "verify_pin", token: tok(), data: { pin: oldPin } }, { action: "admin", token: tok(), do: "verify_pin", data: { pin: oldPin } })
+    /* الرسم */
+    var patStage = 0;
+    document.getElementById("as-pat").addEventListener("click", function () {
+      var box = document.getElementById("as-pat-box");
+      var host = document.getElementById("as-pat-host");
+      var note = document.getElementById("as-pat-note");
+      if (box.style.display !== "none") { box.style.display = "none"; host.innerHTML = ""; return; }
+      box.style.display = "block";
+      patStage = (window.__mdxWho && window.__mdxWho.pattern) ? 1 : 2;
+      note.style.color = patStage === 1 ? "#8a5a00" : "#0a6b3d";
+      note.textContent = patStage === 1 ? "ارسم النمط الحالي الأول." : "ارسم النمط الجديد (٤ نقط على الأقل).";
+      host.innerHTML = "";
+      host.appendChild(window.__mdxPatternPad(200, function (val) {
+        if (!val || val.split("-").length < 4) { note.style.color = "#a3231b"; note.textContent = "ارسم ٤ نقط على الأقل."; return; }
+        if (patStage === 1) {
+          note.style.color = "#5a6b7d"; note.textContent = "بنتأكد من النمط الحالي...";
+          window.__mdxPost2({ action: "verify_pattern", token: tok(), data: { pattern: val } }, { action: "admin", token: tok(), do: "verify_pattern", data: { pattern: val } })
+            .then(function (o) {
+              var r = (o && o.r) || {};
+              if (r.ok) { patStage = 2; note.style.color = "#0a6b3d"; note.textContent = "تمام — ارسم النمط الجديد دلوقتي."; return; }
+              note.style.color = "#a3231b"; note.textContent = "النمط الحالي مش صح — جرّب تاني.";
+            });
+          return;
+        }
+        note.style.color = "#5a6b7d"; note.textContent = "بنحفظ...";
+        window.__mdxPost2({ action: "set_pattern", token: tok(), data: { pattern: val } }, { action: "admin", token: tok(), do: "set_pattern", data: { pattern: val } })
           .then(function (o) {
             var r = (o && o.r) || {};
-            if (r.ok) { savePin(pin); return; }
+            if (r.ok && r.set === true) {
+              window.__mdxWho.pattern = true; window.__mdxHasPattern = true;
+              try { localStorage.setItem("mdx-who", JSON.stringify({ pin: !!window.__mdxWho.pin, pattern: true })); } catch (e) {}
+              paint(); box.style.display = "none"; host.innerHTML = "";
+              note.style.color = "#0a6b3d"; note.textContent = "تم الحفظ — " + (r.dots || val.split("-").length) + " نقطة.";
+              return;
+            }
+            if (r.error === "auth") { note.style.color = "#a3231b"; note.textContent = "الجلسة انتهت — سجّل دخول تاني."; return; }
+            if (r.error === "bad") { note.style.color = "#a3231b"; note.textContent = "الرسم مش مقبول — ٤ نقط على الأقل."; return; }
+            window.__mdxFail(note, "مش قادر أحفظ — جرّب تاني.", function () {}, window.__mdxErrDetail(o && o.res, r));
+          });
+      }));
+    });
+
+    /* الرقم السري */
+    document.getElementById("as-pin").addEventListener("click", function () {
+      var box = document.getElementById("as-pin-box");
+      box.style.display = box.style.display === "none" ? "block" : "none";
+    });
+    document.getElementById("as-pin-save").addEventListener("click", function () {
+      var note = document.getElementById("as-pin-note");
+      var nv = (document.getElementById("as-pin-new").value || "").replace(/\D/g, "");
+      var ov2 = (document.getElementById("as-pin-old").value || "").replace(/\D/g, "");
+      if (nv.length < 6) { note.style.color = "#a3231b"; note.textContent = "الرقم لازم 6 أرقام على الأقل."; return; }
+      function savePin2() {
+        note.style.color = "#5a6b7d"; note.textContent = "بنحفظ...";
+        window.__mdxPost2({ action: "set_pin", token: tok(), data: { pin: nv } }, { action: "admin", token: tok(), do: "set_pin", data: { pin: nv } })
+          .then(function (o) {
+            var r = (o && o.r) || {};
+            if (r.ok) {
+              window.__mdxWho.pin = true;
+              try { localStorage.setItem("mdx-who", JSON.stringify({ pin: true, pattern: !!(window.__mdxWho && window.__mdxWho.pattern) })); } catch (e) {}
+              paint();
+              document.getElementById("as-pin-box").style.display = "none";
+              document.getElementById("as-pin-new").value = "";
+              var of = document.getElementById("as-pin-old"); if (of) of.value = "";
+              note.style.color = "#0a6b3d"; note.textContent = "تم الحفظ.";
+              return;
+            }
+            if (r.error === "auth") { note.style.color = "#a3231b"; note.textContent = "الجلسة انتهت — سجّل دخول تاني."; return; }
+            if (r.error === "bad") { note.style.color = "#a3231b"; note.textContent = "الرقم لازم 6 أرقام على الأقل."; return; }
+            window.__mdxFail(note, "مش قادر أحفظ — جرّب تاني.", function () {}, window.__mdxErrDetail(o && o.res, r));
+          });
+      }
+      if (window.__mdxWho && window.__mdxWho.pin) {
+        if (ov2.length < 6) { note.style.color = "#a3231b"; note.textContent = "اكتب الرقم السري الحالي الأول."; return; }
+        note.style.color = "#5a6b7d"; note.textContent = "بنتأكد من الرقم الحالي...";
+        window.__mdxPost2({ action: "verify_pin", token: tok(), data: { pin: ov2 } }, { action: "admin", token: tok(), do: "verify_pin", data: { pin: ov2 } })
+          .then(function (o) {
+            var r = (o && o.r) || {};
+            if (r.ok) { savePin2(); return; }
             note.style.color = "#a3231b"; note.textContent = "الرقم السري الحالي مش صح.";
           });
         return;
       }
-      if (pin.length >= 6) { savePin(pin); }
-      else if (pin.length > 0) { note.style.color = "#a3231b"; note.textContent = "الكود لازم 6 أرقام على الأقل."; }
-      else { note.style.color = "#0a6b3d"; note.textContent = "اتحفظ."; setTimeout(function () { ov.remove(); }, 800); }
+      savePin2();
     });
+
+    /* حفظ اختيار القفل التلقائي فورًا */
+    document.getElementById("ls-lock").addEventListener("change", function () { set(LK, this.value); });
   };
 
   /* قفل أول ما الصفحة تفتح: بصمة على طول بدل شاشة الإعدادات */
