@@ -179,13 +179,21 @@ button.big.alt{background:#0f7d4f;}
       })
       .catch(function () { btn.disabled = false; btn.textContent = 'تأكيد الدخول'; note.textContent = 'النت مش واصل. جرّب تاني.'; });
   }
+  function normPhone(v) {
+    var d = String(v || '').replace(/[^0-9+]/g, '');
+    d = d.replace(/^\+?20/, '0');
+    d = d.replace(/[^0-9]/g, '');
+    if (d.length === 10 && d.charAt(0) === '1') d = '0' + d;
+    return d;
+  }
   function sendCode() {
     var em = ($('l-email').value || '').trim();
-    var ph = ($('l-phone').value || '').trim();
+    var ph = normPhone($('l-phone').value);
+    try { $('l-phone').value = ph; } catch (e) {}
     var err = $('l-err'), btn = $('l-code-btn');
     err.textContent = '';
     if (!em) { err.textContent = 'اكتب إيميل الأكاديمية الأول.'; return; }
-    if (ph.replace(/\D/g, '').length < 10) { err.textContent = 'اكتب رقم الموبايل الأساسي.'; return; }
+    if (ph.length < 10 || ph.charAt(0) !== '0') { err.textContent = 'رقم الموبايل مش صحيح'; return; }
     btn.disabled = true; btn.textContent = 'بنبعت الكود...';
     raw({ action: 'logincode', data: { email: em, phone: ph } })
       .then(function (res) {
@@ -195,9 +203,9 @@ button.big.alt{background:#0f7d4f;}
         showCodeStep(em);
         var n = $('code-note');
         if (n) n.textContent = 'لو الإيميل ده مسجل عندنا، الكود وصله دلوقتي.';
-        if (!res || res.ok !== true) { err.textContent = 'النت مش واصل. جرّب تاني.'; }
+        if (!res || res.ok !== true) { err.textContent = 'مش قادر أوصل للسيرفر — السيرفر رد: ' + ((res && res.error) || 'خطأ'); }
       })
-      .catch(function () { btn.disabled = false; btn.textContent = 'ابعتلي كود على الإيميل'; err.textContent = 'النت مش واصل للخادم. اتأكد من الإنترنت وجرّب تاني.'; });
+      .catch(function (e) { btn.disabled = false; btn.textContent = 'ابعتلي كود على الإيميل'; err.textContent = 'مش قادر أوصل للسيرفر (' + ((e && e.message) || 'network') + ')'; });
   }
   if ($('login-form')) $('login-form').addEventListener('submit', function (e) { e.preventDefault(); sendCode(); });
   if ($('l-code-btn')) $('l-code-btn').addEventListener('click', sendCode);

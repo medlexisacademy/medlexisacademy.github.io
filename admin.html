@@ -936,14 +936,22 @@ input,select,textarea{min-height:44px !important;border-radius:12px !important;b
     m.style.color = ok ? "#0a6b3d" : "#c0261b";
     m.style.fontWeight = "800";
   }
+  function normPhone(v) {
+    var d = String(v || "").replace(/[^0-9+]/g, "");
+    d = d.replace(/^\+?20/, "0");
+    d = d.replace(/[^0-9]/g, "");
+    if (d.length === 10 && d.charAt(0) === "1") d = "0" + d;
+    return d;
+  }
   function sendCode() {
     try {
     var em = (document.getElementById("l-email").value || "").trim();
-    var ph = (document.getElementById("l-phone").value || "").trim();
+    var ph = normPhone(document.getElementById("l-phone").value);
+    try { document.getElementById("l-phone").value = ph; } catch (e) {}
     var btn = document.getElementById("l-code-btn");
     if (!em || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) { lmsg("الإيميل مش صح"); return; }
-    var ph2 = (document.getElementById("l-phone2").value || "").trim();
-    if (ph.replace(/\D/g, "").length < 10) { lmsg("رقم الموبايل مش صحيح"); return; }
+    var ph2 = normPhone(document.getElementById("l-phone2").value);
+    if (ph.length < 10 || ph.charAt(0) !== "0") { lmsg("رقم الموبايل مش صحيح"); return; }
     lmsg("بنبعت الكود...", true);
     btn.disabled = true; btn.textContent = "بنبعت الكود...";
     post({ action: "logincode", data: { email: em, phone: ph, phone2: ph2 } })
@@ -954,7 +962,7 @@ input,select,textarea{min-height:44px !important;border-radius:12px !important;b
         showCodeStep(em);
         var n = document.getElementById("code-note");
         if (n) n.textContent = "";
-        if (!res || res.ok !== true) { lmsg("مش عارف أبعت الكود دلوقتي (" + ((res && res.error) || "خطأ") + ") — جرّب تاني"); return; }
+        if (!res || res.ok !== true) { lmsg("مش قادر أوصل للسيرفر — السيرفر رد: " + ((res && res.error) || "خطأ")); return; }
         lmsg("تم — الكود اتبعت على إيميلك", true);
         var lf = Number(localStorage.getItem("mdx-lf") || 0);
         if (res.resent === true) { localStorage.setItem("mdx-lf", "0"); }
@@ -963,11 +971,11 @@ input,select,textarea{min-height:44px !important;border-radius:12px !important;b
           if (lf >= 3) { var rw = document.getElementById("rec-wrap"); if (rw) rw.hidden = false; }
         }
       })
-      .catch(function () {
+      .catch(function (e) {
         btn.disabled = false; btn.textContent = "ابعتلي كود على الإيميل";
-        lmsg("النت مش واصل — اتأكد من الإنترنت وجرّب تاني");
+        lmsg("مش قادر أوصل للسيرفر (" + ((e && e.message) || "network") + ")");
       });
-    } catch (e) { lmsg("حصلت مشكلة — جرّب تاني (" + (e && e.message ? e.message : "خطأ") + ")"); }
+    } catch (e) { lmsg("مش قادر أوصل للسيرفر (" + (e && e.message ? e.message : "خطأ") + ")"); }
   }
   document.getElementById("l-code-btn").addEventListener("click", sendCode);
 
