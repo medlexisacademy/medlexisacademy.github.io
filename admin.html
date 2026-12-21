@@ -2436,7 +2436,9 @@ input,select,textarea{min-height:44px !important;border-radius:12px !important;b
       '<label style="'+SL+'">إيميل المحاضر (مرة واحدة بس)</label><input id="co-em" type="email" dir="ltr" style="'+SI+'" value="'+esc(c.email||"")+'" placeholder="lecturer@gmail.com">'+
       '<label style="'+SL+'">عدد الحصص للكود</label><input id="co-tot" type="number" min="0" style="'+SI+'" value="'+esc(String(c.total||0))+'">'+
       '<label style="'+SL+'">الكود الحالي</label><input type="text" style="'+SI+'" value="'+esc(c.code||"")+'" readonly>'+
-      '<label style="'+SL+'">الرقم السري</label><input type="text" style="'+SI+'" value="'+esc(c.secret||"")+'" readonly>'+
+      '<label style="'+SL+'">الرقم السري (دخول المحاضر)</label>'+
+      '<input id="co-pw" type="password" dir="ltr" autocomplete="new-password" style="'+SI+'" placeholder="اكتب رقم سري جديد">'+
+      '<div id="co-pw-state" style="'+SM+'">'+((c.secret||c.pw||c.hash)?"محفوظ ✓ — اكتب رقم جديد لو عايز تغيّره.":"مش متسجل لسه.")+'</div>'+
       signInHtml()+
       '<button type="button" data-act="lect-save" style="'+SG+'">حفظ بيانات المحاضر</button>'+
       '<button type="button" data-act="lect-issue" style="'+SH+'">إصدار كود جديد</button>'+
@@ -2446,7 +2448,7 @@ input,select,textarea{min-height:44px !important;border-radius:12px !important;b
   function latestSession(c){ var l=sessionsOf(c); if(!l.length) return null; l.sort(function(a,b){ return String(b.date||"").localeCompare(String(a.date||"")); }); return l[0]; }
   function signInHtml(){
     var s=latestSession(CUR);
-    if(!s) return '<div style="margin-top:12px;padding:12px;border:1px dashed #dbe6f2;border-radius:12px;background:#f8fbff;"><b style="font-size:13px;color:#0d2f4f;">بيانات دخول المحاضر</b><div style="'+SM+'">لسه مفيش سيريال وكود للكورس ده. اعمله من «السيريال وكود الكورس».</div></div>';
+    if(!s) return '<div style="margin-top:12px;padding:12px;border:1px dashed #dbe6f2;border-radius:12px;background:#f8fbff;"><b style="font-size:13px;color:#0d2f4f;">بيانات دخول المحاضر</b><div style="'+SM+'">السيريال والكود لسه مش متعملين — هيتعملوا تلقائي أول ما تحفظ بيانات المحاضر.</div></div>';
     var txt='رقم اليوم (السيريال): '+s.serial+' — كود التفعيل: '+s.code;
     return '<div style="margin-top:12px;padding:12px;border:1px dashed #dbe6f2;border-radius:12px;background:#f8fbff;">'+
       '<b style="font-size:13px;color:#0d2f4f;">بيانات دخول المحاضر</b>'+
@@ -2539,13 +2541,39 @@ input,select,textarea{min-height:44px !important;border-radius:12px !important;b
     var a=t.closest("[data-act]"); if(!a) return;
     var act=a.getAttribute("data-act"), sn=a.getAttribute("data-serial");
     if(act==="lect-save"){
-      b2({action:"adminset",token:T,course:CUR,email:($("co-em")?($("co-em").value||"").trim():""),password:"",tname:($("co-nm").value||"").trim(),total:Number($("co-tot").value||0)}).then(function(r){
-        if(!r||!r.ok){ msg("co-note","مش اتحفظ.",false); return; } LECS=r.list||LECS; msg("co-note","اتحفظ.",true); renderLect($("co-pane-body"));
-      });
+      var pwEl=$("co-pw");
+      var pw=pwEl?(pwEl.value||"").trim():"";
+      var totEl=$("co-tot");
+      var tot=totEl?Number(totEl.value||0):0;
+      if(!isFinite(tot)||tot<0) tot=0;
+      function doSet(){
+        b2({action:"adminset",token:T,course:CUR,email:($("co-em")?($("co-em").value||"").trim():""),password:pw,tname:($("co-nm").value||"").trim(),total:tot}).then(function(r){
+          if(!r||!r.ok){
+            var e2=String((r&&r.error)||"");
+            if(/serial|code|nosess|session|empty|none/i.test(e2)){
+              msg("co-note","بنعمل سيريال وكود للكورس الأول...",true);
+              b2({action:"adminissue",token:T,course:CUR,total:tot||6}).then(function(i){
+                if(i&&i.ok){ LECS=i.list||LECS; doSet(); return; }
+                msg("co-note","مش قادر أعمل السيريال والكود — جرّب تاني.",false);
+              });
+              return;
+            }
+            msg("co-note","مش اتحفظ — جرّب تاني.",false); return;
+          }
+          LECS=r.list||LECS;
+          msg("co-note", pw ? "اتحفظ. الرقم السري محفوظ ✓" : "اتحفظ.", true);
+          renderLect($("co-pane-body"));
+          var st=$("co-pw-state");
+          if(st) st.textContent="محفوظ ✓ — اكتب رقم جديد لو عايز تغيّره.";
+        });
+      }
+      doSet();
       return;
     }
     if(act==="lect-issue"){
-      b2({action:"adminissue",token:T,course:CUR,total:Number($("co-tot").value||0)}).then(function(r){
+      var tot2=Number($("co-tot").value||0);
+      if(!isFinite(tot2)||tot2<1){ tot2=6; if($("co-tot")) $("co-tot").value=String(tot2); }
+      b2({action:"adminissue",token:T,course:CUR,total:tot2}).then(function(r){
         if(!r||!r.ok){ msg("co-note","مش اتعمل.",false); return; } LECS=r.list||LECS; renderLect($("co-pane-body")); msg("co-note","الكود الجديد: "+(r.newcode||"")+" — الرقم السري: "+(r.newsecret||""),true);
       });
       return;
