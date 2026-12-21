@@ -28,14 +28,25 @@ button.big.alt{background:#0f7d4f;}
 <body>
 <div class="cw">
   <h1>توليد الأكواد</h1>
-  <p class="n">الصفحة دي جوه حسابك بس — محتاجة كود دخول اللوحة.</p>
+  <p class="n">الصفحة دي جوه حسابك بس — ادخل بحساب اللوحة الأول.</p>
 
   <div class="card" id="gate">
     <h2>دخول اللوحة</h2>
-    <label for="tk">كود دخول اللوحة</label>
-    <input id="tk" type="text" dir="ltr" placeholder="الصق كود الدخول">
-    <button class="big" type="button" id="tk-go">دخول</button>
-    <div class="msg" id="tk-msg"></div>
+    <p class="n" style="margin:0 0 12px;text-align:center;">دخول بكود على الإيميل</p>
+    <form id="login-form" method="post" action="#" onsubmit="return false;">
+      <label for="l-email">إيميل الأكاديمية</label>
+      <input id="l-email" name="email" type="email" dir="ltr" autocomplete="username" inputmode="email" placeholder="name@gmail.com" required>
+      <label for="l-phone">رقم الموبايل الأساسي</label>
+      <input id="l-phone" name="phone" type="tel" dir="ltr" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx">
+      <label for="l-remember" style="display:flex;gap:9px;align-items:center;margin:12px 0 0;padding:11px 12px;border:1px solid #dbe6f2;border-radius:12px;background:#f6faff;font-size:13px;font-weight:800;color:#0d2f4f;">
+        <input type="checkbox" id="l-remember" name="remember" value="1" checked style="width:22px;height:22px;margin:0;accent-color:#1d5fd0;">
+        <span>✓ تسجيل دائم — أفضل داخل على طول من غير ما أكتب حاجة تاني</span>
+      </label>
+      <button class="big" type="button" id="l-code-btn">ابعتلي كود على الإيميل</button>
+      <div class="msg" id="l-err"></div>
+      <p class="n" style="margin:10px 0 0;">الكود بيوصل على إيميل الأكاديمية بس. مفيش كود على الموبايل ولا واتساب.</p>
+      <p class="n" style="margin:6px 0 0;font-size:11px;">لو الكود ما وصلش في دقيقة: اتأكد إن رقم الموبايل مكتوب صح وهو نفس الرقم المسجل على اللوحة، وبص في مجلد «السبام» في الإيميل.</p>
+    </form>
   </div>
 
   <div id="work" hidden>
@@ -93,21 +104,93 @@ button.big.alt{background:#0f7d4f;}
     return fetch(api(), { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, cache: 'no-store', body: JSON.stringify({ action: 'admin', token: tok(), do: doWhat, data: data || {} }) })
       .then(function (r) { return r.text(); }).then(function (t) { try { return JSON.parse(t); } catch (e) { return { ok: false, error: 'parse' }; } });
   }
+  function raw(body) {
+    return fetch(api(), { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, cache: 'no-store', body: JSON.stringify(body) })
+      .then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.text(); })
+      .then(function (t) { try { return JSON.parse(t); } catch (e) { throw new Error('bad json'); } });
+  }
+  function setTok(v, remember) {
+    try {
+      if (remember === false) { sessionStorage.setItem(KEY, v); localStorage.removeItem(KEY); }
+      else { localStorage.setItem(KEY, v); try { sessionStorage.removeItem(KEY); } catch (e) {} }
+    } catch (e) {}
+  }
   function show() {
     if (tok()) { $('gate').hidden = true; $('work').hidden = false; }
     else { $('gate').hidden = false; $('work').hidden = true; }
   }
   show();
-  if ($('tk-go')) $('tk-go').addEventListener('click', function () {
-    var v = ($('tk').value || '').trim();
-    if (!v) { say('tk-msg', 'اكتب كود الدخول'); return; }
-    try { localStorage.setItem(KEY, v); } catch (e) {}
-    say('tk-msg', 'بنشوف الكود...', true);
+  if (tok()) {
     post('rows', {}).then(function (r) {
-      if (r && (r.ok || r.rows)) { say('tk-msg', 'تمام', true); show(); }
-      else { try { localStorage.removeItem(KEY); } catch (e) {} say('tk-msg', 'الكود مش مظبوط'); }
-    }).catch(function () { say('tk-msg', 'النت قطع — جرّب تاني'); });
-  });
+      if (r && r.error === 'auth') {
+        try { localStorage.removeItem(KEY); } catch (e) {}
+        try { sessionStorage.removeItem(KEY); } catch (e) {}
+        show();
+      }
+    }).catch(function () {});
+  }
+  var pending = null;
+  function showCodeStep(email) {
+    var card = $('gate').querySelector('.card') || $('gate');
+    var host = $('code-host');
+    if (!host) { host = document.createElement('div'); host.id = 'code-host'; card.appendChild(host); }
+    host.innerHTML =
+      '<div style="margin-top:14px;border-top:1px solid #eef3f9;padding-top:12px;">' +
+      '<h3 style="font-size:14px;margin:0 0 6px;">اكتب الكود اللي وصلك على الإيميل</h3>' +
+      '<p class="n" style="margin:0 0 8px;">بعتنالك كود من 6 أرقام على <b dir="ltr">' + String(email).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;') + '</b> — صالح 10 دقايق ولمرة واحدة.</p>' +
+      '<label for="l-code">الكود</label>' +
+      '<input id="l-code" inputmode="numeric" dir="ltr" autocomplete="one-time-code" maxlength="6" placeholder="000000">' +
+      '<button class="big" type="button" id="l-verify">تأكيد الدخول</button>' +
+      '<p class="msg" id="code-note"></p>' +
+      '</div>';
+    $('l-verify').addEventListener('click', doVerify);
+    var inp = $('l-code');
+    inp.addEventListener('keydown', function (ev) { if (ev.key === 'Enter') { ev.preventDefault(); doVerify(); } });
+    setTimeout(function () { try { inp.focus(); } catch (e) {} }, 60);
+  }
+  function doVerify() {
+    if (!pending) return;
+    var inp = $('l-code'), note = $('code-note'), btn = $('l-verify');
+    var code = (inp.value || '').replace(/[^0-9]/g, '');
+    if (code.length !== 6) { note.textContent = 'اكتب الكود كامل — 6 أرقام.'; return; }
+    btn.disabled = true; btn.textContent = 'بنتأكد...';
+    raw({ action: 'verify', data: { email: pending.email, code: code, remember: pending.remember } })
+      .then(function (res) {
+        btn.disabled = false; btn.textContent = 'تأكيد الدخول';
+        if (!res || res.ok !== true) {
+          var e2 = (res && res.error) || '';
+          note.textContent = (e2 === 'bad' || e2 === 'expired' || e2 === 'many' || e2 === 'code') ? 'الكود مش مظبوط أو خلص. دوس «ابعتلي كود» تاني.' : ('حصلت مشكلة (' + (e2 || 'خطأ') + '). جرّب تاني.');
+          return;
+        }
+        setTok(res.token, pending.remember);
+        pending = null;
+        var h = $('code-host'); if (h) h.innerHTML = '';
+        show();
+      })
+      .catch(function () { btn.disabled = false; btn.textContent = 'تأكيد الدخول'; note.textContent = 'النت مش واصل. جرّب تاني.'; });
+  }
+  function sendCode() {
+    var em = ($('l-email').value || '').trim();
+    var ph = ($('l-phone').value || '').trim();
+    var err = $('l-err'), btn = $('l-code-btn');
+    err.textContent = '';
+    if (!em) { err.textContent = 'اكتب إيميل الأكاديمية الأول.'; return; }
+    if (ph.replace(/\D/g, '').length < 10) { err.textContent = 'اكتب رقم الموبايل الأساسي.'; return; }
+    btn.disabled = true; btn.textContent = 'بنبعت الكود...';
+    raw({ action: 'logincode', data: { email: em, phone: ph } })
+      .then(function (res) {
+        btn.disabled = false; btn.textContent = 'ابعتلي كود على الإيميل';
+        var remEl = $('l-remember');
+        pending = { email: em, remember: remEl ? !!remEl.checked : true };
+        showCodeStep(em);
+        var n = $('code-note');
+        if (n) n.textContent = 'لو الإيميل ده مسجل عندنا، الكود وصله دلوقتي.';
+        if (!res || res.ok !== true) { err.textContent = 'النت مش واصل. جرّب تاني.'; }
+      })
+      .catch(function () { btn.disabled = false; btn.textContent = 'ابعتلي كود على الإيميل'; err.textContent = 'النت مش واصل للخادم. اتأكد من الإنترنت وجرّب تاني.'; });
+  }
+  if ($('login-form')) $('login-form').addEventListener('submit', function (e) { e.preventDefault(); sendCode(); });
+  if ($('l-code-btn')) $('l-code-btn').addEventListener('click', sendCode);
   if ($('st-go')) $('st-go').addEventListener('click', function () {
     var s = ($('st-serial').value || '').trim().toUpperCase();
     if (!s) { say('st-msg', 'اكتب رقم المسلسل'); return; }
