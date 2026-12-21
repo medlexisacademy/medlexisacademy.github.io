@@ -52,5 +52,13 @@
   function run() { try { buildBar(); hideFormAfterFirst(); } catch (e) {} }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", run);
   else run();
-  setTimeout(run, 800);
+  var tries = 0;
+  (function poll() {
+    run();
+    if (document.getElementById("mdx-acct") || tries++ > 30) return;
+    setTimeout(poll, 250);
+  })();
+  if (window.MutationObserver) {
+    try { new MutationObserver(function () { run(); }).observe(document.body, { childList: true, subtree: true }); } catch (e) {}
+  }
 })();
