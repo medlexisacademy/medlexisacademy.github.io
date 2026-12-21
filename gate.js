@@ -152,7 +152,12 @@
         var r = (res && res.json) || {};
         if (r && r.ok) { close(true); return; }
         if (r && r.error === "locked") { note.textContent = "محاولات كتير — استنى شوية."; return; }
-        if (r && r.error) { note.textContent = "الرقم السري مش صح."; return; }
+        if (r && (r.error === "nopin" || r.error === "nopattern" || r.error === "notset")) { note.textContent = "مفيش رقم سري متسجل لسه — سجّله من إعدادات البصمة."; return; }
+        if (r && r.error) {
+          var lft = (typeof r.remaining === "number") ? (" — فاضل " + r.remaining + " محاولة") : "";
+          note.textContent = "الرقم السري مش صح" + lft + ".";
+          return;
+        }
         window.__mdxPost({ action: "admin", token: tok(), do: "verify_pin", data: { pin: pin } }).then(function (res2) {
           var r2 = (res2 && res2.json) || {};
           if (r2 && r2.ok) { close(true); return; }
@@ -161,6 +166,41 @@
           note.textContent = "مش قادر أوصل للسيرفر — جرّب تاني.";
         });
       });
+    });
+  }
+
+  function pinEnroll(onDone) {
+    var ov = document.createElement("div");
+    ov.id = "mdx-pin-set";
+    ov.style.cssText = "position:fixed;inset:0;background:rgba(8,24,40,.6);z-index:100004;display:flex;align-items:center;justify-content:center;padding:20px;";
+    ov.innerHTML = '<div style="background:#fff;border-radius:16px;padding:18px;max-width:340px;width:100%;font-family:inherit;text-align:center;">' +
+      '<div style="font-size:14px;font-weight:900;color:#0d2f4f;margin:0 0 6px;">سجّل رقمك السري</div>' +
+      '<div style="font-size:12px;color:#5a6b7d;font-weight:700;margin:0 0 10px;">6 أرقام على الأقل — هيفتح اللوحة لو البصمة ما اشتغلتش.</div>' +
+      '<input id="ps-pin" type="password" inputmode="numeric" maxlength="12" dir="ltr" style="width:100%;box-sizing:border-box;padding:12px;border:1px solid #dde8f5;border-radius:10px;font-size:18px;text-align:center;letter-spacing:4px;">' +
+      '<div id="ps-note" style="font-size:12px;font-weight:800;color:#a3231b;margin:8px 0 0;min-height:16px;"></div>' +
+      '<div style="display:flex;gap:8px;margin-top:10px;">' +
+      '<button type="button" id="ps-ok" style="flex:1;border:0;border-radius:10px;background:#1d5fd0;color:#fff;font-family:inherit;font-size:14px;font-weight:900;padding:11px;">حفظ</button>' +
+      '<button type="button" id="ps-no" style="flex:1;border:1px solid #dbe6f2;border-radius:10px;background:#fff;color:#12357a;font-family:inherit;font-size:14px;font-weight:800;padding:11px;">إلغاء</button></div></div>';
+    document.body.appendChild(ov);
+    var inp = document.getElementById("ps-pin"), note = document.getElementById("ps-note");
+    setTimeout(function () { try { inp.focus(); } catch (e) {} }, 80);
+    document.getElementById("ps-no").addEventListener("click", function () { ov.remove(); });
+    document.getElementById("ps-ok").addEventListener("click", function () {
+      var pin = (inp.value || "").replace(/\D/g, "");
+      if (pin.length < 6) { note.textContent = "6 أرقام على الأقل."; return; }
+      note.style.color = "#5a6b7d"; note.textContent = "بنحفظ...";
+      window.__mdxPost2({ action: "set_pin", token: tok(), data: { pin: pin } }, { action: "admin", token: tok(), do: "set_pin", data: { pin: pin } })
+        .then(function (o) {
+          var r = (o && o.r) || {};
+          if (r.ok) {
+            window.__mdxWho.pin = true; try { localStorage.setItem("mdx-who", JSON.stringify({ pin: true, pattern: !!(window.__mdxWho && window.__mdxWho.pattern) })); } catch (e) {}
+            ov.remove(); markOk(); onDone && onDone();
+            return;
+          }
+          if (r.error === "auth") { note.style.color = "#a3231b"; note.textContent = "الجلسة انتهت — سجّل دخول تاني."; return; }
+          if (r.error === "bad") { note.style.color = "#a3231b"; note.textContent = "الرقم لازم 6 أرقام على الأقل."; return; }
+          window.__mdxFail(note, "مش قادر أحفظ — جرّب تاني.", function () { document.getElementById("ps-ok").click(); }, window.__mdxErrDetail(o && o.res, r));
+        });
     });
   }
 
@@ -192,10 +232,22 @@
     });
     document.getElementById("lk-patbtn").addEventListener("click", function () {
       if (!window.__mdxPatternUnlock) { document.getElementById("lk-err").textContent = "الرسم مش متاح."; return; }
+      if (window.__mdxWho && window.__mdxWho.known && window.__mdxWho.pattern === false) {
+        document.getElementById("lk-err").textContent = "مفيش نمط متسجل لسه — ارسمه من إعدادات البصمة.";
+        if (!document.getElementById("lk-goset")) {
+          var gb = document.createElement("button");
+          gb.type = "button"; gb.id = "lk-goset"; gb.textContent = "افتح إعدادات البصمة";
+          gb.style.cssText = "width:100%;margin-top:8px;border:0;border-radius:12px;background:#1d5fd0;color:#fff;font-family:inherit;font-size:14px;font-weight:900;padding:12px;";
+          gb.addEventListener("click", function () { try { window.__mdxOpenLockSettings(); } catch (e) {} });
+          document.getElementById("lk-err").parentNode.appendChild(gb);
+        }
+        return;
+      }
       window.__mdxPatternUnlock(function () { open(); }, function () { document.getElementById("lk-err").textContent = ""; });
     });
     document.getElementById("lk-pinbtn").addEventListener("click", function () {
-      pinCheck(function (ok) { if (ok) open(); else document.getElementById("lk-err").textContent = "الرقم السري مش صح."; });
+      if (window.__mdxWho && window.__mdxWho.known && window.__mdxWho.pin === false) { pinEnroll(function () { open(); }); return; }
+      pinCheck(function (ok) { if (ok) open(); else document.getElementById("lk-err").textContent = ""; });
     });
     bioCheck(function (ok) { if (ok) open(); });
   }
@@ -275,6 +327,19 @@
     return "خطأ من السيرفر";
   };
 
+  window.__mdxPost2 = function (body1, body2) {
+    return window.__mdxPost(body1).then(function (res) {
+      var r = (res && res.json) || {};
+      if (r && r.ok) return { res: res, r: r };
+      return window.__mdxPost(body2).then(function (res2) {
+        var r2 = (res2 && res2.json) || {};
+        if (r2 && r2.ok) return { res: res2, r: r2 };
+        if (r2 && r2.error) return { res: res2, r: r2 };
+        return { res: res, r: r };
+      });
+    });
+  };
+
   window.__mdxErrDetail = function (res, j) {
     try {
       if (j && j.error) { try { console.log("mdx error code:", j.error); } catch (e) {} return "(" + window.__mdxAr(j.error) + ")"; }
@@ -328,6 +393,7 @@
       '<option value="60000"' + (cur === "60000" ? " selected" : "") + '>دقيقة</option></select>' +
       '<label for="ls-pin" style="display:block;font-size:12.5px;font-weight:800;color:#37536f;margin:12px 0 6px;">كود 6 أرقام احتياطي</label>' +
       '<div id="ls-pin-state" style="font-size:12px;font-weight:800;margin:0 0 6px;"></div>' +
+      '<input id="ls-pin-old" type="password" inputmode="numeric" maxlength="12" dir="ltr" placeholder="الرقم السري الحالي" style="display:none;width:100%;box-sizing:border-box;padding:11px;border:1px solid #dde8f5;border-radius:10px;font-size:15px;text-align:center;letter-spacing:3px;margin:0 0 8px;">' +
       '<input id="ls-pin" type="password" inputmode="numeric" maxlength="12" dir="ltr" placeholder="6 أرقام على الأقل" style="width:100%;box-sizing:border-box;padding:11px;border:1px solid #dde8f5;border-radius:10px;font-size:15px;text-align:center;letter-spacing:3px;">' +
       '<div id="ls-note" style="font-size:12.5px;font-weight:800;color:#0a6b3d;margin:8px 0 0;min-height:16px;"></div>' +
       '<div id="ls-pattern-host"></div>' +
@@ -338,9 +404,15 @@
     var note = document.getElementById("ls-note");
     var pinState = document.getElementById("ls-pin-state");
     function paintPin() {
+      var oldF = document.getElementById("ls-pin-old");
       if (!pinState) return;
-      if (window.__mdxWho && window.__mdxWho.pin) { pinState.style.color = "#0a6b3d"; pinState.textContent = "محفوظ ✓ — اكتب كود جديد لو عايز تغيّره."; }
-      else { pinState.style.color = "#8a98a8"; pinState.textContent = "مش متسجل لسه."; }
+      if (window.__mdxWho && window.__mdxWho.pin) {
+        pinState.style.color = "#0a6b3d"; pinState.textContent = "محفوظ ✓ — لو عايز تغيّره اكتب القديم الأول وبعده الجديد.";
+        if (oldF) oldF.style.display = "block";
+      } else {
+        pinState.style.color = "#8a98a8"; pinState.textContent = "مش متسجل لسه.";
+        if (oldF) oldF.style.display = "none";
+      }
     }
     paintPin();
     try { if (window.__mdxPatternSection) window.__mdxPatternSection(document.getElementById("ls-pattern-host")); } catch (e) {}
@@ -401,6 +473,19 @@
       set(ON, document.getElementById("ls-on").checked ? "1" : "0");
       set(LK, document.getElementById("ls-lock").value);
       var pin = (document.getElementById("ls-pin").value || "").replace(/\D/g, "");
+      var oldPinEl = document.getElementById("ls-pin-old");
+      var oldPin = oldPinEl ? (oldPinEl.value || "").replace(/\D/g, "") : "";
+      if (pin.length >= 6 && window.__mdxWho && window.__mdxWho.pin) {
+        if (oldPin.length < 6) { note.style.color = "#a3231b"; note.textContent = "اكتب الرقم السري الحالي الأول."; return; }
+        note.style.color = "#5a6b7d"; note.textContent = "بنتأكد من الرقم الحالي...";
+        window.__mdxPost2({ action: "verify_pin", token: tok(), data: { pin: oldPin } }, { action: "admin", token: tok(), do: "verify_pin", data: { pin: oldPin } })
+          .then(function (o) {
+            var r = (o && o.r) || {};
+            if (r.ok) { savePin(pin); return; }
+            note.style.color = "#a3231b"; note.textContent = "الرقم السري الحالي مش صح.";
+          });
+        return;
+      }
       if (pin.length >= 6) { savePin(pin); }
       else if (pin.length > 0) { note.style.color = "#a3231b"; note.textContent = "الكود لازم 6 أرقام على الأقل."; }
       else { note.style.color = "#0a6b3d"; note.textContent = "اتحفظ."; setTimeout(function () { ov.remove(); }, 800); }
@@ -590,7 +675,21 @@
     paintPat();
     window.addEventListener("mdx-who", paintPat);
     if (window.__mdxLoadWho) window.__mdxLoadWho(paintPat);
-    var pad = window.__mdxPatternPad(200, function (val) { savePattern(val); });
+    var patStage = (window.__mdxWho && window.__mdxWho.pattern) ? 1 : 2;
+    var pad = window.__mdxPatternPad(200, function (val) {
+      if (patStage === 1) {
+        if (!val || val.split("-").length < 4) { note.style.color = "#a3231b"; note.textContent = "ارسم النمط الحالي الأول (٤ نقط على الأقل)."; return; }
+        note.style.color = "#5a6b7d"; note.textContent = "بنتأكد من النمط الحالي...";
+        window.__mdxPost2({ action: "verify_pattern", token: tok(), data: { pattern: val } }, { action: "admin", token: tok(), do: "verify_pattern", data: { pattern: val } })
+          .then(function (o) {
+            var r = (o && o.r) || {};
+            if (r.ok) { patStage = 2; note.style.color = "#0a6b3d"; note.textContent = "تمام — ارسم النمط الجديد دلوقتي."; return; }
+            note.style.color = "#a3231b"; note.textContent = "النمط الحالي مش صح — جرّب تاني.";
+          });
+        return;
+      }
+      savePattern(val);
+    });
     function savePattern(val) {
       if (!val || val.split("-").length < 4) { note.style.color = "#a3231b"; note.textContent = "ارسم ٤ نقط على الأقل."; return; }
       note.style.color = "#5a6b7d"; note.textContent = "بنحفظ...";
