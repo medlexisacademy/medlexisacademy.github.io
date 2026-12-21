@@ -14,12 +14,25 @@
     var v = (el.getAttribute('data-copy') || '').replace(/[^0-9]/g, '');
     return /^01\d{9}$/.test(v) || /^20\d{10}$/.test(v);
   }
+  /* المسموح: لينك، مسلسل، كود تفعيل، أرقام الدفع */
+  function isAllowedValue(v) {
+    v = String(v == null ? "" : v).trim();
+    if (!v) return false;
+    if (/^https?:\/\//i.test(v)) return true;
+    if (/^01[0-9]{9}$/.test(v.replace(/\D/g, ""))) return true;
+    if (/^[A-Za-z]{2,}[-–]?[0-9]{1,4}$/.test(v)) return true;
+    if (/^[A-Za-z0-9]{4,12}$/.test(v) && /[0-9]/.test(v) && /[A-Za-z]/.test(v)) return true;
+    if (/(السيريال|الكود|لينك|serial|code)/i.test(v)) return true;
+    return false;
+  }
   function strip(root) {
     var nodes = (root || document).querySelectorAll('button, a, [role="button"]');
     for (var i = 0; i < nodes.length; i++) {
       var el = nodes[i];
       if (el.closest && el.closest(KEEP)) continue;
       if (isPayNumber(el)) continue;
+      var v = el.getAttribute("data-copy") || el.getAttribute("data-codecopy") || el.getAttribute("data-link") || "";
+      if (v && isAllowedValue(v)) continue;
       if (el.hasAttribute('data-copy') || el.hasAttribute('data-codecopy') || el.hasAttribute('data-copynum')) { el.remove(); continue; }
       if (isCopyLabel(el.textContent)) { el.remove(); continue; }
     }
