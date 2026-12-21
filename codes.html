@@ -251,8 +251,8 @@ button.big.alt{background:#0f7d4f;}
         btn.disabled = false; btn.textContent = 'ابعتلي كود على الإيميل';
         var why = (e && e.message) || 'network';
         fetch(api(), { method: 'POST', mode: 'no-cors', cache: 'no-store', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'logincode', data: { email: em, phone: ph } }) })
-          .then(function () { err.textContent = 'مش قادر أوصل للسيرفر — الاتصال شغال بس المتصفح رافض يقرا الرد (CORS) · ' + why; })
-          .catch(function () { err.textContent = 'مش قادر أوصل للسيرفر — مفيش اتصال بالسيرفر أصلاً (شبكة أو اللينك) · ' + why; });
+          .then(function () { err.textContent = 'مش قادر أوصل للسيرفر — الاتصال شغال بس المتصفح رافض يقرا الرد (CORS) · ' + why + ' · ' + api().slice(-12); })
+          .catch(function () { err.textContent = 'مش قادر أوصل للسيرفر — مفيش اتصال أصلاً · ' + why + ' · ' + api().slice(-12); });
       });
   }
   if ($('login-form')) $('login-form').addEventListener('submit', function (e) { e.preventDefault(); sendCode(); });
