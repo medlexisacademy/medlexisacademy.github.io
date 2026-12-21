@@ -13,10 +13,7 @@
     'body{padding-bottom:72px;}'
   ));
   document.head.appendChild(css);
-  var top = document.createElement('div');
-  top.id = 'mdx-ownertop';
-  top.innerHTML = '<a class="n1" href="/">الرئيسية</a><a class="n2" href="/admin.html">لوحة التحكم</a>';
-  document.body.insertBefore(top, document.body.firstChild);
+  /* الشريط العلوي اتشال — التنقّل تحت بس */
   var bot = document.createElement('div');
   bot.id = 'mdx-ownerbot';
   bot.innerHTML = '<a class="n1" href="/">الرئيسية</a><a class="n2" href="/admin.html">لوحة التحكم</a>';
