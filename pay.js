@@ -70,34 +70,27 @@
     b.setAttribute("role", "button");
     b.setAttribute("tabindex", "0");
     b.setAttribute("data-pay-tile", kind);
-    b.setAttribute("aria-label", NAMES[kind] + " — اضغط عشان تنسخ الرقم");
+    b.setAttribute("aria-label", NAMES[kind] + " — اضغط يظهر الرقم");
     b.innerHTML =
       '<span class="pay-tile-box">' +
         '<span class="pay-tile-logo">' + LOGOS[kind] + '</span>' +
         '<span class="pay-tile-num" dir="ltr" hidden></span>' +
       '</span>' +
       '<span class="pay-tile-name">' + NAMES[kind] + '</span>' +
-      '<span class="pay-tile-hint">اضغط هنا عشان تنسخ الرقم</span>' +
-      '<button class="pay-copy-btn" type="button" hidden>نسخ</button>';
+      '<span class="pay-tile-hint">اضغط هنا يظهر الرقم</span>';
     function doCopy() {
       var num = PAY[kind];
       if (!num) { toast("رقم " + NAMES[kind] + " مش متاح دلوقتي"); return; }
       var logo = b.querySelector(".pay-tile-logo");
       var numEl = b.querySelector(".pay-tile-num");
-      var btn = b.querySelector(".pay-copy-btn");
       var hint = b.querySelector(".pay-tile-hint");
       logo.style.display = "none";
       numEl.hidden = false; numEl.style.display = "flex";
       numEl.textContent = num;
-      btn.hidden = false; btn.style.display = "inline-block";
-      if (hint) hint.textContent = "اضغط مطوّل عشان تنسخ";
-      copy(num);
-      toast("تم نسخ الرقم");
+      if (hint) hint.textContent = "";
     }
     b.addEventListener("click", function (ev) { ev.preventDefault(); doCopy(); });
     b.addEventListener("keydown", function (ev) { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); doCopy(); } });
-    var cb = b.querySelector(".pay-copy-btn");
-    if (cb) cb.addEventListener("click", function (ev) { ev.stopPropagation(); doCopy(); });
     return b;
   }
 
