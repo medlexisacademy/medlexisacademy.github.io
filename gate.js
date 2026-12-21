@@ -199,6 +199,39 @@
     });
   };
 
+  window.__mdxErrDetail = function (res, j) {
+    try {
+      if (j && j.error) return "(" + String(j.error).slice(0, 24) + ")";
+      if (res && res.status) return "HTTP " + res.status;
+      if (res && res.error) return String(res.error).slice(0, 24);
+    } catch (e) {}
+    return "";
+  };
+
+  /* سطر فشل عربي + سبب تقني صغير + زرار «جرّب تاني» */
+  window.__mdxFail = function (note, msg, retry, detail) {
+    if (!note) return;
+    note.style.color = "#a3231b";
+    note.innerHTML = "";
+    var t = document.createElement("span");
+    t.textContent = msg + " ";
+    note.appendChild(t);
+    if (detail) {
+      var d = document.createElement("span");
+      d.style.cssText = "display:inline-block;font-size:10px;font-weight:700;color:#8a98a8;direction:ltr;";
+      d.textContent = detail;
+      note.appendChild(d);
+    }
+    if (retry) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.textContent = "جرّب تاني";
+      b.style.cssText = "display:block;margin:6px auto 0;border:1px solid #dbe6f2;border-radius:8px;background:#fff;color:#12357a;font-family:inherit;font-size:12px;font-weight:900;padding:7px 16px;";
+      b.addEventListener("click", function () { note.innerHTML = ""; note.style.color = "#5a6b7d"; note.textContent = "بنحاول تاني..."; retry(); });
+      note.appendChild(b);
+    }
+  };
+
   window.__mdxOpenLockSettings = function () {
     var ov = document.createElement("div");
     ov.id = "mdx-lockset";
@@ -229,17 +262,17 @@
       set(LK, document.getElementById("ls-lock").value);
       var pin = (document.getElementById("ls-pin").value || "").replace(/\D/g, "");
       function done() { note.textContent = "اتحفظ."; setTimeout(function () { ov.remove(); location.reload(); }, 700); }
-      if (pin.length >= 6) {
+      function savePin(pin) {
         window.__mdxPost({ action: "set_pin", token: tok(), data: { pin: pin } }).then(function (res) {
-          if (!res.ok) { note.style.color = "#a3231b"; note.textContent = "مش قادر أوصل — جرّب تاني"; return; }
+          if (!res.ok) { window.__mdxFail(note, "مش قادر أوصل — جرّب تاني.", function () { savePin(pin); }, window.__mdxErrDetail(res)); return; }
           var r = res.json || {};
           if (r.ok) { done(); return; }
           if (r.error === "auth") { note.style.color = "#a3231b"; note.textContent = "الجلسة انتهت — سجّل دخول تاني."; return; }
           if (r.error === "bad") { note.style.color = "#a3231b"; note.textContent = "الكود لازم 6 أرقام على الأقل."; return; }
-          note.style.color = "#a3231b";
-          note.textContent = "مش قادر أحفظ الكود الاحتياطي" + (r.error ? (" (" + r.error + ")") : (" — السيرفر رد " + res.status));
+          window.__mdxFail(note, "مش قادر أحفظ الكود الاحتياطي.", function () { savePin(pin); }, window.__mdxErrDetail(res, r));
         });
-      } else { done(); }
+      }
+      if (pin.length >= 6) { savePin(pin); } else { done(); }
     });
   };
 
@@ -345,12 +378,13 @@
     box.innerHTML = '<div style="font-size:14px;font-weight:900;color:#0d2f4f;margin:0 0 12px;">ارسم النمط</div>';
     var note = document.createElement("div");
     note.style.cssText = "font-size:12px;font-weight:800;color:#a3231b;margin:10px 0 0;min-height:16px;";
-    var pad = window.__mdxPatternPad(240, function (val) {
+    var pad = window.__mdxPatternPad(240, function (val) { tryPattern(val); });
+    function tryPattern(val) {
       if (!val || val.split("-").length < 4) { note.textContent = "ارسم ٤ نقط على الأقل."; return; }
       note.style.color = "#5a6b7d"; note.textContent = "بنتأكد...";
       window.__mdxPost({ action: "verify_pattern", token: tok(), data: { pattern: val } }).then(function (res) {
         var r = res && res.json ? res.json : {};
-        if (!res.ok) { note.textContent = "مش قادر أوصل — جرّب تاني"; return; }
+        if (!res.ok) { window.__mdxFail(note, "مش قادر أوصل — جرّب تاني.", function () { tryPattern(val); }, window.__mdxErrDetail(res)); return; }
         if (r && r.ok) { ov.remove(); onOk && onOk(); return; }
         if (r && r.error === "locked") { note.textContent = "محاولات كتير — استنى " + Math.max(1, Math.ceil(Number(r.retry_in || 900) / 60)) + " دقيقة."; return; }
         if (r && r.error === "nopattern") { note.textContent = "مفيش نمط محفوظ."; return; }
@@ -358,7 +392,7 @@
         note.textContent = "النمط مش صح" + left + ".";
         onFail && onFail();
       });
-    });
+    }
     var cancel = document.createElement("button");
     cancel.type = "button"; cancel.textContent = "إلغاء";
     cancel.style.cssText = "margin-top:12px;width:100%;border:1px solid #dbe6f2;border-radius:10px;background:#fff;color:#12357a;font-family:inherit;font-size:13px;font-weight:800;padding:10px;";
@@ -374,19 +408,20 @@
     wrap.innerHTML = '<div style="font-size:12.5px;font-weight:800;color:#37536f;margin:0 0 8px;">نمط الرسم (شبكة ٩ نقط)</div>';
     var note = document.createElement("div");
     note.style.cssText = "font-size:12px;font-weight:800;color:#0a6b3d;margin:8px 0 0;min-height:16px;";
-    var pad = window.__mdxPatternPad(200, function (val) {
+    var pad = window.__mdxPatternPad(200, function (val) { savePattern(val); });
+    function savePattern(val) {
       if (!val || val.split("-").length < 4) { note.style.color = "#a3231b"; note.textContent = "ارسم ٤ نقط على الأقل."; return; }
       note.style.color = "#5a6b7d"; note.textContent = "بنحفظ...";
       window.__mdxPost({ action: "set_pattern", token: tok(), data: { pattern: val } }).then(function (res) {
-        if (!res.ok) { note.style.color = "#a3231b"; note.textContent = "مش قادر أوصل — جرّب تاني"; note.title = apiUrl().slice(-12) + " · " + (res.error || ""); return; }
+        if (!res.ok) { window.__mdxFail(note, "مش قادر أوصل — جرّب تاني.", function () { savePattern(val); }, window.__mdxErrDetail(res)); return; }
         var r = res.json || {};
         if (r.ok && r.set === true) { note.style.color = "#0a6b3d"; note.textContent = "اتحفظ — " + (r.dots || val.split("-").length) + " نقطة."; return; }
         if (r.error === "bad") { note.style.color = "#a3231b"; note.textContent = "الرسم مش مقبول — ٤ نقط على الأقل ومن غير تكرار."; return; }
         if (r.error === "auth") { note.style.color = "#a3231b"; note.textContent = "الجلسة انتهت — سجّل دخول تاني."; return; }
         note.style.color = "#a3231b";
-        note.textContent = "مش قادر أحفظ النمط" + (r.error ? (" (" + r.error + ")") : (" — السيرفر رد " + res.status));
+        window.__mdxFail(note, "مش قادر أحفظ النمط.", function () { savePattern(val); }, window.__mdxErrDetail(res, r));
       });
-    });
+    }
     wrap.appendChild(pad); wrap.appendChild(note);
     if (parent) parent.appendChild(wrap);
   };
