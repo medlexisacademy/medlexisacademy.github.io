@@ -130,7 +130,12 @@
       '</div>' +
       '<button type="button" id="dv-close" style="width:100%;border:1px solid #dbe6f2;border-radius:10px;background:#fff;color:#12357a;font-family:inherit;font-size:14px;font-weight:800;padding:12px;">إغلاق</button></div>';
     document.body.appendChild(ov);
-    document.getElementById("dv-ua").textContent = (navigator.userAgent || "").slice(0, 70);
+    (function () {
+      var ua = navigator.userAgent || "";
+      var kind = /iPhone|iPad|Android|Mobile/i.test(ua) ? "موبايل" : "كمبيوتر";
+      var br = /CriOS|Chrome/i.test(ua) ? "كروم" : (/Safari/i.test(ua) ? "سفاري" : (/Firefox/i.test(ua) ? "فايرفوكس" : "المتصفح"));
+      document.getElementById("dv-ua").textContent = kind + " · " + br + " · الجهاز اللي إنت فاتح منه دلوقتي";
+    })();
     document.getElementById("dv-close").addEventListener("click", function () { ov.remove(); });
     document.getElementById("dv-this").addEventListener("click", function () {
       if (!confirm("تقفل الجهاز ده؟ هتحتاج البصمة أو الرقم السري عشان تفتح تاني.")) return;
