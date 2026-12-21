@@ -68,13 +68,38 @@
     var v = el.getAttribute("data-masked-full") || "";
     if (!v) return;
     copyText(v);
-    toast("تم النسخ");
+
   }, true);
   function run() { try { strip(document); } catch (e) {} }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run);
   else run();
   setTimeout(run, 600);
   setTimeout(run, 1800);
+  /* تنظيف أي أثر قديم: شريط نسخ تحت على الشمال أو بالونة «اتنسخ» */
+  function killStale() {
+    ["mdx-dl-chip", "mdx-dl-toast", "mdx-copy-toast"].forEach(function (id) {
+      var e = document.getElementById(id);
+      if (e && e.parentNode) e.parentNode.removeChild(e);
+    });
+    var nodes = document.querySelectorAll("div,span,button");
+    for (var i = 0; i < nodes.length; i++) {
+      var el = nodes[i];
+      if (!el || el.closest && el.closest("#mdx-toplink")) continue;
+      var t = (el.textContent || "").replace(/\s+/g, " ").trim();
+      if (t !== "اتنسخ" && t !== "تم النسخ" && t !== "نسخ") continue;
+      var cs = null;
+      try { cs = getComputedStyle(el); } catch (e) { cs = null; }
+      if (!cs || cs.position !== "fixed") continue;
+      if (t === "نسخ" && !(parseInt(cs.left, 10) <= 40 || parseInt(cs.right, 10) <= 40)) continue;
+      if (el.parentNode) el.parentNode.removeChild(el);
+    }
+  }
+  try { killStale(); } catch (e) {}
+  var ks = 0, kiv = setInterval(function () { try { killStale(); } catch (e) {} if (ks++ > 30) clearInterval(kiv); }, 500);
+  if (window.MutationObserver) {
+    try { new MutationObserver(function () { try { killStale(); } catch (e) {} }).observe(document.body, { childList: true, subtree: true }); } catch (e) {}
+  }
+
   if (window.MutationObserver) {
     try {
       new MutationObserver(function () { run(); }).observe(document.body, { childList: true, subtree: true });
