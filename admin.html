@@ -445,6 +445,21 @@ input,select,textarea{min-height:44px !important;border-radius:12px !important;b
         .catch(function () { note.textContent = "مش قادر أوصل — جرّب تاني."; });
     });
   }
+  function finalWarn(n, cb) {
+    var ov = document.createElement("div");
+    ov.style.cssText = "position:fixed;inset:0;background:rgba(8,24,40,.6);z-index:100000;display:flex;align-items:center;justify-content:center;padding:20px;";
+    ov.innerHTML = '<div style="background:#fff;border-radius:16px;padding:18px;max-width:340px;width:100%;font-family:inherit;text-align:center;">' +
+      '<div style="font-size:16px;font-weight:900;color:#a3231b;margin:0 0 8px;">حذف نهائي</div>' +
+      '<div style="font-size:13px;font-weight:800;color:#37536f;line-height:1.8;margin:0 0 14px;">هتحذف ' + n + ' طالب من السجلات نهائياً — مش هينفع ترجّعهم تاني.</div>' +
+      '<div style="display:flex;gap:8px;">' +
+      '<button type="button" id="fw-yes" style="flex:1;border:0;border-radius:10px;background:#a3231b;color:#fff;font-family:inherit;font-size:14px;font-weight:900;padding:12px;">احذف نهائي</button>' +
+      '<button type="button" id="fw-no" style="flex:1;border:1px solid #dbe6f2;border-radius:10px;background:#fff;color:#12357a;font-family:inherit;font-size:14px;font-weight:800;padding:12px;">إلغاء</button>' +
+      '</div></div>';
+    document.body.appendChild(ov);
+    function close(v) { ov.remove(); cb(!!v); }
+    document.getElementById("fw-no").addEventListener("click", function () { close(false); });
+    document.getElementById("fw-yes").addEventListener("click", function () { close(true); });
+  }
   function verifyHuman(cb) {
     bioOk(function (ok) { if (ok) { cb(true); return; } askPin(cb); });
   }
@@ -456,6 +471,8 @@ input,select,textarea{min-height:44px !important;border-radius:12px !important;b
     if (note) note.textContent = "بنتحقق...";
     verifyHuman(function (ok) {
       if (!ok) { if (note) note.textContent = "مفيش تحقق — مفيش حذف"; return; }
+      finalWarn(picked.length, function (yes) {
+      if (!yes) { if (note) note.textContent = ""; return; }
       if (note) note.textContent = "بنحذف...";
       call("del", { serials: picked }).then(function (r) {
         if (r && r.ok) {
@@ -467,6 +484,7 @@ input,select,textarea{min-height:44px !important;border-radius:12px !important;b
           if (note) note.textContent = "مش اتعمل: " + ((r && r.error) || "خطأ");
         }
       }).catch(function () { if (note) note.textContent = "مش قادر أوصل — جرّب تاني"; });
+      });
     });
   }
 
