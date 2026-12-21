@@ -313,10 +313,21 @@ input,select,textarea{min-height:44px !important;border-radius:12px !important;b
 (function () {
   var API = window.MEDLEXIS_API || "";
   function showFatal(msg) {
-    /* الخطأ بيتكتب في مكانه بس — من غير ما نوسم الصفحة كلها بعلامة خطأ */
     var e = document.getElementById("err");
     if (e) { e.textContent = "خطأ في الصفحة: " + msg; }
     try { console.warn("[mdx]", msg); } catch (x) {}
+    /* ما نسيبهاش شاشة فاضية: بانر ظاهر في وسط اللوحة بزرار تحديث */
+    try {
+      var p = document.getElementById("panel");
+      if (p && !p.hidden && !document.getElementById("mdx-blank")) {
+        var b = document.createElement("div");
+        b.id = "mdx-blank";
+        b.style.cssText = "margin:18px auto;max-width:520px;padding:16px;border:1px solid #f0c9c9;background:#fff6f6;border-radius:14px;text-align:center;font-weight:800;color:#7a1d1d;font-size:14px;cursor:pointer;";
+        b.textContent = "حصل خطأ — اضغط لتحديث اللوحة";
+        b.addEventListener("click", function () { location.reload(); });
+        p.insertBefore(b, p.firstChild);
+      }
+    } catch (x2) {}
   }
   window.onerror = function (m, src, line, col) { showFatal(String(m) + " @" + (line || 0)); };
   window.addEventListener("unhandledrejection", function (ev) {
@@ -2696,7 +2707,7 @@ input,select,textarea{min-height:44px !important;border-radius:12px !important;b
 <script src="/ownernav.js?v=1" defer></script>
 <script src="/btnflow.js?v=1" defer></script>
 <script src="/nocopy.js?v=3" defer></script>
-<script src="/gate.js?v=2" defer></script>
+<script src="/gate.js?v=3" defer></script>
 </body>
 </html>
 

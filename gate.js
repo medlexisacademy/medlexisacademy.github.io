@@ -49,13 +49,29 @@
     var rem = document.querySelector('label[for="l-remember"]');
     if (rem) rem.style.display = "none";
   }
-  function run() { try { buildBar(); hideFormAfterFirst(); } catch (e) {} }
+  /* لو اللوحة اتفتحت وفاضية: رسالة وزرار تحديث بدل شاشة بيضا */
+  function blankGuard() {
+    var panel = document.getElementById("panel");
+    if (!panel || panel.hidden) return;
+    var txt = (panel.innerText || "").replace(/\s+/g, "");
+    if (txt.length > 40) { var old = document.getElementById("mdx-blank"); if (old) old.remove(); return; }
+    if (document.getElementById("mdx-blank")) return;
+    var box = document.createElement("div");
+    box.id = "mdx-blank";
+    box.style.cssText = "margin:18px auto;max-width:520px;padding:16px;border:1px solid #f0c9c9;background:#fff6f6;border-radius:14px;text-align:center;font-family:inherit;font-weight:800;color:#7a1d1d;font-size:14px;";
+    box.textContent = "حصل خطأ — اضغط لتحديث اللوحة";
+    box.style.cursor = "pointer";
+    box.addEventListener("click", function () { location.reload(); });
+    panel.insertBefore(box, panel.firstChild);
+  }
+  function run() { try { buildBar(); hideFormAfterFirst(); blankGuard(); } catch (e) {} }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", run);
   else run();
   var tries = 0;
   (function poll() {
     run();
-    if (document.getElementById("mdx-acct") || tries++ > 30) return;
+    if (tries++ > 40) return;
+    if (document.getElementById("mdx-acct") && !document.getElementById("mdx-blank")) { if (tries % 8 === 0) return; }
     setTimeout(poll, 250);
   })();
   if (window.MutationObserver) {
