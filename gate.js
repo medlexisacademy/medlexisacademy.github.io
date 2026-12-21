@@ -138,12 +138,17 @@
     ov.innerHTML = '<div style="background:#fff;border-radius:18px;padding:20px;max-width:340px;width:100%;font-family:inherit;text-align:center;">' +
       '<div style="font-size:15px;font-weight:900;color:#0d2f4f;margin:0 0 14px;">اللوحة مقفولة</div>' +
       '<button type="button" id="lk-bio" style="width:100%;border:0;border-radius:12px;background:#0f7d4f;color:#fff;font-family:inherit;font-size:15px;font-weight:900;padding:14px;">دخول بالبصمة</button>' +
+      '<button type="button" id="lk-patbtn" style="width:100%;margin-top:8px;border:1px solid #dbe6f2;border-radius:12px;background:#fff;color:#12357a;font-family:inherit;font-size:14px;font-weight:800;padding:12px;">الرسم</button>' +
       '<button type="button" id="lk-pinbtn" style="width:100%;margin-top:8px;border:1px solid #dbe6f2;border-radius:12px;background:#fff;color:#12357a;font-family:inherit;font-size:14px;font-weight:800;padding:12px;">الرقم السري</button>' +
       '<div id="lk-err" style="font-size:12px;font-weight:800;color:#a3231b;margin:8px 0 0;min-height:16px;"></div></div>';
     document.body.appendChild(ov);
     function open() { locked = false; ov.remove(); resetTimer(); }
     document.getElementById("lk-bio").addEventListener("click", function () {
       bioCheck(function (ok) { if (ok) open(); else document.getElementById("lk-err").textContent = "البصمة ما اشتغلتش — استخدم الرقم السري."; });
+    });
+    document.getElementById("lk-patbtn").addEventListener("click", function () {
+      if (!window.__mdxPatternUnlock) { document.getElementById("lk-err").textContent = "الرسم مش متاح."; return; }
+      window.__mdxPatternUnlock(function () { open(); }, function () { document.getElementById("lk-err").textContent = ""; });
     });
     document.getElementById("lk-pinbtn").addEventListener("click", function () {
       pinCheck(function (ok) { if (ok) open(); else document.getElementById("lk-err").textContent = "الرقم السري مش صح."; });
@@ -168,6 +173,13 @@
   else startTimers();
 
   /* شاشة الإعدادات */
+  window.__mdxHasPattern = false;
+  (function checkPattern() {
+    if (!tok()) return;
+    fetch(window.MEDLEXIS_API || "", { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, cache: "no-store", body: JSON.stringify({ action: "admin", token: tok(), do: "whoami", data: {} }) })
+      .then(function (r) { return r.text(); }).then(function (t) { var r = {}; try { r = JSON.parse(t); } catch (e) {} if (r && r.ok && r.pattern === true) { window.__mdxHasPattern = true; } })
+      .catch(function () {});
+  })();
   window.__mdxOpenLockSettings = function () {
     var ov = document.createElement("div");
     ov.id = "mdx-lockset";
@@ -185,11 +197,13 @@
       '<label for="ls-pin" style="display:block;font-size:12.5px;font-weight:800;color:#37536f;margin:12px 0 6px;">كود 6 أرقام احتياطي</label>' +
       '<input id="ls-pin" type="password" inputmode="numeric" maxlength="12" dir="ltr" placeholder="6 أرقام على الأقل" style="width:100%;box-sizing:border-box;padding:11px;border:1px solid #dde8f5;border-radius:10px;font-size:15px;text-align:center;letter-spacing:3px;">' +
       '<div id="ls-note" style="font-size:12px;font-weight:800;color:#0a6b3d;margin:8px 0 0;min-height:16px;"></div>' +
+      '<div id="ls-pattern-host"></div>' +
       '<div style="display:flex;gap:8px;margin-top:10px;">' +
       '<button type="button" id="ls-save" style="flex:1;border:0;border-radius:10px;background:#1d5fd0;color:#fff;font-family:inherit;font-size:14px;font-weight:900;padding:12px;">حفظ</button>' +
       '<button type="button" id="ls-close" style="flex:1;border:1px solid #dbe6f2;border-radius:10px;background:#fff;color:#12357a;font-family:inherit;font-size:14px;font-weight:800;padding:12px;">إغلاق</button></div></div>';
     document.body.appendChild(ov);
     var note = document.getElementById("ls-note");
+    try { if (window.__mdxPatternSection) window.__mdxPatternSection(document.getElementById("ls-pattern-host")); } catch (e) {}
     document.getElementById("ls-close").addEventListener("click", function () { ov.remove(); });
     document.getElementById("ls-save").addEventListener("click", function () {
       set(ON, document.getElementById("ls-on").checked ? "1" : "0");
@@ -218,4 +232,95 @@
     }
     if (tries++ < 40) setTimeout(addItem, 250);
   })();
+})();
+
+/* ===== نمط الرسم (شبكة ٩ نقط) ===== */
+(function () {
+  if (window.__mdxPattern) return; window.__mdxPattern = 1;
+  var TK = "mdx-admin-token";
+  function tok() { try { return localStorage.getItem(TK) || sessionStorage.getItem(TK) || ""; } catch (e) { return ""; } }
+  function apiPost(body) {
+    return fetch(window.MEDLEXIS_API || "", { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, cache: "no-store", body: JSON.stringify(body) })
+      .then(function (r) { return r.text(); }).then(function (t) { try { return JSON.parse(t); } catch (e) { return null; } });
+  }
+  window.__mdxPatternPad = function (size, onDone) {
+    var wrap = document.createElement("div");
+    wrap.style.cssText = "position:relative;width:" + size + "px;height:" + size + "px;margin:0 auto;touch-action:none;";
+    var pts = [], seq = [];
+    for (var i = 0; i < 9; i++) {
+      var d = document.createElement("div");
+      var r = Math.floor(i / 3), c = i % 3;
+      d.style.cssText = "position:absolute;width:22%;height:22%;border-radius:50%;background:#dbe6f2;left:" + (c * 36 + 2) + "%;top:" + (r * 36 + 2) + "%;transition:background .12s;";
+      d.setAttribute("data-dot", String(i));
+      wrap.appendChild(d); pts.push(d);
+    }
+    function reset() { seq = []; pts.forEach(function (p) { p.style.background = "#dbe6f2"; }); }
+    function hit(ev) {
+      var rect = wrap.getBoundingClientRect();
+      var x = (ev.clientX || (ev.touches && ev.touches[0].clientX)) - rect.left;
+      var y = (ev.clientY || (ev.touches && ev.touches[0].clientY)) - rect.top;
+      for (var i = 0; i < 9; i++) {
+        var r2 = pts[i].getBoundingClientRect();
+        var cx = r2.left - rect.left + r2.width / 2, cy = r2.top - rect.top + r2.height / 2;
+        if (Math.abs(x - cx) < r2.width * 0.75 && Math.abs(y - cy) < r2.height * 0.75 && seq.indexOf(i) === -1) {
+          seq.push(i); pts[i].style.background = "#1d5fd0";
+        }
+      }
+    }
+    var drawing = false;
+    wrap.addEventListener("pointerdown", function (ev) { ev.preventDefault(); drawing = true; reset(); hit(ev); });
+    wrap.addEventListener("pointermove", function (ev) { if (drawing) { ev.preventDefault(); hit(ev); } });
+    wrap.addEventListener("pointerup", function (ev) { if (!drawing) return; drawing = false; var val = seq.join("-"); setTimeout(reset, 250); onDone(val); });
+    wrap.addEventListener("pointercancel", function () { drawing = false; reset(); });
+    return wrap;
+  };
+
+  /* شاشة الرسم للفتح */
+  window.__mdxPatternUnlock = function (onOk, onFail) {
+    var ov = document.createElement("div");
+    ov.style.cssText = "position:fixed;inset:0;background:rgba(8,24,40,.72);z-index:100003;display:flex;align-items:center;justify-content:center;padding:18px;";
+    var box = document.createElement("div");
+    box.style.cssText = "background:#fff;border-radius:18px;padding:18px;max-width:340px;width:100%;font-family:inherit;text-align:center;";
+    box.innerHTML = '<div style="font-size:14px;font-weight:900;color:#0d2f4f;margin:0 0 12px;">ارسم النمط</div>';
+    var note = document.createElement("div");
+    note.style.cssText = "font-size:12px;font-weight:800;color:#a3231b;margin:10px 0 0;min-height:16px;";
+    var pad = window.__mdxPatternPad(240, function (val) {
+      if (!val || val.split("-").length < 4) { note.textContent = "ارسم ٤ نقط على الأقل."; return; }
+      note.style.color = "#5a6b7d"; note.textContent = "بنتأكد...";
+      apiPost({ action: "verify_pattern", token: tok(), data: { pattern: val } }).then(function (r) {
+        if (r && r.ok) { ov.remove(); onOk && onOk(); return; }
+        if (r && r.error === "locked") { note.textContent = "محاولات كتير — استنى " + Math.max(1, Math.ceil(Number(r.retry_in || 900) / 60)) + " دقيقة."; return; }
+        if (r && r.error === "nopattern") { note.textContent = "مفيش نمط محفوظ."; return; }
+        var left = (r && typeof r.remaining === "number") ? (" — فاضل " + r.remaining + " محاولة") : "";
+        note.textContent = "النمط مش صح" + left + ".";
+        onFail && onFail();
+      }).catch(function () { note.textContent = "مش قادر أوصل — جرّب تاني."; });
+    });
+    var cancel = document.createElement("button");
+    cancel.type = "button"; cancel.textContent = "إلغاء";
+    cancel.style.cssText = "margin-top:12px;width:100%;border:1px solid #dbe6f2;border-radius:10px;background:#fff;color:#12357a;font-family:inherit;font-size:13px;font-weight:800;padding:10px;";
+    cancel.addEventListener("click", function () { ov.remove(); });
+    box.appendChild(pad); box.appendChild(note); box.appendChild(cancel);
+    ov.appendChild(box); document.body.appendChild(ov);
+  };
+
+  /* قسم النمط في شاشة الإعدادات */
+  window.__mdxPatternSection = function (parent) {
+    var wrap = document.createElement("div");
+    wrap.style.cssText = "margin-top:14px;border-top:1px solid #eef3f9;padding-top:12px;";
+    wrap.innerHTML = '<div style="font-size:12.5px;font-weight:800;color:#37536f;margin:0 0 8px;">نمط الرسم (شبكة ٩ نقط)</div>';
+    var note = document.createElement("div");
+    note.style.cssText = "font-size:12px;font-weight:800;color:#0a6b3d;margin:8px 0 0;min-height:16px;";
+    var pad = window.__mdxPatternPad(200, function (val) {
+      if (!val || val.split("-").length < 4) { note.style.color = "#a3231b"; note.textContent = "ارسم ٤ نقط على الأقل."; return; }
+      note.style.color = "#5a6b7d"; note.textContent = "بنحفظ...";
+      apiPost({ action: "set_pattern", token: tok(), data: { pattern: val } }).then(function (r) {
+        if (r && r.ok && r.set === true) { note.style.color = "#0a6b3d"; note.textContent = "اتحفظ — " + (r.dots || val.split("-").length) + " نقطة."; return; }
+        if (r && r.error === "bad") { note.style.color = "#a3231b"; note.textContent = "الرسم مش مقبول — ٤ نقط على الأقل ومن غير تكرار."; return; }
+        note.style.color = "#a3231b"; note.textContent = "مش قادر أحفظ النمط.";
+      }).catch(function () { note.style.color = "#a3231b"; note.textContent = "مش قادر أوصل — جرّب تاني."; });
+    });
+    wrap.appendChild(pad); wrap.appendChild(note);
+    if (parent) parent.appendChild(wrap);
+  };
 })();
