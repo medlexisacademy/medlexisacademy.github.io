@@ -56,6 +56,11 @@
     var txt = (panel.innerText || "").replace(/\s+/g, "");
     if (txt.length > 40) { var old = document.getElementById("mdx-blank"); if (old) old.remove(); return; }
     if (document.getElementById("mdx-blank")) return;
+    if (!window.__mdxReloaded) {
+      window.__mdxReloaded = 1;
+      var rb = document.getElementById("refresh-btn");
+      if (rb) { try { rb.click(); } catch (e) {} return; }
+    }
     var box = document.createElement("div");
     box.id = "mdx-blank";
     box.style.cssText = "margin:18px auto;max-width:520px;padding:16px;border:1px solid #f0c9c9;background:#fff6f6;border-radius:14px;text-align:center;font-family:inherit;font-weight:800;color:#7a1d1d;font-size:14px;";
