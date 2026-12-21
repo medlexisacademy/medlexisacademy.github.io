@@ -203,7 +203,11 @@
     try {
       if (j && j.error) return "(" + String(j.error).slice(0, 24) + ")";
       if (res && res.status) return "HTTP " + res.status;
-      if (res && res.error) return String(res.error).slice(0, 24);
+      if (res && res.error) {
+        var e = String(res.error);
+        if (/fetch|network|load failed|timeout/i.test(e)) return "";
+        return e.slice(0, 24);
+      }
     } catch (e) {}
     return "";
   };
