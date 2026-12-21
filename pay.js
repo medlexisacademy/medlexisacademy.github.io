@@ -11,7 +11,7 @@
 
   var LOGOS = {
     vodafone: '<svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="10" fill="#0f7a4d"/><rect x="9" y="15" width="30" height="20" rx="4" fill="none" stroke="#fff" stroke-width="2.4"/><path d="M9 21h30" stroke="#fff" stroke-width="2.4"/><rect x="26" y="26" width="9" height="5" rx="2.5" fill="#fff"/></svg>',
-    instapay: '<svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="10" fill="#12357a"/><text x="24" y="27" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="700" fill="#fff">instapay</text><circle cx="24" cy="33.5" r="2.2" fill="#39c6b5"/></svg>'
+    instapay: '<svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="10" fill="#12357a"/><rect x="9" y="15" width="30" height="20" rx="4" fill="none" stroke="#fff" stroke-width="2.4"/><path d="M9 21h30" stroke="#fff" stroke-width="2.4"/><path d="M14 28h9" stroke="#39c6b5" stroke-width="2.4" stroke-linecap="round"/><circle cx="33" cy="28" r="2.6" fill="#39c6b5"/></svg>',
   };
   var NAMES = { vodafone: "محفظة كاش", instapay: "إنستا باي" };
 
