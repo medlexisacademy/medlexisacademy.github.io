@@ -203,7 +203,14 @@ button.big.alt{background:#0f7d4f;}
         showCodeStep(em);
         var n = $('code-note');
         if (n) n.textContent = 'لو الإيميل ده مسجل عندنا، الكود وصله دلوقتي.';
-        if (!res || res.ok !== true) { err.textContent = 'مش قادر أوصل للسيرفر — السيرفر رد: ' + ((res && res.error) || 'خطأ'); }
+        if (!res || res.ok !== true) { err.textContent = 'مش قادر أوصل للسيرفر — السيرفر رد: ' + ((res && res.error) || 'خطأ'); return; }
+        var sentFlag = (res.sent === true) ? true : (res.sent === false ? false : null);
+        if (sentFlag === false) {
+          var why = String(res.reason || res.error || '').toLowerCase();
+          err.textContent = /cool|limit|cap|many|wait|cooldown/.test(why) ? 'مفيش كود اتبعت — طلبت كود كتير في وقت قصير، استنى ربع ساعة وجرّب تاني' : ('مفيش كود اتبعت — السبب: ' + (res.reason || res.error || 'غير معروف'));
+          return;
+        }
+        err.textContent = 'تم — الكود اتبعت على إيميل الأكاديمية ' + (res.email || 'medlexisacademy@gmail.com');
       })
       .catch(function (e) { btn.disabled = false; btn.textContent = 'ابعتلي كود على الإيميل'; err.textContent = 'مش قادر أوصل للسيرفر (' + ((e && e.message) || 'network') + ')'; });
   }

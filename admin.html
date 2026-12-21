@@ -963,7 +963,14 @@ input,select,textarea{min-height:44px !important;border-radius:12px !important;b
         var n = document.getElementById("code-note");
         if (n) n.textContent = "";
         if (!res || res.ok !== true) { lmsg("مش قادر أوصل للسيرفر — السيرفر رد: " + ((res && res.error) || "خطأ")); return; }
-        lmsg("تم — الكود اتبعت على إيميلك", true);
+        var sentFlag = (res.sent === true) ? true : (res.sent === false ? false : null);
+        if (sentFlag === false) {
+          var why = String(res.reason || res.error || "").toLowerCase();
+          if (/cool|limit|cap|many|wait|cooldown/.test(why)) { lmsg("مفيش كود اتبعت — طلبت كود كتير في وقت قصير، استنى ربع ساعة وجرّب تاني"); }
+          else { lmsg("مفيش كود اتبعت — السبب: " + (res.reason || res.error || "غير معروف")); }
+          return;
+        }
+        lmsg("تم — الكود اتبعت على إيميل الأكاديمية " + (res.email || "medlexisacademy@gmail.com"), true);
         var lf = Number(localStorage.getItem("mdx-lf") || 0);
         if (res.resent === true) { localStorage.setItem("mdx-lf", "0"); }
         else {
