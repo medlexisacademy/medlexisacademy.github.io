@@ -51,6 +51,8 @@
   .muted { font-size:12px; color:#5b7591; line-height:1.7; }
   .err { color:#992018; font-size:13px; }
   /* شاشة تسجيل الدخول */
+  body.lg-lock header{display:none !important;}
+  body.lg-lock main{padding-top:26px;}
   .lg-card{background:#fff;border:0;border-radius:18px;padding:22px 18px 16px;}
   .lg-t{font-size:28px;font-weight:900;color:#0d2f4f;margin:0 0 6px;text-align:right;letter-spacing:0;}
   .lg-s{font-size:14px;color:#7d8fa3;font-weight:700;margin:0 0 16px;}
@@ -488,7 +490,7 @@
             "مش عارفين ندخل دلوقتي (" + (e2 || "خطأ") + "). جرّب تاني.";
           return;
         }
-        if (res.token) { token = res.token; localStorage.setItem(KEY, token); try { localStorage.setItem("mdx-last-email", em); } catch (e2) {} load(); return; }
+        if (res.token) { token = res.token; localStorage.setItem(KEY, token); try { localStorage.setItem("mdx-last-email", em); } catch (e2) {} try { document.body.classList.remove("lg-lock"); } catch (e3) {} load(); return; }
         pending = { email: em, remember: rem ? rem.checked : true };
         showCodeStep(em);
         if (res.step !== "code") {
@@ -606,7 +608,7 @@
     });
   })();
   var __bioOn = false; try { __bioOn = !!localStorage.getItem("mdx-adm-pk") && localStorage.getItem("mdx-bio-on") !== "0"; } catch (e) {}
-  if (token && !__bioOn) { load(); } else { gate.hidden = false; }
+  if (token && !__bioOn) { load(); } else { gate.hidden = false; try { document.body.classList.add("lg-lock"); } catch (e) {} }
   if ("serviceWorker" in navigator && location.search.indexOf("nosw=1") === -1) { navigator.serviceWorker.register("sw.js").catch(function () {}); }
 })();
 </script>
