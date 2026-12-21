@@ -55,6 +55,7 @@
     <a class="sub" href="my.html"><b>حسابي</b><span class="muted">الرقم التسلسلي والكود</span></a>
   </div>
   </div>
+  <div class="note" style="margin-top:var(--s3);border:1px solid #f0c9c9;background:#fff6f6;color:#7a1d1d;font-weight:800;">الدفع بيتم من جوّه الموقع بس — مفيش أرقام دفع بتتبعت على واتساب. لو حد طلب منك تحوّل على رقم خارج الموقع، متحوّلش.</div>
   <div class="note" style="margin-top:var(--s3);">واتساب الأكاديمية: <b dir="ltr">01289499878</b> — <a href="https://wa.me/201289499878" target="_blank" rel="noopener">افتح واتساب</a></div>
 </main>
 <footer>
@@ -93,6 +94,56 @@
 <script src="paybanner.js?v=4"></script>
 <script src="/salawat.js?v=10" defer></script>
 <script src="/prayer.js?v=7" defer></script>
+<script id="mdx-masknum">
+(function () {
+  var RE = /01\d{9}/;
+  function mask(n) { return "••••••" + n.slice(-2); }
+  function makeCopy(n) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.textContent = "نسخ";
+    b.style.cssText = "margin-right:6px;padding:3px 9px;border:1px solid #1d5fd0;border-radius:8px;background:#eef4ff;color:#12357a;font-family:inherit;font-size:11px;font-weight:800;cursor:pointer;";
+    b.addEventListener("click", function (ev) {
+      ev.preventDefault(); ev.stopPropagation();
+      try { navigator.clipboard.writeText(n); } catch (e) {}
+      b.textContent = "اتنسخ";
+      setTimeout(function () { b.textContent = "نسخ"; }, 1500);
+    });
+    return b;
+  }
+  function walk(node) {
+    for (var i = node.childNodes.length - 1; i >= 0; i--) {
+      var c = node.childNodes[i];
+      if (c.nodeType === 3) {
+        var m = String(c.nodeValue).match(RE);
+        if (!m) continue;
+        var n = m[0];
+        var frag = document.createDocumentFragment();
+        var sp = document.createElement("span");
+        sp.setAttribute("data-num", n);
+        sp.setAttribute("dir", "ltr");
+        sp.style.cssText = "cursor:pointer;letter-spacing:1px;";
+        sp.textContent = mask(n);
+        sp.title = "دوس تشوف الرقم";
+        sp.addEventListener("click", function (ev) {
+          ev.preventDefault(); ev.stopPropagation();
+          var t = this;
+          if (t.getAttribute("data-shown") === "1") { t.textContent = mask(t.getAttribute("data-num")); t.setAttribute("data-shown", "0"); }
+          else { t.textContent = t.getAttribute("data-num"); t.setAttribute("data-shown", "1"); }
+        });
+        frag.appendChild(sp);
+        frag.appendChild(makeCopy(n));
+        var rest = document.createTextNode(String(c.nodeValue).replace(n, ""));
+        node.replaceChild(frag, c);
+        if (rest.nodeValue) node.insertBefore(rest, node.childNodes[i + 2] || null);
+      } else if (c.nodeType === 1 && !/^(SCRIPT|STYLE|INPUT|TEXTAREA)$/.test(c.tagName)) {
+        walk(c);
+      }
+    }
+  }
+  if (document.body) walk(document.body);
+})();
+</script>
 <script src="/live-chip.js?v=5" defer></script>
 <script src="/back.js?v=2" defer></script>
 <script src="/ownernav.js?v=1" defer></script>
