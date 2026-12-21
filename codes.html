@@ -44,9 +44,17 @@ button.big.alt{background:#0f7d4f;}
       </label>
       <button class="big" type="button" id="l-code-btn">ابعتلي كود على الإيميل</button>
       <div class="msg" id="l-err"></div>
+      <div id="pk-row" style="display:none;margin:10px 0 0;"><button class="big alt" type="button" id="pk-go">دخول بالبصمة</button></div>
       <p class="n" style="margin:10px 0 0;">الكود بيوصل على إيميل الأكاديمية بس. مفيش كود على الموبايل ولا واتساب.</p>
       <p class="n" style="margin:6px 0 0;font-size:11px;">لو الكود ما وصلش في دقيقة: اتأكد إن رقم الموبايل مكتوب صح وهو نفس الرقم المسجل على اللوحة، وبص في مجلد «السبام» في الإيميل.</p>
     </form>
+  </div>
+
+  <div class="card" id="pk-setup" style="display:none;">
+    <h2>الدخول بالبصمة</h2>
+    <p class="n">فعّل البصمة على الموبايل ده، وبعد كده تدخل الصفحة بدوسة بصمة من غير كود إيميل.</p>
+    <button class="big alt" type="button" id="pk-set">تفعيل الدخول بالبصمة</button>
+    <div class="msg" id="pk-note"></div>
   </div>
 
   <div id="work" hidden>
@@ -228,6 +236,66 @@ button.big.alt{background:#0f7d4f;}
   }
   if ($('st-copy')) $('st-copy').addEventListener('click', function () { copyFrom('st-code'); });
   if ($('lec-copy')) $('lec-copy').addEventListener('click', function () { copyFrom('lec-code'); });
+})();
+</script>
+<script id="mdx-passkey">
+(function () {
+  var PK = "mdx-adm-pk", TK = "mdx-adm-tok", TKKEY = "mdx-adm-tkkey", KEY = "mdx-admin-token";
+  function $(i) { return document.getElementById(i); }
+  function ls(k) { try { return localStorage.getItem(k) || ""; } catch (e) { return ""; } }
+  function supported() { return !!(window.PublicKeyCredential && navigator.credentials && navigator.credentials.create && navigator.credentials.get); }
+  function unlocked() { try { return sessionStorage.getItem("mdx-pk-ok") === "1"; } catch (e) { return false; } }
+  function b64(buf) { var b = new Uint8Array(buf), s = ""; for (var i = 0; i < b.length; i++) s += String.fromCharCode(b[i]); return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); }
+  function ub64(str) { var s = str.replace(/-/g, "+").replace(/_/g, "/"); while (s.length % 4) s += "="; var bin = atob(s), b = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) b[i] = bin.charCodeAt(i); return b; }
+  function note(t) { var n = $("pk-note"); if (n) n.textContent = t || ""; }
+  function token() { return ls(KEY) || ls("mdx-mydrosy-token"); }
+  function showPk() {
+    var row = $("pk-row"), setup = $("pk-setup"), gate = $("gate"), work = $("work");
+    var enrolled = !!ls(PK), tok = token();
+    if (row) row.style.display = (enrolled && supported()) ? "block" : "none";
+    if (enrolled && supported() && tok && !unlocked()) { if (gate) gate.hidden = false; if (work) work.hidden = true; }
+    if (setup) setup.style.display = (tok && !enrolled && supported() && (!gate || gate.hidden)) ? "block" : "none";
+  }
+  function register() {
+    if (!supported()) { note("الموبايل ده مش بيدعم البصمة — هتدخل بالكود عادي."); return; }
+    var tok = token();
+    if (tok) { try { localStorage.setItem(TK, tok); localStorage.setItem(TKKEY, KEY); } catch (e) {} }
+    note("بنجهز البصمة…");
+    var ch = new Uint8Array(32); crypto.getRandomValues(ch);
+    var uid = new Uint8Array(16); crypto.getRandomValues(uid);
+    navigator.credentials.create({ publicKey: {
+      challenge: ch, rp: { id: location.hostname, name: "Medlexis Academy" },
+      user: { id: uid, name: "medlexis-owner-" + Date.now(), displayName: "Medlexis Owner" },
+      pubKeyCredParams: [{ type: "public-key", alg: -7 }, { type: "public-key", alg: -257 }],
+      authenticatorSelection: { authenticatorAttachment: "platform", userVerification: "required", residentKey: "preferred" }, timeout: 60000 } })
+      .then(function (cred) {
+        if (!cred) { note("مش عارفين نسجل البصمة — هتدخل بالكود عادي."); return; }
+        try { localStorage.setItem(PK, b64(cred.rawId)); } catch (e) {}
+        note("اتسجلت. المرة الجاية تدوس «دخول بالبصمة».");
+        var b2 = $("pk-setup"); if (b2) b2.style.display = "none";
+        showPk();
+      })
+      .catch(function () { note("البصمة اتلغت أو مش مدعومة — هتدخل بالكود عادي."); });
+  }
+  function signIn() {
+    var raw = ls(PK), tk = ls(TK) || token(), key = ls(TKKEY) || KEY;
+    if (!raw || !tk) { note("مفيش بصمة متسجلة على الجهاز ده — ادخل بالكود."); return; }
+    var ch = new Uint8Array(32); crypto.getRandomValues(ch);
+    navigator.credentials.get({ publicKey: { challenge: ch, rpId: location.hostname, allowCredentials: [{ id: ub64(raw), type: "public-key" }], userVerification: "required", timeout: 60000 } })
+      .then(function () {
+        try { localStorage.setItem(key, tk); sessionStorage.setItem(key, tk); sessionStorage.setItem("mdx-pk-ok", "1"); } catch (e) {}
+        location.reload();
+      })
+      .catch(function () { note("البصمة ما اشتغلتش — اكتب الكود عادي."); });
+  }
+  document.addEventListener("click", function (e) {
+    var t = e.target; if (!t || !t.closest) return;
+    if (t.closest("#pk-go")) { signIn(); return; }
+    if (t.closest("#pk-set")) { register(); return; }
+  });
+  showPk();
+  setTimeout(showPk, 500);
+  setTimeout(showPk, 1500);
 })();
 </script>
 <script src="/salawat.js?v=10" defer></script>

@@ -144,7 +144,7 @@ input,select,textarea{min-height:44px !important;border-radius:12px !important;b
         </div>
         <div class="acts" style="margin-top:12px;"><button class="btn ok wide" type="button" id="l-code-btn">ابعتلي كود على الإيميل</button></div>
         <p class="err" id="l-err" style="margin:10px 0 0;font-size:13px;font-weight:800;min-height:18px;"></p>
-        <div class="acts" style="margin-top:10px;display:none" id="bio-row"><button class="btn wide" type="button" id="l-bio-btn" style="background:#0f7d4f;color:#fff">ادخل ببصمة الموبايل</button></div>
+        <div class="acts" style="margin-top:10px;display:none" id="bio-row"><button class="btn wide" type="button" id="l-bio-btn" style="background:#0f7d4f;color:#fff">دخول بالبصمة</button></div>
         <p class="muted" style="margin-top:10px;">الكود بيوصل على إيميل الأكاديمية بس. مفيش كود على الموبايل ولا واتساب.</p>
         <p class="muted" style="margin-top:6px;font-size:11px;line-height:1.8;">لو الكود ما وصلش في دقيقة: اتأكد إن رقم الموبايل مكتوب صح وهو نفس الرقم المسجل على اللوحة، وبص في مجلد «السبام» في الإيميل.</p>
         <p class="muted" id="stamp" style="margin-top:6px;font-size:11px;color:#7f96ad;">نسخة v33</p>
@@ -2411,7 +2411,14 @@ input,select,textarea{min-height:44px !important;border-radius:12px !important;b
     }
     return null;
   }
-  function showRow() { var r = $("bio-row"); if (r && ls(PK) && ls(TK) && api()) r.style.display = "block"; }
+  function unlocked() { try { return sessionStorage.getItem("mdx-pk-ok") === "1"; } catch (e) { return false; } }
+  function lockPanel() {
+    if (!ls(PK) || !api() || unlocked()) return;
+    var g = $("gate"), p = $("panel");
+    if (g && p && !p.hidden) { p.hidden = true; g.hidden = false; }
+    showRow();
+  }
+  function showRow() { var r = $("bio-row"); if (r && ls(PK) && api()) r.style.display = "block"; }
   function afterLogin() {
     var box = $("bio-setup");
     if (!box) return;
@@ -2448,7 +2455,7 @@ input,select,textarea{min-height:44px !important;border-radius:12px !important;b
     var ch = new Uint8Array(32); crypto.getRandomValues(ch);
     navigator.credentials.get({ publicKey: { challenge: ch, rpId: location.hostname, allowCredentials: [{ id: ub64(raw), type: "public-key" }], userVerification: "required", timeout: 60000 } })
       .then(function () {
-        try { localStorage.setItem(key, tk); sessionStorage.setItem(key, tk); } catch (e) {}
+        try { localStorage.setItem(key, tk); sessionStorage.setItem(key, tk); sessionStorage.setItem("mdx-pk-ok", "1"); } catch (e) {}
         location.reload();
       })
       .catch(function () { var n = $("bio-note"); if (n) n.textContent = "البصمة ما اشتغلتش — اكتب الكود عادي."; });
@@ -2461,8 +2468,9 @@ input,select,textarea{min-height:44px !important;border-radius:12px !important;b
   showRow();
   var panel = $("panel");
   if (panel && window.MutationObserver) {
-    new MutationObserver(function () { if (!panel.hidden) afterLogin(); }).observe(panel, { attributes: true, attributeFilter: ["hidden"] });
+    new MutationObserver(function () { if (!panel.hidden) { afterLogin(); lockPanel(); } }).observe(panel, { attributes: true, attributeFilter: ["hidden"] });
   }
+  setTimeout(lockPanel, 300); setTimeout(lockPanel, 1500);
 })();
 </script>
 <script src="/deeplink.js?v=1" defer></script>
