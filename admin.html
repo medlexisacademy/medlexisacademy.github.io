@@ -1447,6 +1447,7 @@ input,select,textarea{min-height:44px !important;border-radius:12px !important;b
 /* لو حصل أي خطأ في التحميل، ما نسيبهاش صفحة بيضا: نطلع شاشة الدخول ورسالة + زرار محاولة تانية */
 (function () {
   function reveal() {
+    if (document.getElementById("mdx-lock") || document.getElementById("mdx-lockset")) return;
     var g = document.getElementById("gate"), p = document.getElementById("panel"), m = document.querySelector("main");
     if (!g || !p || !m) return;
     if (!g.hidden || !p.hidden) return;
@@ -2833,7 +2834,7 @@ input,select,textarea{min-height:44px !important;border-radius:12px !important;b
 <script src="/ownernav.js?v=2" defer></script>
 <script src="/btnflow.js?v=1" defer></script>
 <script src="/nocopy.js?v=3" defer></script>
-<script src="/gate.js?v=13" defer></script>
+<script src="/gate.js?v=14" defer></script>
 </body>
 </html>
 

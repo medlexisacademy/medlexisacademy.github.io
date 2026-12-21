@@ -34,7 +34,22 @@
     wrap.appendChild(b); wrap.appendChild(menu);
     bar.appendChild(wrap);
   }
+  function restoreForm() {
+    var gate = document.getElementById("gate"), panel = document.getElementById("panel");
+    if (!gate || !panel || gate.hidden || !panel.hidden) return;
+    var ids = ["l-email", "l-phone", "l-code-btn"];
+    for (var i = 0; i < ids.length; i++) {
+      var el = document.getElementById(ids[i]);
+      if (el) { el.style.display = ""; if (el.parentNode && el.parentNode.style) el.parentNode.style.display = ""; }
+    }
+    ["l-email", "l-phone", "l-remember"].forEach(function (id) {
+      var lab = document.querySelector('label[for="' + id + '"]');
+      if (lab) lab.style.display = "";
+    });
+  }
   function hideFormAfterFirst() {
+    var panel = document.getElementById("panel");
+    if (!panel || panel.hidden) { restoreForm(); return; }
     if (!ls(SEEN) || !ls(PK)) return;
     var em = document.getElementById("l-email");
     var lab = document.querySelector('label[for="l-email"]');
@@ -157,7 +172,15 @@
       '<button type="button" id="lk-pinbtn" style="width:100%;margin-top:8px;border:1px solid #dbe6f2;border-radius:12px;background:#fff;color:#12357a;font-family:inherit;font-size:14px;font-weight:800;padding:12px;">الرقم السري</button>' +
       '<div id="lk-err" style="font-size:12px;font-weight:800;color:#a3231b;margin:8px 0 0;min-height:16px;"></div></div>';
     document.body.appendChild(ov);
-    function open() { locked = false; markOk(); ov.remove(); resetTimer(); }
+    function open() {
+      locked = false; markOk(); ov.remove(); resetTimer();
+      try {
+        var g = document.getElementById("gate"), p = document.getElementById("panel");
+        if (p) p.hidden = false;
+        if (g) g.hidden = true;
+        var be = document.getElementById("mdx-boot-err"); if (be) be.remove();
+      } catch (e) {}
+    }
     document.getElementById("lk-bio").addEventListener("click", function () {
       bioCheck(function (ok) { if (ok) open(); else document.getElementById("lk-err").textContent = "البصمة ما اشتغلتش — استخدم الرقم السري."; });
     });
