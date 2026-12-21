@@ -50,6 +50,10 @@ button.big.alt{background:#0f7d4f;}
     <h2>الدخول بالبصمة</h2>
     <p class="n">فعّل البصمة على الموبايل ده، وبعد كده تدخل الصفحة بدوسة بصمة من غير كود إيميل.</p>
     <button class="big alt" type="button" id="pk-set">فعّل البصمة</button>
+    <div style="margin-top:10px;display:flex;gap:8px;align-items:center;">
+      <input id="pk-pin" type="password" inputmode="numeric" maxlength="12" dir="ltr" placeholder="رقم سري احتياطي" style="flex:1;min-width:0;">
+      <button class="big" type="button" id="pk-pin-save" style="width:auto;margin:0;padding:12px 16px;white-space:nowrap;">حفظ</button>
+    </div>
     <div class="msg" id="pk-note"></div>
   </div>
 
@@ -338,12 +342,67 @@ button.big.alt{background:#0f7d4f;}
         try { localStorage.setItem(key, tk); sessionStorage.setItem(key, tk); sessionStorage.setItem("mdx-pk-ok", "1"); } catch (e) {}
         location.reload();
       })
-      .catch(function () { note("البصمة ما اشتغلتش — اكتب الكود عادي."); });
+      .catch(function () {
+        var f = 0;
+        try { f = Number(sessionStorage.getItem("mdx-pk-fail") || 0) + 1; sessionStorage.setItem("mdx-pk-fail", String(f)); } catch (e) {}
+        if (f >= 3) { showPin(); note(""); return; }
+        note("البصمة ما اشتغلتش — جرّب تاني أو اكتب الكود.");
+      });
+  }
+  function apiPost(body) {
+    return fetch(window.MEDLEXIS_API || "", { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, cache: "no-store", body: JSON.stringify(body) })
+      .then(function (r) { return r.text(); }).then(function (t) { try { return JSON.parse(t); } catch (e) { return null; } });
+  }
+  function showPin() {
+    var gate = $("gate");
+    if (!gate) return;
+    var host = $("pin-host");
+    if (!host) {
+      host = document.createElement("div");
+      host.id = "pin-host";
+      host.style.cssText = "margin-top:12px;border-top:1px solid #eef3f9;padding-top:12px;";
+      var anchor = $("pk-row") || $("l-err") || $("l-code-btn");
+      if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(host, anchor.nextSibling);
+      else gate.appendChild(host);
+    }
+    host.innerHTML =
+      '<label for="pin-in">الرقم السري</label>' +
+      '<input id="pin-in" type="password" inputmode="numeric" maxlength="12" dir="ltr" autocomplete="off" style="font-size:18px;letter-spacing:4px;text-align:center;">' +
+      '<button class="big" type="button" id="pin-go">دخول</button>' +
+      '<div class="msg" id="pin-note"></div>';
+    var inp = $("pin-in");
+    setTimeout(function () { try { inp.focus(); } catch (e) {} }, 60);
+    $("pin-go").addEventListener("click", function () {
+      var pin = (inp.value || "").replace(/\D/g, "");
+      var pn = $("pin-note");
+      if (pin.length < 6) { pn.textContent = "الرقم السري 6 أرقام على الأقل."; return; }
+      pn.textContent = "بنتأكد...";
+      apiPost({ action: "verify_pin", token: token(), data: { pin: pin } })
+        .then(function (r) {
+          if (r && r.ok) {
+            try { sessionStorage.setItem("mdx-pk-ok", "1"); sessionStorage.setItem("mdx-pk-fail", "0"); } catch (e) {}
+            location.reload();
+          } else if (r && r.error === "locked") { pn.textContent = "محاولات كتير — استنى شوية."; }
+          else { pn.textContent = "الرقم السري مش صح."; }
+        })
+        .catch(function () { pn.textContent = "مش قادر أوصل للسيرفر."; });
+    });
+    inp.addEventListener("keydown", function (ev) { if (ev.key === "Enter") { ev.preventDefault(); $("pin-go").click(); } });
+  }
+  function savePin() {
+    var inp = $("pk-pin");
+    var pin = (inp && inp.value || "").replace(/\D/g, "");
+    if (pin.length < 6) { note("الرقم السري 6 أرقام على الأقل."); return; }
+    note("بنحفظ...");
+    apiPost({ action: "set_pin", token: token(), data: { pin: pin } })
+      .then(function (r) { if (inp) inp.value = ""; note((r && r.ok) ? "اتحفظ." : "مش قادر أحفظ الرقم السري."); })
+      .catch(function () { note("مش قادر أوصل للسيرفر."); });
   }
   document.addEventListener("click", function (e) {
     var t = e.target; if (!t || !t.closest) return;
     if (t.closest("#pk-go")) { signIn(); return; }
     if (t.closest("#pk-set")) { register(); return; }
+    if (t.closest("#pk-pin-save")) { savePin(); return; }
   });
   showPk();
   setTimeout(showPk, 500);

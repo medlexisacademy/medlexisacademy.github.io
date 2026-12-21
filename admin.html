@@ -154,6 +154,10 @@ input,select,textarea{min-height:44px !important;border-radius:12px !important;b
   <div id="bio-setup" style="display:none;margin:0 0 12px;padding:12px;border:1px solid #cfe0f5;border-radius:14px;background:#f6faff">
     <p style="margin:0 0 8px;font-size:12.5px;color:#0d2f4f;font-weight:800">سجّل بصمة الموبايل ده عشان تدخل بيها بعد كده من غير كود.</p>
     <button type="button" id="bio-set" style="padding:10px 14px;border:0;border-radius:12px;background:#0f7d4f;color:#fff;font-family:inherit;font-size:13px;font-weight:900">فعّل البصمة</button>
+    <div style="margin-top:10px;display:flex;gap:8px;align-items:center;">
+      <input id="bio-pin" type="password" inputmode="numeric" maxlength="12" dir="ltr" placeholder="رقم سري احتياطي" style="flex:1;min-width:0;padding:10px;border:1px solid #dde8f5;border-radius:10px;font-family:inherit;font-size:14px;">
+      <button type="button" id="bio-pin-save" style="padding:10px 14px;border:0;border-radius:12px;background:#1d5fd0;color:#fff;font-family:inherit;font-size:13px;font-weight:900;white-space:nowrap;">حفظ</button>
+    </div>
     <div class="muted" id="bio-note" style="margin-top:8px;font-size:11.5px"></div>
   </div>
 <section id="mdx-courses" style="display:none">
@@ -2519,12 +2523,71 @@ input,select,textarea{min-height:44px !important;border-radius:12px !important;b
         try { localStorage.setItem(key, tk); sessionStorage.setItem(key, tk); sessionStorage.setItem("mdx-pk-ok", "1"); } catch (e) {}
         location.reload();
       })
-      .catch(function () { var n = $("bio-note"); if (n) n.textContent = "البصمة ما اشتغلتش — اكتب الكود عادي."; });
+      .catch(function () {
+        var n = $("bio-note");
+        var f = 0;
+        try { f = Number(sessionStorage.getItem("mdx-pk-fail") || 0) + 1; sessionStorage.setItem("mdx-pk-fail", String(f)); } catch (e) {}
+        if (f >= 3) { showPin(); if (n) n.textContent = ""; return; }
+        if (n) n.textContent = "البصمة ما اشتغلتش — جرّب تاني أو اكتب الكود.";
+      });
+  }
+  function apiPost(body) {
+    return fetch(window.MEDLEXIS_API || "", { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, cache: "no-store", body: JSON.stringify(body) })
+      .then(function (r) { return r.text(); }).then(function (t) { try { return JSON.parse(t); } catch (e) { return null; } });
+  }
+  function showPin() {
+    var g = $("gate");
+    if (!g) return;
+    var host = $("pin-host");
+    if (!host) {
+      host = document.createElement("div");
+      host.id = "pin-host";
+      host.style.cssText = "margin-top:12px;border-top:1px solid #eef3f9;padding-top:12px;";
+      var anchor = $("bio-row") || $("l-err") || $("l-code-btn");
+      if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(host, anchor.nextSibling);
+      else g.appendChild(host);
+    }
+    host.innerHTML =
+      '<label for="pin-in">الرقم السري</label>' +
+      '<input id="pin-in" type="password" inputmode="numeric" maxlength="12" dir="ltr" autocomplete="off" style="font-size:18px;letter-spacing:4px;text-align:center;">' +
+      '<div class="acts" style="margin-top:10px;"><button class="btn ok wide" type="button" id="pin-go">دخول</button></div>' +
+      '<p class="muted" id="pin-note" style="margin-top:8px;font-size:12px;"></p>';
+    var inp = $("pin-in");
+    setTimeout(function () { try { inp.focus(); } catch (e) {} }, 60);
+    $("pin-go").addEventListener("click", function () {
+      var pin = (inp.value || "").replace(/\D/g, "");
+      var note = $("pin-note");
+      if (pin.length < 6) { note.textContent = "الرقم السري 6 أرقام على الأقل."; return; }
+      note.textContent = "بنتأكد...";
+      apiPost({ action: "verify_pin", token: ls("mdx-admin-token") || ls(TK), data: { pin: pin } })
+        .then(function (r) {
+          if (r && r.ok) {
+            try { sessionStorage.setItem("mdx-pk-ok", "1"); sessionStorage.setItem("mdx-pk-fail", "0"); } catch (e) {}
+            location.reload();
+          } else if (r && r.error === "locked") { note.textContent = "محاولات كتير — استنى شوية."; }
+          else { note.textContent = "الرقم السري مش صح."; }
+        })
+        .catch(function () { note.textContent = "مش قادر أوصل للسيرفر."; });
+    });
+    inp.addEventListener("keydown", function (ev) { if (ev.key === "Enter") { ev.preventDefault(); $("pin-go").click(); } });
+  }
+  function savePin() {
+    var inp = $("bio-pin"), note = $("bio-note");
+    var pin = (inp && inp.value || "").replace(/\D/g, "");
+    if (pin.length < 6) { if (note) note.textContent = "الرقم السري 6 أرقام على الأقل."; return; }
+    if (note) note.textContent = "بنحفظ...";
+    apiPost({ action: "set_pin", token: ls("mdx-admin-token") || ls(TK), data: { pin: pin } })
+      .then(function (r) {
+        if (inp) inp.value = "";
+        if (note) note.textContent = (r && r.ok) ? "اتحفظ." : "مش قادر أحفظ الرقم السري.";
+      })
+      .catch(function () { if (note) note.textContent = "مش قادر أوصل للسيرفر."; });
   }
   document.addEventListener("click", function (e) {
     var t = e.target; if (!t || !t.closest) return;
     if (t.closest("#l-bio-btn")) { signIn(); return; }
     if (t.closest("#bio-set")) { register(); return; }
+    if (t.closest("#bio-pin-save")) { savePin(); return; }
   });
   showRow();
   var panel = $("panel");
