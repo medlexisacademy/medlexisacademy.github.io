@@ -884,7 +884,7 @@ input,select,textarea{min-height:44px !important;border-radius:12px !important;b
     }
     host.innerHTML =
       '<div style="margin-top:12px;border-top:1px solid #eef3f9;padding-top:12px;">' +
-      '<p style="margin:0 0 8px;font-size:13px;font-weight:800;color:#0d2f4f;">الكود اتبعت على إيميل الأكاديمية <b dir="ltr">' + esc(email) + '</b><br><span style="font-weight:600;color:#5a6b7d;">6 أرقام — صالح 10 دقايق ولمرة واحدة.</span></p>' +
+      '<p style="margin:0 0 8px;font-size:13px;font-weight:700;color:#5a6b7d;">6 أرقام — صالح 10 دقايق ولمرة واحدة.</p>' +
       '<label for="l-code">اكتب الكود هنا</label>' +
       '<input id="l-code" inputmode="numeric" dir="ltr" autocomplete="one-time-code" maxlength="6" placeholder="000000" style="font-size:20px;letter-spacing:6px;text-align:center;">' +
       '<div class="acts" style="margin-top:10px;"><button class="btn ok wide" type="button" id="l-verify">تأكيد الدخول</button></div>' +
@@ -983,7 +983,7 @@ input,select,textarea{min-height:44px !important;border-radius:12px !important;b
         var why = String((res && (res.error || res.reason)) || "").toLowerCase();
         if (res && res.ok !== true && /limit|cool|many|wait/.test(why)) {
           var secs = Math.max(5, Math.round(Number(res.retry_in || res.retryAfter || 60) || 60));
-          lmsg("طلبت كود كتير — استنى " + secs + " ثانية", "grey");
+          lmsg("");
           cooldown(secs);
           return;
         }
@@ -995,7 +995,7 @@ input,select,textarea{min-height:44px !important;border-radius:12px !important;b
         if (sentFlag === false) {
           if (/cool|limit|cap|many|wait|cooldown/.test(why)) {
             var s2 = Math.max(5, Math.round(Number(res.retry_in || 60) || 60));
-            lmsg("طلبت كود كتير — استنى " + s2 + " ثانية", "grey");
+            lmsg("");
             cooldown(s2);
           } else if (/sendfail|mail|smtp|quota/.test(why)) { lmsg("الإيميل مش بيتبعت دلوقتي — جرّب تاني بعد شوية"); }
           else { lmsg("مفيش كود اتبعت — السبب: " + (res.reason || res.error || "غير معروف")); }

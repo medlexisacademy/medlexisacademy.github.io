@@ -148,7 +148,7 @@ button.big.alt{background:#0f7d4f;}
     var safe = String(email).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
     host.innerHTML =
       '<div style="margin-top:12px;border-top:1px solid #eef3f9;padding-top:12px;">' +
-      '<p style="margin:0 0 8px;font-size:13px;font-weight:800;color:#0d2f4f;">الكود اتبعت على إيميل الأكاديمية <b dir="ltr">' + safe + '</b><br><span style="font-weight:600;color:#5a6b7d;">6 أرقام — صالح 10 دقايق ولمرة واحدة.</span></p>' +
+      '<p style="margin:0 0 8px;font-size:13px;font-weight:700;color:#5a6b7d;">6 أرقام — صالح 10 دقايق ولمرة واحدة.</p>' +
       '<label for="l-code">اكتب الكود هنا</label>' +
       '<input id="l-code" inputmode="numeric" dir="ltr" autocomplete="one-time-code" maxlength="6" placeholder="000000" style="font-size:20px;letter-spacing:6px;text-align:center;">' +
       '<button class="big" type="button" id="l-verify">تأكيد الدخول</button>' +
@@ -221,8 +221,7 @@ button.big.alt{background:#0f7d4f;}
         err.style.color = '#c0261b';
         if (res && res.ok !== true && /limit|cool|many|wait/.test(why)) {
           var secs = Math.max(5, Math.round(Number(res.retry_in || res.retryAfter || 60) || 60));
-          err.style.color = '#5a6b7d';
-          err.textContent = 'طلبت كود كتير — استنى ' + secs + ' ثانية';
+          err.textContent = '';
           cooldown(secs);
           return;
         }
@@ -234,8 +233,7 @@ button.big.alt{background:#0f7d4f;}
         if (sentFlag === false) {
           if (/cool|limit|cap|many|wait|cooldown/.test(why)) {
             var s2 = Math.max(5, Math.round(Number(res.retry_in || 60) || 60));
-            err.style.color = '#5a6b7d';
-            err.textContent = 'طلبت كود كتير — استنى ' + s2 + ' ثانية';
+            err.textContent = '';
             cooldown(s2);
           } else if (/sendfail|mail|smtp|quota/.test(why)) { err.textContent = 'الإيميل مش بيتبعت دلوقتي — جرّب تاني بعد شوية'; }
           else { err.textContent = 'مفيش كود اتبعت — السبب: ' + (res.reason || res.error || 'غير معروف'); }
