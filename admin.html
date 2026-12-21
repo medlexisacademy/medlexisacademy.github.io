@@ -409,8 +409,88 @@ input,select,textarea{min-height:44px !important;border-radius:12px !important;b
   function payLabel(p) { return p === "instapay" ? "إنستاباي" : p === "vodafone" ? "محفظة كاش" : "—"; }
   function modeLabel(m2) { return m2 === "recorded" ? "محاضرات مسجلة" : m2 === "online" ? "أونلاين" : "—"; }
 
+
+  /* ===== تحديد وحذف بتحقق بصمة أو رقم سري ===== */
+  function b64u(str) { var s = str.replace(/-/g, "+").replace(/_/g, "/"); while (s.length % 4) s += "="; var bin = atob(s), b = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) b[i] = bin.charCodeAt(i); return b; }
+  function bioOk(cb) {
+    var raw = "";
+    try { raw = localStorage.getItem("mdx-adm-pk") || ""; } catch (e) {}
+    if (!raw || !window.PublicKeyCredential || !navigator.credentials) { cb(false); return; }
+    var ch = new Uint8Array(32); crypto.getRandomValues(ch);
+    navigator.credentials.get({ publicKey: { challenge: ch, rpId: location.hostname, allowCredentials: [{ id: b64u(raw), type: "public-key" }], userVerification: "required", timeout: 60000 } })
+      .then(function () { cb(true); }).catch(function () { cb(false); });
+  }
+  function askPin(cb) {
+    var ov = document.createElement("div");
+    ov.style.cssText = "position:fixed;inset:0;background:rgba(8,24,40,.55);z-index:99999;display:flex;align-items:center;justify-content:center;padding:20px;";
+    ov.innerHTML = '<div style="background:#fff;border-radius:16px;padding:18px;max-width:340px;width:100%;font-family:inherit;">' +
+      '<div style="font-size:14px;font-weight:900;color:#0d2f4f;margin:0 0 10px;">الرقم السري</div>' +
+      '<input id="dpin" type="password" inputmode="numeric" maxlength="12" dir="ltr" style="width:100%;box-sizing:border-box;padding:12px;border:1px solid #dde8f5;border-radius:10px;font-size:18px;text-align:center;letter-spacing:4px;">' +
+      '<div id="dpin-note" style="font-size:12px;font-weight:800;color:#a3231b;margin:8px 0 0;min-height:16px;"></div>' +
+      '<div style="display:flex;gap:8px;margin-top:10px;">' +
+      '<button type="button" id="dpin-ok" style="flex:1;border:0;border-radius:10px;background:#1d5fd0;color:#fff;font-family:inherit;font-size:14px;font-weight:900;padding:11px;">تأكيد</button>' +
+      '<button type="button" id="dpin-no" style="flex:1;border:1px solid #dbe6f2;border-radius:10px;background:#fff;color:#12357a;font-family:inherit;font-size:14px;font-weight:800;padding:11px;">إلغاء</button>' +
+      '</div></div>';
+    document.body.appendChild(ov);
+    var inp = document.getElementById("dpin"), note = document.getElementById("dpin-note");
+    setTimeout(function () { try { inp.focus(); } catch (e) {} }, 80);
+    function close(v) { ov.remove(); cb(!!v); }
+    document.getElementById("dpin-no").addEventListener("click", function () { close(false); });
+    document.getElementById("dpin-ok").addEventListener("click", function () {
+      var pin = (inp.value || "").replace(/\D/g, "");
+      if (pin.length < 6) { note.textContent = "6 أرقام على الأقل."; return; }
+      note.textContent = "بنتأكد...";
+      fetch(window.MEDLEXIS_API || "", { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, cache: "no-store", body: JSON.stringify({ action: "verify_pin", token: token, data: { pin: pin } }) })
+        .then(function (r) { return r.text(); }).then(function (t) { var r = {}; try { r = JSON.parse(t); } catch (e) {} if (r && r.ok) { close(true); } else { note.textContent = (r && r.error === "locked") ? "محاولات كتير — استنى شوية." : "الرقم السري مش صح."; } })
+        .catch(function () { note.textContent = "مش قادر أوصل — جرّب تاني."; });
+    });
+  }
+  function verifyHuman(cb) {
+    bioOk(function (ok) { if (ok) { cb(true); return; } askPin(cb); });
+  }
+  function deletePicked() {
+    var note = document.getElementById("del-note");
+    var picked = [].slice.call(document.querySelectorAll("[data-pick]")).filter(function (c) { return c.checked; }).map(function (c) { return c.getAttribute("data-pick"); });
+    if (!picked.length) { if (note) note.textContent = "اختار صف الأول"; return; }
+    if (!confirm("هتحذف " + picked.length + " صف — متأكد؟")) return;
+    if (note) note.textContent = "بنتحقق...";
+    verifyHuman(function (ok) {
+      if (!ok) { if (note) note.textContent = "مفيش تحقق — مفيش حذف"; return; }
+      if (note) note.textContent = "بنحذف...";
+      call("del", { serials: picked }).then(function (r) {
+        if (r && r.ok) {
+          state.rows = (state.rows || []).filter(function (x) { return picked.indexOf(String(x.serial)) === -1; });
+          if (note) note.textContent = "اتحذف " + picked.length + " صف";
+          renderList();
+          if (typeof load === "function") { try { load(); } catch (e) {} }
+        } else {
+          if (note) note.textContent = "مش اتعمل: " + ((r && r.error) || "خطأ");
+        }
+      }).catch(function () { if (note) note.textContent = "مش قادر أوصل — جرّب تاني"; });
+    });
+  }
+
+  function delBar() {
+    var box = document.getElementById("list");
+    if (!box || document.getElementById("mdx-delbar")) return;
+    var bar = document.createElement("div");
+    bar.id = "mdx-delbar";
+    bar.style.cssText = "display:flex;align-items:center;gap:10px;margin:0 0 10px;padding:10px 12px;background:#fff;border:1px solid #dbe6f2;border-radius:12px;";
+    bar.innerHTML =
+      '<label style="display:flex;align-items:center;gap:8px;font-size:13px;font-weight:900;color:#0d2f4f;"><input type="checkbox" id="pick-all" style="width:20px;height:20px;accent-color:#1d5fd0;"> تحديد الكل</label>' +
+      '<button type="button" id="del-picked" title="حذف المحدد" aria-label="حذف المحدد" style="margin-right:auto;border:1px solid #f0c9c9;background:#fff6f6;color:#a3231b;border-radius:10px;font-family:inherit;font-size:16px;font-weight:900;padding:6px 12px;">🗑</button>' +
+      '<span id="del-note" style="font-size:12px;color:#6b7c93;font-weight:800;"></span>';
+    box.parentNode.insertBefore(bar, box);
+    var all = document.getElementById("pick-all");
+    all.addEventListener("change", function () {
+      var boxes = document.querySelectorAll('[data-pick]');
+      for (var i = 0; i < boxes.length; i++) boxes[i].checked = all.checked;
+    });
+    document.getElementById("del-picked").addEventListener("click", deletePicked);
+  }
   function renderList() {
     var box = document.getElementById("list");
+    try { delBar(); } catch (e) {}
     if (!state.rows.length) { box.innerHTML = '<div class="card muted">مفيش طلاب لسه.</div>'; return; }
     box.innerHTML = state.rows.map(function (r) {
       var st = String(r.status || "pending");
@@ -436,7 +516,8 @@ input,select,textarea{min-height:44px !important;border-radius:12px !important;b
           '<button class="btn" type="button" data-codecopy="' + esc(r.code) + '">نسخ</button>' +
           '<button class="btn ok" type="button" data-wacode="' + esc(r.serial) + '">ابعت الكود على واتسابي</button></div>'
         : '<div class="codebox off"><b>كود التفعيل:</b> لسه مفيش كود — بيتصدر أول ما تدوس «تم استلام المبلغ».</div>';
-      return '<div class="row' + (proof ? ' has-proof' : '') + '">' +
+      return '<div class="row' + (proof ? ' has-proof' : '') + '" data-row="' + esc(r.serial) + '">' +
+        '<label style="display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:800;color:#37536f;margin:0 0 8px;"><input type="checkbox" data-pick="' + esc(r.serial) + '" style="width:20px;height:20px;accent-color:#1d5fd0;"> تحديد</label>' +
         codeLine +
         '<div class="top"><span class="name">' + esc(r.name) + '</span><span class="ser" dir="ltr" data-masked-full="' + esc(r.serial) + '" style="cursor:pointer;">' + esc(maskVal(r.serial)) + '</span></div>' +
         '<div class="meta">' + badge(st) + ' · <b>' + esc(courseName(r.subject)) + '</b> · المستوى ' + (String(r.level) === "2" ? "الثاني" : "الأول") + ' · ' + modeLabel(String(r.mode)) +
