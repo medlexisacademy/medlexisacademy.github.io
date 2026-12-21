@@ -152,7 +152,20 @@
         var r = (res && res.json) || {};
         if (r && r.ok) { close(true); return; }
         if (r && r.error === "locked") { note.textContent = "محاولات كتير — استنى شوية."; return; }
-        if (r && (r.error === "nopin" || r.error === "nopattern" || r.error === "notset")) { note.textContent = "مفيش رقم سري متسجل لسه — سجّله من إعدادات البصمة."; return; }
+        if (r && (r.error === "nopin" || r.error === "nopattern" || r.error === "notset")) {
+          note.textContent = "مفيش رقم سري متسجل لسه.";
+          if (!document.getElementById("lk-enroll-btn")) {
+            var eb = document.createElement("button");
+            eb.type = "button"; eb.id = "lk-enroll-btn"; eb.textContent = "سجّل رقمك السري دلوقتي";
+            eb.style.cssText = "display:block;width:100%;margin-top:8px;border:0;border-radius:10px;background:#1d5fd0;color:#fff;font-family:inherit;font-size:13px;font-weight:900;padding:10px;";
+            eb.addEventListener("click", function () {
+              var o = document.getElementById("mdx-lock-pin"); if (o) o.remove();
+              if (window.__mdxPinEnroll) window.__mdxPinEnroll();
+            });
+            note.parentNode.insertBefore(eb, note.nextSibling);
+          }
+          return;
+        }
         if (r && r.error) {
           var lft = (typeof r.remaining === "number") ? (" — فاضل " + r.remaining + " محاولة") : "";
           note.textContent = "الرقم السري مش صح" + lft + ".";
@@ -218,6 +231,7 @@
       '<button type="button" id="lk-pinbtn" style="width:100%;margin-top:8px;border:1px solid #dbe6f2;border-radius:12px;background:#fff;color:#12357a;font-family:inherit;font-size:14px;font-weight:800;padding:12px;">الرقم السري</button>' +
       '<div id="lk-err" style="font-size:12px;font-weight:800;color:#a3231b;margin:8px 0 0;min-height:16px;"></div></div>';
     document.body.appendChild(ov);
+    window.__mdxPinEnroll = function () { pinEnroll(function () { open(); }); };
     function open() {
       locked = false; markOk(); ov.remove(); resetTimer();
       try {
