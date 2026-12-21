@@ -1,88 +1,56 @@
-/* أكاديمية ميدليكسيس — بوابة الطالب: الرقم التسلسلي + الكود */
+/* حسابي + إخفاء الفورم بعد أول دخول */
 (function () {
-  var API = window.MEDLEXIS_API || "";
-  var form = document.getElementById("gate-form");
-  if (!form || !API) return;
-  var mCourse = location.pathname.match(/\/s\/([a-z0-9-]+)\//);
-  var AKEY = "mdx-act-" + (mCourse ? mCourse[1] : "course");
-  function saved() { try { return JSON.parse(localStorage.getItem(AKEY) || "null"); } catch (e) { return null; } }
-  function devTok() { var v = saved(); return v && v.d ? v.d : ""; }
-  var status = document.getElementById("gate-status");
-  var out = document.getElementById("gate-result");
-
-  function say(msg, isErr) {
-    if (!status) return;
-    status.textContent = msg;
-    status.classList.add("show");
-    if (isErr) status.classList.add("error"); else status.classList.remove("error");
+  if (window.__mdxGate) return; window.__mdxGate = 1;
+  var SEEN = "mdx-seen", PK = "mdx-adm-pk";
+  function ls(k) { try { return localStorage.getItem(k) || ""; } catch (e) { return ""; } }
+  function clearAll() {
+    ["mdx-admin-token", "mdx-mydrosy-token", "mdx-adm-pk", "mdx-adm-tok", "mdx-adm-tkkey", "mdx-seen", "mdx-pk-ok", "mdx-pk-fail"].forEach(function (k) {
+      try { localStorage.removeItem(k); } catch (e) {}
+      try { sessionStorage.removeItem(k); } catch (e) {}
+    });
   }
-  function esc(s) {
-    return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  function buildBar() {
+    var bar = document.getElementById("mdx-toplink");
+    if (!bar || document.getElementById("mdx-acct")) return;
+    var wrap = document.createElement("div");
+    wrap.id = "mdx-acct";
+    wrap.style.cssText = "position:relative;";
+    var b = document.createElement("button");
+    b.type = "button"; b.textContent = "حسابي";
+    b.style.cssText = "border:0;border-radius:8px;background:#1d5fd0;color:#fff;font-family:inherit;font-size:12px;font-weight:800;padding:7px 12px;white-space:nowrap;";
+    var menu = document.createElement("div");
+    menu.style.cssText = "display:none;position:absolute;top:36px;left:0;background:#fff;border:1px solid #dbe6f2;border-radius:10px;box-shadow:0 10px 24px -12px rgba(12,42,72,.5);padding:6px;z-index:99999;min-width:140px;";
+    var out = document.createElement("button"), inn = document.createElement("button");
+    out.type = "button"; out.textContent = "خروج";
+    inn.type = "button"; inn.textContent = "تسجيل الدخول";
+    [out, inn].forEach(function (x) {
+      x.style.cssText = "display:block;width:100%;border:0;background:transparent;font-family:inherit;font-size:13px;font-weight:800;color:#0d2f4f;padding:8px 10px;text-align:right;border-radius:8px;";
+    });
+    menu.appendChild(out); menu.appendChild(inn);
+    b.addEventListener("click", function (e) { e.stopPropagation(); menu.style.display = (menu.style.display === "none" ? "block" : "none"); });
+    document.addEventListener("click", function () { menu.style.display = "none"; });
+    out.addEventListener("click", function () { clearAll(); location.reload(); });
+    inn.addEventListener("click", function () { try { sessionStorage.removeItem("mdx-pk-ok"); } catch (e) {} location.reload(); });
+    wrap.appendChild(b); wrap.appendChild(menu);
+    bar.appendChild(wrap);
   }
-  function player(v) {
-    return '<div class="player-wrap"><div class="player-title">' + esc(v.title || "درس") + '</div>' +
-      '<div class="player"><iframe src="https://www.youtube-nocookie.com/embed/' + encodeURIComponent(v.id) +
-      '?rel=0&modestbranding=1&playsinline=1" title="' + esc(v.title || "درس") + '" loading="lazy" ' +
-      'allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" ' +
-      'referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div></div>';
+  function hideFormAfterFirst() {
+    if (!ls(SEEN) || !ls(PK)) return;
+    var em = document.getElementById("l-email");
+    var lab = document.querySelector('label[for="l-email"]');
+    if (lab) lab.style.display = "none";
+    if (em) em.style.display = "none";
+    var btn = document.getElementById("l-code-btn");
+    if (btn) btn.style.display = "none";
+    var ph = document.getElementById("l-phone");
+    var lab2 = document.querySelector('label[for="l-phone"]');
+    if (lab2) lab2.style.display = "none";
+    if (ph && ph.parentNode) ph.parentNode.style.display = "none";
+    var rem = document.querySelector('label[for="l-remember"]');
+    if (rem) rem.style.display = "none";
   }
-  function goLiveSoon() {
-    var c = (location.pathname.match(/\/s\/([a-z0-9-]+)\//) || [])[1] || 'medical-translation';
-    try { setTimeout(function () { location.href = '/s/' + c + '/live.html'; }, 4000); } catch (e) {}
-  }
-  function render(res) {
-    form.hidden = true;
-    out.hidden = false;
-    if (res.status === "approved") {
-      var vids = res.videos || [];
-      out.innerHTML = '<p style="margin:0 0 10px;font-weight:900;color:#0a6b3d;">تم الدفع بنجاح، يرجى الانتظار، سيتم تحويلك إلى صفحة المحاضرة بعد قليل</p>' +
-        '<h3>أهلاً ' + esc(res.name) + '</h3>' +
-        (vids.length
-          ? '<p class="form-note">محاضراتك جاهزة تحت. بتتفرج هنا جوه الصفحة.</p>' + vids.map(player).join("")
-          : '<p class="form-note">حسابك مفعّل، لكن المحاضرات لسه بتترفع. كلّمنا على واتساب لو استنيت كتير.</p>') +
-        '<p class="form-note">مفيش تحميل ولا لينك مباشر للملفات. التصوير بالكاميرا أو الاسكرين شوت مفيش حد يقدر يمنعه على الويب.</p>' +
-        '<button class="btn btn-outline btn-sm" type="button" id="gate-back">خروج</button>';
-      var back = document.getElementById("gate-back");
-      if (back) back.addEventListener("click", function () { out.hidden = true; form.hidden = false; form.reset(); });
-      if (window.mdxEvent) window.mdxEvent("event", "view_lectures", { level: res.level });
-      goLiveSoon();
-    } else {
-      out.innerHTML = '<p style="margin:0;font-weight:800;color:#b3261e;">حسابك مقفول لحد ما الكود يوصلك.</p>';
-    }
-  }
-  form.addEventListener("submit", function (e) {
-    e.preventDefault();
-    var serial = (form.querySelector('[name="serial"]').value || "").trim().toUpperCase();
-    var code = (form.querySelector('[name="code"]').value || "").trim().toUpperCase();
-    if (!serial || !code) { say("اكتب الرقم التسلسلي والكود.", true); return; }
-    say("بنجهّز محاضراتك...");
-    fetch(API, {
-      method: "POST",
-      headers: { "Content-Type": "text/plain;charset=utf-8" },
-      body: JSON.stringify({ action: "check", data: { serial: serial, code: code, device: devTok(), ua: navigator.userAgent } })
-    }).then(function (r) { return r.json(); }).then(function (res) {
-      if (!res || !res.ok) {
-        if (res && res.error === "notfound") say("الرقم التسلسلي مش موجود. راجع الرقم اللي وصلك على واتساب.", true);
-        else if (res && res.error === "code") say("الكود مش مظبوط مع الرقم التسلسلي.", true);
-        else say("حصلت مشكلة. جرّب تاني بعد لحظة.", true);
-        return;
-      }
-      status.classList.remove("show");
-      try { var sv = saved() || {}; sv.d = res.device || sv.d || ""; sv.s = serial; sv.c = code; if (res.gov) sv.gov = String(res.gov); localStorage.setItem(AKEY, JSON.stringify(sv)); } catch (e) {}
-      try { if (res.gov) localStorage.setItem("mx_gov", String(res.gov)); } catch (e) {}
-      render(res);
-    }).catch(function () { say("النت مش واصل دلوقتي. جرّب تاني بعد لحظة.", true); });
-  });
-
-  /* الطالب اللي دخل قبل كده بيدخل على طول من غير ما يكتب تاني */
-  try {
-    var sv0 = saved();
-    if (sv0 && sv0.s && sv0.c) {
-      var si = form.querySelector('[name="serial"]');
-      var ci = form.querySelector('[name="code"]');
-      if (si && ci) { si.value = sv0.s; ci.value = sv0.c; }
-      say("بندخلك على حسابك...");
-      form.dispatchEvent(new Event("submit", { cancelable: true, bubbles: true }));
-    }
-  } catch (e) {}
+  function run() { try { buildBar(); hideFormAfterFirst(); } catch (e) {} }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", run);
+  else run();
+  setTimeout(run, 800);
 })();

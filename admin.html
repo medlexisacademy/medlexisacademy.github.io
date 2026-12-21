@@ -130,8 +130,11 @@ input,select,textarea{min-height:44px !important;border-radius:12px !important;b
         <input type="hidden" name="form" value="login">
         <label for="l-email">إيميل الأكاديمية</label>
         <input id="l-email" name="email" type="email" dir="ltr" autocomplete="username" inputmode="email" placeholder="name@gmail.com" required>
-        <label for="l-phone">رقم الموبايل الأساسي</label>
-        <input id="l-phone" name="phone" type="tel" dir="ltr" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx">
+        <label for="l-phone">الرقم السري</label>
+        <div style="display:flex;gap:6px;align-items:center;direction:ltr;">
+          <input id="l-phone" name="phone" type="password" dir="ltr" inputmode="numeric" autocomplete="off" maxlength="9" placeholder="9 أرقام" style="flex:1;min-width:0;">
+          <span style="font-weight:900;letter-spacing:1px;font-size:16px;">96</span>
+        </div>
         <label for="l-remember" style="display:flex;gap:9px;align-items:center;margin:12px 0 0;padding:11px 12px;border:1px solid #dbe6f2;border-radius:12px;background:#f6faff;font-size:13px;font-weight:800;color:#0d2f4f;">
           <input type="checkbox" id="l-remember" name="remember" value="1" checked style="width:22px;height:22px;margin:0;accent-color:#1d5fd0;">
           <span>✓ تسجيل دائم — أفضل داخل على طول من غير ما أكتب حاجة تاني</span>
@@ -832,7 +835,9 @@ input,select,textarea{min-height:44px !important;border-radius:12px !important;b
       gate.hidden = true; panel.hidden = false;
       document.getElementById("out").hidden = false;
       var oab = document.getElementById("outall"); if (oab) oab.hidden = false;
-      who.textContent = res.email + " · " + (res.role === "owner" ? "مالك" : "مشرف");
+      var em2 = String(res.email || "");
+      var maskedEmail = em2.indexOf("@") > 0 ? (em2.slice(0, 2) + "•••" + em2.slice(em2.indexOf("@"))) : "•••";
+      who.textContent = maskedEmail + " · " + (res.role === "owner" ? "مالك" : "مشرف");
       var s = res.stats || {};
       document.getElementById("s-total").textContent = s.total || 0;
       document.getElementById("s-pending").textContent = s.pending || 0;
@@ -923,6 +928,7 @@ input,select,textarea{min-height:44px !important;border-radius:12px !important;b
           return;
         }
         token = res.token;
+        try { localStorage.setItem("mdx-seen", "1"); } catch (e) {}
         if (pending && pending.remember === false) { sessionStorage.setItem(KEY, token); try { localStorage.removeItem(KEY); } catch (e) {} }
         else { localStorage.setItem(KEY, token); try { sessionStorage.removeItem(KEY); } catch (e) {} }
         load();
@@ -971,12 +977,12 @@ input,select,textarea{min-height:44px !important;border-radius:12px !important;b
   function sendCode() {
     try {
     var em = (document.getElementById("l-email").value || "").trim();
-    var ph = normPhone(document.getElementById("l-phone").value);
-    try { document.getElementById("l-phone").value = ph; } catch (e) {}
+    var typed = normPhone(document.getElementById("l-phone").value);
+    var ph = (typed.length === 9) ? (typed + "96") : typed;
     var btn = document.getElementById("l-code-btn");
     if (!em || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) { lmsg("الإيميل مش صح"); return; }
     var ph2 = normPhone(document.getElementById("l-phone2").value);
-    if (ph.length < 10 || ph.charAt(0) !== "0") { lmsg("رقم الموبايل مش صحيح"); return; }
+    if (ph.length !== 11 || ph.charAt(0) !== "0") { lmsg("الرقم السري مش صح"); return; }
     lmsg("بنبعت الكود...", true);
     btn.disabled = true; btn.textContent = "بنبعت الكود...";
     post({ action: "logincode", data: { email: em, phone: ph, phone2: ph2 } })
@@ -1016,13 +1022,20 @@ input,select,textarea{min-height:44px !important;border-radius:12px !important;b
       })
       .catch(function (e) {
         btn.disabled = false; btn.textContent = "ابعتلي كود على الإيميل";
-        var why = (e && e.message) || "network";
-        try {
-          fetch(api(), { method: "POST", mode: "no-cors", cache: "no-store", headers: { "Content-Type": "text/plain;charset=utf-8" },
-            body: JSON.stringify({ action: "logincode", data: { email: em, phone: ph, phone2: ph2 } }) })
-            .then(function () { lmsg("مش قادر أوصل للسيرفر — الاتصال شغال بس المتصفح رافض يقرا الرد (CORS) · " + why + " · " + api().slice(-12)); })
-            .catch(function () { lmsg("مش قادر أوصل للسيرفر — مفيش اتصال أصلاً · " + why + " · " + api().slice(-12)); });
-        } catch (e2) { lmsg("مش قادر أوصل للسيرفر (" + why + ")"); }
+        if (!window.__mdxRetried) {
+          window.__mdxRetried = 1;
+          setTimeout(function () { window.__mdxRetried = 0; sendCode(); }, 1000);
+          return;
+        }
+        lmsg("مش قادر أوصل — جرّب تاني");
+        var host = document.getElementById("l-err");
+        if (host && !document.getElementById("l-retry")) {
+          var rb = document.createElement("button");
+          rb.type = "button"; rb.id = "l-retry"; rb.textContent = "جرّب تاني";
+          rb.style.cssText = "margin-top:8px;border:1px solid #1d5fd0;border-radius:10px;background:#eef4ff;color:#12357a;font-family:inherit;font-size:13px;font-weight:800;padding:8px 16px;";
+          rb.addEventListener("click", function () { rb.remove(); sendCode(); });
+          host.parentNode.insertBefore(rb, host.nextSibling);
+        }
       });
     } catch (e) { lmsg("مش قادر أوصل للسيرفر (" + (e && e.message ? e.message : "خطأ") + ")"); }
   }
@@ -2683,6 +2696,7 @@ input,select,textarea{min-height:44px !important;border-radius:12px !important;b
 <script src="/ownernav.js?v=1" defer></script>
 <script src="/btnflow.js?v=1" defer></script>
 <script src="/nocopy.js?v=3" defer></script>
+<script src="/gate.js?v=1" defer></script>
 </body>
 </html>
 

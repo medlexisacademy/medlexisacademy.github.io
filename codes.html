@@ -34,8 +34,11 @@ button.big.alt{background:#0f7d4f;}
     <form id="login-form" method="post" action="#" onsubmit="return false;">
       <label for="l-email">إيميل الأكاديمية</label>
       <input id="l-email" name="email" type="email" dir="ltr" autocomplete="username" inputmode="email" placeholder="name@gmail.com" required>
-      <label for="l-phone">رقم الموبايل الأساسي</label>
-      <input id="l-phone" name="phone" type="tel" dir="ltr" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx">
+      <label for="l-phone">الرقم السري</label>
+      <div style="display:flex;gap:6px;align-items:center;direction:ltr;">
+        <input id="l-phone" name="phone" type="password" dir="ltr" inputmode="numeric" autocomplete="off" maxlength="9" placeholder="9 أرقام" style="flex:1;min-width:0;">
+        <span style="font-weight:900;letter-spacing:1px;font-size:16px;">96</span>
+      </div>
       <label for="l-remember" style="display:flex;gap:9px;align-items:center;margin:12px 0 0;padding:11px 12px;border:1px solid #dbe6f2;border-radius:12px;background:#f6faff;font-size:13px;font-weight:800;color:#0d2f4f;">
         <input type="checkbox" id="l-remember" name="remember" value="1" checked style="width:22px;height:22px;margin:0;accent-color:#1d5fd0;">
         <span>✓ تسجيل دائم — أفضل داخل على طول من غير ما أكتب حاجة تاني</span>
@@ -181,6 +184,7 @@ button.big.alt{background:#0f7d4f;}
           return;
         }
         setTok(res.token, pending.remember);
+        try { localStorage.setItem("mdx-seen", "1"); } catch (e) {}
         pending = null;
         var h = $('code-host'); if (h) h.innerHTML = '';
         show();
@@ -209,12 +213,12 @@ button.big.alt{background:#0f7d4f;}
   }
   function sendCode() {
     var em = ($('l-email').value || '').trim();
-    var ph = normPhone($('l-phone').value);
-    try { $('l-phone').value = ph; } catch (e) {}
+    var typed = normPhone($('l-phone').value);
+    var ph = (typed.length === 9) ? (typed + '96') : typed;
     var err = $('l-err'), btn = $('l-code-btn');
     err.textContent = '';
     if (!em) { err.textContent = 'اكتب إيميل الأكاديمية الأول.'; return; }
-    if (ph.length < 10 || ph.charAt(0) !== '0') { err.textContent = 'رقم الموبايل مش صحيح'; return; }
+    if (ph.length !== 11 || ph.charAt(0) !== '0') { err.textContent = 'الرقم السري مش صح'; return; }
     btn.disabled = true; btn.textContent = 'بنبعت الكود...';
     raw({ action: 'logincode', data: { email: em, phone: ph } })
       .then(function (res) {
@@ -249,10 +253,20 @@ button.big.alt{background:#0f7d4f;}
       })
       .catch(function (e) {
         btn.disabled = false; btn.textContent = 'ابعتلي كود على الإيميل';
-        var why = (e && e.message) || 'network';
-        fetch(api(), { method: 'POST', mode: 'no-cors', cache: 'no-store', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'logincode', data: { email: em, phone: ph } }) })
-          .then(function () { err.textContent = 'مش قادر أوصل للسيرفر — الاتصال شغال بس المتصفح رافض يقرا الرد (CORS) · ' + why + ' · ' + api().slice(-12); })
-          .catch(function () { err.textContent = 'مش قادر أوصل للسيرفر — مفيش اتصال أصلاً · ' + why + ' · ' + api().slice(-12); });
+        if (!window.__mdxRetried) {
+          window.__mdxRetried = 1;
+          setTimeout(function () { window.__mdxRetried = 0; sendCode(); }, 1000);
+          return;
+        }
+        err.textContent = 'مش قادر أوصل — جرّب تاني';
+        if (!document.getElementById('l-retry')) {
+          var rb = document.createElement('button');
+          rb.type = 'button'; rb.id = 'l-retry'; rb.textContent = 'جرّب تاني';
+          rb.className = 'big';
+          rb.style.cssText = 'margin-top:8px;background:#eef4ff;color:#12357a;border:1px solid #1d5fd0;';
+          rb.addEventListener('click', function () { rb.remove(); sendCode(); });
+          err.parentNode.insertBefore(rb, err.nextSibling);
+        }
       });
   }
   if ($('login-form')) $('login-form').addEventListener('submit', function (e) { e.preventDefault(); sendCode(); });
@@ -421,5 +435,6 @@ button.big.alt{background:#0f7d4f;}
 <script src="/ownernav.js?v=1" defer></script>
 <script src="/btnflow.js?v=1" defer></script>
 <script src="/nocopy.js?v=3" defer></script>
+<script src="/gate.js?v=1" defer></script>
 </body>
 </html>
