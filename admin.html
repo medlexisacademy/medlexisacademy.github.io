@@ -2214,7 +2214,7 @@ input,select,textarea{min-height:44px !important;border-radius:12px !important;b
   function stats(){
     post("stats", {}).then(function(res){
       var first = document.querySelector('#mdx-hub-home .hub-stat[data-g="students"]');
-      if (!res || !res.ok) {
+      if (!res || !res.ok || !res.stats) {
         /* ما نكتبش ٠ كأنها الحقيقة — نقول إننا مش قادرين نجيب البيانات */
         if (first && first.getAttribute("data-failed") !== "1") {
           first.setAttribute("data-failed", "1");
