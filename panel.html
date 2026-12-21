@@ -50,6 +50,25 @@
   h2 { font-size:15px; margin:0 0 8px; }
   .muted { font-size:12px; color:#5b7591; line-height:1.7; }
   .err { color:#992018; font-size:13px; }
+  /* شاشة تسجيل الدخول */
+  .lg-card{background:#fff;border:0;border-radius:18px;padding:22px 18px 16px;}
+  .lg-t{font-size:28px;font-weight:900;color:#0d2f4f;margin:0 0 6px;text-align:right;letter-spacing:0;}
+  .lg-s{font-size:14px;color:#7d8fa3;font-weight:700;margin:0 0 16px;}
+  .lg-lbl{font-size:11.5px;color:#8a98a8;font-weight:700;margin:0 0 2px;display:block;}
+  .lg-acc{font-size:15.5px;font-weight:900;color:#0d2f4f;border:0;background:transparent;padding:0 0 14px;width:100%;box-shadow:none;border-radius:0;}
+  .lg-acc:focus{outline:0;}
+  .lg-box{position:relative;border:1px solid #dbe6f2;border-radius:14px;padding:10px 12px 4px;}
+  .lg-lbl2{font-size:11.5px;color:#8a98a8;font-weight:700;margin:0;display:block;}
+  #l-pass{border:0;background:transparent;padding:2px 0 8px;font-size:15px;width:100%;border-radius:0;text-align:right;}
+  #l-pass:focus{outline:0;}
+  .lg-eye{position:absolute;inset-inline-start:6px;top:50%;transform:translateY(-50%);border:0;background:transparent;padding:6px;cursor:pointer;line-height:0;}
+  .lg-forgot{display:block;margin:12px 0 0;font-size:14px;font-weight:800;color:#5b7591;text-decoration:none;}
+  .lg-rem{display:flex;gap:8px;align-items:center;margin-top:14px;font-size:12.5px;color:#5b7591;font-weight:700;}
+  .lg-go{width:100%;margin-top:24px;border:0;border-radius:999px;background:#1d6fd8;color:#fff;font-family:inherit;font-size:16px;font-weight:900;padding:15px;}
+  .lg-go:disabled{background:#cfd8e3;color:#fff;}
+  .lg-bio{width:100%;margin-top:12px;border:0;background:transparent;color:#1d6fd8;font-family:inherit;font-size:15px;font-weight:900;display:flex;align-items:center;justify-content:center;gap:8px;padding:10px;}
+  .lg-note{font-size:12px;font-weight:800;color:#a3231b;text-align:center;margin:6px 0 0;min-height:14px;}
+  .lg-err{font-size:12.5px;font-weight:800;color:#a3231b;margin:8px 0 0;min-height:14px;}
   /* صفحة لوحة/بانل: الفوتر بتاع الموقع مش هنا */
   footer{display:none !important;}
   .float-account,.float-actions,#mdx-icons,#mdx-float{display:none !important;}
@@ -67,20 +86,25 @@
 </header>
 <main>
   <div id="gate" hidden>
-    <div class="card">
-      <h2>دخول اللوحة</h2>
+    <div class="card lg-card">
+      <h1 class="lg-t">تسجيل الدخول</h1>
+      <p class="lg-s">ادخل كلمة السر الخاصة بحسابك</p>
       <form id="login-form" method="post" target="_top">
         <input type="hidden" name="form" value="login">
-        <label for="l-email">الإيميل</label>
-        <input id="l-email" name="email" type="email" dir="ltr" autocomplete="username" required>
-        <label for="l-pass">كلمة المرور</label>
-        <input id="l-pass" name="password" type="password" dir="ltr" autocomplete="current-password" required>
-        <div class="acts" style="margin-top:12px;"><button class="btn ok wide" type="submit">دخول</button></div>
-        <label style="display:flex;gap:8px;align-items:center;margin-top:12px;font-size:13px;color:#12263a;">
-          <input type="checkbox" id="l-remember" name="remember" value="1" style="width:auto;" checked> تذكر هذا الجهاز (30 يوم)
-        </label>
-        <p class="muted" style="margin-top:10px;">هنبعت كود من 6 أرقام على إيميل الأكاديمية.</p>
-        <p class="muted" id="stamp" style="margin-top:6px;font-size:11px;color:#7f96ad;">نسخة v9</p>
+        <label class="lg-lbl" for="l-email">الحساب</label>
+        <input id="l-email" name="email" type="email" dir="ltr" autocomplete="username" class="lg-acc" required>
+        <div class="lg-box">
+          <label class="lg-lbl2" for="l-pass">كلمة السر</label>
+          <input id="l-pass" name="password" type="password" dir="rtl" autocomplete="current-password" placeholder="أدخل كلمة السر" required>
+          <button type="button" class="lg-eye" id="lg-eye" aria-label="إظهار كلمة السر" title="إظهار كلمة السر"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#7d8fa3" stroke-width="1.7"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
+        </div>
+        <a href="#cl-email" id="lg-forgot" class="lg-forgot">نسيت كلمة السر؟</a>
+        <label class="lg-rem"><input type="checkbox" id="l-remember" name="remember" value="1" checked> <span>تذكر هذا الجهاز (٣٠ يوم)</span></label>
+        <button class="lg-go" type="submit" id="lg-submit">تسجيل الدخول</button>
+        <p class="lg-err" id="lg-err"></p>
+      </form>
+      <button type="button" class="lg-bio" id="lg-bio"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#1d6fd8" stroke-width="1.6" stroke-linecap="round"><path d="M12 3c-2.5 0-4.7 1-6.3 2.7"/><path d="M18.3 5.7A9 9 0 0 0 12 3"/><path d="M4.2 9.5A9 9 0 0 0 3 12"/><path d="M20.9 11.2c0 3.6-1.4 6.9-3.7 9.3"/><path d="M7 20.2A12 12 0 0 1 6 12a6 6 0 0 1 12 0c0 1.2-.1 2.4-.4 3.5"/><path d="M12 8a4 4 0 0 1 4 4c0 2.2-.5 4.3-1.4 6.2"/><path d="M8 12a4 4 0 0 1 4-4"/><path d="M9.2 18.6A14 14 0 0 0 10 12"/></svg><span>استخدم البصمة</span></button>
+      <p class="lg-note" id="lg-bio-note"></p>
       </form>
       <div class="card" style="margin-top:14px;">
         <h2>دخول بكود على الإيميل</h2>
@@ -463,7 +487,7 @@
             "مش عارفين ندخل دلوقتي (" + (e2 || "خطأ") + "). جرّب تاني.";
           return;
         }
-        if (res.token) { token = res.token; localStorage.setItem(KEY, token); load(); return; }
+        if (res.token) { token = res.token; localStorage.setItem(KEY, token); try { localStorage.setItem("mdx-last-email", em); } catch (e2) {} load(); return; }
         pending = { email: em, remember: rem ? rem.checked : true };
         showCodeStep(em);
         if (res.step !== "code") {
@@ -524,7 +548,64 @@
     });
   });
 
-  if (token) { load(); } else { gate.hidden = false; }
+  /* ===== شاشة الدخول: إظهار كلمة السر + البصمة ===== */
+  (function () {
+    var PK = "mdx-adm-pk", BON = "mdx-bio-on";
+    function ls(k) { try { return localStorage.getItem(k) || ""; } catch (e) { return ""; } }
+    function note(t, ok) { var n = document.getElementById("lg-bio-note"); if (!n) return; n.textContent = t; n.style.color = ok ? "#0a6b3d" : "#a3231b"; }
+    var eye = document.getElementById("lg-eye"), pw = document.getElementById("l-pass");
+    if (eye && pw) eye.addEventListener("click", function () {
+      var show = pw.type === "password";
+      pw.type = show ? "text" : "password";
+      eye.setAttribute("aria-label", show ? "إخفاء كلمة السر" : "إظهار كلمة السر");
+      eye.style.opacity = show ? "1" : ".75";
+    });
+    var em = document.getElementById("l-email"), go = document.getElementById("lg-submit");
+    if (em && !em.value) { var last = ls("mdx-last-email"); if (last) em.value = last; }
+    function sync() { if (go) go.disabled = !((em && em.value.trim()) && (pw && pw.value)); }
+    if (em) em.addEventListener("input", sync);
+    if (pw) pw.addEventListener("input", sync);
+    sync();
+    var fr = document.getElementById("lg-forgot");
+    if (fr) fr.addEventListener("click", function (e) {
+      e.preventDefault();
+      var c = document.getElementById("cl-email");
+      if (c) { try { c.scrollIntoView({ behavior: "smooth", block: "center" }); } catch (x) {} setTimeout(function () { try { c.focus(); } catch (x) {} }, 350); }
+    });
+    function b64u(str) { var s2 = str.replace(/-/g, "+").replace(/_/g, "/"); while (s2.length % 4) s2 += "="; var bin = atob(s2), b = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) b[i] = bin.charCodeAt(i); return b; }
+    function b64e(buf) { var b = new Uint8Array(buf), s2 = ""; for (var i = 0; i < b.length; i++) s2 += String.fromCharCode(b[i]); return btoa(s2).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); }
+    function supported() { return !!(window.PublicKeyCredential && navigator.credentials && navigator.credentials.get && navigator.credentials.create); }
+    function enter() { var t = ls(KEY); if (!t) { note("ادخل بكلمة السر مرة واحدة، وبعدها البصمة هتفتح لوحدها."); return; } token = t; note(""); load(); }
+    function enroll() {
+      var ch = new Uint8Array(32); crypto.getRandomValues(ch);
+      var uid = new Uint8Array(16); crypto.getRandomValues(uid);
+      return navigator.credentials.create({ publicKey: {
+        challenge: ch, rp: { id: location.hostname, name: "Medlexis Academy" },
+        user: { id: uid, name: "medlexis-" + Date.now(), displayName: "Medlexis" },
+        pubKeyCredParams: [{ type: "public-key", alg: -7 }, { type: "public-key", alg: -257 }],
+        authenticatorSelection: { authenticatorAttachment: "platform", userVerification: "required" }, timeout: 60000 } })
+        .then(function (c) { if (c && c.rawId) { try { localStorage.setItem(PK, b64e(c.rawId)); localStorage.setItem(BON, "1"); } catch (e) {} return true; } return false; });
+    }
+    var bio = document.getElementById("lg-bio");
+    if (bio) bio.addEventListener("click", function () {
+      if (!supported()) { note("الموبايل ده مش بيدعم البصمة — ادخل بكلمة السر."); return; }
+      var raw = ls(PK);
+      if (!raw) {
+        if (!ls(KEY)) { note("ادخل بكلمة السر مرة واحدة الأول، وبعدها نسجّل البصمة."); return; }
+        note("بنسجّل البصمة...", true);
+        enroll().then(function (ok) { if (ok) { note(""); enter(); } else { note("مش عارفين نسجّل البصمة — جرّب تاني."); } })
+          .catch(function () { note("البصمة اتلغت أو مش متاحة — جرّب تاني."); });
+        return;
+      }
+      note("بنفتح البصمة...", true);
+      var ch = new Uint8Array(32); crypto.getRandomValues(ch);
+      navigator.credentials.get({ publicKey: { challenge: ch, rpId: location.hostname, allowCredentials: [{ id: b64u(raw), type: "public-key" }], userVerification: "required", timeout: 60000 } })
+        .then(function () { note(""); enter(); })
+        .catch(function () { note("البصمة اتلغت أو مش متاحة دلوقتي — جرّب تاني أو ادخل بكلمة السر."); });
+    });
+  })();
+  var __bioOn = false; try { __bioOn = !!localStorage.getItem("mdx-adm-pk") && localStorage.getItem("mdx-bio-on") !== "0"; } catch (e) {}
+  if (token && !__bioOn) { load(); } else { gate.hidden = false; }
   if ("serviceWorker" in navigator && location.search.indexOf("nosw=1") === -1) { navigator.serviceWorker.register("sw.js").catch(function () {}); }
 })();
 </script>
