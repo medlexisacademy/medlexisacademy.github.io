@@ -828,16 +828,6 @@ button:disabled{opacity:.6}
 
   load();
 
-  /* مؤقت: فتح لوحة الإدارة بدون باسورد. بيتشال لما نرجّع تسجيل الدخول. */
-  (function () {
-    post({ action: "admindev" }).then(function (res) {
-      if (res && res.ok && res.token) {
-        token = res.token;
-        try { localStorage.setItem(KEY, token); } catch (e) {}
-        renderAdmin(res.list);
-      }
-    }).catch(function () {});
-  })();
 })();
 </script>
 <script src="/ownernav.js?v=2" defer></script>

@@ -2531,8 +2531,11 @@ input,select,textarea{min-height:44px !important;border-radius:12px !important;b
   }
   function boot(){
     var saved=""; try { saved=localStorage.getItem("mdx-b2-token")||""; } catch(e){}
+    var adm=""; try { adm=localStorage.getItem("mdx-admin-token")||localStorage.getItem("mdx-mydrosy-token")||""; } catch(e){}
+    var tk0=adm||saved;
+    if(!tk0){ var h0=$("co-home"); if(h0) h0.innerHTML='<p style="'+SM+'">سجّل دخولك الأول.</p>'; return; }
     if(saved){ T=saved; loadAll(); }
-    b2({action:"admindev"}).then(function(res){ if(res&&res.ok&&res.token){ T=res.token; try { localStorage.setItem("mdx-b2-token",T); } catch(e){} LECS=res.list||LECS; loadAll(); } else if(!saved){ var h=$("co-home"); if(h) h.innerHTML='<p style="'+SM+'">مش قادرين نوصل للبيانات دلوقتي.</p>'; } }).catch(function(){});
+    b2({action:"admindev",token:tk0}).then(function(res){ if(res&&res.ok&&res.token){ T=res.token; try { localStorage.setItem("mdx-b2-token",T); } catch(e){} LECS=res.list||LECS; loadAll(); } else if(!saved){ var h=$("co-home"); if(h) h.innerHTML='<p style="'+SM+'">سجّل دخولك الأول.</p>'; } }).catch(function(){});
   }
 
   document.addEventListener("click", function(e){
