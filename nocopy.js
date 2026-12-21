@@ -24,6 +24,39 @@
       if (isCopyLabel(el.textContent)) { el.remove(); continue; }
     }
   }
+  /* أي قيمة مخفية: الضغط عليها ينسخ القيمة الكاملة ويظهر «تم النسخ» من غير ما تبان */
+  function toast(msg) {
+    var t = document.getElementById("mdx-copy-toast");
+    if (!t) {
+      t = document.createElement("div");
+      t.id = "mdx-copy-toast";
+      t.style.cssText = "position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:#0d2f4f;color:#fff;font-family:inherit;font-size:14px;font-weight:700;padding:10px 18px;border-radius:12px;box-shadow:0 8px 24px rgba(12,42,72,.28);z-index:99999;opacity:0;transition:opacity .18s;pointer-events:none;";
+      document.body.appendChild(t);
+    }
+    t.textContent = msg;
+    t.style.opacity = "1";
+    clearTimeout(t.__h);
+    t.__h = setTimeout(function () { t.style.opacity = "0"; }, 1800);
+  }
+  function copyText(v) {
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(v); return; }
+    } catch (e) {}
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = v; ta.setAttribute("readonly", ""); ta.style.cssText = "position:fixed;top:-1000px;opacity:0";
+      document.body.appendChild(ta); ta.select(); document.execCommand("copy"); document.body.removeChild(ta);
+    } catch (e2) {}
+  }
+  document.addEventListener("click", function (ev) {
+    var el = ev.target && ev.target.closest ? ev.target.closest("[data-masked-full]") : null;
+    if (!el) return;
+    ev.preventDefault(); ev.stopPropagation();
+    var v = el.getAttribute("data-masked-full") || "";
+    if (!v) return;
+    copyText(v);
+    toast("تم النسخ");
+  }, true);
   function run() { try { strip(document); } catch (e) {} }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run);
   else run();
