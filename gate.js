@@ -26,12 +26,17 @@
       'allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" ' +
       'referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div></div>';
   }
+  function goLiveSoon() {
+    var c = (location.pathname.match(/\/s\/([a-z0-9-]+)\//) || [])[1] || 'medical-translation';
+    try { setTimeout(function () { location.href = '/s/' + c + '/live.html'; }, 4000); } catch (e) {}
+  }
   function render(res) {
     form.hidden = true;
     out.hidden = false;
     if (res.status === "approved") {
       var vids = res.videos || [];
-      out.innerHTML = '<h3>أهلاً ' + esc(res.name) + '</h3>' +
+      out.innerHTML = '<p style="margin:0 0 10px;font-weight:900;color:#0a6b3d;">تم الدفع بنجاح، يرجى الانتظار، سيتم تحويلك إلى صفحة المحاضرة بعد قليل</p>' +
+        '<h3>أهلاً ' + esc(res.name) + '</h3>' +
         (vids.length
           ? '<p class="form-note">محاضراتك جاهزة تحت. بتتفرج هنا جوه الصفحة.</p>' + vids.map(player).join("")
           : '<p class="form-note">حسابك مفعّل، لكن المحاضرات لسه بتترفع. كلّمنا على واتساب لو استنيت كتير.</p>') +
@@ -40,6 +45,7 @@
       var back = document.getElementById("gate-back");
       if (back) back.addEventListener("click", function () { out.hidden = true; form.hidden = false; form.reset(); });
       if (window.mdxEvent) window.mdxEvent("event", "view_lectures", { level: res.level });
+      goLiveSoon();
     } else {
       out.innerHTML = '<p style="margin:0;font-weight:800;color:#b3261e;">حسابك مقفول لحد ما الكود يوصلك.</p>';
     }

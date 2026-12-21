@@ -296,8 +296,8 @@ main.pg{padding-top:14px;}
         var res = {}; try { res = JSON.parse(t); } catch (e) {}
         if (res && res.ok) {
           try { if (res.device) localStorage.setItem('mdx-dev', res.device); } catch (e) {}
-          if (msg) { msg.style.color = '#0a6b3d'; msg.textContent = 'الكود صح — بنفتح كورسك...'; }
-          setTimeout(function () { location.href = liveHref(); }, 700);
+          if (msg) { msg.style.color = '#0a6b3d'; msg.textContent = 'تم الدفع بنجاح، يرجى الانتظار، سيتم تحويلك إلى صفحة المحاضرة بعد قليل'; }
+          setTimeout(function () { location.href = liveHref(); }, 4000);
           return;
         }
         var er = String((res && res.error) || '');
