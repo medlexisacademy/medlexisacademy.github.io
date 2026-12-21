@@ -784,7 +784,7 @@ tr.tot td{background:#f5f9ff;font-weight:900;color:var(--navy)}
         '<b style="display:block;font-size:12.5px">' + ar(x.name || '') + '</b>' +
         '<span class="when" style="display:block">' + esc(String(x.code || '')) + ' · ' + (x.state === 'revoked' ? 'موقوفة' : 'شغالة') + '</span>' +
         '<div style="display:flex;gap:8px;margin-top:6px;flex-wrap:wrap">' +
-        '<button type="button" class="ghost inv-copy" data-link="' + esc(String(x.link || '')) + '" style="width:auto;padding:6px 10px;font-size:11.5px">انسخ اللينك</button>' +
+
         '<button type="button" class="ghost inv-unbind" data-code="' + esc(String(x.code || '')) + '" style="width:auto;padding:6px 10px;font-size:11.5px">افصل الجهاز</button>' +
         '</div></div>';
     }).join("");
@@ -899,7 +899,6 @@ tr.tot td{background:#f5f9ff;font-weight:900;color:var(--navy)}
   load();
 })();
 </script>
-<script src="/deeplink.js?v=1" defer></script>
 <script src="/ownernav.js?v=2" defer></script>
 <script src="/btnflow.js?v=1" defer></script>
 <script src="/nocopy.js?v=3" defer></script>

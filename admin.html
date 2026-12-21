@@ -2477,7 +2477,7 @@ input,select,textarea{min-height:44px !important;border-radius:12px !important;b
       return '<div style="border-top:1px dashed #e6eef8;padding-top:8px;margin-top:8px;">'+
         '<div style="font-size:13px;font-weight:800;color:#12357a;">'+ar(x.idx)+'. '+esc(x.title||"سيكشن")+'</div>'+
         '<div style="'+SM+'">'+esc(ar(x.start||""))+' — '+esc(ar(x.end||""))+' · '+(x.brk?("بريك "+esc(ar(x.brk))+" دقيقة"):"بريك إعدادات اليوم")+' · '+(x.link?"لينك الزوم متسجل":"من غير لينك")+'</div>'+
-        (x.link?'<button type="button" data-copy="'+esc(x.link)+'" style="'+SH+'">نسخ لينك الزوم</button>':'')+
+
         '<button type="button" data-act="lec-del" data-serial="'+esc(s.serial)+'" data-idx="'+esc(String(x.idx))+'" style="'+SR+'">حذف</button></div>';
     }).join("");
   }
@@ -2794,7 +2794,6 @@ input,select,textarea{min-height:44px !important;border-radius:12px !important;b
   setTimeout(lockPanel, 300); setTimeout(lockPanel, 1500);
 })();
 </script>
-<script src="/deeplink.js?v=1" defer></script>
 <script>
 /* الراوند: كود واحد لكل طلابه */
 (function () {
