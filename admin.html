@@ -1143,7 +1143,12 @@ input,select,textarea{min-height:44px !important;border-radius:12px !important;b
     }
   } catch (e) {}
   if (token && token !== "null" && token !== "undefined") {
-    load();
+    /* أول حاجة: نسأل السيرفر مين صاحب التوكن ده — لو تمام ندخل على طول، لو بايظ نمسحه ونطلع الفورم */
+    call("whoami", {}).then(function (r) {
+      if (r && r.ok) { load(); return; }
+      if (r && r.error === "auth") { signedOut(); return; }
+      load();
+    }).catch(function () { load(); });
     /* لو التحميل فشل أو التوكن بايظ: ما نسيبهاش شاشة فاضية */
     setTimeout(function () {
       if (panel.hidden && gate.hidden) {

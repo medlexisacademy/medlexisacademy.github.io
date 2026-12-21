@@ -127,12 +127,13 @@ button.big.alt{background:#0f7d4f;}
   }
   show();
   if (tok()) {
-    post('rows', {}).then(function (r) {
+    post('whoami', {}).then(function (r) {
+      if (r && r.ok) { show(); return; }
       if (r && r.error === 'auth') {
         try { localStorage.removeItem(KEY); } catch (e) {}
         try { sessionStorage.removeItem(KEY); } catch (e) {}
-        show();
       }
+      show();
     }).catch(function () {});
   }
   var pending = null;
