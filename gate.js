@@ -247,7 +247,7 @@
     document.getElementById("lk-patbtn").addEventListener("click", function () {
       if (!window.__mdxPatternUnlock) { document.getElementById("lk-err").textContent = "الرسم مش متاح."; return; }
       if (window.__mdxWho && window.__mdxWho.known && window.__mdxWho.pattern === false) {
-        document.getElementById("lk-err").textContent = "مفيش نمط متسجل لسه — ارسمه من إعدادات البصمة.";
+        document.getElementById("lk-err").textContent = "مفيش نمط متسجل لسه — ارسمه من إعدادات الأمان.";
         if (!document.getElementById("lk-goset")) {
           var gb = document.createElement("button");
           gb.type = "button"; gb.id = "lk-goset"; gb.textContent = "افتح إعدادات البصمة";
@@ -394,7 +394,7 @@
     var on = ls(ON) !== "0";
     var cur = String(lockMs());
     ov.innerHTML = '<div style="background:#fff;border-radius:18px;padding:18px;max-width:360px;width:100%;font-family:inherit;margin:auto;">' +
-      '<div style="font-size:15px;font-weight:900;color:#0d2f4f;margin:0 0 12px;">إعدادات البصمة</div>' +
+      '<div style="font-size:15px;font-weight:900;color:#0d2f4f;margin:0 0 12px;">إعدادات الأمان</div>' +
       '<label style="display:flex;align-items:center;gap:10px;font-size:13.5px;font-weight:800;color:#37536f;margin:0 0 10px;"><input type="checkbox" id="ls-on" ' + (on ? "checked" : "") + ' style="width:20px;height:20px;accent-color:#1d5fd0;"> تشغيل البصمة</label>' +
       '<div id="ls-bio" style="margin:0 0 12px;">' +
       '<button type="button" id="ls-bio-reg" style="width:100%;border:0;border-radius:10px;background:#0f7d4f;color:#fff;font-family:inherit;font-size:13.5px;font-weight:900;padding:11px;">' + (enrolled() ? "سجّل البصمة تاني" : "سجّل بصمة الموبايل") + '</button>' +
@@ -543,7 +543,7 @@
     var menu = document.querySelector("#mdx-acct div");
     if (menu && !document.getElementById("mdx-lockset-btn")) {
       var b = document.createElement("button");
-      b.type = "button"; b.id = "mdx-lockset-btn"; b.textContent = "إعدادات البصمة";
+      b.type = "button"; b.id = "mdx-lockset-btn"; b.textContent = "إعدادات الأمان";
       b.style.cssText = "display:block;width:100%;border:0;background:transparent;font-family:inherit;font-size:13px;font-weight:800;color:#0d2f4f;padding:8px 10px;text-align:right;border-radius:8px;";
       b.addEventListener("click", function () { if (!tok()) { alert("سجّل الدخول الأول"); return; } window.__mdxOpenLockSettings(); });
       menu.appendChild(b);
