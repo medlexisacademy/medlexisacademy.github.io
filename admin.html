@@ -143,6 +143,7 @@ input,select,textarea{min-height:44px !important;border-radius:12px !important;b
           <p class="muted" style="margin:6px 0 0;font-size:11px;">جرّبت ٣ مرات. لو الرقم الأساسي مش معاك، اكتب الرقم الاحتياطي هنا.</p>
         </div>
         <div class="acts" style="margin-top:12px;"><button class="btn ok wide" type="button" id="l-code-btn">ابعتلي كود على الإيميل</button></div>
+        <p class="err" id="l-err" style="margin:10px 0 0;font-size:13px;font-weight:800;min-height:18px;"></p>
         <div class="acts" style="margin-top:10px;display:none" id="bio-row"><button class="btn wide" type="button" id="l-bio-btn" style="background:#0f7d4f;color:#fff">ادخل ببصمة الموبايل</button></div>
         <p class="muted" style="margin-top:10px;">الكود بيوصل على إيميل الأكاديمية بس. مفيش كود على الموبايل ولا واتساب.</p>
         <p class="muted" style="margin-top:6px;font-size:11px;line-height:1.8;">لو الكود ما وصلش في دقيقة: اتأكد إن رقم الموبايل مكتوب صح وهو نفس الرقم المسجل على اللوحة، وبص في مجلد «السبام» في الإيميل.</p>
@@ -355,6 +356,7 @@ input,select,textarea{min-height:44px !important;border-radius:12px !important;b
   }
   function call(action, data) { return post({ action: "admin", token: token, do: action, data: data || {} }); }
   function esc(s) { return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+  function maskVal(v) { var t = String(v == null ? "" : v).trim(); if (!t) return ""; if (t.length <= 2) return "••"; return "••••••" + t.slice(-2); }
   function badge(st) {
     if (st === "approved") return '<span class="badge b-approved">مفعّل</span>';
     if (st === "rejected") return '<span class="badge b-rejected">مرفوض</span>';
@@ -415,7 +417,7 @@ input,select,textarea{min-height:44px !important;border-radius:12px !important;b
           '<div style="font-size:12px;color:#41586e;line-height:1.7;">صورة التحويل<br>' + (r.paid_at ? 'اتسجّل استلام المبلغ ✔' : 'مستنية المراجعة') + '</div></div>'
         : '<div class="proof"><div class="nop">مفيش صورة تحويل على الطلب — اطلبها منه على واتساب قبل ما تفعّل</div></div>';
       var codeLine = String(r.code || '').trim()
-        ? '<div class="codebox" data-codeline="' + esc(r.serial) + '"><b>كود التفعيل:</b> <b dir="ltr" data-codeval="' + esc(r.serial) + '">' + esc(r.code) + '</b>' +
+        ? '<div class="codebox" data-codeline="' + esc(r.serial) + '"><b>كود التفعيل:</b> <b dir="ltr" data-codeval="' + esc(r.serial) + '" data-codefull="' + esc(r.code) + '">' + esc(maskVal(r.code)) + '</b>' +
           '<button class="btn" type="button" data-codecopy="' + esc(r.code) + '">نسخ</button>' +
           '<button class="btn ok" type="button" data-wacode="' + esc(r.serial) + '">ابعت الكود على واتسابي</button></div>'
         : '<div class="codebox off"><b>كود التفعيل:</b> لسه مفيش كود — بيتصدر أول ما تدوس «تم استلام المبلغ».</div>';
@@ -423,7 +425,7 @@ input,select,textarea{min-height:44px !important;border-radius:12px !important;b
         codeLine +
         '<div class="top"><span class="name">' + esc(r.name) + '</span><span class="ser" dir="ltr">' + esc(r.serial) + '</span></div>' +
         '<div class="meta">' + badge(st) + ' · <b>' + esc(courseName(r.subject)) + '</b> · المستوى ' + (String(r.level) === "2" ? "الثاني" : "الأول") + ' · ' + modeLabel(String(r.mode)) +
-        '<br>' + esc(r.phone) + (r.email ? ' · ' + esc(r.email) : '') + '<br>الدفع: ' + payLabel(String(r.payment)) +
+        '<br>' + esc(maskVal(r.phone)) + (r.email ? ' · ' + esc(r.email) : '') + '<br>الدفع: ' + payLabel(String(r.payment)) +
         '<br><span class="visits">' + fmtVisit(String(r.serial || '').toUpperCase()) + '</span>' +
         '<br><span class="alw">الحصص: <input type="number" min="0" max="999" step="1" value="' + Number(r.allow || 0) + '" data-allow="' + esc(r.serial) + '" style="width:62px;padding:4px 6px;border:1px solid #dde8f5;border-radius:8px;font-family:inherit;font-size:13px;"> مسموح · اتستخدم <b>' + Number(r.used || 0) + '</b>' + (String(r.closed || '').toLowerCase() === 'yes' ? ' · <b style="color:#a3231b">مخرج من الكورس</b>' : '') + '</span>' +
         '<br><span class="devline">' + fmtDevice(String(r.serial || '').toUpperCase()) + '</span></div>' +
@@ -541,7 +543,7 @@ input,select,textarea{min-height:44px !important;border-radius:12px !important;b
       b.addEventListener("click", function () {
         var serial = b.getAttribute("data-wacode");
         var el = box.querySelector('[data-codeval="' + serial + '"]');
-        var code = el ? el.textContent.trim() : "";
+        var code = el ? (el.getAttribute("data-codefull") || el.textContent.trim()) : "";
         if (!code) { alert("مفيش كود على الطلب ده لسه."); return; }
         var r0 = (state.rows || []).filter(function (x) { return String(x.serial) === String(serial); })[0] || {};
         var txt = "كود التفعيل لطلب رقم " + serial + "\n" +
@@ -927,14 +929,22 @@ input,select,textarea{min-height:44px !important;border-radius:12px !important;b
 
   document.getElementById("login-form").addEventListener("submit", function (e) { e.preventDefault(); sendCode(); });
 
+  function lmsg(t, ok) {
+    var m = document.getElementById("l-err") || err;
+    if (!m) { try { alert(t || ""); } catch (e) {} return; }
+    m.textContent = t || "";
+    m.style.color = ok ? "#0a6b3d" : "#c0261b";
+    m.style.fontWeight = "800";
+  }
   function sendCode() {
-    err.textContent = "";
-    var em = document.getElementById("l-email").value.trim();
+    try {
+    var em = (document.getElementById("l-email").value || "").trim();
     var ph = (document.getElementById("l-phone").value || "").trim();
     var btn = document.getElementById("l-code-btn");
-    if (!em) { err.textContent = "اكتب إيميل الأكاديمية الأول."; return; }
+    if (!em || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) { lmsg("الإيميل مش صح"); return; }
     var ph2 = (document.getElementById("l-phone2").value || "").trim();
-    if (ph.replace(/\D/g, "").length < 10) { err.textContent = "اكتب رقم الموبايل الأساسي."; return; }
+    if (ph.replace(/\D/g, "").length < 10) { lmsg("رقم الموبايل مش صحيح"); return; }
+    lmsg("بنبعت الكود...", true);
     btn.disabled = true; btn.textContent = "بنبعت الكود...";
     post({ action: "logincode", data: { email: em, phone: ph, phone2: ph2 } })
       .then(function (res) {
@@ -943,8 +953,9 @@ input,select,textarea{min-height:44px !important;border-radius:12px !important;b
         pending = { email: em, remember: remEl ? !!remEl.checked : true };
         showCodeStep(em);
         var n = document.getElementById("code-note");
-        if (n) n.textContent = "لو الإيميل ده مسجل عندنا، الكود وصله دلوقتي.";
-        if (!res || res.ok !== true) { err.textContent = "النت مش واصل. جرّب تاني."; return; }
+        if (n) n.textContent = "";
+        if (!res || res.ok !== true) { lmsg("مش عارف أبعت الكود دلوقتي (" + ((res && res.error) || "خطأ") + ") — جرّب تاني"); return; }
+        lmsg("تم — الكود اتبعت على إيميلك", true);
         var lf = Number(localStorage.getItem("mdx-lf") || 0);
         if (res.resent === true) { localStorage.setItem("mdx-lf", "0"); }
         else {
@@ -954,8 +965,9 @@ input,select,textarea{min-height:44px !important;border-radius:12px !important;b
       })
       .catch(function () {
         btn.disabled = false; btn.textContent = "ابعتلي كود على الإيميل";
-        err.textContent = "النت مش واصل للخادم. اتأكد من الإنترنت وجرّب تاني.";
+        lmsg("النت مش واصل — اتأكد من الإنترنت وجرّب تاني");
       });
+    } catch (e) { lmsg("حصلت مشكلة — جرّب تاني (" + (e && e.message ? e.message : "خطأ") + ")"); }
   }
   document.getElementById("l-code-btn").addEventListener("click", sendCode);
 
@@ -1672,7 +1684,7 @@ input,select,textarea{min-height:44px !important;border-radius:12px !important;b
       var wa = String(st.wa || st.phone || "").replace(/[^0-9]/g, "").replace(/^0/, "");
       return '<div style="border-top:1px solid #f1f6fb;padding:9px 0;">' +
         '<div style="font-size:13px;font-weight:900;color:#0d2f4f;margin:0 0 2px;">' + (st.name || ("طالب " + (i+1))) + '</div>' +
-        '<div style="font-size:11.5px;color:#6b7c93;margin:0 0 6px;direction:rtl;">' + (st.city || "") + (st.phone ? ' · <span dir="ltr">' + st.phone + '</span>' : '') + '</div>' +
+        '<div style="font-size:11.5px;color:#6b7c93;margin:0 0 6px;direction:rtl;">' + (st.city || "") + (st.phone ? ' · <span dir="ltr">' + maskVal(st.phone) + '</span>' : '') + '</div>' +
         '<div style="display:grid;grid-template-columns:1fr 1fr auto;gap:8px;align-items:center;">' +
         '<span style="font-size:11.5px;color:#5b7590;direction:ltr;font-weight:700;">' + c.serial + '</span>' +
         '<span style="font-family:monospace;font-weight:900;color:#0d2f4f;direction:ltr;">' + c.code + '</span>' +
@@ -2515,7 +2527,7 @@ input,select,textarea{min-height:44px !important;border-radius:12px !important;b
       var h = '<div style="font-weight:900;color:#0d2f4f;margin:0 0 6px;">طلاب الراوند (' + (r.count != null ? r.count : st.length) + ')</div>';
       h += '<table style="width:100%;border-collapse:collapse;font-size:12px;"><thead><tr style="color:#6b7c93;text-align:right;"><th style="padding:5px 3px;border-bottom:1px solid #e6eef7;">المسلسل</th><th style="padding:5px 3px;border-bottom:1px solid #e6eef7;">الاسم</th><th style="padding:5px 3px;border-bottom:1px solid #e6eef7;">التليفون</th><th style="padding:5px 3px;border-bottom:1px solid #e6eef7;">الحالة</th></tr></thead><tbody>';
       st.forEach(function (s) {
-        h += '<tr><td style="padding:5px 3px;border-bottom:1px solid #f1f6fc;" dir="ltr">' + esc(s.serial) + '</td><td style="padding:5px 3px;border-bottom:1px solid #f1f6fc;">' + esc(s.name) + '</td><td style="padding:5px 3px;border-bottom:1px solid #f1f6fc;" dir="ltr">' + esc(s.phone) + '</td><td style="padding:5px 3px;border-bottom:1px solid #f1f6fc;">' + esc(s.status) + '</td></tr>';
+        h += '<tr><td style="padding:5px 3px;border-bottom:1px solid #f1f6fc;" dir="ltr">' + esc(s.serial) + '</td><td style="padding:5px 3px;border-bottom:1px solid #f1f6fc;">' + esc(s.name) + '</td><td style="padding:5px 3px;border-bottom:1px solid #f1f6fc;" dir="ltr">' + esc(maskVal(s.phone)) + '</td><td style="padding:5px 3px;border-bottom:1px solid #f1f6fc;">' + esc(s.status) + '</td></tr>';
       });
       h += '</tbody></table>';
       box.innerHTML = h;
