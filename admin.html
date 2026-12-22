@@ -1122,6 +1122,7 @@ input,select,textarea{min-height:44px !important;border-radius:12px !important;b
             lmsg("");
             cooldown(s2);
           } else if (/sendfail|mail|smtp|quota/.test(why)) { lmsg("الإيميل مش بيتبعت دلوقتي — جرّب تاني بعد شوية"); }
+          else if (String(res.reason || res.error || "").toLowerCase() === "noaccess") { lmsg("الإيميل مش بيتبعت من السيرفر دلوقتي — محتاج تفعيل صلاحية الإرسال في حساب جوجل بتاع الأكاديمية. جرّب تاني بعد التفعيل."); }
           else { lmsg("مفيش كود اتبعت — السبب: " + (window.__mdxAr ? window.__mdxAr(res.reason || res.error) : "خطأ")); }
           return;
         }
