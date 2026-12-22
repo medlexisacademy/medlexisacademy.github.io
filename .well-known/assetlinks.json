@@ -1,0 +1,8 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls","delegate_permission/common.get_login_creds"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "com.mohmed.medlexis",
+    "sha256_cert_fingerprints": ["9F:CF:A4:68:7D:32:4D:52:1F:5A:E5:70:B0:74:64:AF:F0:40:FB:73:F2:4B:84:91:5B:A3:94:B9:60:66:BA:30"]
+  }
+}]
