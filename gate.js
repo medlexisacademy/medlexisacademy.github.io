@@ -38,7 +38,12 @@
     var dev = document.createElement("button");
     dev.type = "button"; dev.id = "mdx-dev-btn"; dev.textContent = "الأجهزة";
     dev.style.cssText = "border:1px solid #2f5678;border-radius:8px;background:transparent;color:#fff;font-family:inherit;font-size:12px;font-weight:800;padding:7px 12px;white-space:nowrap;margin-inline-start:6px;";
-    dev.addEventListener("click", function (e) { e.stopPropagation(); try { window.__mdxDevices(); } catch (err) {} });
+    dev.addEventListener("click", function (e) {
+      e.stopPropagation();
+      var openDev = function () { try { window.__mdxDevices(); } catch (err) {} };
+      if (typeof window.__mdxBioGate === "function") { window.__mdxBioGate(openDev); return; }
+      openDev();
+    });
     bar.appendChild(dev);
     bar.appendChild(wrap);
   }
