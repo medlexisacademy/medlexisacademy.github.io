@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>حسابي — كود التفعيل | أكاديمية ميدليكسيس</title>
-<meta name="description" content="اكتب رقم طلبك ورقم الموبايل اللي حجزت بيه، وشوف كود التفعيل بتاعك وحالة طلبك.">
+<title>حسابي | أكاديمية ميدليكسيس</title>
+<meta name="description" content="اكتب رقم طلبك ورقم الموبايل اللي حجزت بيه، وشوف اسمك وحالة طلبك.">
 <meta name="robots" content="noindex">
 <link rel="manifest" href="admin.webmanifest">
 <link rel="icon" href="icon-192.png">
@@ -37,8 +37,8 @@ main.pg{padding-top:14px;max-width:560px;margin:0 auto;}
 <script src="config.js?v=214"></script>
 <main class="pg">
   <div class="pcard">
-    <h2>حسابي — كود التفعيل</h2>
-    <p class="hint" style="margin-top:0;">اكتب رقم طلبك ورقم الموبايل اللي حجزت بيه، وهتلاقي كود التفعيل بتاعك وحالة طلبك.</p>
+    <h2>حسابي</h2>
+    <p class="hint" style="margin-top:0;">اكتب رقم طلبك ورقم الموبايل اللي حجزت بيه، وهتلاقي اسمك وحالة طلبك.</p>
     <label for="c-serial">رقم الطلب</label>
     <input id="c-serial" dir="ltr" autocomplete="off" placeholder="TRANS-01">
     <label for="c-phone">رقم الموبايل</label>
@@ -48,20 +48,16 @@ main.pg{padding-top:14px;max-width:560px;margin:0 auto;}
       <input id="c-last4" dir="ltr" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="1234">
       <button type="button" class="btn-go" id="c-verify-go">تأكيد</button>
     </div>
-    <button type="button" class="btn-go" id="c-go">شوف كودي</button>
+    <button type="button" class="btn-go" id="c-go">شوف بياناتي</button>
     <p class="err" id="c-err"></p>
   </div>
 
   <div class="pcard" id="c-result" hidden>
     <p class="res-name" id="r-name">—</p>
     <p class="res-course" id="r-course">—</p>
-    <div class="code-box" id="r-codebox">
-      <span class="code-val" id="r-code">—</span>
-      <button type="button" class="btn-copy" id="r-copy">نسخ الكود</button>
-    </div>
     <div id="r-state"></div>
     <a class="btn-act" id="r-activate" href="#" hidden>فعّل الكود</a>
-    <p class="hint">الكود بيفتح الكورس كامل. لو محتاج مساعدة كلّمنا على واتساب <span dir="ltr">01289499878</span>.</p>
+    <p class="hint">التفعيل بيتم بالكود اللي وصلك مننا على واتساب. لو محتاج مساعدة كلّمنا على واتساب <span dir="ltr">01289499878</span>.</p>
   </div>
 
   <div class="pcard">
@@ -72,7 +68,7 @@ main.pg{padding-top:14px;max-width:560px;margin:0 auto;}
 
 <script>
   function devLabel(){ var u=navigator.userAgent||""; var t=/iPhone|iPad|iPod/i.test(u)?"آيفون":/Android/i.test(u)?"أندرويد":/Windows/i.test(u)?"ويندوز":/Macintosh|Mac OS X/i.test(u)?"ماك":/Linux/i.test(u)?"لينكس":"جهاز"; var b=/CriOS|Chrome/i.test(u)?"كروم":/Firefox/i.test(u)?"فايرفوكس":/Safari/i.test(u)?"سفاري":""; return b ? (t+" · "+b) : t; }
-/* صفحة كود الطالب: بترجّع الاسم والكورس والكود والحالة بس.
+/* صفحة حساب الطالب: بترجّع الاسم والكورس والحالة بس من غير كود.
    الكود مش بيتخزن ومش بيتطبع في الكونسول ومش بيدخل في أي لينك. */
 (function () {
   var TRIES_KEY = "mdx-code-tries", MAX_TRIES = 5, WINDOW_MS = 15 * 60 * 1000;
@@ -126,7 +122,7 @@ main.pg{padding-top:14px;max-width:560px;margin:0 auto;}
   } catch (e) {}
 
   function copyText(txt, btn) {
-    var done = function () { btn.textContent = "تم النسخ"; setTimeout(function () { btn.textContent = "نسخ الكود"; }, 1500); };
+    var done = function () { btn.textContent = "تم النسخ"; setTimeout(function () { btn.textContent = "نسخ"; }, 1500); };
     var fb = function () {
       try {
         var ta = document.createElement("textarea");
@@ -162,7 +158,7 @@ main.pg{padding-top:14px;max-width:560px;margin:0 auto;}
     if (code4) payload.last4 = code4;
     post({ action: "getcode", data: payload, device: devLabel() })
       .then(function (r) {
-        busy = false; btn.disabled = false; btn.textContent = "شوف كودي";
+        busy = false; btn.disabled = false; btn.textContent = "شوف بياناتي";
         if (!r) { say("مش قادر أوصل للسيرفر — جرّب تاني."); return; }
         if (r.ok !== true) {
           if (r.error === "verify") {
@@ -198,17 +194,14 @@ main.pg{padding-top:14px;max-width:560px;margin:0 auto;}
         $("r-name").textContent = String(r.name || "—").slice(0, 40);
         var lvl = String(r.level || "");
         $("r-course").textContent = String(r.course_name || "الكورس").slice(0, 40) + (lvl === "1" ? " — المستوى الأول" : lvl === "2" ? " — المستوى الثاني" : "");
-        $("r-code").textContent = String(r.code || "—");
         var st = $("r-state");
         if (r.activated === true) {
           var when = "";
           try { if (r.activated_at) when = " · " + new Date(r.activated_at).toLocaleDateString("ar-EG"); } catch (e) {}
-          st.innerHTML = '<span class="badge ok">مفعّل ✓</span><span class="hint">' + (when ? ("اتفعّل" + when) : "الكود اتفعّل.") + '</span>';
+          st.innerHTML = '<span class="badge ok">مفعّل ✓</span><span class="hint">' + (when ? ("اتفعّل" + when) : "اتفعّل.") + '</span>';
           $("r-activate").hidden = true;
-          $("r-codebox").style.display = "none";
         } else {
-          st.innerHTML = '<span class="badge wait">كودك جاهز</span>';
-          $("r-codebox").style.display = "flex";
+          st.innerHTML = '<span class="badge wait">جاهز للتفعيل</span>';
           var a = $("r-activate");
           a.hidden = false;
           a.setAttribute("href", "/s/" + encodeURIComponent(String(r.course || "medical-translation").replace(/[^a-z0-9-]/g, "")) + "/activate.html");
@@ -217,7 +210,7 @@ main.pg{padding-top:14px;max-width:560px;margin:0 auto;}
         $("c-result").scrollIntoView({ behavior: "smooth", block: "start" });
       })
       .catch(function () {
-        busy = false; btn.disabled = false; btn.textContent = "شوف كودي";
+        busy = false; btn.disabled = false; btn.textContent = "شوف بياناتي";
         say("مش قادر أوصل للسيرفر — جرّب تاني.");
       });
   }
@@ -228,10 +221,6 @@ main.pg{padding-top:14px;max-width:560px;margin:0 auto;}
   if (l4i) l4i.addEventListener("keydown", function (ev) { if (ev.key === "Enter") { ev.preventDefault(); go(); } });
   ["c-serial", "c-phone"].forEach(function (id) {
     $(id).addEventListener("keydown", function (ev) { if (ev.key === "Enter") { ev.preventDefault(); go(""); } });
-  });
-  $("r-copy").addEventListener("click", function () {
-    var c = ($("r-code").textContent || "").trim();
-    if (c && c !== "—") copyText(c, this);
   });
 })();
 </script>
