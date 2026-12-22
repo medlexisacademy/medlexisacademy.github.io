@@ -873,7 +873,6 @@ tr.tot td{background:#f5f9ff;font-weight:900;color:var(--navy)}
         return '<div class="lkrow" style="margin-bottom:9px">' +
           '<div class="stop"><span class="nm">' + ar(r.name || "طالب") + '</span>' +
           '<span class="badge live">' + ar(r.score) + '%</span></div>' +
-          '<p class="t">الكود: ' + ar(r.code) + '</p>' +
           '<p class="t">' + (day ? ('اليوم: ' + ar(day)) : '') + (r.at ? (' · اتسلّم: ' + ar(String(r.at).slice(0, 16))) : '') + '</p>' +
           '</div>';
       }).join("");

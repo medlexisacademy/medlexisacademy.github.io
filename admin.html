@@ -914,6 +914,9 @@ input,select,textarea{min-height:44px !important;border-radius:12px !important;b
   var REFUSALS = {};
   function fmtDevice(serial) {
     var d = DEVICES[serial];
+    var r0 = null;
+    try { r0 = (state.rows || []).filter(function (x) { return String(x.serial || '').toUpperCase() === String(serial || '').toUpperCase(); })[0] || null; } catch (e) {}
+    var devType = (r0 && (r0.device || r0.device_type || r0.devicetype || r0.dev)) || (d && (d.device || d.device_type || d.type)) || "";
     var r = REFUSALS[serial];
     var bits = [];
     if (d && d.active) {
@@ -922,6 +925,7 @@ input,select,textarea{min-height:44px !important;border-radius:12px !important;b
     } else {
       bits.push('مفيش جهاز مربوط لسه');
     }
+    if (devType) bits.push('الجهاز: <b>' + esc(String(devType)) + '</b>');
     if (r && r.count) bits.push('محاولات من أجهزة تانية: <b>' + r.count + '</b>');
     return bits.join(' · ');
   }

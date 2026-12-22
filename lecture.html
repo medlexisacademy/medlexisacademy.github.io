@@ -133,10 +133,11 @@ button.act{width:100%;margin-top:14px;padding:13px;border:0;border-radius:14px;b
     } catch (e) { return false; }
   }
 
+  function devLabel(){ var u=navigator.userAgent||""; var t=/iPhone|iPad|iPod/i.test(u)?"آيفون":/Android/i.test(u)?"أندرويد":/Windows/i.test(u)?"ويندوز":/Macintosh|Mac OS X/i.test(u)?"ماك":/Linux/i.test(u)?"لينكس":"جهاز"; var b=/CriOS|Chrome/i.test(u)?"كروم":/Firefox/i.test(u)?"فايرفوكس":/Safari/i.test(u)?"سفاري":""; return b ? (t+" · "+b) : t; }
   function enter(code) {
     if (!code) { say("اكتب الكود الأول.", false); return; }
     say("بندخلك…", true);
-    post({ action: "invlogin", code: code }).then(function (res) {
+    post({ action: "invlogin", code: code, device: devLabel() }).then(function (res) {
       if (!res || !res.ok) {
         var e = (res && res.error) || "";
         say(e === "revoked" ? "اللينك ده اتوقف." : e === "serial" ? "الحصة مش متاحة دلوقتي." : "الكود مش مظبوط.", false);

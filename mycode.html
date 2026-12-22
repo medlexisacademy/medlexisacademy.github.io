@@ -71,6 +71,7 @@ main.pg{padding-top:14px;max-width:560px;margin:0 auto;}
 </main>
 
 <script>
+  function devLabel(){ var u=navigator.userAgent||""; var t=/iPhone|iPad|iPod/i.test(u)?"آيفون":/Android/i.test(u)?"أندرويد":/Windows/i.test(u)?"ويندوز":/Macintosh|Mac OS X/i.test(u)?"ماك":/Linux/i.test(u)?"لينكس":"جهاز"; var b=/CriOS|Chrome/i.test(u)?"كروم":/Firefox/i.test(u)?"فايرفوكس":/Safari/i.test(u)?"سفاري":""; return b ? (t+" · "+b) : t; }
 /* صفحة كود الطالب: بترجّع الاسم والكورس والكود والحالة بس.
    الكود مش بيتخزن ومش بيتطبع في الكونسول ومش بيدخل في أي لينك. */
 (function () {
@@ -159,7 +160,7 @@ main.pg{padding-top:14px;max-width:560px;margin:0 auto;}
     btn.disabled = true; btn.textContent = "بندور على طلبك...";
     var payload = { serial: serial, phone: phone };
     if (code4) payload.last4 = code4;
-    post({ action: "getcode", data: payload })
+    post({ action: "getcode", data: payload, device: devLabel() })
       .then(function (r) {
         busy = false; btn.disabled = false; btn.textContent = "شوف كودي";
         if (!r) { say("مش قادر أوصل للسيرفر — جرّب تاني."); return; }
