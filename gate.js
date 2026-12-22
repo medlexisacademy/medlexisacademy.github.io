@@ -710,6 +710,37 @@
   var tickN = 0;
   (function loop() { tick(); if (tickN++ < 40) setTimeout(loop, 400); })();
 
+  /* قفل إعدادات الأمان بالبصمة (البصمة هنا بس — اللوحة نفسها بتفتح على طول) */
+  function askBio() {
+    var ov = document.createElement("div");
+    ov.id = "mdx-bioask";
+    ov.style.cssText = "position:fixed;inset:0;background:rgba(8,24,40,.6);z-index:100003;display:flex;align-items:flex-end;justify-content:center;padding:16px 16px calc(env(safe-area-inset-bottom,0px) + 10vh);";
+    ov.innerHTML = '<div style="background:#fff;border-radius:18px;padding:16px;max-width:360px;width:100%;font-family:inherit;text-align:center;">' +
+      '<div style="font-size:14px;font-weight:900;color:#0d2f4f;margin:0 0 6px;">إعدادات الأمان مقفولة</div>' +
+      '<div id="ba-msg" style="font-size:12.5px;font-weight:800;color:#5a6b7d;line-height:1.8;margin:0 0 10px;">بنطلب بصمة الجهاز…</div>' +
+      '<button type="button" id="ba-try" style="display:none;width:100%;border:0;border-radius:12px;background:#0f7d4f;color:#fff;font-family:inherit;font-size:14px;font-weight:900;padding:13px;">جرّب البصمة تاني</button>' +
+      '<button type="button" id="ba-no" style="width:100%;margin-top:8px;border:1px solid #dbe6f2;border-radius:12px;background:#fff;color:#12357a;font-family:inherit;font-size:13px;font-weight:800;padding:11px;">إلغاء</button></div>';
+    document.body.appendChild(ov);
+    var msg = document.getElementById("ba-msg"), tr = document.getElementById("ba-try");
+    function done() { var o = document.getElementById("mdx-bioask"); if (o) o.remove(); }
+    document.getElementById("ba-no").addEventListener("click", done);
+    function run() {
+      bioCheck(function (ok) {
+        if (ok) { done(); try { window.__mdxOpenLockSettings(); } catch (e) {} return; }
+        msg.textContent = "البصمة ما اشتغلتش — الإعدادات لسه مقفولة. جرّب تاني.";
+        msg.style.color = "#a3231b"; tr.style.display = "block";
+      });
+    }
+    tr.addEventListener("click", function () { msg.textContent = "بنطلب بصمة الجهاز…"; msg.style.color = "#5a6b7d"; tr.style.display = "none"; run(); });
+    run();
+  }
+  function openSettingsGuarded() {
+    if (!enrolled()) { window.__mdxOpenLockSettings(); return; }
+    if (!window.PublicKeyCredential || !navigator.credentials || !navigator.credentials.get) { window.__mdxOpenLockSettings(); return; }
+    askBio();
+  }
+  window.__mdxOpenSettingsGuarded = openSettingsGuarded;
+
   /* زرار الإعدادات جوه «حسابي» */
   var tries = 0;
   (function addItem() {
@@ -718,7 +749,7 @@
       var b = document.createElement("button");
       b.type = "button"; b.id = "mdx-lockset-btn"; b.textContent = "إعدادات الأمان";
       b.style.cssText = "display:block;width:100%;border:0;background:transparent;font-family:inherit;font-size:13px;font-weight:800;color:#0d2f4f;padding:8px 10px;text-align:right;border-radius:8px;";
-      b.addEventListener("click", function () { if (!tok()) { alert("سجّل الدخول الأول"); return; } window.__mdxOpenLockSettings(); });
+      b.addEventListener("click", function () { if (!tok()) { alert("سجّل الدخول الأول"); return; } openSettingsGuarded(); });
       menu.insertBefore(b, menu.firstChild);
       return;
     }
