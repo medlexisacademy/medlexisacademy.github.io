@@ -339,7 +339,7 @@
     locked = true;
     var ov = document.createElement("div");
     ov.id = "mdx-lock";
-    ov.style.cssText = "position:fixed;inset:0;background:rgba(8,24,40,.72);backdrop-filter:blur(3px);z-index:100000;display:flex;align-items:center;justify-content:center;padding:20px;";
+    ov.style.cssText = "position:fixed;inset:0;background:rgba(8,24,40,.72);backdrop-filter:blur(3px);z-index:100000;display:flex;align-items:flex-end;justify-content:center;padding:20px 20px calc(env(safe-area-inset-bottom,0px) + 12vh);";
     ov.innerHTML = '<div style="background:#fff;border-radius:18px;padding:20px;max-width:340px;width:100%;font-family:inherit;text-align:center;">' +
       '<div style="font-size:15px;font-weight:900;color:#0d2f4f;margin:0 0 14px;">اللوحة مقفولة</div>' +
       '<button type="button" id="lk-bio" style="width:100%;border:0;border-radius:12px;background:#0f7d4f;color:#fff;font-family:inherit;font-size:15px;font-weight:900;padding:14px;">دخول بالبصمة</button>' +
