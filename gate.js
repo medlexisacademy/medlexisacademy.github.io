@@ -99,7 +99,7 @@
   }
   function run() {
     try {
-      buildBar(); hideFormAfterFirst(); blankGuard();
+      buildBar(); hideFormAfterFirst(); blankGuard(); panelTop();
       var panel = document.getElementById("panel");
       if (panel && !panel.hidden) { var be = document.getElementById("mdx-boot-err"); if (be) be.remove(); }
     } catch (e) {}
@@ -116,6 +116,65 @@
   if (window.MutationObserver) {
     try { new MutationObserver(function () { run(); }).observe(document.body, { childList: true, subtree: true }); } catch (e) {}
   }
+
+  /* أول حاجة في اللوحة: حسابي + التحكم والأمان */
+  function panelTop() {
+    var panel = document.getElementById("panel");
+    if (!panel || panel.hidden || document.getElementById("mdx-account-top")) return;
+    var box = document.createElement("div");
+    box.id = "mdx-account-top";
+    box.style.cssText = "display:flex;gap:8px;margin:0 0 14px;";
+    var b1 = document.createElement("button");
+    b1.type = "button"; b1.id = "mdx-acct-open"; b1.textContent = "حسابي";
+    var b2 = document.createElement("button");
+    b2.type = "button"; b2.id = "mdx-sec-open"; b2.textContent = "التحكم والأمان";
+    [b1, b2].forEach(function (x) {
+      x.style.cssText = "flex:1;border:1px solid #dbe6f2;border-radius:12px;background:#fff;color:#0d2f4f;font-family:inherit;font-size:14px;font-weight:900;padding:12px;";
+    });
+    b1.style.background = "#0d2f4f"; b1.style.color = "#fff"; b1.style.borderColor = "#0d2f4f";
+    b1.addEventListener("click", function () {
+      var open = function () { accountSheet(); };
+      if (typeof window.__mdxBioGate === "function") { window.__mdxBioGate(open); return; }
+      open();
+    });
+    b2.addEventListener("click", function () {
+      if (typeof window.__mdxOpenSettingsGuarded === "function") { window.__mdxOpenSettingsGuarded(); return; }
+      try { window.__mdxOpenLockSettings(); } catch (e) {}
+    });
+    box.appendChild(b1); box.appendChild(b2);
+    panel.insertBefore(box, panel.firstChild);
+  }
+  function accountSheet() {
+    if (document.getElementById("mdx-acct-sheet")) return;
+    var who = "";
+    try { who = (window.state && state.email) || ""; } catch (e) {}
+    if (!who) { var w = document.getElementById("who"); if (w) who = w.textContent || ""; }
+    var ov = document.createElement("div");
+    ov.id = "mdx-acct-sheet";
+    ov.style.cssText = "position:fixed;inset:0;background:rgba(8,24,40,.66);z-index:100005;display:flex;align-items:flex-end;justify-content:center;padding:16px 16px calc(env(safe-area-inset-bottom,0px) + 10vh);";
+    ov.innerHTML = '<div style="background:#fff;border-radius:18px;padding:16px;max-width:360px;width:100%;font-family:inherit;text-align:center;">' +
+      '<div style="font-size:14px;font-weight:900;color:#0d2f4f;margin:0 0 6px;">حسابي</div>' +
+      '<div style="font-size:12.5px;font-weight:800;color:#5a6b7d;margin:0 0 12px;direction:ltr;">' + (who || "—") + '</div>' +
+      '<button type="button" id="as-sec" style="width:100%;border:0;border-radius:12px;background:#1d5fd0;color:#fff;font-family:inherit;font-size:14px;font-weight:900;padding:12px;">التحكم والأمان</button>' +
+      '<button type="button" id="as-out" style="width:100%;margin-top:8px;border:1px solid #f0c9c9;border-radius:12px;background:#fff;color:#a3231b;font-family:inherit;font-size:14px;font-weight:800;padding:12px;">خروج</button>' +
+      '<button type="button" id="as-close" style="width:100%;margin-top:8px;border:1px solid #dbe6f2;border-radius:12px;background:#fff;color:#12357a;font-family:inherit;font-size:13px;font-weight:800;padding:11px;">إغلاق</button></div>';
+    document.body.appendChild(ov);
+    function close() { var o = document.getElementById("mdx-acct-sheet"); if (o) o.remove(); }
+    document.getElementById("as-close").addEventListener("click", close);
+    document.getElementById("as-out").addEventListener("click", function () {
+      ["mdx-admin-token", "mdx-mydrosy-token", "mdx-adm-pk", "mdx-adm-tok", "mdx-adm-tkkey", "mdx-seen", "mdx-pk-ok", "mdx-pk-fail"].forEach(function (k) {
+        try { localStorage.removeItem(k); } catch (e) {}
+        try { sessionStorage.removeItem(k); } catch (e) {}
+      });
+      location.reload();
+    });
+    document.getElementById("as-sec").addEventListener("click", function () {
+      close();
+      if (typeof window.__mdxOpenSettingsGuarded === "function") { window.__mdxOpenSettingsGuarded(); return; }
+      try { window.__mdxOpenLockSettings(); } catch (e) {}
+    });
+  }
+  window.__mdxPanelTop = panelTop;
 
   /* شاشة الأجهزة */
   window.__mdxDevices = function () {
@@ -754,7 +813,7 @@
   }
   function canBio() { return enrolled() && window.PublicKeyCredential && navigator.credentials && navigator.credentials.get; }
   function registerBio(cb) {
-    if (!window.PublicKeyCredential || !navigator.credentials || !navigator.credentials.create) { cb(false, "الموبايل ده مش بيدعم البصمة — استخدم الرقم السري أو الرسم."); return; }
+    if (!window.PublicKeyCredential || !navigator.credentials || !navigator.credentials.create) { cb(false, "المتصفح ده مش بيوصل لبصمة الموبايل — افتح اللوحة من كروم، أو استخدم الرقم السري أو الرسم."); return; }
     if (!tok()) { cb(false, "سجّل الدخول الأول."); return; }
     var ch = new Uint8Array(32); crypto.getRandomValues(ch);
     var uid = new Uint8Array(16); crypto.getRandomValues(uid);
