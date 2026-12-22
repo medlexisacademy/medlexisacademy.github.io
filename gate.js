@@ -26,7 +26,12 @@
       x.style.cssText = "display:block;width:100%;border:0;background:transparent;font-family:inherit;font-size:13px;font-weight:800;color:#0d2f4f;padding:8px 10px;text-align:right;border-radius:8px;";
     });
     menu.appendChild(out);
-    b.addEventListener("click", function (e) { e.stopPropagation(); menu.style.display = (menu.style.display === "none" ? "block" : "none"); });
+    function toggleMenu() { menu.style.display = (menu.style.display === "none" ? "block" : "none"); }
+    b.addEventListener("click", function (e) {
+      e.stopPropagation();
+      if (typeof window.__mdxBioGate === "function") { window.__mdxBioGate(toggleMenu); return; }
+      toggleMenu();
+    });
     document.addEventListener("click", function () { menu.style.display = "none"; });
     out.addEventListener("click", function () { clearAll(); location.reload(); });
     wrap.appendChild(b); wrap.appendChild(menu);
@@ -681,9 +686,11 @@
   /* قفل أول ما الصفحة تفتح: بصمة على طول بدل شاشة الإعدادات */
   var startupDone = false;
   function startupLock() {
-    /* اتقفل: مفيش أي طلب بصمة تلقائي عند فتح الصفحة. البصمة بتبقى بطلب منه هو بس. */
+    if (startupDone) return;
+    if (!tok() || !enrolled()) return;
     startupDone = true;
-    return;
+    if (sessionOk()) return;
+    lockNow();
   }
   /* مفيش بصمة متسجلة: افتح الإعدادات مرة واحدة عشان يسجلها */
   var autoDone = false;
@@ -711,7 +718,7 @@
   (function loop() { tick(); if (tickN++ < 40) setTimeout(loop, 400); })();
 
   /* قفل إعدادات الأمان بالبصمة (البصمة هنا بس — اللوحة نفسها بتفتح على طول) */
-  function askBio() {
+  function askBio(onOk) {
     var ov = document.createElement("div");
     ov.id = "mdx-bioask";
     ov.style.cssText = "position:fixed;inset:0;background:rgba(8,24,40,.6);z-index:100003;display:flex;align-items:flex-end;justify-content:center;padding:16px 16px calc(env(safe-area-inset-bottom,0px) + 10vh);";
@@ -726,7 +733,7 @@
     document.getElementById("ba-no").addEventListener("click", done);
     function run() {
       bioCheck(function (ok) {
-        if (ok) { done(); try { window.__mdxOpenLockSettings(); } catch (e) {} return; }
+        if (ok) { done(); try { (onOk || function () { window.__mdxOpenLockSettings(); })(); } catch (e) {} return; }
         msg.textContent = "البصمة ما اشتغلتش — الإعدادات لسه مقفولة. جرّب تاني.";
         msg.style.color = "#a3231b"; tr.style.display = "block";
       });
@@ -734,12 +741,14 @@
     tr.addEventListener("click", function () { msg.textContent = "بنطلب بصمة الجهاز…"; msg.style.color = "#5a6b7d"; tr.style.display = "none"; run(); });
     run();
   }
+  function canBio() { return enrolled() && window.PublicKeyCredential && navigator.credentials && navigator.credentials.get; }
   function openSettingsGuarded() {
-    if (!enrolled()) { window.__mdxOpenLockSettings(); return; }
-    if (!window.PublicKeyCredential || !navigator.credentials || !navigator.credentials.get) { window.__mdxOpenLockSettings(); return; }
-    askBio();
+    if (!canBio()) { window.__mdxOpenLockSettings(); return; }
+    askBio(function () { window.__mdxOpenLockSettings(); });
   }
   window.__mdxOpenSettingsGuarded = openSettingsGuarded;
+  /* بوابة البصمة لأي حاجة تانية (زي «حسابي») */
+  window.__mdxBioGate = function (onOk) { if (!canBio()) { onOk(); return; } askBio(onOk); };
 
   /* زرار الإعدادات جوه «حسابي» */
   var tries = 0;
