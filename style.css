@@ -1474,3 +1474,12 @@ h2.h2-read .h2-arrow{font-size:15px;line-height:1;color:#1d5fd0;font-weight:900;
   nav.course-tabs a.book-tab{position:fixed!important;left:0!important;right:0!important;bottom:0!important;top:auto!important;z-index:9990!important;margin:0!important;border-radius:0!important;min-height:52px!important;height:52px!important;display:flex!important;align-items:center!important;justify-content:center!important;box-shadow:0 -2px 10px rgba(12,42,72,.14)!important;transform:none!important;padding:0 12px!important;font-size:15px!important;}
   body{padding-bottom:calc(60px + env(safe-area-inset-bottom,0px))!important;}
 }
+
+/* ===== لغة تصميم اللوحة: هيدر كحلي غامق زي شاشة الدخول ===== */
+.site-head{background:#0d2f4f!important;border-bottom:0!important;box-shadow:0 6px 18px -14px rgba(0,0,0,.5);}
+.site-head .brand-text strong{color:#fff!important;}
+.site-head .brand-text span,.site-head .brand-text .brand-en,.site-head .brand-text .brand-en .bwrap,.site-head .brand-text .brand-en .bl{color:#b9d2ec!important;}
+.site-head .brand-mark{background:linear-gradient(150deg,#1d5fd0,#3f86e8)!important;color:#fff!important;box-shadow:none!important;}
+.site-head .nav a{background:rgba(255,255,255,.10)!important;color:#eaf3ff!important;border-color:rgba(255,255,255,.22)!important;}
+.site-head .nav a[aria-current="page"]{background:#1d5fd0!important;border-color:#1d5fd0!important;color:#fff!important;}
+.site-head .float-account{color:#eaf3ff!important;background:rgba(255,255,255,.10)!important;border-color:rgba(255,255,255,.22)!important;}
