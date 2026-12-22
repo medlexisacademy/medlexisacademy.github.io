@@ -531,8 +531,8 @@
       sec("الرقم السري",
         '<div id="as-pin-state" style="font-size:12px;font-weight:800;color:#8a98a8;margin:0 0 8px;"></div>' +
         '<div id="as-pin-box" style="display:none;">' +
-        '<input id="as-pin-old" type="password" inputmode="numeric" maxlength="12" dir="ltr" placeholder="الرقم السري الحالي" style="display:none;width:100%;box-sizing:border-box;padding:11px;border:1px solid #dde8f5;border-radius:10px;font-size:15px;text-align:center;letter-spacing:3px;margin:0 0 8px;">' +
-        '<input id="as-pin-new" type="password" inputmode="numeric" maxlength="12" dir="ltr" placeholder="6 أرقام على الأقل" style="width:100%;box-sizing:border-box;padding:11px;border:1px solid #dde8f5;border-radius:10px;font-size:15px;text-align:center;letter-spacing:3px;">' +
+        '<input id="as-pin-old" type="password" autocomplete="new-password" inputmode="numeric" maxlength="12" dir="ltr" placeholder="الرقم السري الحالي" style="display:none;width:100%;box-sizing:border-box;padding:11px;border:1px solid #dde8f5;border-radius:10px;font-size:15px;text-align:center;letter-spacing:3px;margin:0 0 8px;">' +
+        '<input id="as-pin-new" type="password" autocomplete="new-password" inputmode="numeric" maxlength="12" dir="ltr" placeholder="6 أرقام على الأقل" style="width:100%;box-sizing:border-box;padding:11px;border:1px solid #dde8f5;border-radius:10px;font-size:15px;text-align:center;letter-spacing:3px;">' +
         '<div style="margin-top:8px;">' + btn("as-pin-save", "حفظ الرقم السري") + '</div>' +
         '<div id="as-pin-note" style="font-size:12.5px;font-weight:800;color:#0a6b3d;margin:8px 0 0;min-height:16px;"></div></div>' +
         btn("as-pin", "حدد رقم سري جديد")) +
@@ -681,15 +681,16 @@
   /* قفل أول ما الصفحة تفتح: بصمة على طول بدل شاشة الإعدادات */
   var startupDone = false;
   function startupLock() {
-    if (startupDone) return;
-    if (!tok() || !enrolled()) return;
+    /* اتقفل: مفيش أي طلب بصمة تلقائي عند فتح الصفحة. البصمة بتبقى بطلب منه هو بس. */
     startupDone = true;
-    if (sessionOk()) return;
-    lockNow();
+    return;
   }
   /* مفيش بصمة متسجلة: افتح الإعدادات مرة واحدة عشان يسجلها */
   var autoDone = false;
   function autoSettings() {
+    /* اتقفل: الإعدادات مبتتفتحش لوحدها */
+    autoDone = true;
+    return;
     if (autoDone || enrolled() || !tok()) return;
     var panel = document.getElementById("panel");
     if (!panel || panel.hidden) return;
