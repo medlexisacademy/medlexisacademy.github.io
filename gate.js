@@ -20,17 +20,15 @@
     b.style.cssText = "border:0;border-radius:8px;background:#1d5fd0;color:#fff;font-family:inherit;font-size:12px;font-weight:800;padding:7px 12px;white-space:nowrap;";
     var menu = document.createElement("div");
     menu.style.cssText = "display:none;position:absolute;top:36px;left:0;background:#fff;border:1px solid #dbe6f2;border-radius:10px;box-shadow:0 10px 24px -12px rgba(12,42,72,.5);padding:6px;z-index:99999;min-width:140px;";
-    var out = document.createElement("button"), inn = document.createElement("button");
+    var out = document.createElement("button");
     out.type = "button"; out.textContent = "خروج";
-    inn.type = "button"; inn.textContent = "تسجيل الدخول";
-    [out, inn].forEach(function (x) {
+    [out].forEach(function (x) {
       x.style.cssText = "display:block;width:100%;border:0;background:transparent;font-family:inherit;font-size:13px;font-weight:800;color:#0d2f4f;padding:8px 10px;text-align:right;border-radius:8px;";
     });
-    menu.appendChild(out); menu.appendChild(inn);
+    menu.appendChild(out);
     b.addEventListener("click", function (e) { e.stopPropagation(); menu.style.display = (menu.style.display === "none" ? "block" : "none"); });
     document.addEventListener("click", function () { menu.style.display = "none"; });
     out.addEventListener("click", function () { clearAll(); location.reload(); });
-    inn.addEventListener("click", function () { try { sessionStorage.removeItem("mdx-pk-ok"); } catch (e) {} location.reload(); });
     wrap.appendChild(b); wrap.appendChild(menu);
     var dev = document.createElement("button");
     dev.type = "button"; dev.id = "mdx-dev-btn"; dev.textContent = "الأجهزة";
@@ -720,7 +718,7 @@
       b.type = "button"; b.id = "mdx-lockset-btn"; b.textContent = "إعدادات الأمان";
       b.style.cssText = "display:block;width:100%;border:0;background:transparent;font-family:inherit;font-size:13px;font-weight:800;color:#0d2f4f;padding:8px 10px;text-align:right;border-radius:8px;";
       b.addEventListener("click", function () { if (!tok()) { alert("سجّل الدخول الأول"); return; } window.__mdxOpenLockSettings(); });
-      menu.appendChild(b);
+      menu.insertBefore(b, menu.firstChild);
       return;
     }
     if (tries++ < 40) setTimeout(addItem, 250);
