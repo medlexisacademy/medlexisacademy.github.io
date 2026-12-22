@@ -145,6 +145,13 @@ input,select,textarea{min-height:44px !important;border-radius:12px !important;b
           <p class="muted" style="margin:6px 0 0;font-size:11px;">جرّبت ٣ مرات. لو الرقم الأساسي مش معاك، اكتب الرقم الاحتياطي هنا.</p>
         </div>
         <div class="acts" style="margin-top:12px;"><button class="btn ok wide" type="button" id="l-code-btn">ابعتلي كود على الإيميل</button></div>
+        <div class="acts" style="margin-top:8px;"><button class="btn wide" type="button" id="l-pw-btn" style="background:#0d2f4f;color:#fff">الدخول بكلمة المرور</button></div>
+        <div id="l-pw-box" hidden>
+          <label for="l-pass">كلمة المرور</label>
+          <input id="l-pass" type="password" dir="ltr" autocomplete="current-password" placeholder="8 حروف على الأقل">
+          <div class="acts" style="margin-top:10px;"><button class="btn ok wide" type="button" id="l-pw-go">دخول</button></div>
+          <p class="muted" style="margin:8px 0 0;font-size:11.5px;">لو مفيش كلمة مرور لسه: ادخل بكود الإيميل مرة واحدة، وبعدها حدّدها من «الحساب» جوه اللوحة.</p>
+        </div>
         <p class="err" id="l-err" style="margin:10px 0 0;font-size:13px;font-weight:800;min-height:18px;"></p>
         <div class="acts" style="margin-top:10px;display:none" id="bio-row"><button class="btn wide" type="button" id="l-bio-btn" style="background:#0f7d4f;color:#fff">دخول بالبصمة</button></div>
         <p class="muted" id="stamp" style="margin-top:6px;font-size:11px;color:#7f96ad;">نسخة v33</p>
@@ -1055,6 +1062,42 @@ input,select,textarea{min-height:44px !important;border-radius:12px !important;b
 
   document.getElementById("login-form").addEventListener("submit", function (e) { e.preventDefault(); sendCode(); });
 
+  /* دخول بكلمة المرور — من غير كود إيميل */
+  (function () {
+    var tb = document.getElementById("l-pw-btn"), box = document.getElementById("l-pw-box"), go = document.getElementById("l-pw-go");
+    if (!tb || !box || !go) return;
+    tb.addEventListener("click", function () {
+      box.hidden = !box.hidden;
+      tb.textContent = box.hidden ? "الدخول بكلمة المرور" : "إخفاء كلمة المرور";
+      if (!box.hidden) { try { document.getElementById("l-pass").focus(); } catch (e) {} }
+    });
+    function doPw() {
+      var em = (document.getElementById("l-email").value || "").trim();
+      var pw = document.getElementById("l-pass").value || "";
+      var remEl = document.getElementById("l-remember");
+      if (!em || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) { lmsg("الإيميل مش صح"); return; }
+      if (pw.length < 8) { lmsg("كلمة المرور 8 حروف على الأقل."); return; }
+      go.disabled = true; go.textContent = "بندخل...";
+      post({ action: "login", data: { email: em, password: pw, nocode: true, remember: remEl ? !!remEl.checked : true, device: (window.__mdxDeviceId ? window.__mdxDeviceId() : "") } })
+        .then(function (res) {
+          go.disabled = false; go.textContent = "دخول";
+          if (!res || res.ok !== true || !res.token) {
+            var e2 = String((res && res.error) || "");
+            lmsg(e2 === "locked" ? "محاولات كتير — استنى 15 دقيقة." : (e2 === "bad" ? "الإيميل أو كلمة المرور مش مظبوطين." : "مش عارفين ندخل دلوقتي — جرّب تاني."));
+            return;
+          }
+          token = res.token;
+          try { localStorage.setItem("mdx-seen", "1"); } catch (e) {}
+          if (remEl && remEl.checked === false) { try { sessionStorage.setItem(KEY, token); localStorage.removeItem(KEY); } catch (e) {} }
+          else { try { localStorage.setItem(KEY, token); sessionStorage.removeItem(KEY); } catch (e) {} }
+          load();
+        })
+        .catch(function () { go.disabled = false; go.textContent = "دخول"; lmsg("النت مش واصل. جرّب تاني."); });
+    }
+    go.addEventListener("click", doPw);
+    document.getElementById("l-pass").addEventListener("keydown", function (ev) { if (ev.key === "Enter") { ev.preventDefault(); doPw(); } });
+  })();
+
   function lmsg(t, ok) {
     var m = document.getElementById("l-err") || err;
     if (!m) { try { alert(t || ""); } catch (e) {} return; }
@@ -1122,7 +1165,7 @@ input,select,textarea{min-height:44px !important;border-radius:12px !important;b
             lmsg("");
             cooldown(s2);
           } else if (/sendfail|mail|smtp|quota/.test(why)) { lmsg("الإيميل مش بيتبعت دلوقتي — جرّب تاني بعد شوية"); }
-          else if (String(res.reason || res.error || "").toLowerCase() === "noaccess") { lmsg("الإيميل مش بيتبعت من السيرفر دلوقتي — محتاج تفعيل صلاحية الإرسال في حساب جوجل بتاع الأكاديمية. جرّب تاني بعد التفعيل."); }
+          else if (String(res.reason || res.error || "").toLowerCase() === "noaccess") { lmsg("الإيميل أو الرقم السري مش مطابق. اتأكد إن الرقم اللي في خانة «الرقم السري» هو رقمك بالكامل (11 رقم) وجرّب تاني."); }
           else { lmsg("مفيش كود اتبعت — السبب: " + (window.__mdxAr ? window.__mdxAr(res.reason || res.error) : "خطأ")); }
           return;
         }
