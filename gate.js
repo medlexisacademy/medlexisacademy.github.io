@@ -241,7 +241,7 @@
   function ls(k) { try { return localStorage.getItem(k) || ""; } catch (e) { return ""; } }
   function set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
   function lockMs() { var v = Number(ls(LK) || 60000); return (v === 10000 || v === 20000 || v === 60000) ? v : 60000; }
-  function bioOn() { return ls(ON) !== "0" && !!ls(PK); }
+  function bioOn() { return ls(ON) !== "0" && !!tok(); }
   function tok() { return ls(TK) || (function () { try { return sessionStorage.getItem(TK) || ""; } catch (e) { return ""; } })(); }
   function b64u(str) { var s = str.replace(/-/g, "+").replace(/_/g, "/"); while (s.length % 4) s += "="; var bin = atob(s), b = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) b[i] = bin.charCodeAt(i); return b; }
 
@@ -366,7 +366,13 @@
       } catch (e) {}
     }
     document.getElementById("lk-bio").addEventListener("click", function () {
-      bioCheck(function (ok) { if (ok) open(); else document.getElementById("lk-err").textContent = "البصمة ما اشتغلتش — استخدم الرقم السري."; });
+      var err = document.getElementById("lk-err");
+      if (!enrolled()) {
+        err.textContent = "بنطلب منك تسجل البصمة...";
+        registerBio(function (ok, m) { if (ok) { open(); return; } err.textContent = m || "مش عارفين نسجل البصمة — استخدم الرقم السري."; });
+        return;
+      }
+      bioCheck(function (ok) { if (ok) open(); else err.textContent = "البصمة ما اشتغلتش — استخدم الرقم السري."; });
     });
     document.getElementById("lk-patbtn").addEventListener("click", function () {
       if (!window.__mdxPatternUnlock) { document.getElementById("lk-err").textContent = "الرسم مش متاح."; return; }
@@ -387,7 +393,6 @@
       if (window.__mdxWho && window.__mdxWho.known && window.__mdxWho.pin === false) { pinEnroll(function () { open(); }); return; }
       pinCheck(function (ok) { if (ok) open(); else document.getElementById("lk-err").textContent = ""; });
     });
-    bioCheck(function (ok) { if (ok) open(); });
   }
 
   var t = null;
@@ -692,7 +697,7 @@
   var startupDone = false;
   function startupLock() {
     if (startupDone) return;
-    if (!tok() || !enrolled()) return;
+    if (!bioOn()) return;
     startupDone = true;
     if (sessionOk()) return;
     lockNow();
@@ -715,6 +720,7 @@
       var r = document.getElementById("bio-row"); if (r) r.style.display = "none";
       var b = document.getElementById("bio-setup"); if (b) b.style.display = "none";
       startupLock(); autoSettings();
+      if (tok() && !(window.__mdxWho && window.__mdxWho.known) && !window.__mdxWhoAsked) { window.__mdxWhoAsked = 1; try { window.__mdxLoadWho(); } catch (e) {} }
     } catch (e) {}
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", tick);
@@ -747,13 +753,73 @@
     run();
   }
   function canBio() { return enrolled() && window.PublicKeyCredential && navigator.credentials && navigator.credentials.get; }
+  function registerBio(cb) {
+    if (!window.PublicKeyCredential || !navigator.credentials || !navigator.credentials.create) { cb(false, "الموبايل ده مش بيدعم البصمة — استخدم الرقم السري أو الرسم."); return; }
+    if (!tok()) { cb(false, "سجّل الدخول الأول."); return; }
+    var ch = new Uint8Array(32); crypto.getRandomValues(ch);
+    var uid = new Uint8Array(16); crypto.getRandomValues(uid);
+    navigator.credentials.create({ publicKey: {
+      challenge: ch, rp: { id: location.hostname, name: "Medlexis Academy" },
+      user: { id: uid, name: "medlexis-admin-" + Date.now(), displayName: "Medlexis Admin" },
+      pubKeyCredParams: [{ type: "public-key", alg: -7 }, { type: "public-key", alg: -257 }],
+      authenticatorSelection: { authenticatorAttachment: "platform", userVerification: "required" }, timeout: 60000 } })
+      .then(function (cred) {
+        if (!cred) { cb(false, "مش عارفين نسجل البصمة — جرّب تاني."); return; }
+        try { localStorage.setItem(PK, b64enc(cred.rawId)); } catch (e) {}
+        set(ON, "1"); markOk(); cb(true);
+      })
+      .catch(function () { cb(false, "البصمة اتلغت أو مش مدعومة."); });
+  }
+  function gateActive() { return bioOn(); }
+  /* كارت واحد لكل الأقسام المقفولة: بصمة / رسم / رقم سري */
+  function gatePrompt(onOk, titleText) {
+    var ov = document.createElement("div");
+    ov.id = "mdx-gateask";
+    ov.style.cssText = "position:fixed;inset:0;background:rgba(8,24,40,.66);z-index:100003;display:flex;align-items:flex-end;justify-content:center;padding:16px 16px calc(env(safe-area-inset-bottom,0px) + 10vh);";
+    var hasPk = enrolled(), who = window.__mdxWho || {};
+    var bst = "width:100%;margin-top:8px;border:1px solid #dbe6f2;border-radius:12px;background:#fff;color:#12357a;font-family:inherit;font-size:14px;font-weight:800;padding:12px;";
+    var html = '<div style="background:#fff;border-radius:18px;padding:16px;max-width:360px;width:100%;font-family:inherit;text-align:center;">' +
+      '<div style="font-size:14px;font-weight:900;color:#0d2f4f;margin:0 0 6px;">' + (titleText || "محتاج بصمتك") + '</div>' +
+      '<div id="ga-msg" style="font-size:12.5px;font-weight:800;color:#5a6b7d;line-height:1.8;margin:0 0 10px;">افتح بالبصمة أو الرقم السري أو الرسم.</div>' +
+      '<button type="button" id="ga-fp" style="width:100%;border:0;border-radius:12px;background:#0f7d4f;color:#fff;font-family:inherit;font-size:14.5px;font-weight:900;padding:13px;">' + (hasPk ? "دخول بالبصمة" : "سجّل بصمة") + '</button>';
+    if (who.known && who.pattern) html += '<button type="button" id="ga-pat" style="' + bst + '">الرسم</button>';
+    if (who.known && who.pin) html += '<button type="button" id="ga-pin" style="' + bst + '">الرقم السري</button>';
+    html += '<button type="button" id="ga-no" style="width:100%;margin-top:8px;border:1px solid #dbe6f2;border-radius:12px;background:#fff;color:#12357a;font-family:inherit;font-size:13px;font-weight:800;padding:11px;">إلغاء</button></div>';
+    ov.innerHTML = html;
+    document.body.appendChild(ov);
+    function done() { var o = document.getElementById("mdx-gateask"); if (o) o.remove(); }
+    var msg = document.getElementById("ga-msg");
+    document.getElementById("ga-no").addEventListener("click", done);
+    document.getElementById("ga-fp").addEventListener("click", function () {
+      if (!enrolled()) {
+        msg.style.color = "#5a6b7d"; msg.textContent = "بنطلب منك تسجل البصمة...";
+        registerBio(function (ok, m) { if (ok) { done(); try { onOk(); } catch (e) {} return; } msg.style.color = "#a3231b"; msg.textContent = m || "مش عارفين نسجل البصمة."; });
+        return;
+      }
+      bioCheck(function (ok) {
+        if (ok) { done(); try { onOk(); } catch (e) {} return; }
+        msg.style.color = "#a3231b"; msg.textContent = "البصمة ما اشتغلتش — جرّب الرقم السري.";
+      });
+    });
+    var gp = document.getElementById("ga-pat");
+    if (gp) gp.addEventListener("click", function () {
+      if (!window.__mdxPatternUnlock) { msg.style.color = "#a3231b"; msg.textContent = "الرسم مش متاح."; return; }
+      done();
+      window.__mdxPatternUnlock(function () { try { onOk(); } catch (e) {} }, function () { gatePrompt(onOk, titleText); });
+    });
+    var gk = document.getElementById("ga-pin");
+    if (gk) gk.addEventListener("click", function () {
+      done();
+      pinCheck(function (ok) { if (ok) { try { onOk(); } catch (e) {} } else { gatePrompt(onOk, titleText); } });
+    });
+  }
   function openSettingsGuarded() {
-    if (!canBio()) { window.__mdxOpenLockSettings(); return; }
-    askBio(function () { window.__mdxOpenLockSettings(); });
+    if (!gateActive()) { window.__mdxOpenLockSettings(); return; }
+    gatePrompt(function () { window.__mdxOpenLockSettings(); }, "إعدادات الأمان مقفولة");
   }
   window.__mdxOpenSettingsGuarded = openSettingsGuarded;
-  /* بوابة البصمة لأي حاجة تانية (زي «حسابي») */
-  window.__mdxBioGate = function (onOk) { if (!canBio()) { onOk(); return; } askBio(onOk); };
+  /* بوابة البصمة لأي حاجة تانية (زي «حسابي» و«الأجهزة») */
+  window.__mdxBioGate = function (onOk) { if (!gateActive()) { onOk(); return; } gatePrompt(onOk); };
 
   /* زرار الإعدادات جوه «حسابي» */
   var tries = 0;
