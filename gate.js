@@ -777,11 +777,13 @@
     ov.id = "mdx-gateask";
     ov.style.cssText = "position:fixed;inset:0;background:rgba(8,24,40,.66);z-index:100003;display:flex;align-items:flex-end;justify-content:center;padding:16px 16px calc(env(safe-area-inset-bottom,0px) + 10vh);";
     var hasPk = enrolled(), who = window.__mdxWho || {};
+    var none = !hasPk && !(who.known && (who.pin || who.pattern));
     var bst = "width:100%;margin-top:8px;border:1px solid #dbe6f2;border-radius:12px;background:#fff;color:#12357a;font-family:inherit;font-size:14px;font-weight:800;padding:12px;";
     var html = '<div style="background:#fff;border-radius:18px;padding:16px;max-width:360px;width:100%;font-family:inherit;text-align:center;">' +
       '<div style="font-size:14px;font-weight:900;color:#0d2f4f;margin:0 0 6px;">' + (titleText || "محتاج بصمتك") + '</div>' +
-      '<div id="ga-msg" style="font-size:12.5px;font-weight:800;color:#5a6b7d;line-height:1.8;margin:0 0 10px;">افتح بالبصمة أو الرقم السري أو الرسم.</div>' +
+      '<div id="ga-msg" style="font-size:12.5px;font-weight:800;color:#5a6b7d;line-height:1.8;margin:0 0 10px;">' + (none ? "مفيش قفل متسجل لسه — سجّل واحد دلوقتي، وبعد كده هيتقفل." : "افتح بالبصمة أو الرقم السري أو الرسم.") + '</div>' +
       '<button type="button" id="ga-fp" style="width:100%;border:0;border-radius:12px;background:#0f7d4f;color:#fff;font-family:inherit;font-size:14.5px;font-weight:900;padding:13px;">' + (hasPk ? "دخول بالبصمة" : "سجّل بصمة") + '</button>';
+    if (none) html += '<button type="button" id="ga-pinnew" style="' + bst + '">سجّل رقم سري</button>';
     if (who.known && who.pattern) html += '<button type="button" id="ga-pat" style="' + bst + '">الرسم</button>';
     if (who.known && who.pin) html += '<button type="button" id="ga-pin" style="' + bst + '">الرقم السري</button>';
     html += '<button type="button" id="ga-no" style="width:100%;margin-top:8px;border:1px solid #dbe6f2;border-radius:12px;background:#fff;color:#12357a;font-family:inherit;font-size:13px;font-weight:800;padding:11px;">إلغاء</button></div>';
@@ -806,6 +808,12 @@
       if (!window.__mdxPatternUnlock) { msg.style.color = "#a3231b"; msg.textContent = "الرسم مش متاح."; return; }
       done();
       window.__mdxPatternUnlock(function () { try { onOk(); } catch (e) {} }, function () { gatePrompt(onOk, titleText); });
+    });
+    var gn = document.getElementById("ga-pinnew");
+    if (gn) gn.addEventListener("click", function () {
+      done();
+      if (window.__mdxPinEnroll) { window.__mdxPinEnroll(); return; }
+      gatePrompt(onOk, titleText);
     });
     var gk = document.getElementById("ga-pin");
     if (gk) gk.addEventListener("click", function () {
