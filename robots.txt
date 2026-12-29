@@ -1,0 +1,18 @@
+User-agent: *
+Allow: /
+Disallow: /admin.html
+Disallow: /panel.html
+Disallow: /codes.html
+Disallow: /stats.html
+Disallow: /finance.html
+Disallow: /secret.html
+Disallow: /console-preview.html
+Disallow: /lecturer-panel.html
+Disallow: /lecturer-console.html
+Disallow: /lecturer-live.html
+Disallow: /payment.html
+Disallow: /my.html
+Disallow: /mycode.html
+Disallow: /att.html
+
+Sitemap: https://medlexisacademy.github.io/sitemap.xml
