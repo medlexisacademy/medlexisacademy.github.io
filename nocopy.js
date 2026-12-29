@@ -106,3 +106,20 @@
     } catch (e) {}
   }
 })();
+
+/* Google Analytics — محمّل واحد للصفحات اللي مش شايلة التاج في الهيد.
+   الصفحات اللي فيها gtag أصلاً مبتتلمسش، فمفيش عدّ مزدوج. */
+(function () {
+  try {
+    if (window.gtag || window.__mdxGA) return;
+    window.__mdxGA = 1;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag("js", new Date());
+    window.gtag("config", "G-9GB6H92V43");
+    var s = document.createElement("script");
+    s.async = true;
+    s.src = "https://www.googletagmanager.com/gtag/js?id=G-9GB6H92V43";
+    (document.head || document.documentElement).appendChild(s);
+  } catch (e) {}
+})();
