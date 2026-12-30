@@ -148,3 +148,31 @@ document.addEventListener("click", function (e) {
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", run); else run();
   } catch (e) {}
 })();
+
+/* شعار الأكاديمية المعتمد بدل حرف M — نفس حجم المكان بالظبط */
+(function () {
+  try {
+    if (document.getElementById("mdx-logo-css")) return;
+    var st = document.createElement("style");
+    st.id = "mdx-logo-css";
+    st.textContent = ".brand-mark{background:transparent!important;box-shadow:none!important;border-radius:0!important;overflow:visible!important;}" +
+      ".brand-mark img{display:block;width:100%;height:100%;object-fit:contain;object-position:center;}";
+    document.head.appendChild(st);
+    var run = function () {
+      var marks = document.querySelectorAll(".brand-mark");
+      for (var i = 0; i < marks.length; i++) {
+        var m = marks[i];
+        if (m.querySelector("img")) continue;
+        m.textContent = "";
+        var img = document.createElement("img");
+        img.src = "/img/medlexis-logo.png";
+        img.srcset = "/img/medlexis-logo.png 1x, /img/medlexis-logo@2x.png 2x";
+        img.alt = "شعار أكاديمية ميدليكسيس";
+        img.width = 160; img.height = 138;
+        img.decoding = "async";
+        m.appendChild(img);
+      }
+    };
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", run); else run();
+  } catch (e) {}
+})();
