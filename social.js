@@ -6,7 +6,7 @@ window.MDX_SOCIAL = {
   tiktok:    "",   /* رابط حساب تيك توك */
   instagram: "",   /* رابط حساب إنستجرام */
   linkedin:  "",   /* رابط صفحة لينكد إن */
-  youtube:   ""    /* رابط القناة */
+  youtube:   "https://www.youtube.com/@medlexisacademy"    /* رابط القناة */
 };
 (function () {
   var map = window.MDX_SOCIAL || {};
