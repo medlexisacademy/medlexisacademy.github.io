@@ -127,3 +127,24 @@ document.addEventListener("click", function (e) {
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
   setTimeout(run, 900);
 })();
+
+/* الشعار النصي تحت اسم الأكاديمية — سطر واحد، على كل الصفحات */
+(function () {
+  var TAG = "بوابتك الشاملة لإتقان اللغة والتميز المهني";
+  try {
+    if (document.getElementById("mdx-brand-tag-css")) return;
+    var st = document.createElement("style");
+    st.id = "mdx-brand-tag-css";
+    st.textContent = ".brand-text .brand-tag{display:block;font-family:\"Tajawal\",\"Cairo\",sans-serif;font-weight:600;font-size:clamp(.62rem,2.9vw,.74rem);color:var(--muted,#5c7186);line-height:1.3;margin-top:2px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}";
+    document.head.appendChild(st);
+    var run = function () {
+      var host = document.querySelector(".brand-text");
+      if (!host || host.querySelector(".brand-tag")) return;
+      var s = document.createElement("span");
+      s.className = "brand-tag";
+      s.textContent = TAG;
+      host.appendChild(s);
+    };
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", run); else run();
+  } catch (e) {}
+})();
