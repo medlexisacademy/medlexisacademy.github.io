@@ -127,52 +127,92 @@ document.addEventListener("click", function (e) {
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
   setTimeout(run, 900);
 })();
-
-/* الشعار النصي تحت اسم الأكاديمية — سطر واحد، على كل الصفحات */
+/* ===== بلوك الهيدر: اللوجو + الاسم العربي + الشعار + الاسم الإنجليزي + الشعار الإنجليزي ===== */
 (function () {
-  var TAG = "بوابتك الشاملة لإتقان اللغة والتميز المهني";
+  var AR_NAME = "ميديا ليكسيس";
+  var AR_TAG  = "بوابتك الشاملة لإتقان اللغة والتميز المهني";
+  var EN_NAME = "MEDLEXIS";
+  var EN_TAG  = "Your comprehensive gateway to language mastery and professional excellence";
   try {
-    if (document.getElementById("mdx-brand-tag-css")) return;
-    var st = document.createElement("style");
-    st.id = "mdx-brand-tag-css";
-    st.textContent = ".brand-text .brand-tag{display:block;font-family:\"Tajawal\",\"Cairo\",sans-serif;font-weight:600;font-size:clamp(.62rem,2.9vw,.74rem);color:var(--muted,#5c7186);line-height:1.3;margin-top:2px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}";
-    document.head.appendChild(st);
+    if (!document.getElementById("mdx-brand-css")) {
+      var st = document.createElement("style");
+      st.id = "mdx-brand-css";
+      st.textContent =
+        ".site-head .brand{flex-direction:column!important;align-items:center!important;justify-content:center!important;text-align:center!important;gap:4px!important;width:100%!important;}" +
+        ".site-head .brand-mark{width:86px!important;height:86px!important;flex:0 0 86px!important;margin:0 auto!important;background:transparent!important;box-shadow:none!important;border-radius:0!important;}" +
+        ".site-head .brand-mark img{display:block;width:100%;height:100%;object-fit:contain;}" +
+        ".site-head .brand-text{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;text-align:center!important;gap:2px!important;width:100%!important;flex:0 0 auto!important;}" +
+        ".site-head .brand-text .mdx-b-ar{font-family:\"Tajawal\",\"Cairo\",sans-serif!important;font-weight:800!important;font-size:15.5px!important;line-height:1.25!important;color:var(--navy,#0b2b45)!important;letter-spacing:0!important;display:block!important;}" +
+        ".site-head .brand-text .mdx-b-tag{font-family:\"Tajawal\",\"Cairo\",sans-serif!important;font-weight:600!important;font-size:11.5px!important;line-height:1.35!important;color:#5c7186!important;display:block!important;max-width:300px!important;}" +
+        ".site-head .brand-text .mdx-b-en{font-family:\"Inter\",\"Segoe UI\",system-ui,sans-serif!important;font-weight:700!important;font-size:12.5px!important;letter-spacing:.18em!important;line-height:1.3!important;color:var(--navy,#0b2b45)!important;display:block!important;margin-top:2px!important;text-transform:uppercase!important;}" +
+        ".site-head .brand-text .mdx-b-entag{font-family:\"Inter\",\"Segoe UI\",system-ui,sans-serif!important;font-weight:500!important;font-size:10.5px!important;line-height:1.35!important;color:#5c7186!important;display:block!important;max-width:290px!important;letter-spacing:0!important;}" +
+        "@media(max-width:520px){" +
+          ".site-head .brand-mark{width:70px!important;height:70px!important;flex:0 0 70px!important;}" +
+          ".site-head .brand-text .mdx-b-ar{font-size:14px!important;}" +
+          ".site-head .brand-text .mdx-b-tag{font-size:10.5px!important;max-width:260px!important;}" +
+          ".site-head .brand-text .mdx-b-en{font-size:11px!important;letter-spacing:.16em!important;}" +
+          ".site-head .brand-text .mdx-b-entag{font-size:9.5px!important;max-width:250px!important;}" +
+        "}";
+      document.head.appendChild(st);
+    }
     var run = function () {
-      var host = document.querySelector(".brand-text");
-      if (!host || host.querySelector(".brand-tag")) return;
-      var s = document.createElement("span");
-      s.className = "brand-tag";
-      s.textContent = TAG;
-      host.appendChild(s);
-    };
-    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", run); else run();
-  } catch (e) {}
-})();
-
-/* شعار الأكاديمية المعتمد بدل حرف M — نفس حجم المكان بالظبط */
-(function () {
-  try {
-    if (document.getElementById("mdx-logo-css")) return;
-    var st = document.createElement("style");
-    st.id = "mdx-logo-css";
-    st.textContent = ".brand-mark{background:transparent!important;box-shadow:none!important;border-radius:0!important;overflow:visible!important;}" +
-      ".brand-mark img{display:block;width:100%;height:100%;object-fit:contain;object-position:center;}";
-    document.head.appendChild(st);
-    var run = function () {
-      var marks = document.querySelectorAll(".brand-mark");
-      for (var i = 0; i < marks.length; i++) {
-        var m = marks[i];
-        if (m.querySelector("img")) continue;
-        m.textContent = "";
+      var host = document.querySelector(".site-head .brand-text");
+      if (host && !host.querySelector(".mdx-b-ar")) {
+        host.innerHTML =
+          '<span class="mdx-b-ar">' + AR_NAME + '</span>' +
+          '<span class="mdx-b-tag">' + AR_TAG + '</span>' +
+          '<span class="mdx-b-en">' + EN_NAME + '</span>' +
+          '<span class="mdx-b-entag">' + EN_TAG + '</span>';
+      }
+      var mark = document.querySelector(".site-head .brand-mark");
+      if (mark && !mark.querySelector("img")) {
+        mark.textContent = "";
         var img = document.createElement("img");
         img.src = "/img/medlexis-logo.png";
         img.srcset = "/img/medlexis-logo.png 1x, /img/medlexis-logo@2x.png 2x";
-        img.alt = "شعار أكاديمية ميدليكسيس";
+        img.alt = "شعار ميديا ليكسيس";
         img.width = 160; img.height = 138;
         img.decoding = "async";
-        m.appendChild(img);
+        mark.appendChild(img);
       }
     };
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", run); else run();
   } catch (e) {}
+})();
+/* ===== بلوك اللون: الكحلي الغامق يتحول للأزرق النضيف #1d5fd0 ===== */
+(function () {
+  var MAP = {"#0b2b45":"#1d5fd0","#0d2f4f":"#1d5fd0","#12406e":"#1d5fd0","#103a5c":"#1a52b8"};
+  var RE = /#0b2b45|#0d2f4f|#12406e|#103a5c/gi;
+  function sub(s){ return s.replace(RE, function(m){ var k=m.toLowerCase(); return MAP[k]||m; }); }
+  function fixAttr(el){ try{ var s=el.getAttribute("style"); if(!s) return; var n=sub(s); if(n!==s) el.setAttribute("style",n); }catch(e){} }
+  function fixTree(root){
+    if(!root||root.nodeType!==1) return;
+    if(root.hasAttribute&&root.hasAttribute("style")) fixAttr(root);
+    if(root.querySelectorAll){
+      var els=root.querySelectorAll("[style]");
+      for(var i=0;i<els.length;i++) fixAttr(els[i]);
+      var sts=root.querySelectorAll("style");
+      for(var j=0;j<sts.length;j++){ var t=sts[j].textContent,nt=sub(t); if(nt!==t) sts[j].textContent=nt; }
+    }
+  }
+  try{
+    if(!document.getElementById("mdx-theme-vars")){
+      var v=document.createElement("style"); v.id="mdx-theme-vars";
+      v.textContent=":root{--navy:#1d5fd0!important;--navy-2:#1a52b8!important;}";
+      (document.head||document.documentElement).appendChild(v);
+    }
+  }catch(e){}
+  function run(){ fixTree(document.body); }
+  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",run); else run();
+  setTimeout(run,800); setTimeout(run,2200);
+  try{
+    var mo=new MutationObserver(function(ms){
+      for(var i=0;i<ms.length;i++){
+        var m=ms[i];
+        if(m.type==="attributes"&&m.target&&m.target.nodeType===1) fixAttr(m.target);
+        for(var k=0;k<m.addedNodes.length;k++){ var n=m.addedNodes[k]; if(n.nodeType===1) fixTree(n); }
+      }
+    });
+    mo.observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:["style"]});
+  }catch(e){}
 })();
