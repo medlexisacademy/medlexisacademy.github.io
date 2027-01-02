@@ -408,11 +408,15 @@
     ov.id = "mdx-lock";
     ov.style.cssText = "position:fixed;inset:0;background:rgba(8,24,40,.72);backdrop-filter:blur(3px);z-index:100000;display:flex;align-items:flex-end;justify-content:center;padding:20px 20px calc(env(safe-area-inset-bottom,0px) + 12vh);";
     ov.innerHTML = '<div style="background:#fff;border-radius:18px;padding:20px;max-width:340px;width:100%;font-family:inherit;text-align:center;">' +
-      '<div style="font-size:15px;font-weight:900;color:#0d2f4f;margin:0 0 14px;">اللوحة مقفولة</div>' +
+      '<div style="font-size:15px;font-weight:900;color:#0d2f4f;margin:0 0 6px;">اللوحة مقفولة</div>' +
+      '<div id="lk-hint" style="font-size:12.5px;font-weight:800;color:#5a6b7d;margin:0 0 14px;line-height:1.7;">بنطلب بصمتك…</div>' +
       '<button type="button" id="lk-bio" style="width:100%;border:0;border-radius:12px;background:#0f7d4f;color:#fff;font-family:inherit;font-size:15px;font-weight:900;padding:14px;">دخول بالبصمة</button>' +
-      '<button type="button" id="lk-patbtn" style="width:100%;margin-top:8px;border:1px solid #dbe6f2;border-radius:12px;background:#fff;color:#12357a;font-family:inherit;font-size:14px;font-weight:800;padding:12px;">الرسم</button>' +
-      '<button type="button" id="lk-pinbtn" style="width:100%;margin-top:8px;border:1px solid #dbe6f2;border-radius:12px;background:#fff;color:#12357a;font-family:inherit;font-size:14px;font-weight:800;padding:12px;">الرقم السري</button>' +
-      '<div id="lk-err" style="font-size:12px;font-weight:800;color:#a3231b;margin:8px 0 0;min-height:16px;"></div></div>';
+      '<div id="lk-err" style="font-size:12px;font-weight:800;color:#a3231b;margin:8px 0 0;min-height:16px;"></div>' +
+      '<div style="margin-top:6px;text-align:center;">' +
+      '<button type="button" id="lk-more" aria-label="خيارات تانية" style="border:0;background:transparent;color:#a9bccf;font-family:inherit;font-size:15px;font-weight:900;letter-spacing:2px;padding:6px 14px;cursor:pointer;">•••</button>' +
+      '<div id="lk-fb" style="display:none;margin-top:4px;">' +
+      '<button type="button" id="lk-pinbtn" style="width:100%;border:1px solid #dbe6f2;border-radius:12px;background:#fff;color:#12357a;font-family:inherit;font-size:13.5px;font-weight:800;padding:11px;">دخول بالرقم السري</button>' +
+      '</div></div></div>';
     document.body.appendChild(ov);
     window.__mdxPinEnroll = function () { pinEnroll(function () { open(); }); };
     function open() {
@@ -433,25 +437,45 @@
       }
       bioCheck(function (ok) { if (ok) open(); else err.textContent = "البصمة ما اشتغلتش — استخدم الرقم السري."; });
     });
-    document.getElementById("lk-patbtn").addEventListener("click", function () {
-      if (!window.__mdxPatternUnlock) { document.getElementById("lk-err").textContent = "الرسم مش متاح."; return; }
-      if (window.__mdxWho && window.__mdxWho.known && window.__mdxWho.pattern === false) {
-        document.getElementById("lk-err").textContent = "مفيش نمط متسجل لسه — ارسمه من إعدادات الأمان.";
-        if (!document.getElementById("lk-goset")) {
-          var gb = document.createElement("button");
-          gb.type = "button"; gb.id = "lk-goset"; gb.textContent = "افتح إعدادات البصمة";
-          gb.style.cssText = "width:100%;margin-top:8px;border:0;border-radius:12px;background:#1d5fd0;color:#fff;font-family:inherit;font-size:14px;font-weight:900;padding:12px;";
-          gb.addEventListener("click", function () { try { window.__mdxOpenLockSettings(); } catch (e) {} });
-          document.getElementById("lk-err").parentNode.appendChild(gb);
-        }
-        return;
-      }
-      window.__mdxPatternUnlock(function () { open(); }, function () { document.getElementById("lk-err").textContent = ""; });
-    });
     document.getElementById("lk-pinbtn").addEventListener("click", function () {
       if (window.__mdxWho && window.__mdxWho.known && window.__mdxWho.pin === false) { pinEnroll(function () { open(); }); return; }
       pinCheck(function (ok) { if (ok) open(); else document.getElementById("lk-err").textContent = ""; });
     });
+    document.getElementById("lk-more").addEventListener("click", function () {
+      var fb = document.getElementById("lk-fb");
+      if (fb) fb.style.display = (fb.style.display === "none" ? "block" : "none");
+    });
+    /* البصمة هي الأساسية: بنطلبها لوحدها أول ما القفل يظهر */
+    function hint(msg, bad) {
+      var h = document.getElementById("lk-hint");
+      if (!h) return;
+      h.textContent = msg;
+      h.style.color = bad ? "#8a5a00" : "#5a6b7d";
+    }
+    function autoBio() {
+      if (enrolled()) {
+        hint("حطّ بصمتك…", false);
+        bioCheck(function (ok) {
+          if (ok) { open(); return; }
+          hint("البصمة ما اشتغلتش — دوس «دخول بالبصمة» تاني، أو من ••• تحت للرقم السري.", true);
+        });
+        return;
+      }
+      if (!window.PublicKeyCredential || !navigator.credentials || !navigator.credentials.create) {
+        hint("الجهاز ده مش بيدعم البصمة — من ••• تحت تدخل بالرقم السري.", true);
+        return;
+      }
+      var asked = "";
+      try { asked = sessionStorage.getItem("mdx-bio-autoask") || ""; } catch (e) {}
+      if (asked) { hint("مفيش بصمة متسجلة على الجهاز ده — سجّلها من الزرار الأخضر، أو من ••• تحت للرقم السري.", true); return; }
+      try { sessionStorage.setItem("mdx-bio-autoask", "1"); } catch (e) {}
+      hint("بنطلب منك تسجل بصمتك مرة واحدة…", false);
+      registerBio(function (ok, m) {
+        if (ok) { open(); return; }
+        hint(m || "مش عارفين نسجل البصمة — من ••• تحت تدخل بالرقم السري.", true);
+      });
+    }
+    setTimeout(autoBio, 450);
   }
 
   var t = null;
@@ -597,11 +621,6 @@
         '<option value="60000"' + (lockMs() === 60000 ? " selected" : "") + '>دقيقة</option>' +
         '<option value="20000"' + (lockMs() === 20000 ? " selected" : "") + '>20 ثانية</option>' +
         '<option value="10000"' + (lockMs() === 10000 ? " selected" : "") + '>10 ثواني</option></select>') +
-      sec("الرسم (نمط ٩ نقط)",
-        '<div id="as-pat-state" style="font-size:12px;font-weight:800;color:#8a98a8;margin:0 0 8px;"></div>' +
-        '<div id="as-pat-box" style="display:none;"><div id="as-pat-host"></div>' +
-        '<div id="as-pat-note" style="font-size:12.5px;font-weight:800;color:#0a6b3d;margin:8px 0 0;min-height:16px;"></div></div>' +
-        btn("as-pat", "ارسم نمط جديد")) +
       sec("الرقم السري",
         '<div id="as-pin-state" style="font-size:12px;font-weight:800;color:#8a98a8;margin:0 0 8px;"></div>' +
         '<div id="as-pin-box" style="display:none;">' +
@@ -664,7 +683,8 @@
 
     /* الرسم */
     var patStage = 0;
-    document.getElementById("as-pat").addEventListener("click", function () {
+    var asPatBtn = document.getElementById("as-pat");
+    if (asPatBtn) asPatBtn.addEventListener("click", function () {
       var box = document.getElementById("as-pat-box");
       var host = document.getElementById("as-pat-host");
       var note = document.getElementById("as-pat-note");
@@ -840,10 +860,9 @@
     var bst = "width:100%;margin-top:8px;border:1px solid #dbe6f2;border-radius:12px;background:#fff;color:#12357a;font-family:inherit;font-size:14px;font-weight:800;padding:12px;";
     var html = '<div style="background:#fff;border-radius:18px;padding:16px;max-width:360px;width:100%;font-family:inherit;text-align:center;">' +
       '<div style="font-size:14px;font-weight:900;color:#0d2f4f;margin:0 0 6px;">' + (titleText || "محتاج بصمتك") + '</div>' +
-      '<div id="ga-msg" style="font-size:12.5px;font-weight:800;color:#5a6b7d;line-height:1.8;margin:0 0 10px;">' + (none ? "مفيش قفل متسجل لسه — سجّل واحد دلوقتي، وبعد كده هيتقفل." : "افتح بالبصمة أو الرقم السري أو الرسم.") + '</div>' +
+      '<div id="ga-msg" style="font-size:12.5px;font-weight:800;color:#5a6b7d;line-height:1.8;margin:0 0 10px;">' + (none ? "مفيش قفل متسجل لسه — سجّل واحد دلوقتي، وبعد كده هيتقفل." : "افتح بالبصمة أو الرقم السري.") + '</div>' +
       '<button type="button" id="ga-fp" style="width:100%;border:0;border-radius:12px;background:#0f7d4f;color:#fff;font-family:inherit;font-size:14.5px;font-weight:900;padding:13px;">' + (hasPk ? "دخول بالبصمة" : "سجّل بصمة") + '</button>';
     if (none) html += '<button type="button" id="ga-pinnew" style="' + bst + '">سجّل رقم سري</button>';
-    if (who.known && who.pattern) html += '<button type="button" id="ga-pat" style="' + bst + '">الرسم</button>';
     if (who.known && who.pin) html += '<button type="button" id="ga-pin" style="' + bst + '">الرقم السري</button>';
     html += '<button type="button" id="ga-no" style="width:100%;margin-top:8px;border:1px solid #dbe6f2;border-radius:12px;background:#fff;color:#12357a;font-family:inherit;font-size:13px;font-weight:800;padding:11px;">إلغاء</button></div>';
     ov.innerHTML = html;
@@ -861,12 +880,6 @@
         if (ok) { done(); try { onOk(); } catch (e) {} return; }
         msg.style.color = "#a3231b"; msg.textContent = "البصمة ما اشتغلتش — جرّب الرقم السري.";
       });
-    });
-    var gp = document.getElementById("ga-pat");
-    if (gp) gp.addEventListener("click", function () {
-      if (!window.__mdxPatternUnlock) { msg.style.color = "#a3231b"; msg.textContent = "الرسم مش متاح."; return; }
-      done();
-      window.__mdxPatternUnlock(function () { try { onOk(); } catch (e) {} }, function () { gatePrompt(onOk, titleText); });
     });
     var gn = document.getElementById("ga-pinnew");
     if (gn) gn.addEventListener("click", function () {
