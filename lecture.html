@@ -47,7 +47,9 @@ button.act{width:100%;margin-top:14px;padding:13px;border:0;border-radius:14px;b
   <div class="card hide" id="panel">
     <h1 id="who">—</h1>
     <p class="sub" id="when">—</p>
+    <div id="mdx-player" style="margin:0 0 10px;"></div>
     <a class="big" id="open-lecture" href="#" target="_blank" rel="noopener">افتح الحصة</a>
+    <a class="small" id="open-new" href="#" target="_blank" rel="noopener" style="display:none">لو الفيديو مش شغال هنا، افتحه في تاب جديد</a>
     <a class="small" id="att" href="/att.html">سجّل حضوري</a>
     <div class="note" id="pnote"></div>
   </div>
@@ -89,8 +91,36 @@ button.act{width:100%;margin-top:14px;padding:13px;border:0;border-radius:14px;b
     var a = $("open-lecture");
     if (link) { a.href = link; a.classList.remove("hide"); }
     else { a.classList.add("hide"); }
+    embedPlayer(link, l.title || "");
     $("att").href = "/att.html?c=" + encodeURIComponent(d.course || "");
   }
+  /* الفيديو بيتشغل جوه الصفحة عشان البصمة المتحركة تغطيه. أي لينك تاني (زووم مثلًا) بيفضل زرار عادي. */
+  function embedPlayer(link, title) {
+    var box = $("mdx-player"); if (!box) return;
+    box.innerHTML = "";
+    var openNew = $("open-new"); if (openNew) openNew.style.display = "none";
+    if (!link) return;
+    var drive = /drive\.google\.com\/file\/d\/([\w-]{10,})/.exec(link) || /drive\.google\.com\/open\?id=([\w-]{10,})/.exec(link) || /[?&]id=([\w-]{10,})/.exec(link);
+    var yt = /(?:youtu\.be\/|[?&]v=|\/embed\/)([\w-]{6,})/.exec(link);
+    var html = "";
+    if (drive) {
+      html = '<iframe src="https://drive.google.com/file/d/' + drive[1] + '/preview" allow="autoplay; fullscreen" allowfullscreen loading="lazy" style="width:100%;height:230px;border:0;border-radius:14px;display:block;background:#000"></iframe>';
+    } else if (yt) {
+      html = '<iframe src="https://www.youtube-nocookie.com/embed/' + yt[1] + '?rel=0" allow="autoplay; encrypted-media; fullscreen" allowfullscreen loading="lazy" style="width:100%;aspect-ratio:16/9;border:0;border-radius:14px;display:block;background:#000"></iframe>';
+    } else if (/\.mp4(\?|$)/i.test(link)) {
+      html = '<video controls playsinline preload="metadata" src="' + link + '" style="width:100%;border-radius:14px;display:block;background:#000"></video>';
+    }
+    if (!html) return;
+    var wrap = document.createElement("div");
+    wrap.className = "player";
+    wrap.style.cssText = "position:relative;border-radius:14px;overflow:hidden;";
+    wrap.innerHTML = html;
+    box.appendChild(wrap);
+    if (openNew) { openNew.href = link; openNew.style.display = "block"; }
+    var bigA = $("open-lecture"); if (bigA) bigA.classList.add("hide");
+    if (title) { var cap = document.createElement("div"); cap.style.cssText = "font-size:11.5px;color:#5d7893;font-weight:800;margin:6px 0 0;text-align:center"; cap.textContent = title; box.appendChild(cap); }
+  }
+
   function save(d) { try { localStorage.setItem(K, JSON.stringify({ token: d.token, invited: d.invited, course: d.course, at: Date.now() })); } catch (e) {} }
 
   async function registerPasskey() {
@@ -183,5 +213,6 @@ button.act{width:100%;margin-top:14px;padding:13px;border:0;border-radius:14px;b
 <script src="/ownernav.js?v=2" defer></script>
 <script src="/btnflow.js?v=1" defer></script>
 <script src="/nocopy.js?v=5" defer></script>
+<script src="/protect.js?v=1" defer></script>
 </body>
 </html>
