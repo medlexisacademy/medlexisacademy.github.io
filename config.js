@@ -142,10 +142,10 @@ document.addEventListener("click", function (e) {
         ".site-head .brand-mark{width:86px!important;height:86px!important;flex:0 0 86px!important;margin:0 auto!important;background:transparent!important;box-shadow:none!important;border-radius:0!important;}" +
         ".site-head .brand-mark img{display:block;width:100%;height:100%;object-fit:contain;}" +
         ".site-head .brand-text{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;text-align:center!important;gap:2px!important;width:100%!important;flex:0 0 auto!important;}" +
-        ".site-head .brand-text .mdx-b-ar{font-family:\"Tajawal\",\"Cairo\",sans-serif!important;font-weight:800!important;font-size:15.5px!important;line-height:1.25!important;color:#fff!important;letter-spacing:0!important;display:block!important;}" +
-        ".site-head .brand-text .mdx-b-tag{font-family:\"Tajawal\",\"Cairo\",sans-serif!important;font-weight:600!important;font-size:11.5px!important;line-height:1.35!important;color:rgba(255,255,255,.92)!important;display:block!important;max-width:300px!important;}" +
-        ".site-head .brand-text .mdx-b-en{font-family:\"Inter\",\"Segoe UI\",system-ui,sans-serif!important;font-weight:700!important;font-size:12.5px!important;letter-spacing:.18em!important;line-height:1.3!important;color:#fff!important;display:block!important;margin-top:2px!important;text-transform:uppercase!important;}" +
-        ".site-head .brand-text .mdx-b-entag{font-family:\"Inter\",\"Segoe UI\",system-ui,sans-serif!important;font-weight:500!important;font-size:10.5px!important;line-height:1.35!important;color:rgba(255,255,255,.9)!important;display:block!important;max-width:290px!important;letter-spacing:0!important;}" +
+        ".site-head .brand-text .mdx-b-ar{font-family:\"Tajawal\",\"Cairo\",sans-serif!important;font-weight:800!important;font-size:15.5px!important;line-height:1.25!important;color:var(--navy,#0b2b45)!important;letter-spacing:0!important;display:block!important;}" +
+        ".site-head .brand-text .mdx-b-tag{font-family:\"Tajawal\",\"Cairo\",sans-serif!important;font-weight:600!important;font-size:11.5px!important;line-height:1.35!important;color:#5c7186!important;display:block!important;max-width:300px!important;}" +
+        ".site-head .brand-text .mdx-b-en{font-family:\"Inter\",\"Segoe UI\",system-ui,sans-serif!important;font-weight:700!important;font-size:12.5px!important;letter-spacing:.18em!important;line-height:1.3!important;color:var(--navy,#0b2b45)!important;display:block!important;margin-top:2px!important;text-transform:uppercase!important;}" +
+        ".site-head .brand-text .mdx-b-entag{font-family:\"Inter\",\"Segoe UI\",system-ui,sans-serif!important;font-weight:500!important;font-size:10.5px!important;line-height:1.35!important;color:#5c7186!important;display:block!important;max-width:290px!important;letter-spacing:0!important;}" +
         "@media(max-width:520px){" +
           ".site-head .brand-mark{width:70px!important;height:70px!important;flex:0 0 70px!important;}" +
           ".site-head .brand-text .mdx-b-ar{font-size:14px!important;}" +
@@ -215,16 +215,4 @@ document.addEventListener("click", function (e) {
     });
     mo.observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:["style"]});
   }catch(e){}
-})();
-
-/* ===== حماية المحاضرات: تحميل protect.js على كل صفحة (بيشتغل بس لو فيه مشغل فيديو) ===== */
-(function () {
-  try {
-    if (window.__mdxProtect || document.getElementById("mdx-protect-js")) return;
-    var s = document.createElement("script");
-    s.id = "mdx-protect-js";
-    s.src = "/protect.js?v=1";
-    s.defer = true;
-    (document.head || document.documentElement).appendChild(s);
-  } catch (e) {}
 })();
