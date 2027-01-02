@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>زيارات الموقع — أكاديمية ميدليكسيس</title>
+<meta name="robots" content="noindex,nofollow">
+<script src="/config.js?v=216"></script>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f2f6fb;font-family:Cairo,system-ui,sans-serif;color:#12263a}
+header{background:#1d5fd0;color:#fff;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:8px;position:sticky;top:0;z-index:5}
+header b{font-size:15px;font-weight:900}
+header a{color:#fff;font-size:12px;text-decoration:none;border:1px solid rgba(255,255,255,.45);border-radius:10px;padding:5px 10px;font-weight:800}
+main{padding:14px;max-width:900px;margin:0 auto}
+.card{background:#fff;border:1px solid #dbe6f2;border-radius:16px;padding:14px;margin-bottom:12px;box-shadow:0 8px 22px -20px rgba(10,27,43,.5)}
+h1{font-size:17px;margin:0 0 4px;color:#1d5fd0;font-weight:900}
+p.sub{font-size:12.5px;color:#5d7893;margin:0 0 12px;line-height:1.7}
+.stats{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px}
+.stat{flex:1;min-width:110px;background:#f6faff;border:1px solid #e2edfd;border-radius:12px;padding:10px;text-align:center}
+.stat b{display:block;font-size:20px;color:#1d5fd0}
+.stat span{font-size:11.5px;color:#5d7893;font-weight:800}
+input,select{width:100%;padding:11px;border:1px solid #dbe6f2;border-radius:12px;font-family:inherit;font-size:14px;background:#f8fbff}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px}
+.row>div{flex:1;min-width:140px}
+button{width:100%;padding:12px;border:0;border-radius:12px;background:#1d5fd0;color:#fff;font-family:inherit;font-size:14px;font-weight:900}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th,td{padding:8px 6px;border-bottom:1px solid #eef3fa;text-align:right;vertical-align:top}
+th{background:#f6faff;color:#37536f;font-weight:900;font-size:11.5px;position:sticky;top:56px}
+td.ip{font-family:ui-monospace,monospace;direction:ltr;text-align:left}
+.note{font-size:12.5px;font-weight:800;min-height:16px;margin-top:8px}
+.bad{color:#a3231b}.ok{color:#0a6b3d}
+.wrap-t{overflow:auto;max-height:65vh;border:1px solid #eef3fa;border-radius:12px}
+</style>
+</head>
+<body>
+<header><b>زيارات الموقع</b><a href="/admin.html">اللوحة</a></header>
+<main>
+  <div class="card" id="gate-card" hidden>
+    <h1>محتاج تسجيل دخول</h1>
+    <p class="sub">افتح لوحة التحكم وسجّل دخولك الأول، وبعدها ارجع للصفحة دي.</p>
+    <button type="button" onclick="location.href='/admin.html'">افتح لوحة التحكم</button>
+  </div>
+
+  <div class="card" id="main-card" hidden>
+    <h1>كل جهاز دخل الموقع</h1>
+    <p class="sub">آخر الزيارات: IP، المدينة، نوع الجهاز، والصفحة. بيتسجل مرة واحدة لكل جهاز في الجلسة.</p>
+    <div class="stats">
+      <div class="stat"><b id="s-total">0</b><span>إجمالي الزيارات</span></div>
+      <div class="stat"><b id="s-today">0</b><span>النهاردة</span></div>
+      <div class="stat"><b id="s-ips">0</b><span>أجهزة/IP مختلفة</span></div>
+    </div>
+    <div class="row">
+      <div><input id="q" placeholder="دوّر بإيميل/صفحة/آي بي"></div>
+      <div><select id="days"><option value="0">كل الأيام</option><option value="1">آخر ٢٤ ساعة</option><option value="7">آخر ٧ أيام</option><option value="30">آخر ٣٠ يوم</option></select></div>
+      <div><button type="button" id="reload">تحديث</button></div>
+    </div>
+    <div class="note" id="note"></div>
+    <div class="wrap-t">
+      <table>
+        <thead><tr><th>الوقت</th><th>IP</th><th>المدينة</th><th>الجهاز</th><th>الصفحة</th><th>الطالب</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+  </div>
+</main>
+<script>
+(function () {
+  var API = window.MEDLEXIS_API || "";
+  var $ = function (id) { return document.getElementById(id); };
+  function tok() { try { return localStorage.getItem("mdx-admin-token") || sessionStorage.getItem("mdx-admin-token") || ""; } catch (e) { return ""; } }
+  var ALL = [];
+
+  function fmt(iso) {
+    try {
+      var d = new Date(iso);
+      if (isNaN(d.getTime())) return iso;
+      return d.toLocaleString("ar-EG", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
+    } catch (e) { return iso; }
+  }
+  function paint() {
+    var q = ($("q").value || "").trim().toLowerCase();
+    var days = Number($("days").value || 0);
+    var cut = days ? Date.now() - days * 86400000 : 0;
+    var list = ALL.filter(function (r) {
+      if (cut && new Date(r.at).getTime() < cut) return false;
+      if (!q) return true;
+      return (r.ip + " " + r.city + " " + r.device + " " + r.page + " " + r.who).toLowerCase().indexOf(q) > -1;
+    });
+    var today = new Date(); today.setHours(0, 0, 0, 0);
+    var todayN = ALL.filter(function (r) { return new Date(r.at) >= today; }).length;
+    var ips = {}; ALL.forEach(function (r) { if (r.ip) ips[r.ip] = 1; });
+    $("s-total").textContent = ALL.length;
+    $("s-today").textContent = todayN;
+    $("s-ips").textContent = Object.keys(ips).length;
+    var html = "";
+    list.slice(0, 500).forEach(function (r) {
+      html += "<tr><td>" + fmt(r.at) + "</td><td class='ip'>" + (r.ip || "—") + "</td><td>" + (r.city || "—") + (r.country ? " · " + r.country : "") + "</td><td>" + (r.device || "—") + "</td><td dir='ltr' style='text-align:left'>" + (r.page || "—") + "</td><td>" + (r.who || "—") + "</td></tr>";
+    });
+    $("rows").innerHTML = html || "<tr><td colspan='6' style='text-align:center;color:#8a98a8;padding:16px'>مفيش زيارات في الفترة دي.</td></tr>";
+  }
+  function load() {
+    var t = tok();
+    if (!t) { $("gate-card").hidden = false; return; }
+    $("main-card").hidden = false;
+    $("note").className = "note";
+    $("note").textContent = "بنحدّث…";
+    fetch(API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, cache: "no-store", body: JSON.stringify({ action: "visits", token: t, data: { limit: 800 } }) })
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        if (!j || !j.ok) {
+          if (j && j.error === "auth") { $("gate-card").hidden = false; $("main-card").hidden = true; return; }
+          $("note").className = "note bad";
+          $("note").textContent = "مش قادر أجيب الزيارات — جرّب تحديث.";
+          return;
+        }
+        ALL = j.rows || [];
+        $("note").className = "note ok";
+        $("note").textContent = "اتحدّث ✓ — إجمالي " + (j.total || ALL.length) + " زيارة مسجلة.";
+        paint();
+      })
+      .catch(function () { $("note").className = "note bad"; $("note").textContent = "النت مش واصل — جرّب تاني."; });
+  }
+  $("reload").addEventListener("click", load);
+  $("q").addEventListener("input", paint);
+  $("days").addEventListener("change", paint);
+  load();
+})();
+</script>
+</body>
+</html>
