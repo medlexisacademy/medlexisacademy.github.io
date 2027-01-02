@@ -14,7 +14,9 @@
     var who = (name || "").trim();
     var id = (phone || serial || "").trim();
     if (!who && !id) return "ميديا ليكسيس";
-    return (who + (id ? " · " + id : "")).slice(0, 48);
+    if (!who) return id;
+    if (!id) return who;
+    return (who + " · " + id).slice(0, 48);
   }
 
   function harden(el) {
