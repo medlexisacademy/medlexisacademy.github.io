@@ -911,6 +911,13 @@
       b.style.cssText = "display:block;width:100%;border:0;background:transparent;font-family:inherit;font-size:13px;font-weight:800;color:#0d2f4f;padding:8px 10px;text-align:right;border-radius:8px;";
       b.addEventListener("click", function () { if (!tok()) { alert("سجّل الدخول الأول"); return; } openSettingsGuarded(); });
       menu.insertBefore(b, menu.firstChild);
+      if (!document.getElementById("mdx-visits-btn")) {
+        var vb = document.createElement("a");
+        vb.id = "mdx-visits-btn"; vb.href = "/visits.html"; vb.textContent = "زيارات الموقع";
+        vb.style.cssText = "display:block;width:100%;border:0;background:transparent;font-family:inherit;font-size:13px;font-weight:800;color:#0d2f4f;padding:8px 10px;text-align:right;border-radius:8px;text-decoration:none;";
+        menu.insertBefore(vb, b.nextSibling);
+      }
+
       return;
     }
     if (tries++ < 40) setTimeout(addItem, 250);
